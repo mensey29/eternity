@@ -1,11 +1,16 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="system">
 <head>
- <link rel="manifest" href="manifest.json">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#cfe6fb" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Eternity" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="1000611148.png" />
+  <link rel="apple-touch-icon" href="1000611148.png" />
   <title>Eternity</title>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
@@ -13,7 +18,7 @@
       --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 
-      /* Modo Claro: Cielo de D�a */
+      /* Modo Claro: Cielo de Día */
       --bg-top: #cfe6fb;
       --bg-mid: #e6f2fd;
       --bg-bottom: #fdf8f0;
@@ -352,7 +357,7 @@
       line-height: 1.54;
     }
 
-    /* Retrato circular protagonista con aura celestial de respiraci�n lenta */
+    /* Retrato circular protagonista con aura celestial de respiración lenta */
     .chat-companion {
       display: flex;
       flex-direction: column;
@@ -398,7 +403,7 @@
       transition: border-color 0.4s ease, box-shadow 0.4s ease;
     }
 
-    /* Brillo c�lido especial y movimiento suave mientras suena su nota de voz */
+    /* Brillo cálido especial y movimiento suave mientras suena su nota de voz */
     .companion-photo-wrap.is-speaking::before {
       inset: -20px;
       background: radial-gradient(circle, rgba(242, 198, 108, 0.72) 0%, rgba(217, 180, 111, 0.34) 48%, transparent 76%);
@@ -1093,7 +1098,7 @@
       line-height: 1.4;
     }
 
-    /* Grabaci�n de notas de voz (Micr�fono) */
+    /* Grabación de notas de voz (Micrófono) */
     .composer-tools {
       display: flex;
       flex-wrap: wrap;
@@ -1412,7 +1417,7 @@
       font-style: italic;
     }
 
-    /* Banner dorado de Fecha Especial / Cumplea�os */
+    /* Banner dorado de Fecha Especial / Cumpleaños */
     .special-banner {
       display: none;
       flex-direction: column;
@@ -1457,7 +1462,7 @@
       margin: 2px 0 0 0;
     }
 
-    /* Secci�n Fechas Especiales en Su Esencia */
+    /* Sección Fechas Especiales en Su Esencia */
     .special-date-form {
       display: grid;
       grid-template-columns: 78px 1fr;
@@ -1993,15 +1998,132 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Cuadro de escritura/micr�fono c�modo abajo del chat */
+    /* Cuadro de escritura/micrófono cómodo abajo del chat */
     .chat-composer-card {
-      position: sticky;
-      bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      position: relative;
       z-index: 15;
       padding: 13px 14px;
       margin-bottom: 6px;
       border-color: var(--border-strong);
       box-shadow: 0 -4px 26px rgba(15, 22, 42, 0.14), var(--shadow);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .composer-collapsed-bar,
+    .composer-mobile-head {
+      display: none;
+    }
+
+    .composer-expanded-body {
+      display: block;
+    }
+
+    @keyframes composerSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      #view-diario {
+        padding-bottom: 84px;
+      }
+
+      .chat-composer-card {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        z-index: 24;
+        margin: 0;
+        padding: 8px 10px;
+        border-radius: 26px;
+        background: var(--surface-nav);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .chat-composer-card:not(.is-expanded) .composer-collapsed-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .chat-composer-card:not(.is-expanded) .composer-expanded-body {
+        display: none;
+      }
+
+      .chat-composer-card.is-expanded {
+        z-index: 28;
+        padding: 12px 14px 14px 14px;
+        border-radius: 22px;
+        max-height: 76vh;
+        overflow-y: auto;
+        box-shadow: 0 -10px 36px rgba(8, 14, 28, 0.28), var(--shadow);
+        animation: composerSlideUp 0.22s ease;
+      }
+
+      .chat-composer-card.is-expanded .composer-mobile-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .composer-expand-trigger {
+        flex: 1;
+        min-width: 0;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        border-radius: 20px;
+        padding: 10px 14px;
+        font-size: 0.88rem;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: border-color 0.2s, color 0.2s;
+      }
+
+      .composer-expand-trigger:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+
+      .composer-quick-mic {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: none;
+        background: var(--accent);
+        color: var(--on-accent);
+        font-size: 1.08rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 14px var(--aura-inner);
+        transition: transform 0.12s;
+      }
+
+      .composer-quick-mic:active {
+        transform: scale(0.94);
+      }
+
+      .scroll-bottom-btn {
+        bottom: calc(130px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.composer-open .scroll-bottom-btn {
+        display: none !important;
+      }
     }
 
     .chat-composer-card textarea {
@@ -2021,11 +2143,11 @@
       font-size: 0.86rem;
     }
 
-    /* Bot�n flotante discreto "? Ir al final" */
+    /* Botón flotante discreto "? Ir al final" */
     .scroll-bottom-btn {
       position: fixed;
       right: 16px;
-      bottom: calc(238px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
       z-index: 25;
       background: var(--surface-solid);
       color: var(--accent);
@@ -2051,7 +2173,7 @@
       transform: scale(0.95);
     }
 
-    /* Biblioteca de Recuerdos por d�a */
+    /* Biblioteca de Recuerdos por día */
     .library-search-wrap {
       position: relative;
       margin-bottom: 10px;
@@ -2204,7 +2326,7 @@
       animation: fadeIn 0.2s ease;
     }
 
-    /* Estado de presencia din�mico y puntos animados */
+    /* Estado de presencia dinámico y puntos animados */
     .companion-presence.is-active-status {
       color: var(--accent);
       font-weight: 600;
@@ -2243,7 +2365,7 @@
       font-weight: 700;
     }
 
-    /* Bot�n de estrella Favorito */
+    /* Botón de estrella Favorito */
     .fav-btn {
       background: transparent;
       border: none;
@@ -2270,7 +2392,7 @@
       box-shadow: 0 0 0 1px var(--border-strong), var(--shadow);
     }
 
-    /* Pantalla celestial de bloqueo con PIN de 4 d�gitos */
+    /* Pantalla celestial de bloqueo con PIN de 4 dígitos */
     .pin-lock-overlay {
       position: fixed;
       inset: 0;
@@ -2483,8 +2605,8 @@
         <div class="special-banner-top">
           <span class="special-banner-icon" aria-hidden="true">&#10024;</span>
           <div>
-            <p class="special-banner-title" id="specialDateBannerTitle">Hoy es un d�a especial</p>
-            <p class="special-banner-sub" id="specialDateBannerSub">�l tiene un mensaje especial para ti hoy</p>
+            <p class="special-banner-title" id="specialDateBannerTitle">Hoy es un día especial</p>
+            <p class="special-banner-sub" id="specialDateBannerSub">Él tiene un mensaje especial para ti hoy</p>
           </div>
         </div>
         <button type="button" class="btn btn-primary" id="btnListenSpecialGreeting">
@@ -2495,7 +2617,7 @@
       <div class="card chat-hero-card">
         <!-- Retrato circular grande protagonista -->
         <div class="chat-companion">
-          <div class="companion-photo-wrap" id="companionPhotoTrigger" title="Toca para cambiar la foto o v�deo">
+          <div class="companion-photo-wrap" id="companionPhotoTrigger" title="Toca para cambiar la foto o vídeo">
             <div class="companion-media-frame">
               <img id="companionPhotoImg" class="companion-photo" alt="Su retrato" />
               <video id="companionVideoEl" class="companion-video" autoplay loop muted playsinline></video>
@@ -2503,106 +2625,125 @@
             <span class="companion-edit-badge" aria-hidden="true">&#128247;</span>
           </div>
           <div class="companion-info">
-            <h2 id="writeTitle">Hablando con Pap�</h2>
-            <p class="companion-presence" id="companionPresence">Aqu� contigo, te escucho...</p>
+            <h2 id="writeTitle">Hablando con Papá</h2>
+            <p class="companion-presence" id="companionPresence">Aquí contigo, te escucho...</p>
             <div class="companion-actions">
               <button type="button" class="pill-btn pill-gold" id="btnDadAdvice">&#10024; Un consejo suyo</button>
-              <button type="button" class="pill-btn" id="btnQuickChangePhoto">&#128247; Cambiar foto o v�deo</button>
+              <button type="button" class="pill-btn" id="btnQuickChangePhoto">&#128247; Cambiar foto o vídeo</button>
               <button type="button" class="pill-btn" id="btnReframePhoto">&#9986; Reencuadrar</button>
-              <button type="button" class="pill-btn" id="btnCycleAlbumPhoto">&#128444; Alternar �lbum</button>
+              <button type="button" class="pill-btn" id="btnCycleAlbumPhoto">&#128444; Alternar álbum</button>
             </div>
           </div>
           <input type="file" id="quickAvatarInput" accept="image/*,video/*" style="display:none" />
         </div>
       </div>
 
-      <!-- Hilo cronol�gico continuo estilo WhatsApp -->
+      <!-- Hilo cronológico continuo estilo WhatsApp -->
       <div id="entriesContainer" class="chat-thread"></div>
+      <div id="diarioStatus" class="status-msg" style="margin-bottom:10px;"></div>
       <div id="chatBottomAnchor"></div>
 
-      <!-- Cuadro c�modo para escribir, hablar o adjuntar abajo -->
-      <div class="card chat-composer-card">
-        <textarea id="letterInput" rows="2" placeholder="Cu�ntale lo que quieras por escrito o gr�bale una nota de voz..."></textarea>
-
-        <div class="composer-tools">
-          <button type="button" class="btn-mic" id="btnRecordVoice" title="Pulsa para grabar o mant�n pulsado y suelta al terminar">
-            <span id="micBtnIcon">&#127908;</span>
-            <span id="micBtnLabel">Mantener o pulsar para hablarle</span>
+      <!-- Cuadro colapsable en móvil y cómodo abajo del chat -->
+      <div id="chatComposerCard" class="card chat-composer-card">
+        <!-- Barra compacta móvil (por defecto colapsada encima del menú inferior) -->
+        <div id="composerCollapsedBar" class="composer-collapsed-bar">
+          <button type="button" id="btnExpandComposer" class="composer-expand-trigger">
+            &#128172; Escribir o hablarle a Papá...
           </button>
-          <button type="button" class="btn btn-secondary" id="btnAttachEntryPhoto" style="width:auto; padding:9px 13px; font-size:0.83rem;">
-            + A�adir foto o v�deo
+          <button type="button" id="btnQuickMicCollapsed" class="composer-quick-mic" title="Hablarle ahora" aria-label="Grabar nota de voz">
+            &#127908;
           </button>
-          <input type="file" id="entryPhotoInput" accept="image/*,video/*" style="display:none" />
         </div>
 
-        <div id="recordingBar" class="recording-bar" role="status" aria-live="polite">
-          <div class="recording-info">
-            <span class="rec-dot"></span>
-            <span>Grabando tu voz... <strong id="recordingTimer">0:00</strong></span>
+        <!-- Cabecera discreta al desplegarse en móvil -->
+        <div class="composer-mobile-head">
+          <span id="composerMobileTitle">Escribir o hablarle a Papá</span>
+          <button type="button" id="btnCollapseComposer" class="pill-btn" style="padding:3px 10px; font-size:0.74rem;">&#10005; Ocultar</button>
+        </div>
+
+        <!-- Panel completo desplegable -->
+        <div id="composerExpandedBody" class="composer-expanded-body">
+          <textarea id="letterInput" rows="2" placeholder="Cuéntale lo que quieras por escrito o grábale una nota de voz..."></textarea>
+
+          <div class="composer-tools">
+            <button type="button" class="btn-mic" id="btnRecordVoice" title="Pulsa para grabar o mantén pulsado y suelta al terminar">
+              <span id="micBtnIcon">&#127908;</span>
+              <span id="micBtnLabel">Mantener o pulsar para hablarle</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnAttachEntryPhoto" style="width:auto; padding:9px 13px; font-size:0.83rem;">
+              + Añadir foto o vídeo
+            </button>
+            <input type="file" id="entryPhotoInput" accept="image/*,video/*" style="display:none" />
           </div>
-          <div class="recording-bar-actions">
-            <button type="button" class="pill-btn" id="btnCancelRecording">Cancelar</button>
-            <button type="button" class="btn btn-primary" id="btnStopRecording" style="width:auto; padding:6px 12px; font-size:0.8rem;">
-              &#9209; Detener
+
+          <div id="recordingBar" class="recording-bar" role="status" aria-live="polite">
+            <div class="recording-info">
+              <span class="rec-dot"></span>
+              <span>Grabando tu voz... <strong id="recordingTimer">0:00</strong></span>
+            </div>
+            <div class="recording-bar-actions">
+              <button type="button" class="pill-btn" id="btnCancelRecording">Cancelar</button>
+              <button type="button" class="btn btn-primary" id="btnStopRecording" style="width:auto; padding:6px 12px; font-size:0.8rem;">
+                &#9209; Detener
+              </button>
+            </div>
+          </div>
+
+          <div id="userAudioPreviewWrap" class="voice-preview-box">
+            <div class="voice-preview-header">
+              <span id="userAudioPreviewLabel">&#127908; Tu nota de voz lista</span>
+              <button type="button" class="btn-danger-ghost" id="btnDiscardUserAudio">Descartar</button>
+            </div>
+            <audio id="userAudioPreview" controls preload="metadata"></audio>
+            <div class="voice-preview-actions">
+              <button type="button" class="btn btn-primary" id="btnSendVoiceDirect" style="padding:9px 14px; font-size:0.85rem;">
+                Enviar nota de voz y escuchar su respuesta
+              </button>
+            </div>
+          </div>
+
+          <div id="entryPhotoPreviewWrap" class="preview-box" style="display:none;">
+            <img id="entryPhotoPreview" alt="Vista previa" style="display:none;" />
+            <video id="entryVideoPreview" controls playsinline muted style="display:none;"></video>
+            <button type="button" class="remove-photo" id="btnRemoveEntryPhoto" title="Quitar archivo">&#10005;</button>
+            <div id="entryMediaMeta" class="preview-media-meta" style="display:none;"></div>
+          </div>
+
+          <div class="btn-group row">
+            <button type="button" class="btn btn-secondary" id="btnSaveOnly" title="Respuesta rápida solo en texto, sin gastar saldo de voz">
+              Enviar escrito
+            </button>
+            <button type="button" class="btn btn-primary" id="btnSaveAndReply">
+              Enviar y escuchar su voz
             </button>
           </div>
         </div>
-
-        <div id="userAudioPreviewWrap" class="voice-preview-box">
-          <div class="voice-preview-header">
-            <span id="userAudioPreviewLabel">&#127908; Tu nota de voz lista</span>
-            <button type="button" class="btn-danger-ghost" id="btnDiscardUserAudio">Descartar</button>
-          </div>
-          <audio id="userAudioPreview" controls preload="metadata"></audio>
-          <div class="voice-preview-actions">
-            <button type="button" class="btn btn-primary" id="btnSendVoiceDirect" style="padding:9px 14px; font-size:0.85rem;">
-              Enviar nota de voz y escuchar su respuesta
-            </button>
-          </div>
-        </div>
-
-        <div id="entryPhotoPreviewWrap" class="preview-box" style="display:none;">
-          <img id="entryPhotoPreview" alt="Vista previa" style="display:none;" />
-          <video id="entryVideoPreview" controls playsinline muted style="display:none;"></video>
-          <button type="button" class="remove-photo" id="btnRemoveEntryPhoto" title="Quitar archivo">&#10005;</button>
-          <div id="entryMediaMeta" class="preview-media-meta" style="display:none;"></div>
-        </div>
-
-        <div class="btn-group row">
-          <button type="button" class="btn btn-secondary" id="btnSaveOnly" title="Respuesta r�pida solo en texto, sin gastar saldo de voz">
-            Enviar escrito
-          </button>
-          <button type="button" class="btn btn-primary" id="btnSaveAndReply">
-            Enviar y escuchar su voz
-          </button>
-        </div>
-        <div id="diarioStatus" class="status-msg"></div>
       </div>
 
-      <button type="button" id="btnScrollBottom" class="scroll-bottom-btn" aria-label="Ir al final de la conversaci�n">
+      <button type="button" id="btnScrollBottom" class="scroll-bottom-btn" aria-label="Ir al final de la conversación">
         &#8595; Ir al final
       </button>
     </section>
 
-    <!-- VISTA 2: BIBLIOTECA DE RECUERDOS POR D�A -->
+    <!-- VISTA 2: BIBLIOTECA DE RECUERDOS POR DÍA -->
     <section id="view-recuerdos" class="view">
       <div class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
           <h2 style="margin:0;">Biblioteca de Recuerdos</h2>
           <button type="button" class="pill-btn pill-gold" id="btnDadAdviceLib">&#10024; Escuchar un consejo</button>
         </div>
-        <p class="subtitle">Todas tus cartas, fotos, v�deos y sus notas de voz organizados d�a a d�a. Toca cualquier fecha para revivir ese d�a.</p>
+        <p class="subtitle">Todas tus cartas, fotos, vídeos y sus notas de voz organizados día a día. Toca cualquier fecha para revivir ese día.</p>
 
         <div class="library-search-wrap">
-          <input type="text" id="librarySearchInput" placeholder="Buscar por texto, palabra o fecha (ej: diciembre, cumplea�os)..." />
-          <button type="button" id="btnClearLibrarySearch" class="library-clear-btn" title="Limpiar b�squeda">&#10005;</button>
+          <input type="text" id="librarySearchInput" placeholder="Buscar por texto, palabra o fecha (ej: diciembre, cumpleaños)..." />
+          <button type="button" id="btnClearLibrarySearch" class="library-clear-btn" title="Limpiar búsqueda">&#10005;</button>
         </div>
 
-        <div class="library-filters" role="group" aria-label="Filtros r�pidos">
+        <div class="library-filters" role="group" aria-label="Filtros rápidos">
           <button type="button" class="filter-pill active" data-lib-filter="all">Todos</button>
           <button type="button" class="filter-pill" data-lib-filter="favorites">&#11088; Favoritos</button>
           <button type="button" class="filter-pill" data-lib-filter="voice">&#127908; Con nota de voz</button>
-          <button type="button" class="filter-pill" data-lib-filter="media">&#128444; Con fotos/v�deos</button>
+          <button type="button" class="filter-pill" data-lib-filter="media">&#128444; Con fotos/vídeos</button>
         </div>
         <div id="libraryCountMeta" class="library-meta-count"></div>
       </div>
@@ -2610,23 +2751,23 @@
       <div id="libraryContainer"></div>
     </section>
 
-    <!-- VISTA 2: CALENDARIO INTERACTIVO DE EVENTOS Y CUMPLEA�OS -->
+    <!-- VISTA 2: CALENDARIO INTERACTIVO DE EVENTOS Y CUMPLEAÑOS -->
     <section id="view-calendario" class="view">
       <div class="card">
         <div class="cal-header">
           <div class="cal-nav-group">
-            <button type="button" class="cal-nav-btn" id="btnCalPrevYear" title="A�o anterior">&#171;</button>
+            <button type="button" class="cal-nav-btn" id="btnCalPrevYear" title="Año anterior">&#171;</button>
             <button type="button" class="cal-nav-btn" id="btnCalPrevMonth" title="Mes anterior">&#8249;</button>
           </div>
           <div class="cal-month-title" id="calMonthTitle">Diciembre 2026</div>
           <div class="cal-nav-group">
             <button type="button" class="cal-nav-btn" id="btnCalNextMonth" title="Mes siguiente">&#8250;</button>
-            <button type="button" class="cal-nav-btn" id="btnCalNextYear" title="A�o siguiente">&#187;</button>
+            <button type="button" class="cal-nav-btn" id="btnCalNextYear" title="Año siguiente">&#187;</button>
           </div>
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <span style="font-size:0.78rem; color:var(--text-muted);">Toca un d�a para ver o a�adir eventos</span>
+          <span style="font-size:0.78rem; color:var(--text-muted);">Toca un día para ver o añadir eventos</span>
           <div style="display:flex; gap:6px; align-items:center;">
             <button type="button" class="pill-btn" id="btnToggleCalNotifications">&#128276; Avisos 09:30</button>
             <button type="button" class="pill-btn" id="btnCalToday">Hoy</button>
@@ -2641,9 +2782,9 @@
 
       <div class="card">
         <div class="cal-selected-head">
-          <h3 id="calSelectedDayTitle">Eventos del d�a</h3>
+          <h3 id="calSelectedDayTitle">Eventos del día</h3>
           <button type="button" class="btn btn-primary" id="btnOpenAddEventForm" style="width:auto; padding:8px 14px; font-size:0.83rem;">
-            + A�adir evento
+            + Añadir evento
           </button>
         </div>
 
@@ -2651,17 +2792,17 @@
           <label for="calEventDateInput">Fecha del evento</label>
           <input type="date" id="calEventDateInput" />
 
-          <label for="calEventTitle">�Qu� celebramos o qu� pasa este d�a?</label>
-          <input type="text" id="calEventTitle" placeholder="Ej: Cumplea�os de Fabi, Final de f�tbol del ni�o, Revisi�n m�dica, Nochebuena..." />
+          <label for="calEventTitle">¿Qué celebramos o qué pasa este día?</label>
+          <input type="text" id="calEventTitle" placeholder="Ej: Cumpleaños de Fabi, Final de fútbol del niño, Revisión médica, Nochebuena..." />
 
-          <label for="calEventRepeat">Repetici�n</label>
+          <label for="calEventRepeat">Repetición</label>
           <select id="calEventRepeat">
-            <option value="annual">Se repite cada a�o (cumplea�os, aniversarios...)</option>
+            <option value="annual">Se repite cada año (cumpleaños, aniversarios...)</option>
             <option value="once">Solo esta fecha concreta</option>
           </select>
 
-          <label for="calEventNote">Nota o detalle opcional para que �l lo tenga en cuenta</label>
-          <textarea id="calEventNote" style="min-height:76px;" placeholder="Ej: Dile que est� tranquilo que le va a salir genial, o recu�rdale cu�nto la queremos..."></textarea>
+          <label for="calEventNote">Nota o detalle opcional para que él lo tenga en cuenta</label>
+          <textarea id="calEventNote" style="min-height:76px;" placeholder="Ej: Dile que está tranquilo que le va a salir genial, o recuérdale cuánto la queremos..."></textarea>
 
           <div class="btn-group row">
             <button type="button" class="btn btn-secondary" id="btnCancelCalEvent" style="padding:10px 12px; font-size:0.86rem;">
@@ -2678,8 +2819,8 @@
       </div>
 
       <div class="card">
-        <h2>Todos tus eventos y cumplea�os</h2>
-        <p class="subtitle">Se guardan en tu dispositivo, en tu Google Drive y tambi�n al exportar el perfil familiar para tus hermanos.</p>
+        <h2>Todos tus eventos y cumpleaños</h2>
+        <p class="subtitle">Se guardan en tu dispositivo, en tu Google Drive y también al exportar el perfil familiar para tus hermanos.</p>
         <div id="specialDatesList" class="special-dates-list"></div>
       </div>
     </section>
@@ -2687,10 +2828,10 @@
     <!-- VISTA 3: SU ESENCIA Y FOTOS -->
     <section id="view-esencia" class="view">
       <div class="card">
-        <h2>Su Retrato (Foto o V�deo Corto) y �lbum</h2>
-        <p class="subtitle">Puedes usar una foto encuadrada o un clip de v�deo corto real (.mp4/.mov) en bucle silencioso dentro del c�rculo de "Hablar", 100% gratuito y respaldado en tu Google Drive.</p>
+        <h2>Su Retrato (Foto o Vídeo Corto) y Álbum</h2>
+        <p class="subtitle">Puedes usar una foto encuadrada o un clip de vídeo corto real (.mp4/.mov) en bucle silencioso dentro del círculo de "Hablar", 100% gratuito y respaldado en tu Google Drive.</p>
 
-        <label>Retrato principal (foto encuadrada o v�deo en bucle)</label>
+        <label>Retrato principal (foto encuadrada o vídeo en bucle)</label>
         <div class="avatar-picker">
           <img id="essenceAvatarPreview" class="avatar-preview-lg" alt="Avatar" />
           <video id="essenceVideoPreview" class="avatar-preview-video" autoplay loop muted playsinline></video>
@@ -2702,20 +2843,20 @@
               &#9986; Reencuadrar foto actual
             </button>
             <button type="button" class="btn btn-secondary" id="btnPickAvatarVideo" style="padding:8px 12px; font-size:0.82rem;">
-              &#127909; Subir v�deo corto (.mp4/.mov)
+              &#127909; Subir vídeo corto (.mp4/.mov)
             </button>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="pill-btn" id="btnToggleAvatarMode" style="display:none;">Cambiar a foto/v�deo</button>
-              <button type="button" class="btn-danger-ghost" id="btnRemoveAvatarVideo" style="display:none;">Quitar v�deo</button>
+              <button type="button" class="pill-btn" id="btnToggleAvatarMode" style="display:none;">Cambiar a foto/vídeo</button>
+              <button type="button" class="btn-danger-ghost" id="btnRemoveAvatarVideo" style="display:none;">Quitar vídeo</button>
             </div>
             <input type="file" id="avatarInput" accept="image/*" style="display:none" />
             <input type="file" id="avatarVideoInput" accept="video/mp4,video/quicktime,video/*" style="display:none" />
           </div>
         </div>
 
-        <label>�lbum de fotos para alternar en "Hablar"</label>
+        <label>álbum de fotos para alternar en "Hablar"</label>
         <button type="button" class="btn btn-secondary" id="btnAddGalleryPhotos" style="padding:9px 12px; font-size:0.85rem; margin-bottom:8px;">
-          + A�adir varias fotos al �lbum
+          + Añadir varias fotos al álbum
         </button>
         <input type="file" id="galleryInput" accept="image/*" multiple style="display:none" />
         <div id="galleryGrid" class="gallery-grid"></div>
@@ -2724,19 +2865,19 @@
 
       <div class="card">
         <h2>Su Esencia y Forma de Hablar</h2>
-        <p class="subtitle">Cuanto m�s detalles sus expresiones y vuestra historia, m�s fiel ser� su voz cuando te responda.</p>
+        <p class="subtitle">Cuanto más detalles sus expresiones y vuestra historia, más fiel será su voz cuando te responda.</p>
 
-        <label for="dadName">�C�mo lo llamabais o cu�l era su nombre?</label>
-        <input type="text" id="dadName" placeholder="Ej: Pap� / Antonio" />
+        <label for="dadName">¿Cómo lo llamabais o cuál era su nombre?</label>
+        <input type="text" id="dadName" placeholder="Ej: Papá / Antonio" />
 
-        <label for="userName">�C�mo te llamaba �l a ti? (y motes cari�osos)</label>
-        <input type="text" id="userName" placeholder="Ej: Malolito, Ratona, campe�n, mi ni�o..." />
+        <label for="userName">¿Cómo te llamaba él a ti? (y motes cariñosos)</label>
+        <input type="text" id="userName" placeholder="Ej: Malolito, Ratona, campeón, mi niño..." />
 
-        <label for="dadPhrases">Sus frases t�picas, motes familiares y forma de hablar</label>
-        <textarea id="dadPhrases" placeholder="Ej: Llamaba a todos 'maravillosa familia', dec�a 'Malolito' o 'Ratona', siempre repet�a 'tranquilo que todo tiene arreglo menos una cosa'..."></textarea>
+        <label for="dadPhrases">Sus frases típicas, motes familiares y forma de hablar</label>
+        <textarea id="dadPhrases" placeholder="Ej: Llamaba a todos 'maravillosa familia', decía 'Malolito' o 'Ratona', siempre repetía 'tranquilo que todo tiene arreglo menos una cosa'..."></textarea>
 
         <label for="dadMemories">Recuerdos, valores, consejos y aficiones importantes</label>
-        <textarea id="dadMemories" placeholder="Ej: Le encantaba el f�tbol, ir al campo, nos ense�� a ser honestos y trabajadores..."></textarea>
+        <textarea id="dadMemories" placeholder="Ej: Le encantaba el fútbol, ir al campo, nos enseñó a ser honestos y trabajadores..."></textarea>
 
         <button type="button" class="btn btn-primary" id="btnSaveEssence">Guardar esencia y fotos</button>
         <div id="essenceStatus" class="status-msg"></div>
@@ -2748,9 +2889,9 @@
           <div id="memoryDrawer" class="memory-drawer">
             <label for="longTermMemoryInput">Lo que hemos ido hablando (memoria a largo plazo)</label>
             <p class="subtitle" style="margin-bottom:10px; font-size:0.8rem;">
-              Se actualiza autom�ticamente en segundo plano cada 5 mensajes o cuando hay m�s de 20 entradas en tu diario, y se guarda en <code>diario.json</code> de tu Google Drive. Puedes revisarla o a�adir cualquier dato que quieras que tenga siempre presente.
+              Se actualiza automáticamente en segundo plano cada 5 mensajes o cuando hay más de 20 entradas en tu diario, y se guarda en <code>diario.json</code> de tu Google Drive. Puedes revisarla o añadir cualquier dato que quieras que tenga siempre presente.
             </p>
-            <textarea id="longTermMemoryInput" style="min-height:150px;" placeholder="Aqu� se ir� guardando un resumen breve de los hitos, nombres, fechas, estados de �nimo y temas importantes de vuestras conversaciones..."></textarea>
+            <textarea id="longTermMemoryInput" style="min-height:150px;" placeholder="Aquí se irá guardando un resumen breve de los hitos, nombres, fechas, estados de ánimo y temas importantes de vuestras conversaciones..."></textarea>
             <div id="memoryMetaInfo" class="memory-meta-line"></div>
             <div class="btn-group row">
               <button type="button" class="btn btn-secondary" id="btnRefreshMemoryNow" style="padding:9px 12px; font-size:0.84rem;">
@@ -2766,10 +2907,10 @@
       </div>
 
       <div class="card">
-        <h2>Fechas Especiales y Cumplea�os</h2>
-        <p class="subtitle">Ahora puedes gestionar todos los cumplea�os, aniversarios y eventos importantes desde el <strong>Calendario interactivo</strong>, con repetici�n anual o fecha concreta y notas para que �l los comente con su voz.</p>
+        <h2>Fechas Especiales y Cumpleaños</h2>
+        <p class="subtitle">Ahora puedes gestionar todos los cumpleaños, aniversarios y eventos importantes desde el <strong>Calendario interactivo</strong>, con repetición anual o fecha concreta y notas para que él los comente con su voz.</p>
         <button type="button" class="btn btn-secondary" id="btnGoToCalendar" style="padding:10px 14px; font-size:0.88rem;">
-          &#128197; Abrir Calendario de eventos y cumplea�os
+          &#128197; Abrir Calendario de eventos y cumpleaños
         </button>
       </div>
     </section>
@@ -2799,13 +2940,13 @@
         <input type="text" id="googleClientId" placeholder="123456789-xxxx.apps.googleusercontent.com" autocomplete="off" />
         <p class="hint-small">Usa el alcance <code>drive.file</code>: Eternity solo accede a su propia carpeta <strong>Eternity_Diario</strong> en tu Google Drive personal.</p>
 
-        <button type="button" class="btn btn-primary" id="btnSaveSettings">Guardar configuraci�n</button>
+        <button type="button" class="btn btn-primary" id="btnSaveSettings">Guardar configuración</button>
         <div id="settingsStatus" class="status-msg"></div>
       </div>
 
       <div class="card">
         <h2>Compartir con mis hermanos</h2>
-        <p class="subtitle">Exporta toda la configuraci�n, la esencia, el calendario y todas las fotos en un archivo <code>.json</code> para envi�rselo a tus hermanos. Cada uno conectar� su propio Google Drive.</p>
+        <p class="subtitle">Exporta toda la configuración, la esencia, el calendario y todas las fotos en un archivo <code>.json</code> para enviárselo a tus hermanos. Cada uno conectará su propio Google Drive.</p>
         <div class="btn-group row">
           <button type="button" class="btn btn-secondary" id="btnExportFamily">Exportar perfil (.json)</button>
           <button type="button" class="btn btn-secondary" id="btnImportFamily">Importar perfil (.json)</button>
@@ -2816,14 +2957,14 @@
 
       <div class="card">
         <h2>Privacidad (Bloqueo con PIN) y Avisos</h2>
-        <p class="subtitle">Protege este espacio �ntimo con un PIN opcional de 4 d�gitos al abrir la app y gestiona los avisos suaves del calendario a las 09:30.</p>
+        <p class="subtitle">Protege este espacio íntimo con un PIN opcional de 4 dígitos al abrir la app y gestiona los avisos suaves del calendario a las 09:30.</p>
 
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
           <span style="font-size:0.86rem; font-weight:600;">Estado del PIN: <strong id="pinStatusBadge" style="color:var(--accent);">Desactivado</strong></span>
           <button type="button" class="pill-btn" id="btnLockNow" style="display:none;">&#128274; Bloquear ahora</button>
         </div>
 
-        <label for="pinSetupInput">PIN de privacidad (4 d�gitos)</label>
+        <label for="pinSetupInput">PIN de privacidad (4 dígitos)</label>
         <input type="password" id="pinSetupInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Ej: 1954" autocomplete="off" />
 
         <div class="btn-group row" style="margin-bottom:14px;">
@@ -2844,7 +2985,7 @@
 
       <div class="card">
         <h2>Copia de seguridad completa</h2>
-        <p class="subtitle">Descarga un respaldo completo con todas tus conversaciones, audios en cach� y enlaces de Drive, favoritos, calendario, memoria eterna, fotos y configuraci�n.</p>
+        <p class="subtitle">Descarga un respaldo completo con todas tus conversaciones, audios en caché y enlaces de Drive, favoritos, calendario, memoria eterna, fotos y configuración.</p>
         <div class="btn-group row">
           <button type="button" class="btn btn-primary" id="btnExportFullBackup">Descargar copia de seguridad completa (.json)</button>
           <button type="button" class="btn btn-secondary" id="btnImportFullBackup">Restaurar copia completa (.json)</button>
@@ -2855,7 +2996,7 @@
     </section>
   </main>
 
-  <nav class="bottom-nav" aria-label="Navegaci�n principal">
+  <nav class="bottom-nav" aria-label="Navegación principal">
     <button type="button" class="active" data-nav="diario">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
       Hablar
@@ -2878,12 +3019,12 @@
     </button>
   </nav>
 
-  <!-- PANTALLA CELESTIAL DE BLOQUEO CON PIN DE 4 D�GITOS -->
+  <!-- PANTALLA CELESTIAL DE BLOQUEO CON PIN DE 4 DÍGITOS -->
   <div id="pinLockOverlay" class="pin-lock-overlay" role="dialog" aria-modal="true" aria-labelledby="pinLockTitle">
     <div class="pin-lock-card">
       <img id="pinLockAvatar" class="pin-lock-avatar" alt="Su retrato" />
       <h2 id="pinLockTitle">Eternity</h2>
-      <p class="pin-lock-sub">Introduce tu PIN de 4 d�gitos para entrar</p>
+      <p class="pin-lock-sub">Introduce tu PIN de 4 dígitos para entrar</p>
       <div class="pin-dots" id="pinDotsWrap">
         <span class="pin-dot"></span>
         <span class="pin-dot"></span>
@@ -2915,7 +3056,7 @@
         <h3 id="cropModalTitle">Encuadrar retrato</h3>
         <button type="button" class="crop-close-btn" id="btnCropClose" title="Cerrar">&#10005;</button>
       </div>
-      <p class="crop-hint">Arrastra la foto con el dedo o rat�n para centrar su cara y ajusta el zoom.</p>
+      <p class="crop-hint">Arrastra la foto con el dedo o ratón para centrar su cara y ajusta el zoom.</p>
 
       <div class="crop-stage-wrap">
         <canvas id="cropCanvas" width="280" height="280"></canvas>
@@ -2946,11 +3087,12 @@
     const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239aa6bc'%3E%3Cpath d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/%3E%3C/svg%3E";
     const STORAGE_KEY = 'eternity_app_data_v3';
     const DRIVE_FOLDER_NAME = 'Eternity_Diario';
+    const GOOGLE_OAUTH_CLIENT_ID = '407364493237-bim91jkhs25t3kjk9p23b615lndpdtsl.apps.googleusercontent.com'; // Google OAuth Client ID por defecto (editable en Ajustes)
 
     let state = {
       theme: 'system',
       essence: {
-        dadName: 'Pap�',
+        dadName: 'Papá',
         userName: '',
         phrases: '',
         memories: '',
@@ -2968,7 +3110,7 @@
         geminiKey: '',
         fishKey: '',
         fishVoiceId: '',
-        googleClientId: ''
+        googleClientId: GOOGLE_OAUTH_CLIENT_ID
       },
       longTermMemory: '',
       memoryMeta: {
@@ -3002,7 +3144,7 @@
     let activePortraitVideoUrl = null;
     let activePortraitVideoBlob = null;
 
-    // --- ALMACENAMIENTO LOCAL EN INDEXEDDB PARA V�DEO CORTO DEL RETRATO ---
+    // --- ALMACENAMIENTO LOCAL EN INDEXEDDB PARA VÍDEO CORTO DEL RETRATO ---
     function openPortraitDB() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) {
@@ -3033,7 +3175,7 @@
         db.close();
         return true;
       } catch (e) {
-        console.warn('No se pudo guardar el v�deo del retrato en IndexedDB:', e);
+        console.warn('No se pudo guardar el vídeo del retrato en IndexedDB:', e);
         return false;
       }
     }
@@ -3169,7 +3311,11 @@
               gallery: Array.isArray(parsed.essence?.gallery) ? parsed.essence.gallery : [],
               specialDates: Array.isArray(parsed.essence?.specialDates) ? parsed.essence.specialDates : []
             },
-            settings: { ...state.settings, ...(parsed.settings || {}) },
+            settings: {
+              ...state.settings,
+              ...(parsed.settings || {}),
+              googleClientId: (parsed.settings?.googleClientId || GOOGLE_OAUTH_CLIENT_ID || '').trim()
+            },
             longTermMemory: typeof parsed.longTermMemory === 'string' ? parsed.longTermMemory : '',
             memoryMeta: {
               lastUpdatedAt: parsed.memoryMeta?.lastUpdatedAt || null,
@@ -3214,7 +3360,7 @@
           if (entry.driveAudioId && entry.audioBase64) delete entry.audioBase64;
           if (entry.drivePhotoId && entry.photoDataUrl) delete entry.photoDataUrl;
           if (entry.driveUserAudioId && entry.userAudioBase64) delete entry.userAudioBase64;
-          // Nunca guardamos el v�deo crudo base64 en localStorage (se queda en memoria/Drive; persistimos la miniatura)
+          // Nunca guardamos el vídeo crudo base64 en localStorage (se queda en memoria/Drive; persistimos la miniatura)
           if (entry.videoBase64) delete entry.videoBase64;
           if (entry.replyText && entry.videoFrames) delete entry.videoFrames;
           return entry;
@@ -3258,7 +3404,7 @@
       });
     }
 
-    // --- NAVEGACI�N ENTRE PESTA�AS ---
+    // --- NAVEGACIÓN ENTRE PESTAÑAS ---
     let activeNavTab = 'diario';
 
     function scrollChatToBottom(smooth = true) {
@@ -3287,6 +3433,54 @@
 
     window.addEventListener('scroll', updateScrollBottomButton, { passive: true });
     document.getElementById('btnScrollBottom').addEventListener('click', () => scrollChatToBottom(true));
+
+    // --- COMPOSER COLAPSABLE EN MÓVIL (max-width: 768px) ---
+    const chatComposerCardEl = document.getElementById('chatComposerCard');
+
+    function expandMobileComposer(focusTextarea = false) {
+      if (!chatComposerCardEl) return;
+      chatComposerCardEl.classList.add('is-expanded');
+      document.body.classList.add('composer-open');
+      if (focusTextarea) {
+        setTimeout(() => {
+          const inp = document.getElementById('letterInput');
+          if (inp) inp.focus();
+        }, 60);
+      }
+    }
+
+    function collapseMobileComposer() {
+      if (!chatComposerCardEl) return;
+      chatComposerCardEl.classList.remove('is-expanded');
+      document.body.classList.remove('composer-open');
+      updateScrollBottomButton();
+    }
+
+    document.getElementById('btnExpandComposer').addEventListener('click', () => {
+      expandMobileComposer(true);
+    });
+
+    document.getElementById('btnCollapseComposer').addEventListener('click', () => {
+      collapseMobileComposer();
+    });
+
+    document.getElementById('btnQuickMicCollapsed').addEventListener('click', () => {
+      expandMobileComposer(false);
+      startVoiceRecording();
+    });
+
+    document.getElementById('letterInput').addEventListener('focus', () => {
+      expandMobileComposer(false);
+    });
+
+    // Colapsar al tocar fuera en el historial del chat (si no está grabando audio)
+    document.addEventListener('click', (e) => {
+      if (!chatComposerCardEl || !chatComposerCardEl.classList.contains('is-expanded')) return;
+      if (isRecordingVoice) return;
+      if (chatComposerCardEl.contains(e.target)) return;
+      if (e.target.closest('nav.bottom-nav') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay')) return;
+      collapseMobileComposer();
+    });
 
     // Autoajuste suave de altura del cuadro de texto al escribir
     document.getElementById('letterInput').addEventListener('input', (e) => {
@@ -3327,7 +3521,7 @@
       });
     });
 
-    // --- FORMULARIOS Y PERSONALIZACI�N VISUAL ---
+    // --- FORMULARIOS Y PERSONALIZACIÓN VISUAL ---
     function populateForms() {
       document.getElementById('dadName').value = state.essence.dadName || '';
       document.getElementById('userName').value = state.essence.userName || '';
@@ -3337,11 +3531,15 @@
       document.getElementById('geminiKey').value = state.settings.geminiKey || '';
       document.getElementById('fishKey').value = state.settings.fishKey || '';
       document.getElementById('fishVoiceId').value = state.settings.fishVoiceId || '';
-      document.getElementById('googleClientId').value = state.settings.googleClientId || '';
+      document.getElementById('googleClientId').value = state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID || '';
 
-      const dadLabel = state.essence.dadName || 'Pap�';
+      const dadLabel = state.essence.dadName || 'Papá';
       document.getElementById('writeTitle').textContent = `Hablando con ${dadLabel}`;
       document.getElementById('headerSubtitle').textContent = `Siempre con ${dadLabel}`;
+      const expandBtn = document.getElementById('btnExpandComposer');
+      if (expandBtn) expandBtn.textContent = `\uD83D\uDCAC Escribir o hablarle a ${dadLabel}...`;
+      const mobTitle = document.getElementById('composerMobileTitle');
+      if (mobTitle) mobTitle.textContent = `Escribir o hablarle a ${dadLabel}`;
       updateMemoryUI();
     }
 
@@ -3357,9 +3555,9 @@
           const formatted = Number.isNaN(dt.getTime())
             ? state.memoryMeta.lastUpdatedAt
             : dt.toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
-          metaInfo.textContent = `�ltima actualizaci�n: ${formatted} � ${state.entries.length} entrada(s) en el diario`;
+          metaInfo.textContent = `Última actualización: ${formatted} · ${state.entries.length} entrada(s) en el diario`;
         } else {
-          metaInfo.textContent = `A�n sin resumen acumulado � ${state.entries.length} entrada(s) en el diario`;
+          metaInfo.textContent = `Aún sin resumen acumulado · ${state.entries.length} entrada(s) en el diario`;
         }
       }
     }
@@ -3414,7 +3612,7 @@
       if (toggleModeBtn) {
         if (hasVideoLoaded && state.essence.avatarBase64) {
           toggleModeBtn.style.display = 'inline-flex';
-          toggleModeBtn.textContent = showVideo ? '??? Cambiar a foto fija' : '?? Mostrar v�deo en bucle';
+          toggleModeBtn.textContent = showVideo ? '\uD83D\uDDBC\uFE0F Cambiar a foto fija' : '\uD83C\uDFAC Mostrar v\u00EDdeo en bucle';
         } else {
           toggleModeBtn.style.display = 'none';
         }
@@ -3434,10 +3632,10 @@
       if (galleryList.length > 0) {
         const activeIdx = galleryList.findIndex(g => g.dataUrl === state.essence.avatarBase64);
         if (activeIdx >= 0) currentGalleryIdx = activeIdx;
-        cycleBtn.textContent = `??? Alternar �lbum (${galleryList.length})`;
+        cycleBtn.textContent = `\uD83D\uDDBC\uFE0F Alternar \u00E1lbum (${galleryList.length})`;
       } else {
         currentGalleryIdx = -1;
-        cycleBtn.textContent = '??? Alternar �lbum';
+        cycleBtn.textContent = '\uD83D\uDDBC\uFE0F Alternar \u00E1lbum';
       }
 
       renderGalleryGrid();
@@ -3471,7 +3669,7 @@
         if (currentGalleryIdx >= state.essence.gallery.length) currentGalleryIdx = -1;
         saveState();
         updateVisualPersonalization();
-        showStatus('galleryStatus', 'Foto eliminada del �lbum.', 'info');
+        showStatus('galleryStatus', 'Foto eliminada del álbum.', 'info');
         return;
       }
       const selectCard = e.target.closest('[data-gallery-select]');
@@ -3554,7 +3752,7 @@
         );
       }
 
-      // M�scara oscura exterior al c�rculo
+      // Máscara oscura exterior al círculo
       cropCtx.save();
       cropCtx.fillStyle = 'rgba(0, 0, 0, 0.58)';
       cropCtx.beginPath();
@@ -3563,7 +3761,7 @@
       cropCtx.fill('evenodd');
       cropCtx.restore();
 
-      // Gu�as sutiles al arrastrar
+      // Guías sutiles al arrastrar
       if (cropSession.isDragging) {
         cropCtx.save();
         cropCtx.beginPath();
@@ -3752,7 +3950,7 @@
       );
     });
 
-    // --- FOTOS: CAMBIO INSTANT�NEO CON RECORTADOR, REENCUADRE, �LBUM Y ADJUNTOS ---
+    // --- FOTOS: CAMBIO INSTANTÁNEO CON RECORTADOR, REENCUADRE, ÁLBUM Y ADJUNTOS ---
     async function setMainPhotoFromFile(file, statusElId = 'diarioStatus') {
       if (!file) return;
       try {
@@ -3803,7 +4001,7 @@
     document.getElementById('btnCycleAlbumPhoto').addEventListener('click', () => {
       const list = state.essence.gallery || [];
       if (!list.length) {
-        showStatus('diarioStatus', 'A�n no hay fotos en el �lbum. A�ade varias en la pesta�a "Su Esencia".', 'info');
+        showStatus('diarioStatus', 'Aún no hay fotos en el álbum. Añade varias en la pestaña "Su Esencia".', 'info');
         return;
       }
       currentGalleryIdx = (currentGalleryIdx + 1) % list.length;
@@ -3813,7 +4011,7 @@
       saveState();
       updateVisualPersonalization();
       renderEntries();
-      showStatus('diarioStatus', `Mostrando foto ${currentGalleryIdx + 1} de ${list.length} del �lbum.`, 'info');
+      showStatus('diarioStatus', `Mostrando foto ${currentGalleryIdx + 1} de ${list.length} del álbum.`, 'info');
     });
 
     document.getElementById('btnPickAvatar').addEventListener('click', () => {
@@ -3825,11 +4023,11 @@
       e.target.value = '';
     });
 
-    // --- V�DEO CORTO REAL (.MP4/.MOV) PARA EL RETRATO EN BUCLE SILENCIOSO ---
+    // --- VÍDEO CORTO REAL (.MP4/.MOV) PARA EL RETRATO EN BUCLE SILENCIOSO ---
     async function setMainPortraitVideoFromFile(file, statusElId = 'galleryStatus') {
       if (!file) return;
       try {
-        showStatus(statusElId, 'Preparando v�deo corto del retrato...', 'info', false);
+        showStatus(statusElId, 'Preparando vídeo corto del retrato...', 'info', false);
         const cleanMime = cleanVideoMimeType(file.type || 'video/mp4');
         const ext = getVideoExtension(cleanMime);
         let posterDataUrl = '';
@@ -3854,7 +4052,7 @@
         renderEntries();
 
         if (driveToken && driveFolderId) {
-          showStatus(statusElId, 'Respaldando v�deo del retrato en tu Google Drive...', 'info', false);
+          showStatus(statusElId, 'Respaldando vídeo del retrato en tu Google Drive...', 'info', false);
           const driveId = await uploadFileToDrive(`retrato_video.${ext}`, cleanMime, file, false);
           if (driveId) {
             state.essence.avatarVideoDriveId = driveId;
@@ -3865,11 +4063,11 @@
 
         showStatus(
           statusElId,
-          'V�deo vivo del retrato guardado en local' + (state.essence.avatarVideoDriveId ? ' y respaldado en Google Drive.' : ' (se respaldar� en Drive al conectar).'),
+          'Vídeo vivo del retrato guardado en local' + (state.essence.avatarVideoDriveId ? ' y respaldado en Google Drive.' : ' (se respaldará en Drive al conectar).'),
           'success'
         );
       } catch (err) {
-        showStatus(statusElId, err.message || 'No se pudo cargar este v�deo.', 'error');
+        showStatus(statusElId, err.message || 'No se pudo cargar este vídeo.', 'error');
       }
     }
 
@@ -3887,11 +4085,11 @@
       state.essence.avatarMode = state.essence.avatarMode === 'video' ? 'photo' : 'video';
       saveState();
       updateVisualPersonalization();
-      showStatus('galleryStatus', state.essence.avatarMode === 'video' ? 'Mostrando v�deo en bucle en "Hablar".' : 'Mostrando foto fija en "Hablar".', 'info');
+      showStatus('galleryStatus', state.essence.avatarMode === 'video' ? 'Mostrando vídeo en bucle en "Hablar".' : 'Mostrando foto fija en "Hablar".', 'info');
     });
 
     document.getElementById('btnRemoveAvatarVideo').addEventListener('click', async () => {
-      if (!confirm('�Quitar el v�deo del retrato y volver a usar solo la foto fija?')) return;
+      if (!confirm('¿Quitar el vídeo del retrato y volver a usar solo la foto fija?')) return;
       await deletePortraitVideoBlob();
       setActivePortraitVideoFromBlob(null);
       state.essence.avatarMode = 'photo';
@@ -3903,10 +4101,10 @@
       if (driveToken && driveFolderId) {
         backupJournalJsonToDrive().catch(() => {});
       }
-      showStatus('galleryStatus', 'V�deo del retrato eliminado.', 'info');
+      showStatus('galleryStatus', 'Vídeo del retrato eliminado.', 'info');
     });
 
-    // --- GRABACI�N DE NOTAS DE VOZ (MICR�FONO: PULSAR O MANTENER) ---
+    // --- GRABACIÓN DE NOTAS DE VOZ (MICRÓFONO: PULSAR O MANTENER) ---
     let mediaRecorder = null;
     let micStream = null;
     let recordedChunks = [];
@@ -3996,14 +4194,14 @@
         showStatus(
           'diarioStatus',
           window.isSecureContext
-            ? 'Tu navegador no soporta grabaci�n de micr�fono (MediaRecorder).'
-            : 'El micr�fono requiere HTTPS, localhost o abrir la app empaquetada en Android.',
+            ? 'Tu navegador no soporta grabación de micrófono (MediaRecorder).'
+            : 'El micrófono requiere HTTPS, localhost o abrir la app empaquetada en Android.',
           'error'
         );
         return;
       }
       if (typeof MediaRecorder === 'undefined') {
-        showStatus('diarioStatus', 'MediaRecorder no est� disponible en este navegador.', 'error');
+        showStatus('diarioStatus', 'MediaRecorder no está disponible en este navegador.', 'error');
         return;
       }
 
@@ -4018,7 +4216,7 @@
         });
         const permDelay = Date.now() - permStart;
 
-        // Si el di�logo de permisos tard� y el usuario ya solt�, pasamos a modo pulsar-para-detener
+        // Si el diálogo de permisos tardó y el usuario ya soltó, pasamos a modo pulsar-para-detener
         if (permDelay > 350 && !micPressDown) {
           micStartedThisPress = false;
         }
@@ -4040,12 +4238,12 @@
           resetRecordingUI();
 
           if (wasDiscarded || recordedChunks.length === 0) {
-            if (wasDiscarded) showStatus('diarioStatus', 'Grabaci�n cancelada.', 'info');
+            if (wasDiscarded) showStatus('diarioStatus', 'Grabación cancelada.', 'info');
             return;
           }
 
           if (durationSec < 0.45) {
-            showStatus('diarioStatus', 'La nota de voz fue demasiado corta. Pulsa para empezar y vuelve a pulsar al terminar, o mant�n pulsado.', 'info');
+            showStatus('diarioStatus', 'La nota de voz fue demasiado corta. Pulsa para empezar y vuelve a pulsar al terminar, o mantén pulsado.', 'info');
             return;
           }
 
@@ -4065,9 +4263,9 @@
               objectUrl: objUrl
             };
             userAudioPreviewEl.src = objUrl;
-            userAudioPreviewLabel.textContent = `??? Tu nota de voz (${formatDuration(durationSec)})`;
+            userAudioPreviewLabel.textContent = `\uD83C\uDF99\uFE0F Tu nota de voz (${formatDuration(durationSec)})`;
             userAudioPreviewWrap.classList.add('show');
-            showStatus('diarioStatus', 'Nota de voz grabada. Puedes escucharla, descartarla o envi�rsela ahora.', 'success');
+            showStatus('diarioStatus', 'Nota de voz grabada. Puedes escucharla, descartarla o enviársela ahora.', 'success');
           } catch (procErr) {
             showStatus('diarioStatus', 'No se pudo procesar el audio grabado.', 'error');
           }
@@ -4075,7 +4273,7 @@
 
         mediaRecorder.onerror = () => {
           resetRecordingUI();
-          showStatus('diarioStatus', 'Ocurri� un error con la grabaci�n del micr�fono.', 'error');
+          showStatus('diarioStatus', 'Ocurrió un error con la grabación del micrófono.', 'error');
         };
 
         mediaRecorder.start(250);
@@ -4090,7 +4288,7 @@
         recordingTimerInterval = setInterval(() => {
           const elapsed = (Date.now() - recordingStartMs) / 1000;
           recordingTimerEl.textContent = formatDuration(elapsed);
-          // L�mite prudente de 2 minutos para mantener el audio manejable para Gemini y Drive
+          // Límite prudente de 2 minutos para mantener el audio manejable para Gemini y Drive
           if (elapsed >= 120) {
             stopVoiceRecording(false);
           }
@@ -4099,13 +4297,13 @@
         resetRecordingUI();
         const name = err?.name || '';
         if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-          showStatus('diarioStatus', 'Permiso de micr�fono denegado. Act�valo en los ajustes del navegador o de la app para hablarle.', 'error');
+          showStatus('diarioStatus', 'Permiso de micrófono denegado. Actívalo en los ajustes del navegador o de la app para hablarle.', 'error');
         } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-          showStatus('diarioStatus', 'No se encontr� ning�n micr�fono disponible en este dispositivo.', 'error');
+          showStatus('diarioStatus', 'No se encontró ningún micrófono disponible en este dispositivo.', 'error');
         } else if (name === 'NotReadableError') {
-          showStatus('diarioStatus', 'El micr�fono est� ocupado por otra aplicaci�n.', 'error');
+          showStatus('diarioStatus', 'El micrófono está ocupado por otra aplicación.', 'error');
         } else {
-          showStatus('diarioStatus', 'No se pudo iniciar el micr�fono: ' + (err.message || err), 'error');
+          showStatus('diarioStatus', 'No se pudo iniciar el micrófono: ' + (err.message || err), 'error');
         }
       }
     }
@@ -4151,7 +4349,7 @@
         if (heldMs >= 450) {
           stopVoiceRecording(false);
         } else {
-          micBtnLabel.textContent = 'Grabando... pulsa aqu� para detener';
+          micBtnLabel.textContent = 'Grabando... pulsa aquí para detener';
         }
       }
       micStartedThisPress = false;
@@ -4199,12 +4397,12 @@
         showStatus(
           'galleryStatus',
           saved
-            ? `${added} foto(s) a�adidas al �lbum.`
+            ? `${added} foto(s) añadidas al álbum.`
             : 'Almacenamiento local casi lleno. Elimina alguna foto antigua o exporta tu perfil.',
           saved ? 'success' : 'error'
         );
       } catch (err) {
-        showStatus('galleryStatus', 'Error al a�adir fotos: ' + err.message, 'error');
+        showStatus('galleryStatus', 'Error al añadir fotos: ' + err.message, 'error');
       } finally {
         e.target.value = '';
       }
@@ -4248,7 +4446,7 @@
         };
 
         const timeoutId = setTimeout(() => {
-          finish(reject, new Error('El v�deo tard� demasiado en procesarse. Prueba con un clip m�s breve.'));
+          finish(reject, new Error('El vídeo tardó demasiado en procesarse. Prueba con un clip más breve.'));
         }, 15000);
 
         const seekTo = (timeSec) => new Promise((resSeek) => {
@@ -4266,7 +4464,7 @@
         });
 
         video.addEventListener('error', () => {
-          finish(reject, new Error('No se pudo leer este formato de v�deo en el navegador.'));
+          finish(reject, new Error('No se pudo leer este formato de vídeo en el navegador.'));
         }, { once: true });
 
         video.addEventListener('loadeddata', async () => {
@@ -4350,7 +4548,7 @@
         clearPendingEntryMedia(true);
 
         if (file.type && file.type.startsWith('video/')) {
-          showStatus('diarioStatus', 'Analizando fotogramas del v�deo para que pueda verlo...', 'info', false);
+          showStatus('diarioStatus', 'Analizando fotogramas del vídeo para que pueda verlo...', 'info', false);
           const cleanMime = cleanVideoMimeType(file.type);
           const ext = getVideoExtension(cleanMime);
           const { frames, posterDataUrl, durationSec } = await extractVideoFrames(file, 4, 640);
@@ -4381,17 +4579,17 @@
           imgEl.style.display = 'none';
           const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
           metaEl.textContent = sendDirect
-            ? `V�deo (${formatDuration(durationSec)} � ${sizeMb} MB) � Se enviar� �ntegro para visi�n completa`
-            : `V�deo (${formatDuration(durationSec)} � ${sizeMb} MB) � ${frames.length} fotogramas clave listos para Gemini`;
+            ? `Vídeo (${formatDuration(durationSec)} · ${sizeMb} MB) · Se enviará íntegro para visión completa`
+            : `Vídeo (${formatDuration(durationSec)} · ${sizeMb} MB) · ${frames.length} fotogramas clave listos para Gemini`;
           metaEl.style.display = 'block';
           wrap.style.display = 'inline-block';
-          showStatus('diarioStatus', 'V�deo listo para compartir.', 'success');
+          showStatus('diarioStatus', 'Vídeo listo para compartir.', 'success');
         } else {
           pendingEntryPhoto = await compressImageFile(file, 960, 0.80);
           imgEl.src = pendingEntryPhoto;
           imgEl.style.display = 'block';
           vidEl.style.display = 'none';
-          metaEl.textContent = 'Fotograf�a lista � Podr� ver la escena y comentarla contigo';
+          metaEl.textContent = 'Fotografía lista · Podrá ver la escena y comentarla contigo';
           metaEl.style.display = 'block';
           wrap.style.display = 'inline-block';
         }
@@ -4409,7 +4607,7 @@
 
     // --- GUARDAR ESENCIA Y AJUSTES ---
     document.getElementById('btnSaveEssence').addEventListener('click', () => {
-      state.essence.dadName = document.getElementById('dadName').value.trim() || 'Pap�';
+      state.essence.dadName = document.getElementById('dadName').value.trim() || 'Papá';
       state.essence.userName = document.getElementById('userName').value.trim();
       state.essence.phrases = document.getElementById('dadPhrases').value.trim();
       state.essence.memories = document.getElementById('dadMemories').value.trim();
@@ -4430,7 +4628,7 @@
       state.settings.fishVoiceId = document.getElementById('fishVoiceId').value.trim();
       state.settings.googleClientId = document.getElementById('googleClientId').value.trim();
       saveState();
-      showStatus('settingsStatus', 'Configuraci�n guardada en este dispositivo.', 'success');
+      showStatus('settingsStatus', 'Configuración guardada en este dispositivo.', 'success');
     });
 
     // --- CONTROLES DE MEMORIA A LARGO PLAZO EN SU ESENCIA ---
@@ -4463,7 +4661,7 @@
     document.getElementById('btnRefreshMemoryNow').addEventListener('click', async () => {
       const btn = document.getElementById('btnRefreshMemoryNow');
       if (!state.entries.length) {
-        showStatus('memoryStatus', 'A�n no hay charlas en tu diario para resumir.', 'info');
+        showStatus('memoryStatus', 'Aún no hay charlas en tu diario para resumir.', 'info');
         return;
       }
       if (!state.settings.geminiKey) {
@@ -4484,7 +4682,7 @@
       }
     });
 
-    // --- CALENDARIO INTERACTIVO DE EVENTOS, CUMPLEA�OS Y FECHAS IMPORTANTES ---
+    // --- CALENDARIO INTERACTIVO DE EVENTOS, CUMPLEAÑOS Y FECHAS IMPORTANTES ---
     let activeTodaySpecialDates = [];
     let calViewYear = new Date().getFullYear();
     let calViewMonth = new Date().getMonth(); // 0..11
@@ -4608,7 +4806,7 @@
 
       const dayEvents = getEventsForDate(sel.year, sel.month, sel.day);
       if (!dayEvents.length) {
-        listEl.innerHTML = '<p class="hint-small" style="margin:2px 0 0 0;">No hay eventos guardados para este d�a. Pulsa <strong>+ A�adir evento</strong> para crear uno.</p>';
+        listEl.innerHTML = '<p class="hint-small" style="margin:2px 0 0 0;">No hay eventos guardados para este día. Pulsa <strong>+ Añadir evento</strong> para crear uno.</p>';
         return;
       }
 
@@ -4618,9 +4816,9 @@
             <p class="cal-event-title">${escapeHtml(ev.label)}</p>
             <div class="cal-event-meta">
               <span class="special-date-chip">${formatFullDateChip(ev)}</span>
-              <span>${ev.recurring !== false ? '&#128257; Cada a�o' : '&#128197; Fecha concreta'}</span>
+              <span>${ev.recurring !== false ? '&#128257; Cada año' : '&#128197; Fecha concreta'}</span>
             </div>
-            ${ev.note ? `<p class="cal-event-note">�${escapeHtml(ev.note)}�</p>` : ''}
+            ${ev.note ? `<p class="cal-event-note">“${escapeHtml(ev.note)}”</p>` : ''}
           </div>
           <button type="button" class="btn-danger-ghost" data-remove-special-date="${escapeHtml(ev.id)}" title="Borrar evento">Borrar</button>
         </div>
@@ -4637,19 +4835,19 @@
       });
 
       if (!dates.length) {
-        listEl.innerHTML = '<p class="hint-small" style="margin:4px 0 0 0;">Todav�a no hay eventos en tu calendario (ej: Cumplea�os de Fabi, Final de f�tbol del ni�o, Revisi�n m�dica, Nochebuena...).</p>';
+        listEl.innerHTML = '<p class="hint-small" style="margin:4px 0 0 0;">Todavía no hay eventos en tu calendario (ej: Cumpleaños de Fabi, Final de fútbol del niño, Revisión médica, Nochebuena...).</p>';
         return;
       }
 
       listEl.innerHTML = dates.map(item => `
-        <div class="cal-event-card" data-jump-event-id="${escapeHtml(item.id)}" style="cursor:pointer;" title="Toca para ver este d�a en el calendario">
+        <div class="cal-event-card" data-jump-event-id="${escapeHtml(item.id)}" style="cursor:pointer;" title="Toca para ver este día en el calendario">
           <div class="cal-event-body">
             <p class="cal-event-title">${escapeHtml(item.label)}</p>
             <div class="cal-event-meta">
               <span class="special-date-chip">${formatFullDateChip(item)}</span>
-              <span>${item.recurring !== false ? '&#128257; Se repite cada a�o' : '&#128197; Solo esta fecha'}</span>
+              <span>${item.recurring !== false ? '&#128257; Se repite cada año' : '&#128197; Solo esta fecha'}</span>
             </div>
-            ${item.note ? `<p class="cal-event-note">�${escapeHtml(item.note)}�</p>` : ''}
+            ${item.note ? `<p class="cal-event-note">“${escapeHtml(item.note)}”</p>` : ''}
           </div>
           <button type="button" class="btn-danger-ghost" data-remove-special-date="${escapeHtml(item.id)}" title="Borrar evento">Borrar</button>
         </div>
@@ -4677,8 +4875,8 @@
 
       activeTodaySpecialDates = matches;
       if (matches.length > 0) {
-        const names = matches.map(m => m.label).join(' � ');
-        const dadLabel = state.essence.dadName || 'Pap�';
+        const names = matches.map(m => m.label).join(' · ');
+        const dadLabel = state.essence.dadName || 'Papá';
         titleEl.textContent = `Hoy: ${names}`;
         subEl.textContent = `${dadLabel} tiene un mensaje especial preparado para ti hoy`;
         banner.classList.add('show');
@@ -4780,7 +4978,7 @@
       const note = document.getElementById('calEventNote').value.trim();
 
       if (!title) {
-        showStatus('calStatus', 'Escribe qu� celebramos o qu� pasa este d�a.', 'error');
+        showStatus('calStatus', 'Escribe qué celebramos o qué pasa este día.', 'error');
         return;
       }
 
@@ -4811,7 +5009,7 @@
       if (driveToken && driveFolderId) {
         backupJournalJsonToDrive().catch(() => {});
       }
-      showStatus('calStatus', `Evento guardado: ${formatFullDateChip(newEvent)} � ${newEvent.label}`, 'success');
+      showStatus('calStatus', `Evento guardado: ${formatFullDateChip(newEvent)} — ${newEvent.label}`, 'success');
     });
 
     document.getElementById('calDayEventsList').addEventListener('click', (e) => {
@@ -4854,12 +5052,12 @@
       const today = getTodayDateParts();
       const occasionNames = activeTodaySpecialDates.map(d => d.label).join(' y ');
       const eventDetails = activeTodaySpecialDates.map(d => {
-        const tipo = d.recurring !== false ? 'celebraci�n anual' : 'evento especial de hoy';
+        const tipo = d.recurring !== false ? 'celebración anual' : 'evento especial de hoy';
         const nota = d.note ? ` (Nota importante para tener en cuenta: "${d.note}")` : '';
         return `- ${d.label} [${tipo}]${nota}`;
       }).join('\n');
 
-      const promptMsg = `Hoy (${formatDayMonth(today.day, today.month)}/${today.year}) tenemos en el calendario:\n${eventDetails}\nDed�came tu mensaje o felicitaci�n especial de hoy con todo tu cari�o, tus expresiones y teniendo muy en cuenta los detalles o notas del evento.`;
+      const promptMsg = `Hoy (${formatDayMonth(today.day, today.month)}/${today.year}) tenemos en el calendario:\n${eventDetails}\nDedícame tu mensaje o felicitación especial de hoy con todo tu cariño, tus expresiones y teniendo muy en cuenta los detalles o notas del evento.`;
 
       const entry = {
         id: Date.now().toString(),
@@ -4921,7 +5119,7 @@
         maybeScheduleLongTermMemoryUpdate();
 
         if (audioFailedMsg) {
-          showStatus('diarioStatus', 'Mensaje de hoy guardado en texto, pero fall� el audio: ' + audioFailedMsg, 'error');
+          showStatus('diarioStatus', 'Mensaje de hoy guardado en texto, pero falló el audio: ' + audioFailedMsg, 'error');
         } else {
           showStatus('diarioStatus', `Reproduciendo su mensaje especial por "${occasionNames}"...`, 'success');
           playEntryAudioNow(entry.id, `Mensaje por "${occasionNames}" listo. Pulsa play para escucharlo.`);
@@ -4935,12 +5133,12 @@
       }
     });
 
-    // --- ESTADO DIN�MICO DE PRESENCIA, CONSEJO AL INSTANTE, PIN, BACKUP Y NOTIFICACIONES ---
+    // --- ESTADO DINÁMICO DE PRESENCIA, CONSEJO AL INSTANTE, PIN, BACKUP Y NOTIFICACIONES ---
     let currentPresenceMode = 'idle';
 
     function getTimeOfDayGreeting() {
       const hour = new Date().getHours();
-      if (hour >= 5 && hour < 13) return 'Buenos d�as, aqu� contigo';
+      if (hour >= 5 && hour < 13) return 'Buenos días, aquí contigo';
       if (hour >= 13 && hour < 20) return 'Pensando en ustedes esta tarde';
       return 'Descansa tranquilo esta noche';
     }
@@ -4976,17 +5174,17 @@
       }, 60);
     }
 
-    // --- BOT�N "? UN CONSEJO SUYO" (FRASCO DE RECUERDOS Y �NIMO) ---
+    // --- BOTÓN "? UN CONSEJO SUYO" (FRASCO DE RECUERDOS Y ÁNIMO) ---
     async function handleDadAdvice(triggerBtn) {
       if (activeNavTab !== 'diario') switchTab('diario');
       const btnMain = document.getElementById('btnDadAdvice');
       const btnLib = document.getElementById('btnDadAdviceLib');
       if (btnMain) btnMain.disabled = true;
       if (btnLib) btnLib.disabled = true;
-      if (triggerBtn) triggerBtn.textContent = '? Escuchando...';
+      if (triggerBtn) triggerBtn.textContent = '\u2728 Escuchando...';
 
       const hour = new Date().getHours();
-      const momento = hour >= 5 && hour < 13 ? 'esta ma�ana' : (hour >= 13 && hour < 20 ? 'esta tarde' : 'esta noche');
+      const momento = hour >= 5 && hour < 13 ? 'esta mañana' : (hour >= 13 && hour < 20 ? 'esta tarde' : 'esta noche');
       const entry = {
         id: Date.now().toString(),
         timestamp: Date.now(),
@@ -5013,8 +5211,8 @@
       try {
         if (state.settings.geminiKey) {
           setPresenceState('writing');
-          showStatus('diarioStatus', 'Pensando un consejo cari�oso para ti...', 'info', false);
-          const advicePrompt = `Hoy ${momento} necesito simplemente escuchar unas palabras tuyas de �nimo, un consejo breve o un recuerdo bonito con tu forma de hablar y tus motes cari�osos de siempre.`;
+          showStatus('diarioStatus', 'Pensando un consejo cariñoso para ti...', 'info', false);
+          const advicePrompt = `Hoy ${momento} necesito simplemente escuchar unas palabras tuyas de ánimo, un consejo breve o un recuerdo bonito con tu forma de hablar y tus motes cariñosos de siempre.`;
           entry.replyText = await generateDadReply(advicePrompt, null, null);
         } else {
           // Respaldo inmediato usando frases reales guardadas en Su Esencia
@@ -5024,7 +5222,7 @@
           ];
           const nick = state.essence.userName ? `${state.essence.userName}, ` : '';
           entry.replyText = pool.length
-            ? `${nick}recuerda siempre esto: ${pool[Math.floor(Math.random() * pool.length)]}. Aqu� estoy contigo ${momento}.`
+            ? `${nick}recuerda siempre esto: ${pool[Math.floor(Math.random() * pool.length)]}. Aquí estoy contigo ${momento}.`
             : `${nick}respira hondo y sigue adelante con calma, que estoy muy orgulloso de ti y siempre camino a tu lado.`;
         }
 
@@ -5051,12 +5249,12 @@
 
         renderEntries({ scrollToBottom: true });
         if (entry.audioBase64) {
-          showStatus('diarioStatus', 'Aqu� tienes un consejo suyo.', 'success');
+          showStatus('diarioStatus', 'Aquí tienes un consejo suyo.', 'success');
           playEntryAudioNow(entry.id, 'Consejo listo. Pulsa play para escucharlo.');
         } else if (audioWarning) {
-          showStatus('diarioStatus', 'Consejo escrito guardado, pero fall� la voz: ' + audioWarning, 'error');
+          showStatus('diarioStatus', 'Consejo escrito guardado, pero falló la voz: ' + audioWarning, 'error');
         } else {
-          showStatus('diarioStatus', 'Consejo guardado en tu conversaci�n.', 'success');
+          showStatus('diarioStatus', 'Consejo guardado en tu conversación.', 'success');
         }
       } catch (err) {
         showStatus('diarioStatus', err.message || 'No se pudo obtener un consejo ahora.', 'error');
@@ -5070,7 +5268,7 @@
     document.getElementById('btnDadAdvice').addEventListener('click', (e) => handleDadAdvice(e.currentTarget));
     document.getElementById('btnDadAdviceLib').addEventListener('click', (e) => handleDadAdvice(e.currentTarget));
 
-    // --- SEGURIDAD �NTIMA: BLOQUEO OPCIONAL CON PIN DE 4 D�GITOS ---
+    // --- SEGURIDAD ÍNTIMA: BLOQUEO OPCIONAL CON PIN DE 4 DÍGITOS ---
     let pinEntryBuffer = '';
 
     function updateSecurityAndNotifUI() {
@@ -5078,7 +5276,7 @@
       const btnDisable = document.getElementById('btnDisablePin');
       const btnLockNow = document.getElementById('btnLockNow');
       const active = Boolean(state.security?.pinEnabled && /^\d{4}$/.test(state.security?.pinCode || ''));
-      if (badge) badge.textContent = active ? 'Activo (4 d�gitos)' : 'Desactivado';
+      if (badge) badge.textContent = active ? 'Activo (4 dígitos)' : 'Desactivado';
       if (btnDisable) btnDisable.style.display = active ? 'inline-flex' : 'none';
       if (btnLockNow) btnLockNow.style.display = active ? 'inline-flex' : 'none';
 
@@ -5087,8 +5285,8 @@
       const btnCalNotif = document.getElementById('btnToggleCalNotifications');
       const notifOn = Boolean(state.notificationsEnabled);
       if (notifText) notifText.textContent = notifOn ? 'Activos (09:30 AM)' : 'Desactivados';
-      if (btnSetNotif) btnSetNotif.textContent = notifOn ? '?? Desactivar avisos' : '?? Activar avisos';
-      if (btnCalNotif) btnCalNotif.textContent = notifOn ? '?? Avisos 09:30 ?' : '?? Avisos 09:30';
+      if (btnSetNotif) btnSetNotif.textContent = notifOn ? '\uD83D\uDD15 Desactivar avisos' : '\uD83D\uDD14 Activar avisos';
+      if (btnCalNotif) btnCalNotif.textContent = notifOn ? '\uD83D\uDD14 Avisos 09:30 \u2713' : '\uD83D\uDD14 Avisos 09:30';
     }
 
     function renderPinDots() {
@@ -5103,7 +5301,7 @@
       const pinAvatar = document.getElementById('pinLockAvatar');
       if (pinAvatar) pinAvatar.src = state.essence.avatarBase64 || DEFAULT_AVATAR;
       const dadLabel = state.essence.dadName || 'Eternity';
-      document.getElementById('pinLockTitle').textContent = `Eternity � ${dadLabel}`;
+      document.getElementById('pinLockTitle').textContent = `Eternity · ${dadLabel}`;
       document.getElementById('pinLockOverlay').classList.add('open');
     }
 
@@ -5129,7 +5327,7 @@
           wrap.classList.remove('shake');
           void wrap.offsetWidth;
           wrap.classList.add('shake');
-          document.getElementById('pinLockError').textContent = 'PIN incorrecto. Int�ntalo de nuevo.';
+          document.getElementById('pinLockError').textContent = 'PIN incorrecto. Inténtalo de nuevo.';
           setTimeout(() => {
             pinEntryBuffer = '';
             renderPinDots();
@@ -5169,18 +5367,18 @@
     document.getElementById('btnSetPin').addEventListener('click', () => {
       const raw = document.getElementById('pinSetupInput').value.trim();
       if (!/^\d{4}$/.test(raw)) {
-        showStatus('securityStatus', 'Introduce exactamente 4 n�meros para tu PIN.', 'error');
+        showStatus('securityStatus', 'Introduce exactamente 4 números para tu PIN.', 'error');
         return;
       }
       state.security = { pinEnabled: true, pinCode: raw };
       document.getElementById('pinSetupInput').value = '';
       saveState();
       updateSecurityAndNotifUI();
-      showStatus('securityStatus', 'Bloqueo con PIN de 4 d�gitos activado. Se pedir� al abrir Eternity.', 'success');
+      showStatus('securityStatus', 'Bloqueo con PIN de 4 dígitos activado. Se pedirá al abrir Eternity.', 'success');
     });
 
     document.getElementById('btnDisablePin').addEventListener('click', () => {
-      if (!confirm('�Deseas desactivar el bloqueo con PIN?')) return;
+      if (!confirm('¿Deseas desactivar el bloqueo con PIN?')) return;
       state.security = { pinEnabled: false, pinCode: '' };
       saveState();
       updateSecurityAndNotifUI();
@@ -5200,7 +5398,7 @@
         theme: state.theme,
         essence: {
           ...state.essence,
-          dadName: document.getElementById('dadName').value.trim() || state.essence.dadName || 'Pap�',
+          dadName: document.getElementById('dadName').value.trim() || state.essence.dadName || 'Papá',
           userName: document.getElementById('userName').value.trim() || state.essence.userName,
           phrases: document.getElementById('dadPhrases').value.trim() || state.essence.phrases,
           memories: document.getElementById('dadMemories').value.trim() || state.essence.memories
@@ -5227,7 +5425,7 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showStatus('backupStatus', `Copia de seguridad completa descargada (${state.entries.length} recuerdos, calendario, fotos, memoria y configuraci�n).`, 'success');
+      showStatus('backupStatus', `Copia de seguridad completa descargada (${state.entries.length} recuerdos, calendario, fotos, memoria y configuración).`, 'success');
     });
 
     document.getElementById('btnImportFullBackup').addEventListener('click', () => {
@@ -5274,9 +5472,9 @@
           renderEntries();
           updateSecurityAndNotifUI();
           if (state.notificationsEnabled) syncCalendarNotifications(false);
-          showStatus('backupStatus', `Copia restaurada con �xito (${state.entries.length} recuerdos en total).`, 'success');
+          showStatus('backupStatus', `Copia restaurada con éxito (${state.entries.length} recuerdos en total).`, 'success');
         } catch (err) {
-          showStatus('backupStatus', 'No se pudo restaurar la copia: ' + (err.message || 'archivo no v�lido.'), 'error');
+          showStatus('backupStatus', 'No se pudo restaurar la copia: ' + (err.message || 'archivo no válido.'), 'error');
         } finally {
           e.target.value = '';
         }
@@ -5288,7 +5486,7 @@
     // Compatible con @capacitor/local-notifications en Android + respaldo Web Notification
     async function syncCalendarNotifications(requestPermission = false) {
       const events = (state.essence.specialDates || []).map(normalizeEvent).filter(e => e.label);
-      const dadLabel = state.essence.dadName || 'Pap�';
+      const dadLabel = state.essence.dadName || 'Papá';
 
       // 1. Modo nativo Android con @capacitor/local-notifications
       const capLocalNotif = window.Capacitor?.Plugins?.LocalNotifications;
@@ -5318,7 +5516,7 @@
             if (ev.recurring !== false) {
               notifications.push({
                 id: notifId,
-                title: `Eternity ? � ${ev.label}`,
+                title: `Eternity \u2728 · ${ev.label}`,
                 body: `${dadLabel} tiene unas palabras para ti hoy.`,
                 schedule: {
                   on: { month: ev.month, day: ev.day, hour: 9, minute: 30 },
@@ -5331,7 +5529,7 @@
               if (targetDate.getTime() > now.getTime()) {
                 notifications.push({
                   id: notifId,
-                  title: `Eternity ? � ${ev.label}`,
+                  title: `Eternity \u2728 · ${ev.label}`,
                   body: `${dadLabel} tiene unas palabras para ti hoy.`,
                   schedule: { at: targetDate, allowWhileIdle: true }
                 });
@@ -5350,7 +5548,7 @@
 
       // 2. Respaldo en navegador (Web Notification API)
       if (!('Notification' in window)) {
-        return { ok: false, reason: 'Este navegador no soporta notificaciones (funcionar�n al empaquetar en Android APK).' };
+        return { ok: false, reason: 'Este navegador no soporta notificaciones (funcionarán al empaquetar en Android APK).' };
       }
 
       if (Notification.permission === 'default' && requestPermission) {
@@ -5360,7 +5558,7 @@
         return { ok: false, reason: 'Permiso de notificaciones denegado en el navegador.' };
       }
 
-      // Comprobar si hoy a partir de las 09:30 hay un evento a�n no notificado
+      // Comprobar si hoy a partir de las 09:30 hay un evento aún no notificado
       const now = new Date();
       const today = getTodayDateParts();
       const after930 = now.getHours() > 9 || (now.getHours() === 9 && now.getMinutes() >= 30);
@@ -5370,7 +5568,7 @@
           const nKey = `${today.iso}_${ev.id}`;
           if (!state.notifiedDates[nKey] && !state.celebratedDates[nKey]) {
             try {
-              new Notification(`Eternity ? � ${ev.label}`, {
+              new Notification(`Eternity \u2728 · ${ev.label}`, {
                 body: `${dadLabel} tiene unas palabras para ti hoy.`
               });
               state.notifiedDates[nKey] = true;
@@ -5415,7 +5613,7 @@
     document.getElementById('btnToggleCalNotifications').addEventListener('click', () => toggleCalendarNotifications('calStatus'));
     document.getElementById('btnSettingsNotifications').addEventListener('click', () => toggleCalendarNotifications('securityStatus'));
 
-    // Comprobaci�n peri�dica en navegador por si la pesta�a queda abierta hasta las 09:30
+    // Comprobación periódica en navegador por si la pestaña queda abierta hasta las 09:30
     setInterval(() => {
       if (state.notificationsEnabled && !window.Capacitor?.Plugins?.LocalNotifications) {
         syncCalendarNotifications(false);
@@ -5430,7 +5628,7 @@
         exportedAt: new Date().toISOString(),
         essence: {
           ...state.essence,
-          dadName: document.getElementById('dadName').value.trim() || state.essence.dadName || 'Pap�',
+          dadName: document.getElementById('dadName').value.trim() || state.essence.dadName || 'Papá',
           userName: document.getElementById('userName').value.trim() || state.essence.userName,
           phrases: document.getElementById('dadPhrases').value.trim() || state.essence.phrases,
           memories: document.getElementById('dadMemories').value.trim() || state.essence.memories
@@ -5487,9 +5685,9 @@
           renderCalendarAll();
           checkSpecialDateBanner();
           renderEntries();
-          showStatus('familyStatus', 'Perfil familiar importado con sus fotos, esencia y configuraci�n. Ya puedes conectar tu Drive personal.', 'success');
+          showStatus('familyStatus', 'Perfil familiar importado con sus fotos, esencia y configuración. Ya puedes conectar tu Drive personal.', 'success');
         } catch (err) {
-          showStatus('familyStatus', 'El archivo .json no es v�lido o est� da�ado.', 'error');
+          showStatus('familyStatus', 'El archivo .json no es válido o está dañado.', 'error');
         } finally {
           e.target.value = '';
         }
@@ -5530,7 +5728,7 @@
       forceGoogleAccountSelect = true;
       setDriveDisconnectedUI();
       renderEntries();
-      showStatus('diarioStatus', 'Sesi�n de Google Drive desconectada.', 'info');
+      showStatus('diarioStatus', 'Sesión de Google Drive desconectada.', 'info');
     });
 
     document.getElementById('btnDriveAction').addEventListener('click', async () => {
@@ -5542,7 +5740,7 @@
           showStatus('diarioStatus', 'Diario sincronizado con Google Drive.', 'success');
           return;
         } catch (err) {
-          // Si expir� el token (401), volvemos a autenticar
+          // Si expiró el token (401), volvemos a autenticar
           if (String(err.message).includes('401')) {
             setDriveDisconnectedUI();
           } else {
@@ -5552,26 +5750,26 @@
         }
       }
 
-      // Modo nativo Android con Capacitor GoogleAuth si est� instalado
+      // Modo nativo Android con Capacitor GoogleAuth si está instalado
       if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.GoogleAuth) {
         try {
           const user = await window.Capacitor.Plugins.GoogleAuth.signIn();
           driveToken = user.authentication.accessToken;
           await onDriveConnected(user.email || 'Conectado');
         } catch (err) {
-          showStatus('diarioStatus', 'No se pudo iniciar sesi�n en Google: ' + (err.message || err), 'error');
+          showStatus('diarioStatus', 'No se pudo iniciar sesión en Google: ' + (err.message || err), 'error');
         }
         return;
       }
 
-      const clientId = (state.settings.googleClientId || document.getElementById('googleClientId').value || '').trim();
+      const clientId = (state.settings.googleClientId || document.getElementById('googleClientId').value || GOOGLE_OAUTH_CLIENT_ID || '').trim();
       if (!clientId) {
-        showStatus('diarioStatus', 'Primero guarda tu Google OAuth Client ID en la pesta�a Ajustes.', 'error');
+        showStatus('diarioStatus', 'Primero guarda tu Google OAuth Client ID en la pestaña Ajustes.', 'error');
         switchTab('ajustes');
         return;
       }
       if (!window.google || !google.accounts || !google.accounts.oauth2) {
-        showStatus('diarioStatus', 'Servicios de Google no disponibles a�n. Verifica conexi�n a internet e int�ntalo de nuevo.', 'error');
+        showStatus('diarioStatus', 'Servicios de Google no disponibles aún. Verifica conexión a internet e inténtalo de nuevo.', 'error');
         return;
       }
 
@@ -5599,7 +5797,7 @@
       const headers = { ...(options.headers || {}), Authorization: `Bearer ${driveToken}` };
       const res = await fetch(url, { ...options, headers });
       if (res.status === 401) {
-        throw new Error('401 Sesi�n de Google Drive caducada. Pulsa Conectar Drive de nuevo.');
+        throw new Error('401 Sesión de Google Drive caducada. Pulsa Conectar Drive de nuevo.');
       }
       if (!res.ok) {
         const txt = await res.text().catch(() => '');
@@ -5681,7 +5879,7 @@
     async function syncBidirectionalDrive() {
       if (!driveToken || !driveFolderId) return;
 
-      // 1. Subir archivos locales pendientes (fotos, v�deos, tus notas de voz y sus MP3) que a�n no tengan ID en Drive
+      // 1. Subir archivos locales pendientes (fotos, vídeos, tus notas de voz y sus MP3) que aún no tengan ID en Drive
       let uploadedPending = false;
       for (const entry of state.entries) {
         if (entry.photoDataUrl && !entry.drivePhotoId) {
@@ -5744,7 +5942,7 @@
         }
       }
 
-      // Respaldo y sincronizaci�n del v�deo corto del retrato en Google Drive
+      // Respaldo y sincronización del vídeo corto del retrato en Google Drive
       if (activePortraitVideoBlob && !state.essence.avatarVideoDriveId) {
         const pvMime = cleanVideoMimeType(state.essence.avatarVideoMime || 'video/mp4');
         const pvExt = state.essence.avatarVideoExt || getVideoExtension(pvMime);
@@ -5769,7 +5967,7 @@
           state.essence.avatarMode = 'video';
           updateVisualPersonalization();
         } catch (err) {
-          console.warn('No se pudo descargar el v�deo del retrato desde Drive:', err);
+          console.warn('No se pudo descargar el vídeo del retrato desde Drive:', err);
         }
       }
 
@@ -5800,7 +5998,7 @@
         }
       }
 
-      // Fusionamos longTermMemory qued�ndonos con la versi�n m�s reciente (o la no vac�a)
+      // Fusionamos longTermMemory quedándonos con la versión más reciente (o la no vacía)
       let memoryChangedForRemote = false;
       const localMemTime = state.memoryMeta?.lastUpdatedAt ? Date.parse(state.memoryMeta.lastUpdatedAt) : 0;
       const remoteMemTime = remoteMemoryMeta?.lastUpdatedAt ? Date.parse(remoteMemoryMeta.lastUpdatedAt) : 0;
@@ -5902,18 +6100,18 @@
         .join('')
         .trim();
 
-      if (!reply) throw new Error('Gemini no devolvi� texto. Int�ntalo de nuevo.');
+      if (!reply) throw new Error('Gemini no devolvió texto. Inténtalo de nuevo.');
       return reply;
     }
 
     function formatHistoricalUserEntry(entry) {
       const chunks = [];
       if (entry.date) chunks.push(`[${entry.date}]`);
-      if (entry.specialOccasion) chunks.push(`(D�a especial: ${entry.specialOccasion})`);
+      if (entry.specialOccasion) chunks.push(`(Día especial: ${entry.specialOccasion})`);
       if (entry.userText) chunks.push(entry.userText);
-      if (entry.photoDataUrl || entry.drivePhotoId) chunks.push('(Compart� una fotograf�a)');
-      if (entry.videoPosterDataUrl || entry.driveVideoId) chunks.push('(Compart� un v�deo breve)');
-      if (entry.userAudioBase64 || entry.driveUserAudioId) chunks.push('(Te envi� una nota de voz)');
+      if (entry.photoDataUrl || entry.drivePhotoId) chunks.push('(Compartí una fotografía)');
+      if (entry.videoPosterDataUrl || entry.driveVideoId) chunks.push('(Compartí un vídeo breve)');
+      if (entry.userAudioBase64 || entry.driveUserAudioId) chunks.push('(Te envié una nota de voz)');
       return chunks.join(' ').trim() || '(Mensaje del diario)';
     }
 
@@ -5924,7 +6122,7 @@
         pool = idx >= 0 ? pool.slice(idx + 1) : pool.filter(e => String(e.id) !== String(excludeEntryId));
       }
 
-      // �ltimos 20 intercambios en orden cronol�gico (del m�s antiguo al m�s reciente)
+      // Últimos 20 intercambios en orden cronológico (del más antiguo al más reciente)
       const recent20 = pool.slice(0, 20).reverse();
       const contents = [];
 
@@ -5942,7 +6140,7 @@
         }
       }
 
-      // Garantizamos alternancia estricta user/model antes de a�adir el mensaje actual
+      // Garantizamos alternancia estricta user/model antes de añadir el mensaje actual
       const lastBeforeCurrent = contents[contents.length - 1];
       if (lastBeforeCurrent && lastBeforeCurrent.role === 'user') {
         const priorText = lastBeforeCurrent.parts[0].text;
@@ -5961,7 +6159,7 @@
 
     async function generateDadReply(userMessage, visualMedia = null, userAudio = null, excludeEntryId = null) {
       const { geminiKey } = state.settings;
-      if (!geminiKey) throw new Error('Falta la API Key de Gemini en la pesta�a Ajustes.');
+      if (!geminiKey) throw new Error('Falta la API Key de Gemini en la pestaña Ajustes.');
 
       // Normalizamos visualMedia (puede venir como string dataUrl por compatibilidad o como objeto { photoDataUrl, videoBase64, videoMimeType, videoFrames })
       const media = typeof visualMedia === 'string'
@@ -5975,11 +6173,11 @@
       const { dadName, userName, phrases, memories, specialDates } = state.essence;
       const todayFormatted = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       const specialDatesSection = Array.isArray(specialDates) && specialDates.length > 0
-        ? `\nCalendario de eventos, cumplea�os y fechas importantes (hoy es ${todayFormatted}):\n` +
+        ? `\nCalendario de eventos, cumpleaños y fechas importantes (hoy es ${todayFormatted}):\n` +
           specialDates.map(d => {
             const fecha = formatFullDateChip(d);
-            const rep = d.recurring !== false ? 'cada a�o' : 'fecha concreta';
-            const nota = d.note ? ` � Nota: ${d.note}` : '';
+            const rep = d.recurring !== false ? 'cada año' : 'fecha concreta';
+            const nota = d.note ? ` — Nota: ${d.note}` : '';
             return `- ${fecha} (${rep}): ${d.label}${nota}`;
           }).join('\n')
         : `\nFecha de hoy: ${todayFormatted}.`;
@@ -5988,19 +6186,19 @@
         ? `\nMemoria a largo plazo ("Lo que hemos ido hablando" en nuestras charlas anteriores):\n${state.longTermMemory.trim()}\nTen presente este hilo y estos recuerdos de forma natural, sin repetirlos como una lista, para mantener continuidad real con lo que te ha ido contando.`
         : '';
 
-      const systemPrompt = `Eres ${dadName || 'Pap�'}, un padre cari�oso que habla desde un espacio �ntimo, sereno y amoroso de continuidad con su hijo/a ${userName || ''}.
-Responde en primera persona, de forma c�lida, natural, cercana y reconfortante, como si le mandaras una nota de voz breve por WhatsApp (entre 2 y 4 frases cortas, sin listas, sin asteriscos ni formalismos).
-PRIORIDAD M�XIMA � MOTES CARI�OSOS Y APODOS FAMILIARES:
-- Da absoluta prioridad a los motes cari�osos, apodos familiares y expresiones �nicas con los que �l se dirig�a a su hijo/a, a cada familiar o a toda la familia (por ejemplo, "Malolito", "Ratona", "maravillosa familia" o cualquier otro apodo descrito en Su Esencia o mencionado en conversaciones anteriores).
-- Usa siempre esos motes exactos de forma natural y afectuosa cuando hables con �l/ella o menciones a esas personas, nunca los sustituyas por palabras gen�ricas si conoces el apodo real.
-Usa su forma de hablar, expresiones y valores descritos aqu�:
-- C�mo llamaba al usuario: ${userName || '(usa un trato muy cari�oso de padre)'}
+      const systemPrompt = `Eres ${dadName || 'Papá'}, un padre cariñoso que habla desde un espacio íntimo, sereno y amoroso de continuidad con su hijo/a ${userName || ''}.
+Responde en primera persona, de forma cálida, natural, cercana y reconfortante, como si le mandaras una nota de voz breve por WhatsApp (entre 2 y 4 frases cortas, sin listas, sin asteriscos ni formalismos).
+PRIORIDAD M\u00C1XIMA — MOTES CARIÑOSOS Y APODOS FAMILIARES:
+- Da absoluta prioridad a los motes cariñosos, apodos familiares y expresiones únicas con los que él se dirigía a su hijo/a, a cada familiar o a toda la familia (por ejemplo, "Malolito", "Ratona", "maravillosa familia" o cualquier otro apodo descrito en Su Esencia o mencionado en conversaciones anteriores).
+- Usa siempre esos motes exactos de forma natural y afectuosa cuando hables con él/ella o menciones a esas personas, nunca los sustituyas por palabras genéricas si conoces el apodo real.
+Usa su forma de hablar, expresiones y valores descritos aquí:
+- Cómo llamaba al usuario: ${userName || '(usa un trato muy cariñoso de padre)'}
 - Frases, motes familiares y forma de hablar: ${phrases || 'Cercano, afectuoso, sereno y protector.'}
-- Recuerdos y valores: ${memories || 'Siempre apoyando a su familia con cari�o.'}${specialDatesSection}${memorySection}
-Mant�n siempre la coherencia y el hilo con los mensajes anteriores de esta conversaci�n continua.
-${userAudio ? 'El usuario te ha grabado una nota de voz habl�ndote directamente; escucha atentamente lo que dice, su tono y emoci�n, y resp�ndele directamente a lo que te cuenta con cercan�a y cari�o.' : ''}
-${hasPhoto ? 'El usuario te ha compartido una fotograf�a personal; obs�rvala de verdad (el entorno, paisaje, personas, objetos, luz y ambiente) y comenta con naturalidad y cari�o detalles concretos de lo que ves en la imagen.' : ''}
-${hasVideo ? 'El usuario te ha compartido un v�deo personal breve; observa bien la escena, el lugar, las personas, el movimiento y el ambiente que muestra y com�ntalo con mucha cercan�a y cari�o, como un padre viendo el v�deo que le acaba de mandar su hijo/a.' : ''}
+- Recuerdos y valores: ${memories || 'Siempre apoyando a su familia con cariño.'}${specialDatesSection}${memorySection}
+Mantén siempre la coherencia y el hilo con los mensajes anteriores de esta conversación continua.
+${userAudio ? 'El usuario te ha grabado una nota de voz hablándote directamente; escucha atentamente lo que dice, su tono y emoción, y respóndele directamente a lo que te cuenta con cercanía y cariño.' : ''}
+${hasPhoto ? 'El usuario te ha compartido una fotografía personal; obsérvala de verdad (el entorno, paisaje, personas, objetos, luz y ambiente) y comenta con naturalidad y cariño detalles concretos de lo que ves en la imagen.' : ''}
+${hasVideo ? 'El usuario te ha compartido un vídeo personal breve; observa bien la escena, el lugar, las personas, el movimiento y el ambiente que muestra y coméntalo con mucha cercanía y cariño, como un padre viendo el vídeo que le acaba de mandar su hijo/a.' : ''}
 No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
 
       const buildParts = (useVideoFramesFallback = false) => {
@@ -6009,15 +6207,15 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
         if (userMessage) {
           parts.push({ text: `[${nowStamp}] ${userMessage}` });
         } else if (userAudio && hasVideo) {
-          parts.push({ text: `[${nowStamp}] Escucha esta nota de voz que te grab� y mira este v�deo que quer�a compartir contigo.` });
+          parts.push({ text: `[${nowStamp}] Escucha esta nota de voz que te grabé y mira este vídeo que quería compartir contigo.` });
         } else if (userAudio && hasPhoto) {
-          parts.push({ text: `[${nowStamp}] Escucha esta nota de voz que te grab� y mira esta foto que quer�a compartir contigo.` });
+          parts.push({ text: `[${nowStamp}] Escucha esta nota de voz que te grabé y mira esta foto que quería compartir contigo.` });
         } else if (userAudio) {
-          parts.push({ text: `[${nowStamp}] Escucha esta nota de voz que te acabo de grabar y resp�ndeme con tu forma de hablar y tus recuerdos.` });
+          parts.push({ text: `[${nowStamp}] Escucha esta nota de voz que te acabo de grabar y respóndeme con tu forma de hablar y tus recuerdos.` });
         } else if (hasVideo) {
-          parts.push({ text: `[${nowStamp}] Mira este v�deo que quer�a compartir contigo y dime qu� te parece lo que ves.` });
+          parts.push({ text: `[${nowStamp}] Mira este vídeo que quería compartir contigo y dime qué te parece lo que ves.` });
         } else {
-          parts.push({ text: `[${nowStamp}] Mira esta foto que quer�a compartir contigo y dime qu� te parece lo que ves.` });
+          parts.push({ text: `[${nowStamp}] Mira esta foto que quería compartir contigo y dime qué te parece lo que ves.` });
         }
 
         if (hasPhoto) {
@@ -6038,7 +6236,7 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
           });
         } else if (hasVideoFrames) {
           parts.push({
-            text: `Estos ${media.videoFrames.length} fotogramas muestran la secuencia del v�deo de principio a fin:`
+            text: `Estos ${media.videoFrames.length} fotogramas muestran la secuencia del vídeo de principio a fin:`
           });
           for (const frameUrl of media.videoFrames) {
             if (frameUrl && frameUrl.includes(',')) {
@@ -6067,7 +6265,7 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
         const contents = buildGeminiContentsWithHistory(buildParts(false), excludeEntryId);
         return await callGeminiMultimodal(geminiKey, systemPrompt, contents);
       } catch (err) {
-        // Si Gemini rechaza el contenedor/c�dec del v�deo directo, reintentamos autom�ticamente con los 4 fotogramas extra�dos
+        // Si Gemini rechaza el contenedor/códec del vídeo directo, reintentamos automáticamente con los 4 fotogramas extraídos
         if (hasDirectVideo && hasVideoFrames) {
           const fallbackContents = buildGeminiContentsWithHistory(buildParts(true), excludeEntryId);
           return await callGeminiMultimodal(geminiKey, systemPrompt, fallbackContents);
@@ -6076,7 +6274,7 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
       }
     }
 
-    // --- MEMORIA A LARGO PLAZO ACUMULATIVA (ACTUALIZACI�N SILENCIOSA EN SEGUNDO PLANO) ---
+    // --- MEMORIA A LARGO PLAZO ACUMULATIVA (ACTUALIZACIÓN SILENCIOSA EN SEGUNDO PLANO) ---
     async function updateLongTermMemory(silent = true) {
       const { geminiKey } = state.settings;
       if (!geminiKey || !state.entries.length || isUpdatingMemory) return;
@@ -6088,30 +6286,30 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
           .reverse()
           .map(e => {
             const uLine = `Hijo/a (${e.date || 'sin fecha'}): ${formatHistoricalUserEntry(e)}`;
-            const mLine = e.replyText ? `${state.essence.dadName || 'Pap�'}: ${e.replyText}` : '';
+            const mLine = e.replyText ? `${state.essence.dadName || 'Papá'}: ${e.replyText}` : '';
             return mLine ? `${uLine}\n${mLine}` : uLine;
           })
           .join('\n---\n');
 
-        const sysPrompt = `Eres un asistente de memoria factual y respetuoso para un diario personal �ntimo llamado Eternity.
-Tu �nica tarea es mantener actualizado un resumen breve y factual ("Lo que hemos ido hablando") en espa�ol de M�XIMO 15 a 20 l�neas cortas (una idea por l�nea con guion "- ").
+        const sysPrompt = `Eres un asistente de memoria factual y respetuoso para un diario personal íntimo llamado Eternity.
+Tu única tarea es mantener actualizado un resumen breve y factual ("Lo que hemos ido hablando") en español de MÁXIMO 15 a 20 líneas cortas (una idea por línea con guion "- ").
 Reglas estrictas:
-- M�XIMA PRIORIDAD: Detecta, conserva literalmente y destaca siempre en las primeras l�neas todos los motes cari�osos, apodos familiares y formas �nicas en que �l se dirig�a a cada persona o a toda la familia (por ejemplo "Malolito", "Ratona", "maravillosa familia", etc.), indicando exactamente a qui�n corresponde cada apodo, tanto si provienen de Su Esencia como si se mencionan por primera vez en una charla.
-- Incluye hitos vitales, nombres de personas/lugares/mascotas mencionados, fechas importantes, estados de �nimo recientes y temas o preocupaciones en curso que el usuario ha compartido.
-- Conserva datos importantes de la memoria anterior y fusi�nalos con las novedades sin duplicar ni inventar nada.
-- Sin encabezados Markdown, sin introducciones ni despedidas; devuelve �nicamente las l�neas del resumen.`;
+- MÁXIMA PRIORIDAD: Detecta, conserva literalmente y destaca siempre en las primeras líneas todos los motes cariñosos, apodos familiares y formas únicas en que él se dirigía a cada persona o a toda la familia (por ejemplo "Malolito", "Ratona", "maravillosa familia", etc.), indicando exactamente a quién corresponde cada apodo, tanto si provienen de Su Esencia como si se mencionan por primera vez en una charla.
+- Incluye hitos vitales, nombres de personas/lugares/mascotas mencionados, fechas importantes, estados de ánimo recientes y temas o preocupaciones en curso que el usuario ha compartido.
+- Conserva datos importantes de la memoria anterior y fusiónalos con las novedades sin duplicar ni inventar nada.
+- Sin encabezados Markdown, sin introducciones ni despedidas; devuelve únicamente las líneas del resumen.`;
 
         const userPrompt = `Datos de Su Esencia (motes y expresiones base):
-- C�mo llama al usuario: ${state.essence.userName || '(no especificado)'}
+- Cómo llama al usuario: ${state.essence.userName || '(no especificado)'}
 - Frases y motes: ${state.essence.phrases || '(no especificado)'}
 
 Memoria acumulada anterior:
-${state.longTermMemory?.trim() || '(Todav�a vac�a)'}
+${state.longTermMemory?.trim() || '(Todavía vacía)'}
 
 Conversaciones recientes a incorporar:
 ${recentTranscript}
 
-Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, priorizando siempre motes y apodos familiares):`;
+Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, priorizando siempre motes y apodos familiares):`;
 
         const updatedSummary = await callGeminiMultimodal(
           geminiKey,
@@ -6136,7 +6334,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
         }
       } catch (err) {
         if (!silent) throw err;
-        console.warn('Actualizaci�n silenciosa de memoria pospuesta:', err);
+        console.warn('Actualización silenciosa de memoria pospuesta:', err);
       } finally {
         isUpdatingMemory = false;
       }
@@ -6183,7 +6381,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
           body: JSON.stringify(payload)
         });
       } catch (networkErr) {
-        throw new Error('No se pudo conectar con Fish Audio (en navegador de escritorio puede requerir CORS; en la app APK de Android funcionar� directamente).');
+        throw new Error('No se pudo conectar con Fish Audio (en navegador de escritorio puede requerir CORS; en la app APK de Android funcionará directamente).');
       }
 
       if (!res.ok) {
@@ -6198,14 +6396,14 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
     // --- GUARDAR ENTRADA Y ESCUCHAR SU VOZ ---
     async function handleNewEntry(withVoice) {
       if (isRecordingVoice) {
-        showStatus('diarioStatus', 'Det�n primero la grabaci�n de voz antes de enviarla.', 'info');
+        showStatus('diarioStatus', 'Detén primero la grabación de voz antes de enviarla.', 'info');
         return;
       }
 
       const input = document.getElementById('letterInput');
       const text = input.value.trim();
       if (!text && !pendingEntryPhoto && !pendingEntryVideo && !pendingUserAudio) {
-        showStatus('diarioStatus', 'Escribe un mensaje, graba una nota de voz o adjunta una foto o v�deo antes de guardar.', 'error');
+        showStatus('diarioStatus', 'Escribe un mensaje, graba una nota de voz o adjunta una foto o vídeo antes de guardar.', 'error');
         return;
       }
 
@@ -6219,6 +6417,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
       if (btnDirect) btnDirect.disabled = true;
       if (withVoice) btnVoice.textContent = 'Escuchando...';
       else btnOnly.textContent = 'Enviando...';
+      collapseMobileComposer();
 
       const currentUserAudio = pendingUserAudio ? { ...pendingUserAudio } : null;
       const currentVideo = pendingEntryVideo ? { ...pendingEntryVideo } : null;
@@ -6270,7 +6469,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
         }
 
         if (currentVideo && currentVideo.file && driveToken && driveFolderId) {
-          showStatus('diarioStatus', 'Subiendo v�deo a Eternity_Diario en Google Drive...', 'info', false);
+          showStatus('diarioStatus', 'Subiendo vídeo a Eternity_Diario en Google Drive...', 'info', false);
           const videoId = await uploadFileToDrive(`video_${entry.id}.${currentVideo.ext}`, currentVideo.mimeType, currentVideo.file, false);
           if (videoId) entry.driveVideoId = videoId;
         }
@@ -6284,11 +6483,11 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
         }
 
         // Modo ahorro de voz ("Enviar escrito"): responde con Gemini en texto sin gastar Fish Audio.
-        // Si no hay clave de Gemini configurada a�n y puls� "Enviar escrito", guarda igualmente en el diario.
+        // Si no hay clave de Gemini configurada aún y pulsó "Enviar escrito", guarda igualmente en el diario.
         if (withVoice || hasGemini) {
           setPresenceState('writing');
-          let waitMsg = 'Escribiendo su respuesta con cari�o...';
-          if (currentVideo) waitMsg = 'Mirando tu v�deo y escribiendo su respuesta...';
+          let waitMsg = 'Escribiendo su respuesta con cariño...';
+          if (currentVideo) waitMsg = 'Mirando tu vídeo y escribiendo su respuesta...';
           else if (entry.photoDataUrl) waitMsg = 'Mirando tu foto y escribiendo su respuesta...';
           else if (currentUserAudio) waitMsg = 'Escuchando tu voz y escribiendo su respuesta...';
           showStatus('diarioStatus', waitMsg, 'info', false);
@@ -6316,7 +6515,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
             resetComposer(Boolean(currentVideo));
             renderEntries({ scrollToBottom: true });
             maybeScheduleLongTermMemoryUpdate();
-            showStatus('diarioStatus', 'Respuesta guardada en texto, pero fall� el audio: ' + voiceErr.message, 'error');
+            showStatus('diarioStatus', 'Respuesta guardada en texto, pero falló el audio: ' + voiceErr.message, 'error');
             return;
           }
 
@@ -6347,7 +6546,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
         }
       } catch (err) {
         if (currentVideo) localVideoCache.delete(String(entry.id));
-        showStatus('diarioStatus', err.message || 'Ocurri� un error al procesar tu mensaje.', 'error');
+        showStatus('diarioStatus', err.message || 'Ocurrió un error al procesar tu mensaje.', 'error');
       } finally {
         setPresenceState('idle');
         btnOnly.disabled = false;
@@ -6401,7 +6600,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
               : (entry.videoPosterDataUrl ? [entry.videoPosterDataUrl] : null)
           };
 
-          showStatus('diarioStatus', 'Escribiendo su respuesta con cari�o...', 'info', false);
+          showStatus('diarioStatus', 'Escribiendo su respuesta con cariño...', 'info', false);
           entry.replyText = await generateDadReply(entry.userText, visualPayload, existingUserAudio, entry.id);
         }
         setPresenceState('recording');
@@ -6424,7 +6623,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
       } catch (err) {
         if (triggerBtn) {
           triggerBtn.disabled = false;
-          triggerBtn.textContent = '?? Escuchar con su voz';
+          triggerBtn.textContent = '\uD83D\uDD0A Escuchar con su voz';
         }
         showStatus('diarioStatus', err.message || 'No se pudo generar la voz.', 'error');
       } finally {
@@ -6446,7 +6645,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
 
     // --- ELIMINAR ENTRADA ---
     async function deleteEntry(entryId) {
-      if (!confirm('�Seguro que deseas borrar esta entrada de tu diario?')) return;
+      if (!confirm('¿Seguro que deseas borrar esta entrada de tu diario?')) return;
       state.entries = state.entries.filter(e => String(e.id) !== String(entryId));
       saveState();
       renderEntries();
@@ -6489,8 +6688,8 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
         year: 'numeric'
       });
 
-      if (dayKey === today.iso) return includeRelativeWithFull ? `Hoy � ${fullDate}` : 'Hoy';
-      if (dayKey === yestKey) return includeRelativeWithFull ? `Ayer � ${fullDate}` : 'Ayer';
+      if (dayKey === today.iso) return includeRelativeWithFull ? `Hoy · ${fullDate}` : 'Hoy';
+      if (dayKey === yestKey) return includeRelativeWithFull ? `Ayer · ${fullDate}` : 'Ayer';
       return fullDate;
     }
 
@@ -6742,9 +6941,9 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
         } else {
           videoHtml = `
             <div class="entry-video-thumb-wrap" data-drive-video-id="${escapeHtml(entry.driveVideoId)}" data-video-mime="${escapeHtml(vMime)}" data-video-poster="${entry.videoPosterDataUrl || ''}">
-              ${entry.videoPosterDataUrl ? `<img class="entry-photo" style="margin-bottom:6px;" src="${entry.videoPosterDataUrl}" alt="Miniatura del v�deo" />` : ''}
+              ${entry.videoPosterDataUrl ? `<img class="entry-photo" style="margin-bottom:6px;" src="${entry.videoPosterDataUrl}" alt="Miniatura del vídeo" />` : ''}
               <div class="drive-media-placeholder" style="margin-bottom:0;">
-                <span>${driveToken ? 'Cargando v�deo desde Drive...' : `V�deo${vDurLabel} en Drive`}</span>
+                <span>${driveToken ? 'Cargando vídeo desde Drive...' : `Vídeo${vDurLabel} en Drive`}</span>
                 ${!driveToken ? '<button type="button" class="pill-btn" data-trigger-drive="1">Conectar</button>' : ''}
               </div>
             </div>
@@ -6753,8 +6952,8 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
       } else if (entry.videoPosterDataUrl) {
         videoHtml = `
           <div class="entry-video-thumb-wrap">
-            <img class="entry-photo" style="margin-bottom:0;" src="${entry.videoPosterDataUrl}" alt="Recuerdo en v�deo" />
-            <span class="entry-video-badge">&#127909; V�deo${vDurLabel}</span>
+            <img class="entry-photo" style="margin-bottom:0;" src="${entry.videoPosterDataUrl}" alt="Recuerdo en vídeo" />
+            <span class="entry-video-badge">&#127909; Vídeo${vDurLabel}</span>
           </div>
         `;
       }
@@ -6807,7 +7006,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
         `;
       }
 
-      // Burbuja izquierda: respuesta de �l con avatar y reproductor de voz estilo WhatsApp
+      // Burbuja izquierda: respuesta de él con avatar y reproductor de voz estilo WhatsApp
       if (entry.replyText) {
         let dadAudioHtml = '';
         let mp3DownloadBtn = '';
@@ -6862,20 +7061,20 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
 
     function renderChatThread() {
       const container = document.getElementById('entriesContainer');
-      const dadLabel = escapeHtml(state.essence.dadName || 'Pap�');
+      const dadLabel = escapeHtml(state.essence.dadName || 'Papá');
       const avatarSrc = state.essence.avatarBase64 || DEFAULT_AVATAR;
 
       if (!state.entries.length) {
         container.innerHTML = `
           <div class="card empty-diary">
-            Aqu� aparecer� vuestra conversaci�n continua con sus notas de voz, fotos y v�deos.<br/>
+            Aquí aparecerá vuestra conversación continua con sus notas de voz, fotos y vídeos.<br/>
             Escribe o graba abajo tu primer mensaje para <strong>${dadLabel}</strong>.
           </div>
         `;
         return;
       }
 
-      // Orden cronol�gico de arriba (m�s antiguo) hacia abajo (m�s reciente)
+      // Orden cronológico de arriba (más antiguo) hacia abajo (más reciente)
       const chronological = state.entries.slice().reverse();
       let lastDayKey = '';
       const chunks = [];
@@ -6925,33 +7124,33 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
       const metaEl = document.getElementById('libraryCountMeta');
       if (!container) return;
 
-      const dadLabel = escapeHtml(state.essence.dadName || 'Pap�');
+      const dadLabel = escapeHtml(state.essence.dadName || 'Papá');
       const avatarSrc = state.essence.avatarBase64 || DEFAULT_AVATAR;
       const q = librarySearchQuery.trim().toLowerCase();
 
       const filtered = state.entries.filter(e => entryMatchesLibraryFilters(e, q, libraryActiveFilter));
 
       if (!state.entries.length) {
-        if (metaEl) metaEl.textContent = 'Sin recuerdos guardados todav�a';
+        if (metaEl) metaEl.textContent = 'Sin recuerdos guardados todavía';
         container.innerHTML = `
           <div class="card empty-diary">
-            Tu biblioteca de recuerdos se ir� organizando autom�ticamente d�a a d�a conforme hables con <strong>${dadLabel}</strong>.
+            Tu biblioteca de recuerdos se irá organizando automáticamente día a día conforme hables con <strong>${dadLabel}</strong>.
           </div>
         `;
         return;
       }
 
       if (!filtered.length) {
-        if (metaEl) metaEl.textContent = '0 coincidencias con tu b�squeda o filtro';
+        if (metaEl) metaEl.textContent = '0 coincidencias con tu búsqueda o filtro';
         container.innerHTML = `
           <div class="card empty-diary">
-            No se encontraron recuerdos que coincidan con ese filtro o b�squeda.
+            No se encontraron recuerdos que coincidan con ese filtro o búsqueda.
           </div>
         `;
         return;
       }
 
-      // Agrupar entradas por d�a (d�as m�s recientes primero)
+      // Agrupar entradas por día (días más recientes primero)
       const groupsMap = new Map();
       for (const entry of filtered) {
         const dayKey = getEntryDayKey(entry);
@@ -6961,7 +7160,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
 
       const sortedDays = Array.from(groupsMap.keys()).sort((a, b) => (a < b ? 1 : -1));
       if (metaEl) {
-        metaEl.textContent = `${sortedDays.length} d�a${sortedDays.length > 1 ? 's' : ''} � ${filtered.length} recuerdo${filtered.length > 1 ? 's' : ''}`;
+        metaEl.textContent = `${sortedDays.length} día${sortedDays.length > 1 ? 's' : ''} · ${filtered.length} recuerdo${filtered.length > 1 ? 's' : ''}`;
       }
 
       container.innerHTML = sortedDays.map((dayKey, idx) => {
@@ -6981,10 +7180,10 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
         const firstWithText = dayEntriesChrono.find(e => e.specialOccasion || e.userText || e.replyText);
         let summaryText = 'Recuerdo guardado';
         if (firstWithText) {
-          if (firstWithText.specialOccasion) summaryText = `? ${firstWithText.specialOccasion}: ${firstWithText.replyText || ''}`;
+          if (firstWithText.specialOccasion) summaryText = `\u2728 ${firstWithText.specialOccasion}: ${firstWithText.replyText || ''}`;
           else summaryText = firstWithText.userText || firstWithText.replyText || 'Recuerdo multimedia';
         }
-        if (summaryText.length > 110) summaryText = summaryText.slice(0, 108) + '�';
+        if (summaryText.length > 110) summaryText = summaryText.slice(0, 108) + '\u2026';
 
         const isOpen = expandedLibraryDays.has(dayKey) || (q.length > 0 && idx < 3);
         const dayTitle = formatDayDividerLabel(dayKey, true);
@@ -7001,7 +7200,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
                   <span class="library-chip">&#128172; ${dayEntriesChrono.length} ${dayEntriesChrono.length === 1 ? 'mensaje' : 'mensajes'}</span>
                   ${favCount ? `<span class="library-chip">&#11088; ${favCount} ${favCount === 1 ? 'favorito' : 'favoritos'}</span>` : ''}
                   ${voiceCount ? `<span class="library-chip">&#127908; ${voiceCount} ${voiceCount === 1 ? 'nota de voz' : 'notas de voz'}</span>` : ''}
-                  ${mediaCount ? `<span class="library-chip">&#128444; ${mediaCount} ${mediaCount === 1 ? 'foto/v�deo' : 'fotos/v�deos'}</span>` : ''}
+                  ${mediaCount ? `<span class="library-chip">&#128444; ${mediaCount} ${mediaCount === 1 ? 'foto/vídeo' : 'fotos/vídeos'}</span>` : ''}
                 </div>
               </div>
               <span class="library-day-chevron" aria-hidden="true">&#9662;</span>
@@ -7074,7 +7273,7 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
       handleEntryActionClick(e);
     });
 
-    // Buscador en tiempo real y filtros r�pidos de la Biblioteca (Recuerdos)
+    // Buscador en tiempo real y filtros rápidos de la Biblioteca (Recuerdos)
     const libSearchInput = document.getElementById('librarySearchInput');
     const libClearBtn = document.getElementById('btnClearLibrarySearch');
 
@@ -7102,7 +7301,16 @@ Devuelve la memoria actualizada (m�ximo 15-20 l�neas breves y factuales, pri
       });
     });
 
-    // Inicializar aplicaci�n y llevar el chat al final autom�ticamente
+    // Registrar Service Worker (PWA instalable en Android Chrome)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service Worker no registrado:', err);
+        });
+      });
+    }
+
+    // Inicializar aplicación y llevar el chat al final automáticamente
     loadState();
     scrollChatToBottom(false);
   </script>
