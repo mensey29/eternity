@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="system">
+<html lang="es" data-theme="light" data-sky-phase="day-clear">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -40,7 +40,14 @@
       --aura-outer: rgba(255, 232, 180, 0.24);
       --cloud-fill-1: rgba(255, 255, 255, 0.82);
       --cloud-fill-2: rgba(255, 253, 248, 0.58);
+      --cloud-opacity-1: 0.48;
+      --cloud-opacity-2: 0.22;
+      --cloud-opacity-3: 0.14;
+      --sun-glow-opacity: 0.85;
       --stars-opacity: 0;
+      --stars-dense-opacity: 0;
+      --rain-opacity: 0;
+      --rain-color: rgba(210, 226, 244, 0.38);
       --mote-a: rgba(255, 249, 232, 0.65);
       --mote-b: rgba(230, 195, 130, 0.30);
       --danger: #b84a39;
@@ -49,66 +56,189 @@
     }
 
     [data-theme="dark"] {
-      /* Modo Oscuro: Cielo Nocturno Estrellado */
-      --bg-top: #080e1c;
-      --bg-mid: #0d162a;
-      --bg-bottom: #131f38;
+      /* Fase Oscura base (Noche / Atardecer / Amanecer): alto contraste claro/dorado */
+      --bg-top: #070c1a;
+      --bg-mid: #0d162c;
+      --bg-bottom: #152340;
       --bg-glow: rgba(217, 180, 111, 0.16);
-      --surface: rgba(17, 25, 44, 0.78);
+      --surface: rgba(15, 23, 42, 0.78);
       --surface-solid: #11192c;
-      --surface-alt: rgba(25, 36, 62, 0.74);
-      --surface-nav: rgba(12, 19, 35, 0.86);
-      --text: #f5efe4;
-      --text-muted: #a6b3cc;
+      --surface-alt: rgba(24, 35, 60, 0.74);
+      --surface-nav: rgba(11, 18, 34, 0.86);
+      --text: #f6f0e6;
+      --text-muted: #b0bdd4;
       --accent: #d9b46f;
       --accent-hover: #e8c888;
-      --accent-soft: rgba(217, 180, 111, 0.14);
-      --border: rgba(217, 180, 111, 0.30);
-      --border-strong: rgba(217, 180, 111, 0.52);
+      --accent-soft: rgba(217, 180, 111, 0.15);
+      --border: rgba(217, 180, 111, 0.32);
+      --border-strong: rgba(217, 180, 111, 0.54);
       --shadow: 0 16px 40px rgba(3, 6, 14, 0.54), 0 2px 12px rgba(0, 0, 0, 0.30);
       --portrait-glow: 0 10px 36px rgba(217, 180, 111, 0.34);
       --aura-inner: rgba(217, 180, 111, 0.38);
       --aura-outer: rgba(217, 180, 111, 0.16);
-      --cloud-fill-1: rgba(88, 128, 196, 0.15);
-      --cloud-fill-2: rgba(62, 96, 160, 0.11);
-      --stars-opacity: 0.92;
-      --mote-a: rgba(255, 244, 214, 0.62);
-      --mote-b: rgba(217, 180, 111, 0.40);
+      --cloud-fill-1: rgba(88, 128, 196, 0.16);
+      --cloud-fill-2: rgba(62, 96, 160, 0.12);
+      --cloud-opacity-1: 0.32;
+      --cloud-opacity-2: 0.22;
+      --cloud-opacity-3: 0.18;
+      --sun-glow-opacity: 0;
+      --stars-opacity: 0.94;
+      --stars-dense-opacity: 0.86;
+      --rain-opacity: 0;
+      --rain-color: rgba(186, 212, 245, 0.26);
+      --mote-a: rgba(255, 246, 222, 0.78);
+      --mote-b: rgba(217, 180, 111, 0.52);
       --danger: #e47160;
       --success: #62b886;
       --on-accent: #080e1c;
     }
 
-    @media (prefers-color-scheme: dark) {
-      [data-theme="system"] {
-        --bg-top: #080e1c;
-        --bg-mid: #0d162a;
-        --bg-bottom: #131f38;
-        --bg-glow: rgba(217, 180, 111, 0.16);
-        --surface: rgba(17, 25, 44, 0.78);
-        --surface-solid: #11192c;
-        --surface-alt: rgba(25, 36, 62, 0.74);
-        --surface-nav: rgba(12, 19, 35, 0.86);
-        --text: #f5efe4;
-        --text-muted: #a6b3cc;
-        --accent: #d9b46f;
-        --accent-hover: #e8c888;
-        --accent-soft: rgba(217, 180, 111, 0.14);
-        --border: rgba(217, 180, 111, 0.30);
-        --border-strong: rgba(217, 180, 111, 0.52);
-        --shadow: 0 16px 40px rgba(3, 6, 14, 0.54), 0 2px 12px rgba(0, 0, 0, 0.30);
-        --portrait-glow: 0 10px 36px rgba(217, 180, 111, 0.34);
-        --aura-inner: rgba(217, 180, 111, 0.38);
-        --aura-outer: rgba(217, 180, 111, 0.16);
-        --cloud-fill-1: rgba(88, 128, 196, 0.15);
-        --cloud-fill-2: rgba(62, 96, 160, 0.11);
-        --stars-opacity: 0.92;
-        --mote-a: rgba(255, 244, 214, 0.62);
-        --mote-b: rgba(217, 180, 111, 0.40);
-        --danger: #e47160;
-        --success: #62b886;
-        --on-accent: #080e1c;
-      }
+    /* --- FASES ATMOSFÉRICAS REALES (OPEN-METEO) --- */
+    /* 1. Día despejado (is_day=1, cloud_cover < 30): cielo azul luminoso, brillo solar y 1-2 nubes muy ligeras */
+    [data-sky-phase="day-clear"] {
+      --bg-top: #9fd0fb;
+      --bg-mid: #d7ecfd;
+      --bg-bottom: #fef9f0;
+      --bg-glow: rgba(255, 244, 210, 0.78);
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-alt: rgba(244, 249, 255, 0.82);
+      --surface-nav: rgba(255, 255, 255, 0.86);
+      --text: #241e18;
+      --text-muted: #565d6a;
+      --cloud-fill-1: rgba(255, 255, 255, 0.76);
+      --cloud-fill-2: rgba(255, 254, 250, 0.45);
+      --cloud-opacity-1: 0.50;
+      --cloud-opacity-2: 0.16;
+      --cloud-opacity-3: 0.0;
+      --sun-glow-opacity: 0.92;
+      --stars-opacity: 0;
+      --stars-dense-opacity: 0;
+      --rain-opacity: 0;
+    }
+
+    /* 2. Día parcialmente nublado o cubierto (is_day=1, cloud_cover >= 30) */
+    [data-sky-phase="day-cloudy"] {
+      --bg-top: #9cb8d4;
+      --bg-mid: #c8d9e8;
+      --bg-bottom: #eceff4;
+      --bg-glow: rgba(240, 245, 252, 0.55);
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-alt: rgba(242, 246, 251, 0.84);
+      --surface-nav: rgba(252, 254, 255, 0.88);
+      --text: #22262e;
+      --text-muted: #525b68;
+      --cloud-fill-1: rgba(255, 255, 255, 0.86);
+      --cloud-fill-2: rgba(220, 229, 240, 0.74);
+      --cloud-opacity-1: 0.94;
+      --cloud-opacity-2: 0.86;
+      --cloud-opacity-3: 0.78;
+      --sun-glow-opacity: 0.18;
+      --stars-opacity: 0;
+      --stars-dense-opacity: 0;
+      --rain-opacity: 0;
+    }
+
+    /* 3. Día lluvioso o llovizna */
+    [data-sky-phase="day-rain"] {
+      --bg-top: #738ca6;
+      --bg-mid: #9db2c6;
+      --bg-bottom: #cfdbe5;
+      --bg-glow: rgba(215, 228, 242, 0.38);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-alt: rgba(240, 245, 250, 0.86);
+      --surface-nav: rgba(248, 251, 255, 0.89);
+      --text: #1e242c;
+      --text-muted: #4b5563;
+      --cloud-fill-1: rgba(214, 224, 236, 0.76);
+      --cloud-fill-2: rgba(178, 194, 212, 0.66);
+      --cloud-opacity-1: 0.92;
+      --cloud-opacity-2: 0.86;
+      --cloud-opacity-3: 0.72;
+      --sun-glow-opacity: 0;
+      --stars-opacity: 0;
+      --stars-dense-opacity: 0;
+      --rain-opacity: 0.52;
+      --rain-color: rgba(236, 245, 255, 0.48);
+    }
+
+    /* 4. Amanecer / Atardecer reales (±45 min alrededor de sunrise/sunset): rosa, ámbar y violeta suave */
+    [data-sky-phase="dawn"],
+    [data-sky-phase="sunset"] {
+      --bg-top: #261f42;
+      --bg-mid: #8e4868;
+      --bg-bottom: #df9159;
+      --bg-glow: rgba(255, 198, 128, 0.42);
+      --surface: rgba(24, 17, 38, 0.74);
+      --surface-solid: #1a132a;
+      --surface-alt: rgba(38, 26, 56, 0.72);
+      --surface-nav: rgba(22, 16, 36, 0.84);
+      --text: #fdf5e8;
+      --text-muted: #d6c3cf;
+      --accent: #e8be76;
+      --accent-hover: #f3d295;
+      --border: rgba(232, 190, 118, 0.36);
+      --cloud-fill-1: rgba(255, 194, 152, 0.28);
+      --cloud-fill-2: rgba(226, 156, 184, 0.22);
+      --cloud-opacity-1: 0.66;
+      --cloud-opacity-2: 0.52;
+      --cloud-opacity-3: 0.36;
+      --sun-glow-opacity: 0.35;
+      --stars-opacity: 0.32;
+      --stars-dense-opacity: 0.14;
+      --rain-opacity: 0;
+    }
+
+    [data-sky-phase="dawn"] {
+      --bg-top: #2a244a;
+      --bg-mid: #9e5a76;
+      --bg-bottom: #ebb27a;
+    }
+
+    /* 5. Noche despejada: azul profundo con estrellas densas titilando + estrellas fugaces */
+    [data-sky-phase="night-clear"] {
+      --bg-top: #060b18;
+      --bg-mid: #0c152b;
+      --bg-bottom: #152442;
+      --cloud-opacity-1: 0.24;
+      --cloud-opacity-2: 0.14;
+      --cloud-opacity-3: 0.10;
+      --sun-glow-opacity: 0;
+      --stars-opacity: 0.96;
+      --stars-dense-opacity: 0.92;
+      --rain-opacity: 0;
+    }
+
+    /* 6. Noche nublada: azul nocturno con estrellas más tenues y nubes nocturnas */
+    [data-sky-phase="night-cloudy"] {
+      --bg-top: #0a1120;
+      --bg-mid: #131e34;
+      --bg-bottom: #1c2c47;
+      --cloud-fill-1: rgba(98, 128, 176, 0.24);
+      --cloud-fill-2: rgba(74, 102, 148, 0.20);
+      --cloud-opacity-1: 0.72;
+      --cloud-opacity-2: 0.62;
+      --cloud-opacity-3: 0.48;
+      --sun-glow-opacity: 0;
+      --stars-opacity: 0.42;
+      --stars-dense-opacity: 0.18;
+      --rain-opacity: 0;
+    }
+
+    /* 7. Noche lluviosa: azul grisáceo nocturno con lluvia fina muy sutil */
+    [data-sky-phase="night-rain"] {
+      --bg-top: #0a1220;
+      --bg-mid: #142134;
+      --bg-bottom: #1e3048;
+      --cloud-fill-1: rgba(96, 122, 158, 0.26);
+      --cloud-fill-2: rgba(72, 96, 132, 0.22);
+      --cloud-opacity-1: 0.78;
+      --cloud-opacity-2: 0.68;
+      --cloud-opacity-3: 0.52;
+      --sun-glow-opacity: 0;
+      --stars-opacity: 0.22;
+      --stars-dense-opacity: 0;
+      --rain-opacity: 0.42;
+      --rain-color: rgba(190, 218, 248, 0.28);
     }
 
     * {
@@ -141,11 +271,30 @@
       overflow: hidden;
     }
 
+    .sky-sun-glow {
+      position: absolute;
+      top: -12%;
+      right: -8%;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 247, 214, 0.85) 0%, rgba(255, 232, 174, 0.36) 38%, transparent 72%);
+      opacity: var(--sun-glow-opacity);
+      transition: opacity 0.8s ease;
+      filter: blur(8px);
+      animation: sunPulse 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes sunPulse {
+      0% { transform: scale(0.96); }
+      100% { transform: scale(1.06); }
+    }
+
     .sky-stars {
       position: absolute;
       inset: 0;
       opacity: var(--stars-opacity);
-      transition: opacity 0.45s ease;
+      transition: opacity 0.65s ease;
       background-image:
         radial-gradient(1.8px 1.8px at 8% 12%, var(--mote-a) 0%, transparent 100%),
         radial-gradient(1.4px 1.4px at 19% 24%, var(--mote-b) 0%, transparent 100%),
@@ -164,6 +313,117 @@
       animation: celestialTwinkle 7.5s ease-in-out infinite alternate;
     }
 
+    /* Segunda capa densa de estrellas para noches despejadas */
+    .sky-stars-dense {
+      position: absolute;
+      inset: 0;
+      opacity: var(--stars-dense-opacity);
+      transition: opacity 0.75s ease;
+      background-image:
+        radial-gradient(1.3px 1.3px at 5% 32%, var(--mote-a) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 12% 18%, var(--mote-b) 0%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 22% 41%, var(--mote-a) 0%, transparent 100%),
+        radial-gradient(1.7px 1.7px at 28% 14%, var(--mote-a) 0%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 36% 29%, var(--mote-b) 0%, transparent 100%),
+        radial-gradient(1.6px 1.6px at 44% 8%, var(--mote-a) 0%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 58% 22%, var(--mote-b) 0%, transparent 100%),
+        radial-gradient(1.8px 1.8px at 68% 13%, var(--mote-a) 0%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 74% 35%, var(--mote-a) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 84% 28%, var(--mote-b) 0%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 94% 11%, var(--mote-a) 0%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 17% 62%, var(--mote-a) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 51% 56%, var(--mote-b) 0%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 66% 80%, var(--mote-a) 0%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 81% 62%, var(--mote-b) 0%, transparent 100%),
+        radial-gradient(1.6px 1.6px at 33% 52%, var(--mote-a) 0%, transparent 100%);
+      animation: celestialTwinkleDense 9.5s ease-in-out 1.4s infinite alternate;
+    }
+
+    @keyframes celestialTwinkleDense {
+      0% { opacity: calc(var(--stars-dense-opacity) * 0.42); }
+      100% { opacity: var(--stars-dense-opacity); }
+    }
+
+    /* Estrellas fugaces ocasionales (solo en fase nocturna, CSS ligero GPU) */
+    .sky-shooting-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 115px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 248, 224, 0) 0%, rgba(255, 244, 206, 0.72) 68%, rgba(255, 255, 255, 0.98) 100%);
+      filter: drop-shadow(0 0 5px rgba(255, 232, 168, 0.85));
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: shootingStarGlide 1.25s ease-out forwards;
+    }
+
+    @keyframes shootingStarGlide {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(24deg) scaleX(0.35);
+      }
+      14% {
+        opacity: 0.95;
+      }
+      75% {
+        opacity: 0.7;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(260px, 118px, 0) rotate(24deg) scaleX(1.05);
+      }
+    }
+
+    /* Lluvia fina sutil y lenta en CSS puro (0% JS / batería mínima en Android) */
+    .sky-rain {
+      position: absolute;
+      inset: -40px -20px 0 -20px;
+      opacity: var(--rain-opacity);
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sky-rain::before,
+    .sky-rain::after {
+      content: "";
+      position: absolute;
+      inset: -120px 0 0 0;
+      background-image:
+        repeating-linear-gradient(
+          104deg,
+          transparent 0px,
+          transparent 44px,
+          var(--rain-color) 44px,
+          var(--rain-color) 45px,
+          transparent 45px,
+          transparent 96px
+        );
+      background-size: 160px 180px;
+      mask-image: repeating-linear-gradient(180deg, transparent 0px, transparent 22px, rgba(0, 0, 0, 0.85) 26px, rgba(0, 0, 0, 0.85) 56px, transparent 62px, transparent 110px);
+      -webkit-mask-image: repeating-linear-gradient(180deg, transparent 0px, transparent 22px, rgba(0, 0, 0, 0.85) 26px, rgba(0, 0, 0, 0.85) 56px, transparent 62px, transparent 110px);
+      will-change: transform;
+      animation: gentleRainFall 3.8s linear infinite;
+    }
+
+    .sky-rain::after {
+      opacity: 0.55;
+      background-size: 210px 230px;
+      animation-duration: 5.4s;
+      animation-delay: -1.7s;
+    }
+
+    @keyframes gentleRainFall {
+      0% { transform: translate3d(14px, -110px, 0); }
+      100% { transform: translate3d(-16px, 110px, 0); }
+    }
+
     .sky-cloud-layer {
       position: absolute;
       left: -18%;
@@ -171,24 +431,25 @@
       height: auto;
       will-change: transform;
       filter: blur(8px);
+      transition: opacity 0.8s ease;
     }
 
     .sky-cloud-layer-1 {
       top: 4%;
-      opacity: 0.92;
+      opacity: var(--cloud-opacity-1);
       animation: cloudDriftRight 68s ease-in-out infinite alternate;
     }
 
     .sky-cloud-layer-2 {
       top: 32%;
-      opacity: 0.78;
+      opacity: var(--cloud-opacity-2);
       filter: blur(11px);
       animation: cloudDriftLeft 88s ease-in-out infinite alternate;
     }
 
     .sky-cloud-layer-3 {
       bottom: 4%;
-      opacity: 0.72;
+      opacity: var(--cloud-opacity-3);
       filter: blur(14px);
       animation: cloudDriftRight 105s ease-in-out 4s infinite alternate;
     }
@@ -294,12 +555,20 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.72rem;
-      padding: 5px 9px;
+      font-size: 0.70rem;
+      padding: 5px 8px;
       border-radius: 16px;
       cursor: pointer;
       font-weight: 600;
+      white-space: nowrap;
       transition: all 0.2s ease;
+    }
+
+    @media (max-width: 420px) {
+      .theme-switch button {
+        font-size: 0.65rem;
+        padding: 4px 6px;
+      }
     }
 
     .theme-switch button.active {
@@ -3117,9 +3386,13 @@
 </head>
 <body>
 
-  <!-- Fondo celestial: estrellas nocturnas y nubes suaves en SVG ligero -->
+  <!-- Fondo atmosférico vivo: brillo solar, estrellas, estrellas fugaces, nubes y lluvia fina en CSS ligero -->
   <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-sun-glow"></div>
     <div class="sky-stars"></div>
+    <div class="sky-stars-dense"></div>
+    <div class="sky-shooting-layer" id="skyShootingLayer"></div>
+    <div class="sky-rain"></div>
 
     <svg class="sky-cloud-layer sky-cloud-layer-1" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice">
       <g class="cloud-fill-primary">
@@ -3160,10 +3433,10 @@
         <span id="headerSubtitle">Tu espacio de continuidad</span>
       </div>
     </div>
-    <div class="theme-switch" role="group" aria-label="Selector de tema">
-      <button type="button" data-set-theme="system" class="active">Sistema</button>
-      <button type="button" data-set-theme="light">Claro</button>
-      <button type="button" data-set-theme="dark">Oscuro</button>
+    <div class="theme-switch" role="group" aria-label="Selector de ambiente">
+      <button type="button" data-set-theme="live" class="active">&#10024; Clima Vivo</button>
+      <button type="button" data-set-theme="day">&#9728;&#65039; Día</button>
+      <button type="button" data-set-theme="night">&#127769; Noche</button>
     </div>
   </header>
 
@@ -3888,7 +4161,7 @@
     const NATIVE_OAUTH_SCHEME = 'com.eternity.diario://oauth-callback';
 
     let state = {
-      theme: 'system',
+      theme: 'live',
       essence: {
         dadName: 'Papá',
         userName: '',
@@ -4205,7 +4478,7 @@
         console.error('Error cargando estado:', e);
       }
       initCalendarState();
-      applyTheme(state.theme || 'system');
+      applyTheme(state.theme || 'live');
       populateForms();
       updateVisualPersonalization();
       setPresenceState('idle');
@@ -4244,22 +4517,245 @@
       }
     }
 
-    // --- TEMA (SISTEMA / CLARO / OSCURO) ---
-    function updateMetaThemeColor(theme) {
+    // --- AMBIENTE ATMOSFÉRICO VIVO (OPEN-METEO SIN API KEY + DÍA / NOCHE) ---
+    const SKY_MODE_STORAGE_KEY = 'eternity_sky_mode_v1';
+    const OPEN_METEO_CACHE_KEY = 'eternity_open_meteo_cache_v1';
+    const OPEN_METEO_TTL_MS = 30 * 60 * 1000; // 30 minutos
+    const DEFAULT_WEATHER_COORDS = { lat: 28.1235, lon: -15.4363 }; // Las Palmas de Gran Canaria
+    const RAIN_WEATHER_CODES = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99]);
+
+    let currentSkyPhase = 'day-clear';
+    let shootingStarTimer = null;
+    let weatherRefreshInterval = null;
+    let weatherFetchInFlight = false;
+
+    function normalizeSkyMode(mode) {
+      if (mode === 'day' || mode === 'light') return 'day';
+      if (mode === 'night' || mode === 'dark') return 'night';
+      return 'live';
+    }
+
+    function loadWeatherCache() {
+      try {
+        const raw = localStorage.getItem(OPEN_METEO_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveWeatherCache(payload) {
+      try {
+        localStorage.setItem(OPEN_METEO_CACHE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function getWeatherCoordsWithTimeout(timeoutMs = 4000) {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+          resolve(DEFAULT_WEATHER_COORDS);
+          return;
+        }
+        let settled = false;
+        const done = (coords) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(hardTimer);
+          resolve(coords);
+        };
+        const hardTimer = setTimeout(() => done(DEFAULT_WEATHER_COORDS), timeoutMs + 250);
+        try {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              const lat = Number(pos?.coords?.latitude);
+              const lon = Number(pos?.coords?.longitude);
+              if (Number.isFinite(lat) && Number.isFinite(lon)) {
+                done({ lat: Number(lat.toFixed(4)), lon: Number(lon.toFixed(4)) });
+              } else {
+                done(DEFAULT_WEATHER_COORDS);
+              }
+            },
+            () => done(DEFAULT_WEATHER_COORDS),
+            { timeout: timeoutMs, maximumAge: OPEN_METEO_TTL_MS, enableHighAccuracy: false }
+          );
+        } catch (_) {
+          done(DEFAULT_WEATHER_COORDS);
+        }
+      });
+    }
+
+    function parseLocalIsoToMs(isoStr) {
+      if (!isoStr || typeof isoStr !== 'string') return NaN;
+      const ms = new Date(isoStr).getTime();
+      return Number.isFinite(ms) ? ms : NaN;
+    }
+
+    function computeClockFallbackSkyPhase() {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      if (mins >= 375 && mins <= 465) return 'dawn';       // ~06:15 - 07:45
+      if (mins >= 1095 && mins <= 1185) return 'sunset';   // ~18:15 - 19:45
+      if (mins > 465 && mins < 1095) return 'day-clear';
+      return 'night-clear';
+    }
+
+    function computeLiveSkyPhase(weather) {
+      if (!weather || !weather.current) return computeClockFallbackSkyPhase();
+
+      const nowMs = Date.now();
+      const twilightWindowMs = 45 * 60 * 1000; // ±45 minutos alrededor de sunrise / sunset
+      const sunriseMs = parseLocalIsoToMs(weather.daily?.sunrise?.[0]);
+      const sunsetMs = parseLocalIsoToMs(weather.daily?.sunset?.[0]);
+
+      const weatherCode = Number(weather.current.weather_code);
+      const isDay = Number(weather.current.is_day) === 1;
+      const cloudCover = Number(weather.current.cloud_cover);
+      const isRaining = RAIN_WEATHER_CODES.has(weatherCode);
+
+      if (isRaining) {
+        return isDay ? 'day-rain' : 'night-rain';
+      }
+      if (Number.isFinite(sunriseMs) && Math.abs(nowMs - sunriseMs) <= twilightWindowMs) {
+        return 'dawn';
+      }
+      if (Number.isFinite(sunsetMs) && Math.abs(nowMs - sunsetMs) <= twilightWindowMs) {
+        return 'sunset';
+      }
+      if (isDay) {
+        return (Number.isFinite(cloudCover) && cloudCover >= 30) ? 'day-cloudy' : 'day-clear';
+      }
+      return (Number.isFinite(cloudCover) && cloudCover >= 40) ? 'night-cloudy' : 'night-clear';
+    }
+
+    function updateMetaThemeColor(phase) {
       const meta = document.getElementById('metaThemeColor');
       if (!meta) return;
-      const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      meta.setAttribute('content', isDark ? '#080e1c' : '#cfe6fb');
+      const phaseColors = {
+        'day-clear': '#9fd0fb',
+        'day-cloudy': '#9cb8d4',
+        'day-rain': '#738ca6',
+        'dawn': '#2a244a',
+        'sunset': '#261f42',
+        'night-clear': '#060b18',
+        'night-cloudy': '#0a1120',
+        'night-rain': '#0a1220'
+      };
+      meta.setAttribute('content', phaseColors[phase] || '#9fd0fb');
+    }
+
+    function stopShootingStars() {
+      if (shootingStarTimer) {
+        clearTimeout(shootingStarTimer);
+        shootingStarTimer = null;
+      }
+    }
+
+    function spawnShootingStar() {
+      const layer = document.getElementById('skyShootingLayer');
+      if (!layer || document.hidden || !currentSkyPhase.startsWith('night-')) return;
+      const star = document.createElement('div');
+      star.className = 'shooting-star';
+      const topPct = (6 + Math.random() * 32).toFixed(1);
+      const leftPct = (5 + Math.random() * 62).toFixed(1);
+      star.style.top = `${topPct}%`;
+      star.style.left = `${leftPct}%`;
+      layer.appendChild(star);
+      setTimeout(() => star.remove(), 1450);
+    }
+
+    function scheduleNextShootingStar() {
+      stopShootingStars();
+      if (!currentSkyPhase.startsWith('night-') || document.hidden) return;
+      // Entre 15 y 35 segundos de forma aleatoria
+      const delayMs = Math.round(15000 + Math.random() * 20000);
+      shootingStarTimer = setTimeout(() => {
+        spawnShootingStar();
+        scheduleNextShootingStar();
+      }, delayMs);
+    }
+
+    function renderAtmosphericSkyPhase(phase) {
+      currentSkyPhase = phase || 'day-clear';
+      const isDarkPhase = currentSkyPhase === 'dawn' || currentSkyPhase === 'sunset' || currentSkyPhase.startsWith('night-');
+      document.documentElement.setAttribute('data-theme', isDarkPhase ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-sky-phase', currentSkyPhase);
+      updateMetaThemeColor(currentSkyPhase);
+
+      if (currentSkyPhase.startsWith('night-')) {
+        scheduleNextShootingStar();
+      } else {
+        stopShootingStars();
+      }
+    }
+
+    async function refreshOpenMeteoWeather(force = false) {
+      if (state.theme !== 'live') return;
+      const cached = loadWeatherCache();
+      const cacheFresh = cached && cached.fetchedAt && (Date.now() - Number(cached.fetchedAt) < OPEN_METEO_TTL_MS);
+
+      if (cached && cached.current) {
+        renderAtmosphericSkyPhase(computeLiveSkyPhase(cached));
+      } else {
+        renderAtmosphericSkyPhase(computeClockFallbackSkyPhase());
+      }
+
+      if (!force && cacheFresh) return;
+      if (weatherFetchInFlight) return;
+      weatherFetchInFlight = true;
+
+      try {
+        const coords = await getWeatherCoordsWithTimeout(4000);
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(coords.lat)}&longitude=${encodeURIComponent(coords.lon)}&current=weather_code,is_day,cloud_cover&daily=sunrise,sunset&timezone=auto`;
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.current) {
+          const toCache = {
+            fetchedAt: Date.now(),
+            lat: coords.lat,
+            lon: coords.lon,
+            current: data.current,
+            daily: data.daily || {}
+          };
+          saveWeatherCache(toCache);
+          if (state.theme === 'live') {
+            renderAtmosphericSkyPhase(computeLiveSkyPhase(toCache));
+          }
+        }
+      } catch (_) {
+        // Silencioso si no hay red: mantenemos la fase calculada por caché o reloj solar
+      } finally {
+        weatherFetchInFlight = false;
+      }
     }
 
     function applyTheme(theme) {
-      const valid = ['system', 'light', 'dark'].includes(theme) ? theme : 'system';
+      const savedMode = (() => {
+        try { return localStorage.getItem(SKY_MODE_STORAGE_KEY); } catch (_) { return null; }
+      })();
+      const valid = normalizeSkyMode(theme || savedMode || 'live');
       state.theme = valid;
-      document.documentElement.setAttribute('data-theme', valid);
+      try { localStorage.setItem(SKY_MODE_STORAGE_KEY, valid); } catch (_) {}
+
       document.querySelectorAll('.theme-switch button').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.setTheme === valid);
       });
-      updateMetaThemeColor(valid);
+
+      if (valid === 'day') {
+        renderAtmosphericSkyPhase('day-clear');
+      } else if (valid === 'night') {
+        renderAtmosphericSkyPhase('night-clear');
+      } else {
+        refreshOpenMeteoWeather(false);
+      }
+
+      if (!weatherRefreshInterval) {
+        weatherRefreshInterval = setInterval(() => {
+          if (state.theme === 'live') refreshOpenMeteoWeather(false);
+        }, OPEN_METEO_TTL_MS);
+      }
     }
 
     document.querySelectorAll('.theme-switch button').forEach(btn => {
@@ -4269,11 +4765,17 @@
       });
     });
 
-    if (window.matchMedia) {
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-        if (state.theme === 'system') updateMetaThemeColor('system');
-      });
-    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopShootingStars();
+      } else {
+        if (state.theme === 'live') {
+          refreshOpenMeteoWeather(false);
+        } else if (currentSkyPhase.startsWith('night-')) {
+          scheduleNextShootingStar();
+        }
+      }
+    });
 
     // --- NAVEGACIÓN ENTRE PESTAÑAS ---
     let activeNavTab = 'diario';
@@ -7157,7 +7659,7 @@
             state.entries = Array.from(byId.values()).sort((a, b) => Number(b.id) - Number(a.id));
           }
           saveState();
-          applyTheme(state.theme || 'system');
+          applyTheme(state.theme || 'live');
           populateForms();
           updateVisualPersonalization();
           renderCalendarAll();
