@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eternity — Conectando con Google Drive</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0b101d 0%, #16223d 100%);
+      color: #f5efe4;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 24px;
+      border-radius: 22px;
+      background: rgba(20, 26, 43, 0.88);
+      border: 1px solid rgba(217, 180, 111, 0.45);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      color: #f5efe4;
+    }
+    p {
+      margin: 0 0 22px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #c9d2e3;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #c69a52, #e0bd7b);
+      color: #1a1308;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(217, 180, 111, 0.28);
+    }
+    .hint {
+      margin-top: 14px;
+      margin-bottom: 0;
+      font-size: 0.8rem;
+      color: #9ba8c2;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">Volviendo a Eternity...</h1>
+    <p id="message">Hemos recibido la autorización de Google Drive. En un instante volverás automáticamente a la aplicación.</p>
+    <a id="openAppBtn" class="btn" href="com.eternity.diario://oauth-callback">Abrir Eternity</a>
+    <p class="hint">Si la aplicación no se abre sola en 2 segundos, pulsa el botón dorado de arriba.</p>
+  </div>
+
+  <script>
+    (function () {
+      const hashStr = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+      const searchStr = window.location.search ? window.location.search.replace(/^\?/, '') : '';
+      const params = new URLSearchParams();
+
+      if (searchStr) {
+        for (const [k, v] of new URLSearchParams(searchStr).entries()) {
+          params.set(k, v);
+        }
+      }
+      if (hashStr) {
+        for (const [k, v] of new URLSearchParams(hashStr).entries()) {
+          params.set(k, v);
+        }
+      }
+
+      // Limpiamos el token de la barra de direcciones por privacidad
+      try {
+        window.history.replaceState(null, document.title, window.location.pathname);
+      } catch (_) {}
+
+      const hasToken = Boolean(params.get('access_token'));
+      const err = params.get('error');
+      const titleEl = document.getElementById('title');
+      const msgEl = document.getElementById('message');
+      const btnEl = document.getElementById('openAppBtn');
+
+      const query = params.toString();
+      const deepLink = 'com.eternity.diario://oauth-callback' + (query ? '?' + query : '');
+      btnEl.href = deepLink;
+
+      if (err) {
+        titleEl.textContent = 'Acceso cancelado o incompleto';
+        msgEl.textContent = 'Google devolvió: ' + err + '. Pulsa el botón para volver a Eternity.';
+      } else if (!hasToken) {
+        titleEl.textContent = 'Listo para volver a Eternity';
+        msgEl.textContent = 'Pulsa el botón para regresar a la aplicación.';
+      }
+
+      if (query) {
+        // Redirigimos automáticamente a la app nativa Android
+        window.location.replace(deepLink);
+        setTimeout(function () {
+          try { btnEl.click(); } catch (_) {}
+        }, 450);
+      }
+    })();
+  </script>
+</body>
+</html>

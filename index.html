@@ -3534,6 +3534,8 @@
     const STORAGE_KEY = 'eternity_app_data_v3';
     const DRIVE_FOLDER_NAME = 'Eternity_Diario';
     const GOOGLE_OAUTH_CLIENT_ID = '407364493237-bim91jkhs25t3kjk9p23b615lndpdtsl.apps.googleusercontent.com'; // Google OAuth Client ID por defecto (editable en Ajustes)
+    const NATIVE_OAUTH_REDIRECT_URI = 'https://mensey29.github.io/eternity/oauth-callback.html';
+    const NATIVE_OAUTH_SCHEME = 'com.eternity.diario://oauth-callback';
 
     let state = {
       theme: 'system',
@@ -3584,6 +3586,8 @@
     let driveFolderId = null;
     let driveUserLabel = '';
     let forceGoogleAccountSelect = false;
+    let pendingNativeOAuthState = null;
+    let nativeOAuthListenerReady = false;
     let isUpdatingMemory = false;
     let currentGalleryIdx = -1;
     let pendingEntryPhoto = null;
@@ -3819,6 +3823,7 @@
       if (state.notificationsEnabled) {
         syncCalendarNotifications(false);
       }
+      initNativeOAuthListener();
       restoreLocalPortraitVideo();
     }
 
@@ -6928,8 +6933,12 @@
     }
 
     document.getElementById('btnDriveDisconnect').addEventListener('click', () => {
-      if (driveToken && window.google?.accounts?.oauth2?.revoke) {
-        try { google.accounts.oauth2.revoke(driveToken, () => {}); } catch (_) {}
+      if (driveToken) {
+        if (window.google?.accounts?.oauth2?.revoke) {
+          try { google.accounts.oauth2.revoke(driveToken, () => {}); } catch (_) {}
+        } else {
+          fetch('https://oauth2.googleapis.com/revoke?token=' + encodeURIComponent(driveToken), { method: 'POST' }).catch(() => {});
+        }
       }
       driveBlobCache.forEach(url => URL.revokeObjectURL(url));
       driveBlobCache.clear();
@@ -6939,6 +6948,97 @@
       renderEntries();
       showStatus('diarioStatus', 'Sesión de Google Drive desconectada.', 'info');
     });
+
+    function isCapacitorNative() {
+      try {
+        return Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function createOAuthStateToken() {
+      try {
+        const bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+        return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+      } catch (_) {
+        return 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+      }
+    }
+
+    async function handleNativeOAuthCallbackUrl(rawUrl) {
+      if (typeof rawUrl !== 'string' || !rawUrl.startsWith(NATIVE_OAUTH_SCHEME)) return;
+
+      try {
+        if (window.Capacitor?.Plugins?.Browser?.close) {
+          await window.Capacitor.Plugins.Browser.close();
+        }
+      } catch (_) {}
+
+      const params = new URLSearchParams();
+      const qIdx = rawUrl.indexOf('?');
+      const hIdx = rawUrl.indexOf('#');
+      if (qIdx >= 0) {
+        const qPart = hIdx > qIdx ? rawUrl.slice(qIdx + 1, hIdx) : rawUrl.slice(qIdx + 1);
+        for (const [k, v] of new URLSearchParams(qPart).entries()) params.set(k, v);
+      }
+      if (hIdx >= 0) {
+        const hPart = rawUrl.slice(hIdx + 1);
+        for (const [k, v] of new URLSearchParams(hPart).entries()) params.set(k, v);
+      }
+
+      const expectedState = pendingNativeOAuthState || sessionStorage.getItem('eternity_native_oauth_state') || '';
+      const returnedState = params.get('state') || '';
+      pendingNativeOAuthState = null;
+      try { sessionStorage.removeItem('eternity_native_oauth_state'); } catch (_) {}
+
+      if (expectedState && returnedState && returnedState !== expectedState) {
+        showStatus('diarioStatus', 'La verificación de seguridad de Google no coincidió. Inténtalo de nuevo.', 'error');
+        return;
+      }
+
+      const err = params.get('error');
+      if (err) {
+        const friendly = err === 'access_denied'
+          ? 'Inicio de sesión con Google Drive cancelado.'
+          : 'Error conectando Drive: ' + err;
+        showStatus('diarioStatus', friendly, 'error');
+        return;
+      }
+
+      const accessToken = params.get('access_token');
+      if (!accessToken) {
+        showStatus('diarioStatus', 'Google no devolvió un token de acceso válido. Inténtalo de nuevo.', 'error');
+        return;
+      }
+
+      driveToken = accessToken;
+      forceGoogleAccountSelect = false;
+      await onDriveConnected('Conectado');
+    }
+
+    function initNativeOAuthListener() {
+      if (nativeOAuthListenerReady || !isCapacitorNative()) return;
+      const appPlugin = window.Capacitor?.Plugins?.App;
+      if (!appPlugin) return;
+      nativeOAuthListenerReady = true;
+
+      if (typeof appPlugin.addListener === 'function') {
+        appPlugin.addListener('appUrlOpen', (event) => {
+          if (event && event.url) {
+            handleNativeOAuthCallbackUrl(event.url);
+          }
+        });
+      }
+      if (typeof appPlugin.getLaunchUrl === 'function') {
+        appPlugin.getLaunchUrl()
+          .then((res) => {
+            if (res && res.url) handleNativeOAuthCallbackUrl(res.url);
+          })
+          .catch(() => {});
+      }
+    }
 
     document.getElementById('btnDriveAction').addEventListener('click', async () => {
       // Si ya estamos conectados, sincronizamos directamente
@@ -6959,7 +7059,7 @@
         }
       }
 
-      // Modo nativo Android con Capacitor GoogleAuth si está instalado
+      // Modo nativo Android con Capacitor GoogleAuth si estuviera instalado
       if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.GoogleAuth) {
         try {
           const user = await window.Capacitor.Plugins.GoogleAuth.signIn();
@@ -6977,6 +7077,39 @@
         switchTab('ajustes');
         return;
       }
+
+      // Modo nativo Capacitor Android: OAuth 2.0 en Chrome Custom Tabs (@capacitor/browser) + retorno por deep link (@capacitor/app)
+      if (isCapacitorNative()) {
+        initNativeOAuthListener();
+        const oauthState = createOAuthStateToken();
+        pendingNativeOAuthState = oauthState;
+        try { sessionStorage.setItem('eternity_native_oauth_state', oauthState); } catch (_) {}
+
+        const authParams = new URLSearchParams({
+          client_id: clientId,
+          redirect_uri: NATIVE_OAUTH_REDIRECT_URI,
+          response_type: 'token',
+          scope: 'https://www.googleapis.com/auth/drive.file',
+          include_granted_scopes: 'true',
+          state: oauthState,
+          prompt: forceGoogleAccountSelect ? 'select_account consent' : 'select_account'
+        });
+        const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?${authParams.toString()}`;
+
+        try {
+          showStatus('diarioStatus', 'Abriendo Google en el navegador seguro para conectar tu Drive...', 'info', false);
+          if (window.Capacitor?.Plugins?.Browser?.open) {
+            await window.Capacitor.Plugins.Browser.open({ url: authUrl });
+          } else {
+            window.open(authUrl, '_system');
+          }
+        } catch (err) {
+          showStatus('diarioStatus', 'No se pudo abrir el navegador seguro de Google: ' + (err.message || err), 'error');
+        }
+        return;
+      }
+
+      // Modo web (navegador / GitHub Pages): Google Identity Services initTokenClient
       if (!window.google || !google.accounts || !google.accounts.oauth2) {
         showStatus('diarioStatus', 'Servicios de Google no disponibles aún. Verifica conexión a internet e inténtalo de nuevo.', 'error');
         return;

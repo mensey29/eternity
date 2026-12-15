@@ -37,8 +37,9 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Dejar pasar siempre directamente llamadas externas (Gemini, Fish Audio, Google OAuth / Drive)
+  // Dejar pasar siempre directamente llamadas externas (Gemini, Fish Audio, Google OAuth / Drive) y el puente OAuth
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/oauth-callback.html')) return;
 
   event.respondWith(
     fetch(req)
