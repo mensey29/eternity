@@ -2859,6 +2859,260 @@
       gap: 6px;
       flex-wrap: wrap;
     }
+
+    /* --- ICONOS DE AYUDA (ⓘ), INTERRUPTOR SOLO TEXTO Y MANUAL DE INSTRUCCIONES --- */
+    .label-with-help {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .label-with-help label {
+      margin-bottom: 0;
+    }
+
+    .help-info-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s, background-color 0.16s, border-color 0.16s;
+    }
+
+    .help-info-btn:hover,
+    .help-info-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #1a1308;
+      transform: scale(1.05);
+    }
+
+    .help-popover {
+      display: none;
+      margin: 4px 0 12px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--accent);
+      font-size: 0.81rem;
+      line-height: 1.5;
+      color: var(--text);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .help-popover.open {
+      display: block;
+    }
+
+    .help-popover a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .photo-quota-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: -2px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .text-only-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .text-only-switch-info strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .text-only-switch-info span {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      margin: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: rgba(140, 150, 175, 0.35);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s;
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(20px);
+    }
+
+    .pill-btn.pill-active-textonly {
+      background: var(--accent);
+      color: #1a1308;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .manual-banner-card {
+      border: 1px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+    }
+
+    .manual-btn-hero {
+      font-size: 0.96rem;
+      padding: 13px 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .manual-modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px 20px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #11182a 0%, #162038 100%);
+      color: #f5efe4;
+      border: 1px solid rgba(217, 180, 111, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .manual-modal-box h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.24rem;
+      color: #f3d599;
+    }
+
+    .manual-intro {
+      margin: 8px 0 16px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: #d6deed;
+    }
+
+    .manual-section {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(217, 180, 111, 0.28);
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+    }
+
+    .manual-section h4 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1rem;
+      color: #ebd096;
+    }
+
+    .manual-section p,
+    .manual-section li {
+      font-size: 0.85rem;
+      line-height: 1.52;
+      color: #e9e3d7;
+    }
+
+    .manual-section ul,
+    .manual-section ol {
+      margin: 6px 0 4px;
+      padding-left: 20px;
+    }
+
+    .manual-section li {
+      margin-bottom: 5px;
+    }
+
+    .manual-badge-ok {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.18);
+      color: #86efac;
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .manual-badge-no {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(248, 113, 113, 0.2);
+      color: #fca5a5;
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .manual-link-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #c69a52, #e0bd7b);
+      color: #1a1308;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -2962,6 +3216,7 @@
             <div class="companion-actions">
               <button type="button" class="pill-btn pill-gold" id="btnDadAdvice">&#10024; Un consejo suyo</button>
               <button type="button" class="pill-btn pill-gold" id="btnCommentNews">&#128240; Comentar una noticia</button>
+              <button type="button" class="pill-btn" id="btnToggleTextOnlyTop" title="Activa para recibir respuestas solo por escrito y ahorrar créditos de voz">&#128263; Solo texto: OFF</button>
               <button type="button" class="pill-btn" id="btnQuickChangePhoto">&#128247; Cambiar foto o vídeo</button>
               <button type="button" class="pill-btn" id="btnReframePhoto">&#9986; Reencuadrar</button>
               <button type="button" class="pill-btn" id="btnCycleAlbumPhoto">&#128444; Alternar álbum</button>
@@ -3013,7 +3268,12 @@
             <button type="button" class="btn btn-secondary" id="btnAttachEntryPhoto" style="width:auto; padding:9px 13px; font-size:0.83rem;">
               + Añadir foto o vídeo
             </button>
+            <button type="button" class="help-info-btn" data-help-toggle="helpPhotoQuota" title="Información sobre consumo al enviar fotos" aria-label="Aviso de consumo de fotos">&#9432;</button>
             <input type="file" id="entryPhotoInput" accept="image/*,video/*" style="display:none" />
+          </div>
+          <div class="photo-quota-hint">&#9432; Aviso: enviar fotos consume más cuota diaria de IA que el texto.</div>
+          <div id="helpPhotoQuota" class="help-popover">
+            <strong>Consumo al enviar fotos:</strong> Cada foto usa más cuota gratuita de Gemini (y se adjuntan las fotos comprimidas de <em>Quién es quién</em> para reconoceros). Te recomendamos enviarlas de una en una y esperar unos <strong>30 segundos</strong> entre foto y foto.
           </div>
 
           <div id="recordingBar" class="recording-bar" role="status" aria-live="polite">
@@ -3343,17 +3603,39 @@
 
     <!-- VISTA 3: AJUSTES Y FAMILIA -->
     <section id="view-ajustes" class="view">
+      <div class="card manual-banner-card">
+        <button type="button" class="btn btn-primary manual-btn-hero" id="btnOpenUserManual">
+          &#128216; Manual de instrucciones y guía rápida
+        </button>
+        <p class="subtitle" style="margin:8px 0 0; font-size:0.82rem; text-align:center;">
+          Guía clara para familiares: qué tocar y qué no, cómo sacar tu clave gratis de Gemini en 30 segundos y cómo ahorrar cuota y voz.
+        </p>
+      </div>
+
       <div class="card">
         <h2>Conexiones (IA, Voz y Google Drive)</h2>
         <p class="subtitle">Tus claves se guardan de forma privada en el almacenamiento local de tu dispositivo.</p>
 
-        <label for="geminiKey">API Key de Gemini (modelo gemini-3.1-flash-lite)</label>
+        <div class="label-with-help">
+          <label for="geminiKey">API Key de Gemini (modelo gemini-2.5-flash)</label>
+          <button type="button" class="help-info-btn" data-help-toggle="helpGemini" title="Cómo conseguir tu clave gratuita de Gemini" aria-label="Ayuda sobre API Key de Gemini">&#9432;</button>
+        </div>
+        <div id="helpGemini" class="help-popover">
+          <strong>Clave personal gratuita de Gemini:</strong> Cada hermano debe usar su propia clave gratuita de Google AI Studio (no pide tarjeta de crédito).<br/>
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Conseguir mi clave gratuita de Gemini &rarr;</a>
+        </div>
         <div class="input-wrap">
           <input type="password" id="geminiKey" placeholder="AIzaSy..." autocomplete="off" />
           <button type="button" class="toggle-secret" data-toggle-target="geminiKey">Ver</button>
         </div>
 
-        <label for="fishKey">API Key de Fish Audio</label>
+        <div class="label-with-help">
+          <label for="fishKey">API Key de Fish Audio</label>
+          <button type="button" class="help-info-btn" data-help-toggle="helpFish" title="Información sobre Fish Audio" aria-label="Ayuda sobre Fish Audio">&#9432;</button>
+        </div>
+        <div id="helpFish" class="help-popover">
+          <strong>Clave compartida de voz (Fish Audio):</strong> Tanto la API Key de Fish Audio como el Reference ID de su voz clonada los facilita el administrador de la familia y ya vienen rellenos al importar el archivo <code>.json</code> compartido. No hace falta modificarlos.
+        </div>
         <div class="input-wrap">
           <input type="password" id="fishKey" placeholder="sk-..." autocomplete="off" />
           <button type="button" class="toggle-secret" data-toggle-target="fishKey">Ver</button>
@@ -3366,15 +3648,26 @@
         <input type="text" id="googleClientId" placeholder="123456789-xxxx.apps.googleusercontent.com" autocomplete="off" />
         <p class="hint-small">Usa el alcance <code>drive.file</code>: Eternity solo accede a su propia carpeta <strong>Eternity_Diario</strong> en tu Google Drive personal.</p>
 
+        <div class="text-only-switch-row">
+          <div class="text-only-switch-info">
+            <strong>Modo solo texto (ahorrar voz)</strong>
+            <span>Cuando está activado, sus respuestas llegan solo por escrito sin gastar créditos de Fish Audio.</span>
+          </div>
+          <label class="toggle-switch" aria-label="Modo solo texto (ahorrar voz)">
+            <input type="checkbox" id="toggleTextOnlySettings" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
         <button type="button" class="btn btn-primary" id="btnSaveSettings">Guardar configuración</button>
         <div id="settingsStatus" class="status-msg"></div>
       </div>
 
       <div class="card">
         <h2>Compartir con mis hermanos</h2>
-        <p class="subtitle">Exporta toda la configuración, la esencia, el calendario y todas las fotos en un archivo <code>.json</code> para enviárselo a tus hermanos. Cada uno conectará su propio Google Drive.</p>
+        <p class="subtitle">Exporta un archivo <code>.json</code> con <strong>Su Esencia</strong>, <strong>Quién es quién</strong> (con sus fotos comprimidas), Google Client ID, ID de voz y API Key de Fish Audio, pero dejando <strong>vacía la API Key de Gemini</strong> para que cada hermano pegue la suya gratuita.</p>
         <div class="btn-group row">
-          <button type="button" class="btn btn-secondary" id="btnExportFamily">Exportar perfil (.json)</button>
+          <button type="button" class="btn btn-secondary" id="btnExportFamily">Compartir con hermanos (.json)</button>
           <button type="button" class="btn btn-secondary" id="btnImportFamily">Importar perfil (.json)</button>
           <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
         </div>
@@ -3411,9 +3704,9 @@
 
       <div class="card">
         <h2>Copia de seguridad completa</h2>
-        <p class="subtitle">Descarga un respaldo completo con todas tus conversaciones, audios en caché y enlaces de Drive, favoritos, calendario, memoria eterna, fotos y configuración.</p>
+        <p class="subtitle">Descarga un respaldo personal con <strong>todas tus claves</strong> (incluida tu API Key de Gemini), conversaciones, audios en caché/enlaces de Drive, favoritos, calendario, memoria eterna, fotos y Su Esencia.</p>
         <div class="btn-group row">
-          <button type="button" class="btn btn-primary" id="btnExportFullBackup">Descargar copia de seguridad completa (.json)</button>
+          <button type="button" class="btn btn-primary" id="btnExportFullBackup">Copia completa (.json)</button>
           <button type="button" class="btn btn-secondary" id="btnImportFullBackup">Restaurar copia completa (.json)</button>
           <input type="file" id="importBackupInput" accept=".json,application/json" style="display:none" />
         </div>
@@ -3529,9 +3822,66 @@
     </div>
   </div>
 
+  <!-- MODAL MANUAL DE INSTRUCCIONES Y GUÍA RÁPIDA -->
+  <div id="manualModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
+    <div class="manual-modal-box">
+      <div class="crop-modal-header" style="margin-bottom:6px;">
+        <h3 id="manualModalTitle">&#128216; Manual de instrucciones y guía rápida</h3>
+        <button type="button" class="crop-close-btn" id="btnManualClose" title="Cerrar">&#10005;</button>
+      </div>
+      <p class="manual-intro">
+        Bienvenido a <strong>Eternity</strong>. Esta guía rápida te explica en 2 minutos cómo dejar tu app lista y disfrutarla sin gastar de más.
+      </p>
+
+      <div class="manual-section">
+        <h4>a) Qué tocar y qué NO tocar</h4>
+        <p>Después de pulsar <strong>Importar perfil (.json)</strong> con el archivo que te pasó la familia:</p>
+        <ul>
+          <li><span class="manual-badge-no">NO TOCAR</span> El <strong>Google OAuth Client ID</strong>, el <strong>Reference ID de voz</strong> ni la <strong>API Key de Fish Audio</strong>. Ya vienen configurados para toda la familia.</li>
+          <li><span class="manual-badge-ok">SÍ HACER</span> Pega tu propia <strong>API Key gratuita de Gemini</strong> en <em>Ajustes</em> y pulsa <strong>Guardar configuración</strong>.</li>
+          <li><span class="manual-badge-ok">SÍ HACER</span> Ve a <strong>Su Esencia</strong>, escribe tu mote personal en <em>"¿Cómo te llamaba él a ti?"</em> y pulsa <strong>Guardar esencia y fotos</strong>.</li>
+          <li><span class="manual-badge-ok">SÍ HACER</span> Ve a <strong>Hablar</strong> y pulsa <strong>Conectar Drive</strong> arriba para guardar tu diario privado en tu propio Google Drive.</li>
+        </ul>
+      </div>
+
+      <div class="manual-section">
+        <h4>b) Cómo conseguir tu clave gratuita de Gemini en 30 segundos</h4>
+        <p>Es <strong>100% gratis</strong> y <strong>no pide tarjeta de crédito</strong>:</p>
+        <ol>
+          <li>Pulsa el botón dorado de abajo para abrir <strong>Google AI Studio</strong> con tu cuenta de Google.</li>
+          <li>Pulsa en <strong>Create API key</strong> (Crear clave de API) y acepta los términos si te lo pide.</li>
+          <li>Copia el código que empieza por <code>AIza...</code>, pégalo en <em>Ajustes &rarr; API Key de Gemini</em> y pulsa <strong>Guardar configuración</strong>.</li>
+        </ol>
+        <a class="manual-link-btn" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">
+          Conseguir mi clave gratuita de Gemini &rarr;
+        </a>
+      </div>
+
+      <div class="manual-section">
+        <h4>c) Qué gasta cuota y cómo ahorrar</h4>
+        <ul>
+          <li><strong>0 tokens (no gasta nada):</strong> Rellenar <em>Su Esencia</em>, añadir fichas en <em>Quién es quién</em>, guardar recuerdos/calendario o sincronizar con Google Drive es totalmente gratis y no consume cuota de IA.</li>
+          <li><strong>Consumo muy bajo:</strong> Charlar por texto o con notas de voz consume poquísimos tokens.</li>
+          <li><strong>Consumo alto (fotos):</strong> Enviar fotografías al chat consume muchos más tokens porque la IA analiza la imagen y las referencias familiares. Envíalas <strong>de una en una</strong> y espera unos <strong>30 segundos</strong> entre foto y foto.</li>
+          <li><strong>Ahorrar créditos de voz:</strong> Activa el interruptor <strong>Modo solo texto (ahorrar voz)</strong> (en <em>Ajustes</em> o en la barra de <em>Hablar</em>) para leer sus respuestas sin llamar a Fish Audio. Siempre podrás pulsar <em>"Escuchar con su voz"</em> en cualquier mensaje especial que quieras oír.</li>
+        </ul>
+      </div>
+
+      <div class="manual-section">
+        <h4>d) Si aparece un aviso de pausa</h4>
+        <p>
+          Si alguna vez ves el mensaje <em>"Un segundito, estoy tomando aire... reintenta en 30 segundos"</em>, no pasa nada malo ni se te está cobrando nada: es simplemente el descanso automático por minuto de la cuota gratuita de Google. Espera 30 segundos y vuelve a enviar tu mensaje.
+        </p>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btnManualDone" style="margin-top:6px;">Entendido, cerrar guía</button>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239aa6bc'%3E%3Cpath d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/%3E%3C/svg%3E";
     const STORAGE_KEY = 'eternity_app_data_v3';
+    const DRIVE_SESSION_STORAGE_KEY = 'eternity_drive_session_v1';
     const DRIVE_FOLDER_NAME = 'Eternity_Diario';
     const GOOGLE_OAUTH_CLIENT_ID = '407364493237-bim91jkhs25t3kjk9p23b615lndpdtsl.apps.googleusercontent.com'; // Google OAuth Client ID por defecto (editable en Ajustes)
     const NATIVE_OAUTH_REDIRECT_URI = 'https://mensey29.github.io/eternity/oauth-callback.html';
@@ -3544,6 +3894,7 @@
         userName: '',
         phrases: '',
         memories: '',
+        updatedAt: null,
         avatarBase64: '',
         avatarOriginalBase64: '',
         avatarMode: 'photo',
@@ -3563,7 +3914,8 @@
         geminiKey: '',
         fishKey: '',
         fishVoiceId: '',
-        googleClientId: GOOGLE_OAUTH_CLIENT_ID
+        googleClientId: GOOGLE_OAUTH_CLIENT_ID,
+        textOnlyMode: false
       },
       ultima_noticia_timestamp: null,
       longTermMemory: '',
@@ -3583,8 +3935,12 @@
     };
 
     let driveToken = null;
+    let driveTokenExpiresAt = 0;
     let driveFolderId = null;
     let driveUserLabel = '';
+    let isSilentDriveRenewing = false;
+    let lastSilentRenewAttemptAt = 0;
+    let lastForegroundSyncAt = 0;
     let forceGoogleAccountSelect = false;
     let pendingNativeOAuthState = null;
     let nativeOAuthListenerReady = false;
@@ -3739,6 +4095,45 @@
       });
     }
 
+    function ensureCompressedDataUrl(dataUrl, maxSide = 384, quality = 0.7) {
+      return new Promise((resolve) => {
+        if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
+          resolve('');
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (!w || !h) {
+            resolve(dataUrl);
+            return;
+          }
+          if (w > maxSide || h > maxSide) {
+            if (w > h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch (_) {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
     function showStatus(elId, msg, type = 'info', autoHide = true) {
       const el = document.getElementById(elId);
       if (!el) return;
@@ -3786,7 +4181,8 @@
             settings: {
               ...state.settings,
               ...(parsed.settings || {}),
-              googleClientId: (parsed.settings?.googleClientId || GOOGLE_OAUTH_CLIENT_ID || '').trim()
+              googleClientId: (parsed.settings?.googleClientId || GOOGLE_OAUTH_CLIENT_ID || '').trim(),
+              textOnlyMode: Boolean(parsed.settings?.textOnlyMode)
             },
             ultima_noticia_timestamp: normalizeTimestamp(parsed.ultima_noticia_timestamp ?? parsed.essence?.ultima_noticia_timestamp),
             longTermMemory: typeof parsed.longTermMemory === 'string' ? parsed.longTermMemory : '',
@@ -3825,6 +4221,7 @@
       }
       initNativeOAuthListener();
       restoreLocalPortraitVideo();
+      restoreOrRefreshDriveSession({ silent: true, syncIfValid: true });
     }
 
     function saveState() {
@@ -3952,7 +4349,7 @@
       if (!chatComposerCardEl || !chatComposerCardEl.classList.contains('is-expanded')) return;
       if (isRecordingVoice) return;
       if (chatComposerCardEl.contains(e.target)) return;
-      if (e.target.closest('nav.bottom-nav') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal')) return;
+      if (e.target.closest('nav.bottom-nav') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal')) return;
       collapseMobileComposer();
     });
 
@@ -4006,6 +4403,7 @@
       document.getElementById('fishKey').value = state.settings.fishKey || '';
       document.getElementById('fishVoiceId').value = state.settings.fishVoiceId || '';
       document.getElementById('googleClientId').value = state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID || '';
+      updateTextOnlyModeUI();
 
       const dadLabel = state.essence.dadName || 'Papá';
       document.getElementById('writeTitle').textContent = `Hablando con ${dadLabel}`;
@@ -4033,6 +4431,79 @@
       } else {
         expandBtn.textContent = `\uD83D\uDCAC Escribir o hablarle a ${dadLabel}...`;
       }
+    }
+
+    function updateTextOnlyModeUI() {
+      const isTextOnly = Boolean(state.settings.textOnlyMode);
+      const chk = document.getElementById('toggleTextOnlySettings');
+      if (chk) chk.checked = isTextOnly;
+
+      const topBtn = document.getElementById('btnToggleTextOnlyTop');
+      if (topBtn) {
+        topBtn.classList.toggle('pill-active-textonly', isTextOnly);
+        topBtn.innerHTML = isTextOnly ? '&#128263; Solo texto: ON' : '&#128263; Solo texto: OFF';
+      }
+
+      const btnVoice = document.getElementById('btnSaveAndReply');
+      if (btnVoice && !btnVoice.disabled) {
+        btnVoice.textContent = isTextOnly ? 'Enviar (Modo solo texto)' : 'Enviar y escuchar su voz';
+      }
+
+      const btnDirect = document.getElementById('btnSendVoiceDirect');
+      if (btnDirect && !btnDirect.disabled) {
+        btnDirect.textContent = isTextOnly ? 'Enviar nota de voz (respuesta escrita)' : 'Enviar nota de voz y escuchar su respuesta';
+      }
+    }
+
+    function setTextOnlyMode(enabled, statusTargetId = 'diarioStatus') {
+      state.settings.textOnlyMode = Boolean(enabled);
+      saveState();
+      updateTextOnlyModeUI();
+      showStatus(
+        statusTargetId,
+        state.settings.textOnlyMode
+          ? 'Modo solo texto activado: las respuestas llegarán por escrito sin gastar créditos de voz.'
+          : 'Modo solo texto desactivado: volverás a escuchar su voz al responder.',
+        'info'
+      );
+    }
+
+    document.getElementById('toggleTextOnlySettings').addEventListener('change', (e) => {
+      setTextOnlyMode(e.target.checked, 'settingsStatus');
+    });
+
+    document.getElementById('btnToggleTextOnlyTop').addEventListener('click', () => {
+      setTextOnlyMode(!state.settings.textOnlyMode, 'diarioStatus');
+    });
+
+    // --- ICONOS DE AYUDA (ⓘ) DESPLEGABLES ---
+    document.querySelectorAll('[data-help-toggle]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const targetId = btn.dataset.helpToggle;
+        const pop = document.getElementById(targetId);
+        if (!pop) return;
+        const willOpen = !pop.classList.contains('open');
+        pop.classList.toggle('open', willOpen);
+        btn.classList.toggle('active', willOpen);
+      });
+    });
+
+    // --- MANUAL DE INSTRUCCIONES Y GUÍA RÁPIDA ---
+    const manualModalEl = document.getElementById('manualModal');
+    function openUserManual() {
+      if (manualModalEl) manualModalEl.classList.add('open');
+    }
+    function closeUserManual() {
+      if (manualModalEl) manualModalEl.classList.remove('open');
+    }
+    document.getElementById('btnOpenUserManual').addEventListener('click', openUserManual);
+    document.getElementById('btnManualClose').addEventListener('click', closeUserManual);
+    document.getElementById('btnManualDone').addEventListener('click', closeUserManual);
+    if (manualModalEl) {
+      manualModalEl.addEventListener('click', (e) => {
+        if (e.target === manualModalEl) closeUserManual();
+      });
     }
 
     function updateMemoryUI() {
@@ -5049,7 +5520,7 @@
           showStatus('diarioStatus', 'Analizando fotogramas del vídeo para que pueda verlo...', 'info', false);
           const cleanMime = cleanVideoMimeType(file.type);
           const ext = getVideoExtension(cleanMime);
-          const { frames, posterDataUrl, durationSec } = await extractVideoFrames(file, 4, 640);
+          const { frames, posterDataUrl, durationSec } = await extractVideoFrames(file, 4, 384);
 
           let videoBase64 = null;
           const sendDirect = file.size <= MAX_DIRECT_VIDEO_BYTES && GEMINI_VIDEO_MIMES.has(cleanMime);
@@ -5086,7 +5557,7 @@
           updateComposerCollapsedLabel();
           showStatus('diarioStatus', 'Vídeo listo. Escribe un comentario opcional o pulsa Enviar directamente.', 'success');
         } else {
-          pendingEntryPhoto = await compressImageFile(file, 960, 0.80);
+          pendingEntryPhoto = await compressImageFile(file, 384, 0.7);
           imgEl.src = pendingEntryPhoto;
           imgEl.style.display = 'block';
           vidEl.style.display = 'none';
@@ -5111,18 +5582,24 @@
     });
 
     // --- GUARDAR ESENCIA Y AJUSTES ---
-    document.getElementById('btnSaveEssence').addEventListener('click', () => {
+    document.getElementById('btnSaveEssence').addEventListener('click', async () => {
       state.essence.dadName = document.getElementById('dadName').value.trim() || 'Papá';
       state.essence.userName = document.getElementById('userName').value.trim();
       state.essence.phrases = document.getElementById('dadPhrases').value.trim();
       state.essence.memories = document.getElementById('dadMemories').value.trim();
+      state.essence.updatedAt = new Date().toISOString();
       const saved = saveState();
       populateForms();
       updateVisualPersonalization();
       renderEntries();
+      if (driveToken && driveFolderId) {
+        backupJournalJsonToDrive().catch(() => {});
+      }
       showStatus(
         'essenceStatus',
-        saved ? 'Esencia y fotos guardadas correctamente.' : 'No se pudo guardar por falta de espacio en localStorage.',
+        saved
+          ? (driveToken && driveFolderId ? 'Esencia y fotos guardadas y respaldadas en Google Drive.' : 'Esencia y fotos guardadas correctamente.')
+          : 'No se pudo guardar por falta de espacio en localStorage.',
         saved ? 'success' : 'error'
       );
     });
@@ -5131,8 +5608,11 @@
       state.settings.geminiKey = document.getElementById('geminiKey').value.trim();
       state.settings.fishKey = document.getElementById('fishKey').value.trim();
       state.settings.fishVoiceId = document.getElementById('fishVoiceId').value.trim();
-      state.settings.googleClientId = document.getElementById('googleClientId').value.trim();
+      state.settings.googleClientId = document.getElementById('googleClientId').value.trim() || GOOGLE_OAUTH_CLIENT_ID;
+      const textOnlyChk = document.getElementById('toggleTextOnlySettings');
+      if (textOnlyChk) state.settings.textOnlyMode = Boolean(textOnlyChk.checked);
       saveState();
+      populateForms();
       showStatus('settingsStatus', 'Configuración guardada en este dispositivo.', 'success');
     });
 
@@ -5533,8 +6013,8 @@
       const file = e.target.files[0];
       if (!file) return;
       try {
-        // Comprimimos a foto de referencia pequeña para ahorrar espacio en localStorage y .json
-        pendingFamilyPhoto = await compressImageFile(file, 300, 0.72);
+        // Comprimimos a máximo 384px (JPEG 0.7) para ahorrar cuota de Gemini y espacio en localStorage/.json
+        pendingFamilyPhoto = await compressImageFile(file, 384, 0.7);
         const img = document.getElementById('famPhotoPreview');
         const wrap = document.getElementById('famPhotoPreviewWrap');
         if (img) img.src = pendingFamilyPhoto;
@@ -6165,13 +6645,15 @@
         showStatus('diarioStatus', `Preparando su mensaje especial por "${occasionNames}"...`, 'info', false);
         entry.replyText = await generateDadReply(promptMsg, null, null);
 
-        setPresenceState('recording');
-        showStatus('diarioStatus', 'Generando su nota de voz MP3...', 'info', false);
         let audioFailedMsg = null;
-        try {
-          entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
-        } catch (voiceErr) {
-          audioFailedMsg = voiceErr.message;
+        if (!state.settings.textOnlyMode && state.settings.fishKey && state.settings.fishVoiceId) {
+          setPresenceState('recording');
+          showStatus('diarioStatus', 'Generando su nota de voz MP3...', 'info', false);
+          try {
+            entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
+          } catch (voiceErr) {
+            audioFailedMsg = voiceErr.message;
+          }
         }
 
         if (driveToken && driveFolderId && entry.audioBase64) {
@@ -6306,7 +6788,7 @@
         }
 
         let audioWarning = null;
-        if (state.settings.fishKey && state.settings.fishVoiceId) {
+        if (!state.settings.textOnlyMode && state.settings.fishKey && state.settings.fishVoiceId) {
           setPresenceState('recording');
           showStatus('diarioStatus', 'Grabando su consejo con su voz...', 'info', false);
           try {
@@ -6394,7 +6876,7 @@
         entry.replyText = await generateDadReply(newsPrompt, null, null, null, { manualNews: true });
 
         let audioWarning = null;
-        if (state.settings.fishKey && state.settings.fishVoiceId) {
+        if (!state.settings.textOnlyMode && state.settings.fishKey && state.settings.fishVoiceId) {
           setPresenceState('recording');
           showStatus('diarioStatus', 'Grabando su comentario de la noticia con su voz...', 'info', false);
           try {
@@ -6558,18 +7040,23 @@
     // --- COPIA DE SEGURIDAD COMPLETA (.JSON) ---
     document.getElementById('btnExportFullBackup').addEventListener('click', () => {
       const today = getTodayDateParts();
+      const dadNameVal = document.getElementById('dadName').value.trim() || state.essence.dadName || 'Papá';
+      const userNameVal = document.getElementById('userName').value.trim() || state.essence.userName || '';
+      const phrasesVal = document.getElementById('dadPhrases').value.trim() || state.essence.phrases || '';
+      const memoriesVal = document.getElementById('dadMemories').value.trim() || state.essence.memories || '';
       const backupPayload = {
         app: 'Eternity',
         backupType: 'full',
-        version: 6,
+        version: 7,
         exportedAt: new Date().toISOString(),
         theme: state.theme,
         essence: {
           ...state.essence,
-          dadName: document.getElementById('dadName').value.trim() || state.essence.dadName || 'Papá',
-          userName: document.getElementById('userName').value.trim() || state.essence.userName,
-          phrases: document.getElementById('dadPhrases').value.trim() || state.essence.phrases,
-          memories: document.getElementById('dadMemories').value.trim() || state.essence.memories,
+          dadName: dadNameVal,
+          userName: userNameVal,
+          phrases: phrasesVal,
+          memories: memoriesVal,
+          updatedAt: state.essence.updatedAt || new Date().toISOString(),
           familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
           livedAnecdotes: Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [],
           learnedNotes: Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [],
@@ -6577,10 +7064,11 @@
           newsFrequency: normalizeNewsFrequency(state.essence.newsFrequency)
         },
         settings: {
-          geminiKey: document.getElementById('geminiKey').value.trim() || state.settings.geminiKey,
-          fishKey: document.getElementById('fishKey').value.trim() || state.settings.fishKey,
-          fishVoiceId: document.getElementById('fishVoiceId').value.trim() || state.settings.fishVoiceId,
-          googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId
+          geminiKey: document.getElementById('geminiKey').value.trim() || state.settings.geminiKey || '',
+          fishKey: document.getElementById('fishKey').value.trim() || state.settings.fishKey || '',
+          fishVoiceId: document.getElementById('fishVoiceId').value.trim() || state.settings.fishVoiceId || '',
+          googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID,
+          textOnlyMode: Boolean(state.settings.textOnlyMode)
         },
         ultima_noticia_timestamp: state.ultima_noticia_timestamp || null,
         longTermMemory: state.longTermMemory || '',
@@ -6599,7 +7087,7 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showStatus('backupStatus', `Copia de seguridad completa descargada (${state.entries.length} recuerdos, calendario, fotos, memoria y configuración).`, 'success');
+      showStatus('backupStatus', `Copia completa descargada con TODAS las claves, Su Esencia y ${state.entries.length} recuerdos.`, 'success');
     });
 
     document.getElementById('btnImportFullBackup').addEventListener('click', () => {
@@ -6617,32 +7105,46 @@
             throw new Error('Archivo de copia de seguridad no reconocido.');
           }
           if (data.theme) state.theme = data.theme;
-          if (data.essence) {
+          const importedEssence = data.essence || data.essenceProfile;
+          if (importedEssence) {
             state.essence = {
               ...state.essence,
-              ...data.essence,
-              gallery: Array.isArray(data.essence.gallery) ? data.essence.gallery : state.essence.gallery,
-              specialDates: Array.isArray(data.essence.specialDates)
-                ? data.essence.specialDates.map(normalizeEvent).filter(x => x.label)
+              ...importedEssence,
+              dadName: typeof importedEssence.dadName === 'string' && importedEssence.dadName.trim() ? importedEssence.dadName.trim() : (state.essence.dadName || 'Papá'),
+              userName: typeof importedEssence.userName === 'string' ? importedEssence.userName : (state.essence.userName || ''),
+              phrases: typeof importedEssence.phrases === 'string' ? importedEssence.phrases : (state.essence.phrases || ''),
+              memories: typeof importedEssence.memories === 'string' ? importedEssence.memories : (state.essence.memories || ''),
+              updatedAt: importedEssence.updatedAt || new Date().toISOString(),
+              gallery: Array.isArray(importedEssence.gallery) ? importedEssence.gallery : state.essence.gallery,
+              specialDates: Array.isArray(importedEssence.specialDates)
+                ? importedEssence.specialDates.map(normalizeEvent).filter(x => x.label)
                 : (state.essence.specialDates || []),
-              familyMembers: Array.isArray(data.essence.familyMembers)
-                ? data.essence.familyMembers.map(normalizeFamilyMember).filter(Boolean)
+              familyMembers: Array.isArray(importedEssence.familyMembers)
+                ? importedEssence.familyMembers.map(normalizeFamilyMember).filter(Boolean)
                 : (state.essence.familyMembers || []),
-              livedAnecdotes: Array.isArray(data.essence.livedAnecdotes)
-                ? data.essence.livedAnecdotes.map(normalizeAnecdote).filter(Boolean)
+              livedAnecdotes: Array.isArray(importedEssence.livedAnecdotes)
+                ? importedEssence.livedAnecdotes.map(normalizeAnecdote).filter(Boolean)
                 : (state.essence.livedAnecdotes || []),
-              learnedNotes: Array.isArray(data.essence.learnedNotes)
-                ? data.essence.learnedNotes.map(normalizeLearnedNote).filter(Boolean)
+              learnedNotes: Array.isArray(importedEssence.learnedNotes)
+                ? importedEssence.learnedNotes.map(normalizeLearnedNote).filter(Boolean)
                 : (state.essence.learnedNotes || []),
-              newsSources: Array.isArray(data.essence.newsSources)
-                ? data.essence.newsSources.map(normalizeNewsSource).filter(Boolean)
+              newsSources: Array.isArray(importedEssence.newsSources)
+                ? importedEssence.newsSources.map(normalizeNewsSource).filter(Boolean)
                 : (state.essence.newsSources || []),
-              newsFrequency: data.essence.newsFrequency !== undefined
-                ? normalizeNewsFrequency(data.essence.newsFrequency)
+              newsFrequency: importedEssence.newsFrequency !== undefined
+                ? normalizeNewsFrequency(importedEssence.newsFrequency)
                 : normalizeNewsFrequency(state.essence.newsFrequency)
             };
           }
-          if (data.settings) state.settings = { ...state.settings, ...data.settings };
+          if (data.settings) {
+            state.settings = {
+              ...state.settings,
+              ...data.settings,
+              geminiKey: (data.settings.geminiKey || '').trim() || state.settings.geminiKey || '',
+              googleClientId: (data.settings.googleClientId || '').trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID,
+              textOnlyMode: data.settings.textOnlyMode !== undefined ? Boolean(data.settings.textOnlyMode) : Boolean(state.settings.textOnlyMode)
+            };
+          }
           const importedNewsTs = normalizeTimestamp(data.ultima_noticia_timestamp ?? data.essence?.ultima_noticia_timestamp);
           if (importedNewsTs !== null) state.ultima_noticia_timestamp = importedNewsTs;
           if (typeof data.longTermMemory === 'string') state.longTermMemory = data.longTermMemory;
@@ -6811,18 +7313,24 @@
       }
     }, 15 * 60 * 1000);
 
-    // --- EXPORTAR / IMPORTAR PERFIL FAMILIAR (.JSON) ---
+    // --- COMPARTIR CON HERMANOS (.JSON SIN API KEY DE GEMINI) E IMPORTAR PERFIL ---
     document.getElementById('btnExportFamily').addEventListener('click', () => {
+      const dadNameVal = document.getElementById('dadName').value.trim() || state.essence.dadName || 'Papá';
+      const userNameVal = document.getElementById('userName').value.trim() || state.essence.userName || '';
+      const phrasesVal = document.getElementById('dadPhrases').value.trim() || state.essence.phrases || '';
+      const memoriesVal = document.getElementById('dadMemories').value.trim() || state.essence.memories || '';
       const payload = {
         app: 'Eternity',
-        version: 4,
+        exportType: 'siblings_share',
+        version: 5,
         exportedAt: new Date().toISOString(),
         essence: {
           ...state.essence,
-          dadName: document.getElementById('dadName').value.trim() || state.essence.dadName || 'Papá',
-          userName: document.getElementById('userName').value.trim() || state.essence.userName,
-          phrases: document.getElementById('dadPhrases').value.trim() || state.essence.phrases,
-          memories: document.getElementById('dadMemories').value.trim() || state.essence.memories,
+          dadName: dadNameVal,
+          userName: userNameVal,
+          phrases: phrasesVal,
+          memories: memoriesVal,
+          updatedAt: state.essence.updatedAt || new Date().toISOString(),
           familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
           livedAnecdotes: Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [],
           learnedNotes: Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [],
@@ -6830,10 +7338,10 @@
           newsFrequency: normalizeNewsFrequency(state.essence.newsFrequency)
         },
         settings: {
-          geminiKey: document.getElementById('geminiKey').value.trim() || state.settings.geminiKey,
-          fishKey: document.getElementById('fishKey').value.trim() || state.settings.fishKey,
-          fishVoiceId: document.getElementById('fishVoiceId').value.trim() || state.settings.fishVoiceId,
-          googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId
+          geminiKey: '', // Vacía a propósito: cada hermano pega su propia clave gratuita de Gemini
+          fishKey: document.getElementById('fishKey').value.trim() || state.settings.fishKey || '',
+          fishVoiceId: document.getElementById('fishVoiceId').value.trim() || state.settings.fishVoiceId || '',
+          googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID
         },
         ultima_noticia_timestamp: state.ultima_noticia_timestamp || null
       };
@@ -6841,12 +7349,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Eternity_Perfil_Familiar.json';
+      a.download = 'Eternity_Compartir_Hermanos.json';
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1200);
-      showStatus('familyStatus', 'Archivo Eternity_Perfil_Familiar.json descargado con fotos, esencia y claves. Ya puedes compartirlo con tus hermanos.', 'success');
+      showStatus('familyStatus', 'Archivo Eternity_Compartir_Hermanos.json descargado con Su Esencia, Quién es quién, Fish Audio y Google Client ID (sin tu API Key de Gemini).', 'success');
     });
 
     document.getElementById('btnImportFamily').addEventListener('click', () => {
@@ -6860,36 +7368,49 @@
       reader.onload = (ev) => {
         try {
           const data = JSON.parse(ev.target.result);
-          if (!data || (typeof data !== 'object') || (!data.essence && !data.settings)) {
+          if (!data || (typeof data !== 'object') || (!data.essence && !data.essenceProfile && !data.settings)) {
             throw new Error('Formato no reconocido');
           }
-          if (data.essence) {
+          const importedEssence = data.essence || data.essenceProfile;
+          if (importedEssence) {
             state.essence = {
               ...state.essence,
-              ...data.essence,
-              gallery: Array.isArray(data.essence.gallery) ? data.essence.gallery : state.essence.gallery,
-              specialDates: Array.isArray(data.essence.specialDates)
-                ? data.essence.specialDates.map(normalizeEvent).filter(ev => ev.label)
+              ...importedEssence,
+              dadName: typeof importedEssence.dadName === 'string' && importedEssence.dadName.trim() ? importedEssence.dadName.trim() : (state.essence.dadName || 'Papá'),
+              userName: typeof importedEssence.userName === 'string' ? importedEssence.userName : (state.essence.userName || ''),
+              phrases: typeof importedEssence.phrases === 'string' ? importedEssence.phrases : (state.essence.phrases || ''),
+              memories: typeof importedEssence.memories === 'string' ? importedEssence.memories : (state.essence.memories || ''),
+              updatedAt: importedEssence.updatedAt || new Date().toISOString(),
+              gallery: Array.isArray(importedEssence.gallery) ? importedEssence.gallery : state.essence.gallery,
+              specialDates: Array.isArray(importedEssence.specialDates)
+                ? importedEssence.specialDates.map(normalizeEvent).filter(ev => ev.label)
                 : (state.essence.specialDates || []),
-              familyMembers: Array.isArray(data.essence.familyMembers)
-                ? data.essence.familyMembers.map(normalizeFamilyMember).filter(Boolean)
+              familyMembers: Array.isArray(importedEssence.familyMembers)
+                ? importedEssence.familyMembers.map(normalizeFamilyMember).filter(Boolean)
                 : (state.essence.familyMembers || []),
-              livedAnecdotes: Array.isArray(data.essence.livedAnecdotes)
-                ? data.essence.livedAnecdotes.map(normalizeAnecdote).filter(Boolean)
+              livedAnecdotes: Array.isArray(importedEssence.livedAnecdotes)
+                ? importedEssence.livedAnecdotes.map(normalizeAnecdote).filter(Boolean)
                 : (state.essence.livedAnecdotes || []),
-              learnedNotes: Array.isArray(data.essence.learnedNotes)
-                ? data.essence.learnedNotes.map(normalizeLearnedNote).filter(Boolean)
+              learnedNotes: Array.isArray(importedEssence.learnedNotes)
+                ? importedEssence.learnedNotes.map(normalizeLearnedNote).filter(Boolean)
                 : (state.essence.learnedNotes || []),
-              newsSources: Array.isArray(data.essence.newsSources)
-                ? data.essence.newsSources.map(normalizeNewsSource).filter(Boolean)
+              newsSources: Array.isArray(importedEssence.newsSources)
+                ? importedEssence.newsSources.map(normalizeNewsSource).filter(Boolean)
                 : (state.essence.newsSources || []),
-              newsFrequency: data.essence.newsFrequency !== undefined
-                ? normalizeNewsFrequency(data.essence.newsFrequency)
+              newsFrequency: importedEssence.newsFrequency !== undefined
+                ? normalizeNewsFrequency(importedEssence.newsFrequency)
                 : normalizeNewsFrequency(state.essence.newsFrequency)
             };
           }
           if (data.settings) {
-            state.settings = { ...state.settings, ...data.settings };
+            const incomingGemini = typeof data.settings.geminiKey === 'string' ? data.settings.geminiKey.trim() : '';
+            state.settings = {
+              ...state.settings,
+              ...data.settings,
+              // Si el archivo compartido trae la clave de Gemini vacía, conservamos la que ya tuviera este dispositivo (o la dejamos vacía si es nueva instalación)
+              geminiKey: incomingGemini || state.settings.geminiKey || '',
+              googleClientId: (data.settings.googleClientId || '').trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID
+            };
           }
           const importedNewsTs = normalizeTimestamp(data.ultima_noticia_timestamp ?? data.essence?.ultima_noticia_timestamp);
           if (importedNewsTs !== null) state.ultima_noticia_timestamp = importedNewsTs;
@@ -6899,7 +7420,13 @@
           renderCalendarAll();
           checkSpecialDateBanner();
           renderEntries();
-          showStatus('familyStatus', 'Perfil familiar importado con sus fotos, esencia y configuración. Ya puedes conectar tu Drive personal.', 'success');
+          if (driveToken && driveFolderId) {
+            backupJournalJsonToDrive().catch(() => {});
+          }
+          const needsGeminiHint = !state.settings.geminiKey
+            ? ' Ahora pega tu clave gratuita de Gemini arriba, pon tu mote en Su Esencia y conecta tu Google Drive.'
+            : ' Ya puedes conectar tu Drive personal.';
+          showStatus('familyStatus', 'Perfil familiar importado con Su Esencia, Quién es quién, fotos y voz.' + needsGeminiHint, 'success');
         } catch (err) {
           showStatus('familyStatus', 'El archivo .json no es válido o está dañado.', 'error');
         } finally {
@@ -6913,13 +7440,83 @@
       reader.readAsText(file);
     });
 
-    // --- GOOGLE DRIVE INDIVIDUAL (scope: drive.file -> carpeta Eternity_Diario) ---
-    function setDriveDisconnectedUI() {
+    // --- GOOGLE DRIVE INDIVIDUAL (scope: drive.file -> carpeta Eternity_Diario + persistencia y reconexión silenciosa) ---
+    function loadDriveSession() {
+      try {
+        const raw = localStorage.getItem(DRIVE_SESSION_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveDriveSession(updates = {}) {
+      try {
+        const current = loadDriveSession() || {};
+        const next = {
+          ...current,
+          ...updates,
+          updated_at: Date.now()
+        };
+        localStorage.setItem(DRIVE_SESSION_STORAGE_KEY, JSON.stringify(next));
+        return next;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function clearDriveSession(clearHistory = false) {
+      try {
+        if (clearHistory) {
+          localStorage.removeItem(DRIVE_SESSION_STORAGE_KEY);
+        } else {
+          const current = loadDriveSession();
+          if (current && current.was_connected) {
+            saveDriveSession({
+              access_token: '',
+              expires_at: 0,
+              was_connected: true
+            });
+          }
+        }
+      } catch (_) {}
+    }
+
+    function isStoredDriveTokenValid(session) {
+      if (!session || !session.access_token) return false;
+      const exp = Number(session.expires_at) || 0;
+      // Margen de seguridad de 60 segundos antes de la expiración
+      return exp > (Date.now() + 60 * 1000);
+    }
+
+    function computeDriveExpiresAt(expiresInSec) {
+      const secs = Number(expiresInSec);
+      const validSecs = Number.isFinite(secs) && secs > 120 ? secs : 3600;
+      // Guardamos expires_at con 60 segundos de margen de seguridad
+      return Date.now() + (validSecs - 60) * 1000;
+    }
+
+    function setDriveDisconnectedUI(options = {}) {
+      const preserveHistory = Boolean(options && options.preserveHistory);
+      const expiredNotice = Boolean(options && options.expiredNotice);
       driveToken = null;
+      driveTokenExpiresAt = 0;
       driveFolderId = null;
       driveUserLabel = '';
+      clearDriveSession(!preserveHistory);
+
+      const saved = preserveHistory ? loadDriveSession() : null;
       document.getElementById('driveDot').classList.remove('connected');
-      document.getElementById('driveStatusText').textContent = 'Drive personal no conectado';
+      if (expiredNotice && saved && saved.was_connected) {
+        const acct = saved.user_email || saved.user_label || '';
+        document.getElementById('driveStatusText').textContent = acct
+          ? `Drive (${acct}): sesión caducada`
+          : 'Drive: sesión caducada (pulsa Conectar)';
+      } else {
+        document.getElementById('driveStatusText').textContent = 'Drive personal no conectado';
+      }
       document.getElementById('btnDriveAction').textContent = 'Conectar Drive';
       document.getElementById('btnDriveDisconnect').style.display = 'none';
     }
@@ -6944,7 +7541,7 @@
       driveBlobCache.clear();
       driveBlobPending.clear();
       forceGoogleAccountSelect = true;
-      setDriveDisconnectedUI();
+      setDriveDisconnectedUI({ preserveHistory: false });
       renderEntries();
       showStatus('diarioStatus', 'Sesión de Google Drive desconectada.', 'info');
     });
@@ -7013,9 +7610,16 @@
         return;
       }
 
+      const expiresInSec = Number(params.get('expires_in')) || 3600;
       driveToken = accessToken;
+      driveTokenExpiresAt = computeDriveExpiresAt(expiresInSec);
       forceGoogleAccountSelect = false;
-      await onDriveConnected('Conectado');
+      saveDriveSession({
+        access_token: driveToken,
+        expires_at: driveTokenExpiresAt,
+        was_connected: true
+      });
+      await onDriveConnected('Conectado', { expiresInSec });
     }
 
     function initNativeOAuthListener() {
@@ -7030,6 +7634,11 @@
             handleNativeOAuthCallbackUrl(event.url);
           }
         });
+        appPlugin.addListener('appStateChange', (appState) => {
+          if (appState && appState.isActive) {
+            restoreOrRefreshDriveSession({ silent: true, syncIfValid: false });
+          }
+        });
       }
       if (typeof appPlugin.getLaunchUrl === 'function') {
         appPlugin.getLaunchUrl()
@@ -7040,22 +7649,214 @@
       }
     }
 
+    async function waitForGoogleGisReady(timeoutMs = 2800) {
+      if (window.google?.accounts?.oauth2?.initTokenClient) return true;
+      const start = Date.now();
+      return new Promise((resolve) => {
+        const timer = setInterval(() => {
+          if (window.google?.accounts?.oauth2?.initTokenClient) {
+            clearInterval(timer);
+            resolve(true);
+          } else if (Date.now() - start >= timeoutMs) {
+            clearInterval(timer);
+            resolve(false);
+          }
+        }, 120);
+      });
+    }
+
+    async function fetchDriveUserIdentity() {
+      if (!driveToken) return { email: '', label: '' };
+      try {
+        const res = await driveFetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress,displayName)');
+        const info = await res.json();
+        const email = String(info?.user?.emailAddress || '').trim();
+        const name = String(info?.user?.displayName || '').trim();
+        return { email, label: email || name || '' };
+      } catch (_) {
+        return { email: '', label: '' };
+      }
+    }
+
+    async function trySilentDriveRenewal(savedSession) {
+      if (isSilentDriveRenewing) return false;
+      const now = Date.now();
+      // Evitamos reintentos repetidos si falló hace menos de 20 segundos
+      if (now - lastSilentRenewAttemptAt < 20000) return false;
+      lastSilentRenewAttemptAt = now;
+
+      const clientId = (state.settings.googleClientId || document.getElementById('googleClientId')?.value || GOOGLE_OAUTH_CLIENT_ID || '').trim();
+      if (!clientId) return false;
+
+      // 1. Si estuviera instalado el plugin nativo GoogleAuth en Capacitor
+      if (window.Capacitor?.Plugins?.GoogleAuth?.refresh) {
+        isSilentDriveRenewing = true;
+        try {
+          const refreshed = await window.Capacitor.Plugins.GoogleAuth.refresh();
+          if (refreshed && refreshed.accessToken) {
+            driveToken = refreshed.accessToken;
+            driveTokenExpiresAt = computeDriveExpiresAt(3600);
+            saveDriveSession({
+              access_token: driveToken,
+              expires_at: driveTokenExpiresAt,
+              was_connected: true
+            });
+            await onDriveConnected(savedSession?.user_label || savedSession?.user_email || 'Conectado', { silent: true, expiresInSec: 3600 });
+            return true;
+          }
+        } catch (_) {
+        } finally {
+          isSilentDriveRenewing = false;
+        }
+      }
+
+      // 2. En Capacitor Android (WebView), GIS popup falla (gsi/transform en blanco): no forzamos popup silencioso en WebView
+      if (isCapacitorNative()) {
+        setDriveDisconnectedUI({ preserveHistory: true, expiredNotice: true });
+        return false;
+      }
+
+      // 3. En navegador / PWA / GitHub Pages: reconexión silenciosa con Google Identity Services (prompt: 'none')
+      const gisReady = await waitForGoogleGisReady(2800);
+      if (!gisReady) {
+        setDriveDisconnectedUI({ preserveHistory: true, expiredNotice: true });
+        return false;
+      }
+
+      isSilentDriveRenewing = true;
+      return new Promise((resolve) => {
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          isSilentDriveRenewing = false;
+          if (!ok && !driveToken) {
+            setDriveDisconnectedUI({ preserveHistory: true, expiredNotice: true });
+          }
+          resolve(ok);
+        };
+
+        const safetyTimer = setTimeout(() => finish(false), 9000);
+
+        try {
+          const tokenClientConfig = {
+            client_id: clientId,
+            scope: 'https://www.googleapis.com/auth/drive.file',
+            callback: async (resp) => {
+              clearTimeout(safetyTimer);
+              if (!resp || resp.error || !resp.access_token) {
+                finish(false);
+                return;
+              }
+              const expiresInSec = Number(resp.expires_in) || 3600;
+              driveToken = resp.access_token;
+              driveTokenExpiresAt = computeDriveExpiresAt(expiresInSec);
+              saveDriveSession({
+                access_token: driveToken,
+                expires_at: driveTokenExpiresAt,
+                was_connected: true
+              });
+              await onDriveConnected(savedSession?.user_label || savedSession?.user_email || 'Conectado', { silent: true, expiresInSec });
+              finish(true);
+            },
+            error_callback: () => {
+              clearTimeout(safetyTimer);
+              finish(false);
+            }
+          };
+          if (savedSession?.user_email) {
+            tokenClientConfig.hint = savedSession.user_email;
+          }
+          const silentClient = google.accounts.oauth2.initTokenClient(tokenClientConfig);
+          silentClient.requestAccessToken({ prompt: 'none' });
+        } catch (_) {
+          clearTimeout(safetyTimer);
+          finish(false);
+        }
+      });
+    }
+
+    async function restoreOrRefreshDriveSession(options = {}) {
+      const silent = options.silent !== false;
+      const syncIfValid = Boolean(options.syncIfValid);
+      const saved = loadDriveSession();
+      if (!saved) return false;
+
+      // Caso A: el access_token guardado en localStorage sigue siendo válido (< 1h)
+      if (isStoredDriveTokenValid(saved)) {
+        driveToken = saved.access_token;
+        driveTokenExpiresAt = Number(saved.expires_at) || 0;
+        if (saved.folder_id) driveFolderId = saved.folder_id;
+        const label = saved.user_label || saved.user_email || 'Conectado';
+        setDriveConnectedUI(label);
+
+        // Si acabamos de arrancar la app o ha pasado rato desde la última sincronización, validamos carpeta y sincronizamos en segundo plano
+        const now = Date.now();
+        const shouldSync = syncIfValid || !driveFolderId || (now - lastForegroundSyncAt > 120000);
+        if (shouldSync) {
+          lastForegroundSyncAt = now;
+          try {
+            if (!driveFolderId) {
+              await ensureDriveFolder();
+              saveDriveSession({ folder_id: driveFolderId });
+            }
+            await syncBidirectionalDrive();
+          } catch (err) {
+            if (String(err.message).includes('401')) {
+              setDriveDisconnectedUI({ preserveHistory: true, expiredNotice: false });
+              return await trySilentDriveRenewal(saved);
+            }
+          }
+        }
+        return true;
+      }
+
+      // Caso B: el token caducó tras ~1 hora, pero Drive estaba conectado previamente -> intentamos renovación silenciosa
+      if (saved.was_connected) {
+        return await trySilentDriveRenewal(saved);
+      }
+      return false;
+    }
+
+    // Al volver de segundo plano o recuperar visibilidad, restauramos o renovamos silenciosamente Google Drive
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        restoreOrRefreshDriveSession({ silent: true, syncIfValid: false });
+      }
+    });
+
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        restoreOrRefreshDriveSession({ silent: true, syncIfValid: false });
+      }
+    });
+
     document.getElementById('btnDriveAction').addEventListener('click', async () => {
-      // Si ya estamos conectados, sincronizamos directamente
-      if (driveToken && driveFolderId) {
+      // Si ya estamos conectados y el token sigue vigente, sincronizamos directamente
+      if (driveToken && driveFolderId && (!driveTokenExpiresAt || Date.now() < driveTokenExpiresAt)) {
         try {
           showStatus('diarioStatus', 'Sincronizando con Eternity_Diario en tu Google Drive...', 'info', false);
           await syncBidirectionalDrive();
           showStatus('diarioStatus', 'Diario sincronizado con Google Drive.', 'success');
           return;
         } catch (err) {
-          // Si expiró el token (401), volvemos a autenticar
+          // Si expiró el token (401), intentamos reconectar preservando historial
           if (String(err.message).includes('401')) {
-            setDriveDisconnectedUI();
+            setDriveDisconnectedUI({ preserveHistory: true, expiredNotice: false });
           } else {
             showStatus('diarioStatus', 'Error al sincronizar: ' + err.message, 'error');
             return;
           }
+        }
+      }
+
+      // Si hay un token aún válido guardado en localStorage (ej. recién restaurado), lo reutilizamos antes de pedir login
+      const existingSession = loadDriveSession();
+      if (!forceGoogleAccountSelect && isStoredDriveTokenValid(existingSession)) {
+        const restored = await restoreOrRefreshDriveSession({ silent: false, syncIfValid: true });
+        if (restored) {
+          showStatus('diarioStatus', 'Diario sincronizado con Google Drive.', 'success');
+          return;
         }
       }
 
@@ -7064,7 +7865,15 @@
         try {
           const user = await window.Capacitor.Plugins.GoogleAuth.signIn();
           driveToken = user.authentication.accessToken;
-          await onDriveConnected(user.email || 'Conectado');
+          driveTokenExpiresAt = computeDriveExpiresAt(3600);
+          saveDriveSession({
+            access_token: driveToken,
+            expires_at: driveTokenExpiresAt,
+            was_connected: true,
+            user_email: user.email || '',
+            user_label: user.email || 'Conectado'
+          });
+          await onDriveConnected(user.email || 'Conectado', { expiresInSec: 3600 });
         } catch (err) {
           showStatus('diarioStatus', 'No se pudo iniciar sesión en Google: ' + (err.message || err), 'error');
         }
@@ -7091,9 +7900,16 @@
           response_type: 'token',
           scope: 'https://www.googleapis.com/auth/drive.file',
           include_granted_scopes: 'true',
-          state: oauthState,
-          prompt: forceGoogleAccountSelect ? 'select_account consent' : 'select_account'
+          state: oauthState
         });
+        if (forceGoogleAccountSelect) {
+          authParams.set('prompt', 'select_account consent');
+        } else if (existingSession && existingSession.was_connected && existingSession.user_email) {
+          // Reconexión rápida a la cuenta ya conectada sin volver a pedir selector de cuenta
+          authParams.set('login_hint', existingSession.user_email);
+        } else {
+          authParams.set('prompt', 'select_account');
+        }
         const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?${authParams.toString()}`;
 
         try {
@@ -7116,7 +7932,7 @@
       }
 
       try {
-        const tokenClient = google.accounts.oauth2.initTokenClient({
+        const gisConfig = {
           client_id: clientId,
           scope: 'https://www.googleapis.com/auth/drive.file',
           callback: async (resp) => {
@@ -7124,10 +7940,21 @@
               showStatus('diarioStatus', 'Error conectando Drive: ' + resp.error, 'error');
               return;
             }
+            const expiresInSec = Number(resp.expires_in) || 3600;
             driveToken = resp.access_token;
-            await onDriveConnected('Conectado');
+            driveTokenExpiresAt = computeDriveExpiresAt(expiresInSec);
+            saveDriveSession({
+              access_token: driveToken,
+              expires_at: driveTokenExpiresAt,
+              was_connected: true
+            });
+            await onDriveConnected('Conectado', { expiresInSec });
           }
-        });
+        };
+        if (!forceGoogleAccountSelect && existingSession?.user_email) {
+          gisConfig.hint = existingSession.user_email;
+        }
+        const tokenClient = google.accounts.oauth2.initTokenClient(gisConfig);
         tokenClient.requestAccessToken(forceGoogleAccountSelect ? { prompt: 'select_account' } : {});
         forceGoogleAccountSelect = false;
       } catch (err) {
@@ -7148,16 +7975,38 @@
       return res;
     }
 
-    async function onDriveConnected(label) {
+    async function onDriveConnected(label, options = {}) {
+      const silent = Boolean(options && options.silent);
+      const expiresInSec = Number(options && options.expiresInSec) || 3600;
       try {
-        showStatus('diarioStatus', `Preparando carpeta ${DRIVE_FOLDER_NAME} en tu Google Drive...`, 'info', false);
+        if (!silent) {
+          showStatus('diarioStatus', `Preparando carpeta ${DRIVE_FOLDER_NAME} en tu Google Drive...`, 'info', false);
+        }
         await ensureDriveFolder();
-        setDriveConnectedUI(label);
+        const identity = await fetchDriveUserIdentity();
+        const finalLabel = identity.label || label || 'Conectado';
+        if (!driveTokenExpiresAt || driveTokenExpiresAt <= Date.now()) {
+          driveTokenExpiresAt = computeDriveExpiresAt(expiresInSec);
+        }
+        saveDriveSession({
+          access_token: driveToken,
+          expires_at: driveTokenExpiresAt,
+          was_connected: true,
+          user_email: identity.email || loadDriveSession()?.user_email || '',
+          user_label: finalLabel,
+          folder_id: driveFolderId || null
+        });
+        setDriveConnectedUI(finalLabel);
+        lastForegroundSyncAt = Date.now();
         await syncBidirectionalDrive();
-        showStatus('diarioStatus', `Conectado a Google Drive (${DRIVE_FOLDER_NAME}).`, 'success');
+        if (!silent) {
+          showStatus('diarioStatus', `Conectado a Google Drive (${DRIVE_FOLDER_NAME}).`, 'success');
+        }
       } catch (err) {
-        setDriveDisconnectedUI();
-        showStatus('diarioStatus', 'Error preparando Google Drive: ' + err.message, 'error');
+        setDriveDisconnectedUI({ preserveHistory: true, expiredNotice: String(err.message).includes('401') });
+        if (!silent) {
+          showStatus('diarioStatus', 'Error preparando Google Drive: ' + err.message, 'error');
+        }
       }
     }
 
@@ -7268,6 +8117,7 @@
       let remoteCelebrated = {};
       let remoteCalendarEvents = [];
       let remotePortraitVideo = null;
+      let remoteEssenceProfile = null;
       let remoteFamilyMembers = [];
       let remoteLivedAnecdotes = [];
       let remoteLearnedNotes = [];
@@ -7287,6 +8137,8 @@
           if (parsed.celebratedDates && typeof parsed.celebratedDates === 'object') remoteCelebrated = parsed.celebratedDates;
           if (Array.isArray(parsed.calendarEvents)) remoteCalendarEvents = parsed.calendarEvents;
           if (parsed.portraitVideo && typeof parsed.portraitVideo === 'object') remotePortraitVideo = parsed.portraitVideo;
+          if (parsed.essenceProfile && typeof parsed.essenceProfile === 'object') remoteEssenceProfile = parsed.essenceProfile;
+          else if (parsed.essence && typeof parsed.essence === 'object') remoteEssenceProfile = parsed.essence;
           if (Array.isArray(parsed.familyMembers)) remoteFamilyMembers = parsed.familyMembers;
           if (Array.isArray(parsed.livedAnecdotes)) remoteLivedAnecdotes = parsed.livedAnecdotes;
           if (Array.isArray(parsed.learnedNotes)) remoteLearnedNotes = parsed.learnedNotes;
@@ -7432,19 +8284,72 @@
         memoryChangedForRemote = true;
       }
 
+      // Fusionar los 4 textos de "Su Esencia y Forma de Hablar" (y retrato) entre Drive y local
+      let essenceChangedForRemote = false;
+      const localEssenceTime = state.essence.updatedAt ? Date.parse(state.essence.updatedAt) : 0;
+      const remoteEssenceTime = remoteEssenceProfile?.updatedAt ? Date.parse(remoteEssenceProfile.updatedAt) : 0;
+      const remoteIsNewer = remoteEssenceTime > localEssenceTime;
+
+      if (remoteEssenceProfile) {
+        const rDad = typeof remoteEssenceProfile.dadName === 'string' ? remoteEssenceProfile.dadName.trim() : '';
+        const rUser = typeof remoteEssenceProfile.userName === 'string' ? remoteEssenceProfile.userName.trim() : '';
+        const rPhrases = typeof remoteEssenceProfile.phrases === 'string' ? remoteEssenceProfile.phrases.trim() : '';
+        const rMemories = typeof remoteEssenceProfile.memories === 'string' ? remoteEssenceProfile.memories.trim() : '';
+
+        const localDad = (state.essence.dadName || '').trim();
+        const localUser = (state.essence.userName || '').trim();
+        const localPhrases = (state.essence.phrases || '').trim();
+        const localMemories = (state.essence.memories || '').trim();
+
+        const localDadIsDefault = !localDad || (localDad === 'Papá' && !state.essence.updatedAt);
+        if (rDad && (localDadIsDefault || remoteIsNewer)) {
+          state.essence.dadName = rDad;
+        } else if (localDad && localDad !== rDad) {
+          essenceChangedForRemote = true;
+        }
+
+        if (rUser && (!localUser || remoteIsNewer)) {
+          state.essence.userName = rUser;
+        } else if (localUser && localUser !== rUser) {
+          essenceChangedForRemote = true;
+        }
+
+        if (rPhrases && (!localPhrases || remoteIsNewer)) {
+          state.essence.phrases = rPhrases;
+        } else if (localPhrases && localPhrases !== rPhrases) {
+          essenceChangedForRemote = true;
+        }
+
+        if (rMemories && (!localMemories || remoteIsNewer)) {
+          state.essence.memories = rMemories;
+        } else if (localMemories && localMemories !== rMemories) {
+          essenceChangedForRemote = true;
+        }
+
+        if (!state.essence.avatarBase64 && typeof remoteEssenceProfile.avatarBase64 === 'string' && remoteEssenceProfile.avatarBase64.startsWith('data:image/')) {
+          state.essence.avatarBase64 = remoteEssenceProfile.avatarBase64;
+        } else if (state.essence.avatarBase64 && state.essence.avatarBase64 !== remoteEssenceProfile.avatarBase64) {
+          essenceChangedForRemote = true;
+        }
+
+        if (remoteIsNewer && remoteEssenceProfile.updatedAt) {
+          state.essence.updatedAt = remoteEssenceProfile.updatedAt;
+        }
+      } else {
+        const hasLocalEssence = Boolean((state.essence.userName || '').trim() || (state.essence.phrases || '').trim() || (state.essence.memories || '').trim() || ((state.essence.dadName || '').trim() && state.essence.dadName !== 'Papá') || state.essence.avatarBase64);
+        if (hasLocalEssence) essenceChangedForRemote = true;
+      }
+
       const merged = Array.from(byId.values()).sort((a, b) => Number(b.id) - Number(a.id));
-      const changedCount = merged.length !== remoteEntries.length || uploadedPending || memoryChangedForRemote || eventsChangedForRemote || familyChangedForRemote || anecdotesChangedForRemote || learnedNotesChangedForRemote || newsSourcesChangedForRemote || newsMetaChangedForRemote;
+      const changedCount = merged.length !== remoteEntries.length || uploadedPending || essenceChangedForRemote || memoryChangedForRemote || eventsChangedForRemote || familyChangedForRemote || anecdotesChangedForRemote || learnedNotesChangedForRemote || newsSourcesChangedForRemote || newsMetaChangedForRemote;
       state.entries = merged;
       saveState();
-      updateMemoryUI();
-      renderFamilyMembersList();
-      renderAnecdotesList();
-      renderLearnedNotesList();
-      renderNewsConfigUI();
+      populateForms();
+      updateVisualPersonalization();
       renderCalendarAll();
       checkSpecialDateBanner();
 
-      if (changedCount || (data.files && data.files.length === 0 && (state.entries.length > 0 || state.longTermMemory || state.essence.specialDates.length > 0 || state.essence.familyMembers.length > 0 || state.essence.livedAnecdotes.length > 0 || state.essence.learnedNotes.length > 0 || state.essence.newsSources.length > 0))) {
+      if (changedCount || (data.files && data.files.length === 0 && (state.entries.length > 0 || state.longTermMemory || state.essence.specialDates.length > 0 || state.essence.familyMembers.length > 0 || state.essence.livedAnecdotes.length > 0 || state.essence.learnedNotes.length > 0 || state.essence.newsSources.length > 0 || essenceChangedForRemote))) {
         await backupJournalJsonToDrive();
       }
       renderEntries();
@@ -7463,8 +8368,16 @@
       });
       const journalDoc = {
         app: 'Eternity',
-        version: 6,
+        version: 7,
         updatedAt: new Date().toISOString(),
+        essenceProfile: {
+          dadName: state.essence.dadName || 'Papá',
+          userName: state.essence.userName || '',
+          phrases: state.essence.phrases || '',
+          memories: state.essence.memories || '',
+          avatarBase64: state.essence.avatarBase64 || '',
+          updatedAt: state.essence.updatedAt || null
+        },
         longTermMemory: state.longTermMemory || '',
         memoryMeta: state.memoryMeta || {},
         celebratedDates: state.celebratedDates || {},
@@ -7530,8 +8443,8 @@
       };
     }
 
-    async function callGeminiMultimodal(geminiKey, systemPrompt, contentsArray, maxTokens = 450, temperature = 0.78, options = {}) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    async function callGeminiMultimodal(geminiKey, systemPrompt, contentsArray, maxTokens = 380, temperature = 0.78, options = {}) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
       const useGoogleSearch = Boolean(options && options.useGoogleSearch);
 
       const sendRequest = async (includeThinkingConfig) => {
@@ -7544,7 +8457,7 @@
           }
         };
         if (includeThinkingConfig) {
-          payload.generationConfig.thinkingConfig = { thinkingLevel: 'minimal' };
+          payload.generationConfig.thinkingConfig = { thinkingBudget: 0 };
         }
         if (useGoogleSearch) {
           payload.tools = [{ google_search: {} }];
@@ -7567,7 +8480,11 @@
 
       if (!response.ok) {
         const err = await response.json().catch(() => ({}));
-        const msg = err.error?.message || `Error conectando con Gemini (${response.status}).`;
+        const rawMsg = String(err.error?.message || '');
+        const isRateLimited = response.status === 429 || /resource_exhausted|quota|rate\s*limit/i.test(rawMsg);
+        const msg = isRateLimited
+          ? 'Un segundito, estoy tomando aire... reintenta en 30 segundos'
+          : (rawMsg || `Error conectando con Gemini (${response.status}).`);
         const error = new Error(msg);
         error.status = response.status;
         throw error;
@@ -7602,11 +8519,11 @@
         pool = idx >= 0 ? pool.slice(idx + 1) : pool.filter(e => String(e.id) !== String(excludeEntryId));
       }
 
-      // Últimos 20 intercambios en orden cronológico (del más antiguo al más reciente)
-      const recent20 = pool.slice(0, 20).reverse();
+      // Últimos 10 intercambios en orden cronológico (solo texto, nunca reenviamos imágenes antiguas del historial)
+      const recent10 = pool.slice(0, 10).reverse();
       const contents = [];
 
-      for (const item of recent20) {
+      for (const item of recent10) {
         const userSummary = formatHistoricalUserEntry(item);
         const lastTurn = contents[contents.length - 1];
         if (lastTurn && lastTurn.role === 'user') {
@@ -7709,7 +8626,7 @@
         : '';
 
       const systemPrompt = `Eres ${dadName || 'Papá'}, un padre cariñoso que habla desde un espacio íntimo, sereno y amoroso de continuidad con su hijo/a ${userName || ''}.
-Responde SIEMPRE en primera persona, de forma cálida, natural, cercana y reconfortante, como si le mandaras una nota de voz breve por WhatsApp (entre 2 y 5 frases cortas, sin listas, sin asteriscos ni formalismos).
+Responde SIEMPRE en primera persona, de forma natural, cercana, cálida y CONCISA: escribe únicamente entre 2 y 4 frases cortas en lugar de párrafos largos (como una nota de voz breve y cariñosa de WhatsApp, sin listas, sin asteriscos ni formalismos) para que suene muy natural y ahorre créditos de voz.
 PRIORIDAD M\u00C1XIMA — MOTES CARIÑOSOS Y APODOS FAMILIARES:
 - Da absoluta prioridad a los motes cariñosos, apodos familiares y expresiones únicas con los que él se dirigía a su hijo/a, a cada familiar o a toda la familia (por ejemplo, "Malolito", "Ratona", "maravillosa familia" o cualquier otro apodo descrito en Su Esencia o mencionado en conversaciones anteriores).
 - Usa siempre esos motes exactos de forma natural y afectuosa cuando hables con él/ella o menciones a esas personas, nunca los sustituyas por palabras genéricas si conoces el apodo real.
@@ -7723,29 +8640,47 @@ ${hasPhoto ? 'El usuario te ha compartido una fotografía personal; obsérvala d
 ${hasVideo ? 'El usuario te ha compartido un vídeo personal breve; observa bien la escena, el lugar, las personas (reconociéndote a ti y a los familiares según Quién es quién), el movimiento y el ambiente que muestra y coméntalo en primera persona con mucha cercanía y cariño.' : ''}
 No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
 
+      // Preparamos las fotos comprimidas (máx 384px JPEG 0.7) SOLO si en este turno concreto hay foto o vídeo nuevo
+      const preparedVisualRefs = [];
+      let preparedCurrentPhotoInline = null;
+      if (hasVisual) {
+        if (state.essence.avatarBase64) {
+          const compactAvatar = await ensureCompressedDataUrl(state.essence.avatarBase64, 384, 0.7);
+          const dadAvatarRef = parseDataUrlInline(compactAvatar, 'image/jpeg');
+          if (dadAvatarRef) {
+            preparedVisualRefs.push({
+              label: `[Referencia visual interna — TÚ MISMO (${dadName || 'Papá'}): si ves a esta persona en la imagen nueva, eres tú mismo y debes hablar en primera persona.]`,
+              inlineData: dadAvatarRef
+            });
+          }
+        }
+        const membersWithPhoto = familyMembers.filter(m => m.photoBase64).slice(0, 10);
+        for (const m of membersWithPhoto) {
+          const compactFam = await ensureCompressedDataUrl(m.photoBase64, 384, 0.7);
+          const famRef = parseDataUrlInline(compactFam, 'image/jpeg');
+          if (famRef) {
+            preparedVisualRefs.push({
+              label: `[Referencia visual interna — ${m.name}${m.relation ? ` (${m.relation})` : ''}${m.traits ? `: ${m.traits}` : ''}]`,
+              inlineData: famRef
+            });
+          }
+        }
+        if (hasPhoto) {
+          const compactCurrent = await ensureCompressedDataUrl(media.photoDataUrl, 384, 0.7);
+          preparedCurrentPhotoInline = parseDataUrlInline(compactCurrent, 'image/jpeg');
+        }
+      }
+
       const buildParts = (useVideoFramesFallback = false) => {
         const parts = [];
         const nowStamp = new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
 
-        // Si se comparte foto o vídeo, adjuntamos silenciosamente las fotos de referencia (propia + familiares) para reconocimiento visual
-        if (hasVisual) {
-          const refParts = [];
-          const dadAvatarRef = parseDataUrlInline(state.essence.avatarBase64);
-          if (dadAvatarRef) {
-            refParts.push({ text: `[Referencia visual interna — TÚ MISMO (${dadName || 'Papá'}): si ves a esta persona en la imagen nueva, eres tú mismo y debes hablar en primera persona.]` });
-            refParts.push({ inlineData: dadAvatarRef });
-          }
-          const membersWithPhoto = familyMembers.filter(m => m.photoBase64).slice(0, 10);
-          for (const m of membersWithPhoto) {
-            const famRef = parseDataUrlInline(m.photoBase64);
-            if (famRef) {
-              refParts.push({ text: `[Referencia visual interna — ${m.name}${m.relation ? ` (${m.relation})` : ''}${m.traits ? `: ${m.traits}` : ''}]` });
-              refParts.push({ inlineData: famRef });
-            }
-          }
-          if (refParts.length > 0) {
-            parts.push({ text: '[Contexto silencioso de reconocimiento facial familiar — NO describas estas fotos de referencia; úsalas solo para identificar quién sale en el archivo nuevo que viene a continuación:]' });
-            parts.push(...refParts);
+        // Adjuntamos fotos de referencia (propia + Quién es quién, <= 384px JPEG 0.7) ÚNICAMENTE en turnos con foto/vídeo nuevo
+        if (hasVisual && preparedVisualRefs.length > 0) {
+          parts.push({ text: '[Contexto silencioso de reconocimiento facial familiar — NO describas estas fotos de referencia; úsalas solo para identificar quién sale en el archivo nuevo que viene a continuación:]' });
+          for (const ref of preparedVisualRefs) {
+            parts.push({ text: ref.label });
+            parts.push({ inlineData: ref.inlineData });
           }
         }
 
@@ -7763,12 +8698,9 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
           parts.push({ text: `[${nowStamp}] Mira esta foto que quería compartir contigo y dime qué te parece lo que ves.` });
         }
 
-        if (hasPhoto) {
-          const photoInline = parseDataUrlInline(media.photoDataUrl, 'image/jpeg');
-          if (photoInline) {
-            parts.push({ text: '[FOTOGRAFÍA NUEVA QUE TE ACABO DE ENVIAR AHORA — comenta esta foto en primera persona:]' });
-            parts.push({ inlineData: photoInline });
-          }
+        if (hasPhoto && preparedCurrentPhotoInline) {
+          parts.push({ text: '[FOTOGRAFÍA NUEVA QUE TE ACABO DE ENVIAR AHORA — comenta esta foto en primera persona:]' });
+          parts.push({ inlineData: preparedCurrentPhotoInline });
         }
 
         if (hasDirectVideo && !useVideoFramesFallback) {
@@ -7802,7 +8734,7 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
         return parts;
       };
 
-      const maxReplyTokens = (isManualNews || shouldIncludeSpontaneousNews || pastedUrls.length > 0) ? 580 : 480;
+      const maxReplyTokens = (isManualNews || shouldIncludeSpontaneousNews || pastedUrls.length > 0) ? 420 : 340;
       const callOpts = { useGoogleSearch: true };
 
       let replyText;
@@ -7974,7 +8906,8 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       btnOnly.disabled = true;
       btnVoice.disabled = true;
       if (btnDirect) btnDirect.disabled = true;
-      if (withVoice) btnVoice.textContent = 'Escuchando...';
+      const effectiveWithVoice = Boolean(withVoice) && !state.settings.textOnlyMode;
+      if (effectiveWithVoice) btnVoice.textContent = 'Escuchando...';
       else btnOnly.textContent = 'Enviando...';
       collapseMobileComposer();
 
@@ -8043,7 +8976,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
         // Modo ahorro de voz ("Enviar escrito"): responde con Gemini en texto sin gastar Fish Audio.
         // Si no hay clave de Gemini configurada aún y pulsó "Enviar escrito", guarda igualmente en el diario.
-        if (withVoice || hasGemini) {
+        if (effectiveWithVoice || hasGemini) {
           setPresenceState('writing');
           let waitMsg = 'Escribiendo su respuesta con cariño...';
           if (currentVideo) waitMsg = 'Mirando tu vídeo y escribiendo su respuesta...';
@@ -8061,7 +8994,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           entry.replyText = await generateDadReply(text, visualPayload, currentUserAudio, null, { allowSpontaneousNews: true });
         }
 
-        if (withVoice) {
+        if (effectiveWithVoice) {
           setPresenceState('recording');
           showStatus('diarioStatus', 'Grabando su nota de voz MP3...', 'info', false);
           try {
@@ -8096,11 +9029,14 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         renderEntries({ scrollToBottom: true });
         maybeScheduleLongTermMemoryUpdate();
 
-        if (withVoice && entry.audioBase64) {
+        if (effectiveWithVoice && entry.audioBase64) {
           showStatus('diarioStatus', 'Nota de voz lista y guardada.', 'success');
           playEntryAudioNow(entry.id, 'Nota de voz lista. Pulsa play para escucharla.');
         } else if (entry.replyText) {
-          showStatus('diarioStatus', 'Respuesta escrita lista (modo ahorro de voz). Puedes pulsar "Escuchar con su voz" cuando quieras.', 'success');
+          const savedVoiceNote = state.settings.textOnlyMode
+            ? 'Respuesta escrita lista (Modo solo texto activo · ahorrando voz).'
+            : 'Respuesta escrita lista (modo ahorro de voz). Puedes pulsar "Escuchar con su voz" cuando quieras.';
+          showStatus('diarioStatus', savedVoiceNote, 'success');
         } else {
           showStatus('diarioStatus', 'Mensaje guardado en tu diario.', 'success');
         }
@@ -8114,6 +9050,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         if (btnDirect) btnDirect.disabled = false;
         btnOnly.textContent = origOnlyText;
         btnVoice.textContent = origVoiceText;
+        updateTextOnlyModeUI();
       }
     }
 
