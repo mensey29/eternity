@@ -2527,6 +2527,338 @@
       font-size: 0.92rem;
       color: var(--text-muted);
     }
+
+    /* --- VISTA PREVIA COMBINADA FOTO/VÍDEO + TEXTO (ESTILO WHATSAPP) --- */
+    .composer-expanded-body .preview-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 8px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      max-width: 100%;
+    }
+
+    .composer-expanded-body .preview-box img,
+    .composer-expanded-body .preview-box video {
+      max-height: 165px;
+      border-radius: 12px;
+    }
+
+    .composer-expanded-body .preview-box .remove-photo {
+      top: 12px;
+      right: 12px;
+    }
+
+    /* --- QUIÉN ES QUIÉN EN LA FAMILIA --- */
+    .family-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .family-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    .family-photo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .family-photo-preview-wrap {
+      position: relative;
+      display: none;
+      align-items: center;
+    }
+
+    .family-photo-preview-wrap.show {
+      display: inline-flex;
+    }
+
+    .family-photo-preview {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .family-photo-remove {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 20, 34, 0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .family-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .family-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .family-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-soft);
+      flex-shrink: 0;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .family-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .family-item-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .family-item-name {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .family-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .family-item-traits {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    /* --- SUS PERIÓDICOS Y PÁGINAS DE CONFIANZA --- */
+    .news-add-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 12px;
+    }
+
+    .news-add-row input {
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .news-add-row button {
+      width: auto;
+      white-space: nowrap;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+    }
+
+    .news-source-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .news-source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    .news-source-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 220px;
+    }
+
+    .news-source-del {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .news-source-del:hover {
+      color: var(--danger);
+    }
+
+    .news-meta-line {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: -6px;
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    /* --- ÁLBUM: SUS RECUERDOS Y ANÉCDOTAS VIVIDAS --- */
+    .anecdote-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .anecdote-item {
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .anecdote-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .anecdote-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .anecdote-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .anecdote-photo {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .anecdote-photo-preview {
+      width: 66px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    /* --- LIBRETA DE MEMORIA APRENDIDA --- */
+    .learned-notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .learned-note-item {
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .learned-note-text {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .learned-note-edit-area {
+      min-height: 70px;
+      margin-bottom: 4px;
+      font-size: 0.86rem;
+    }
+
+    .learned-note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .learned-note-date {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .learned-note-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
@@ -2629,6 +2961,7 @@
             <p class="companion-presence" id="companionPresence">Aquí contigo, te escucho...</p>
             <div class="companion-actions">
               <button type="button" class="pill-btn pill-gold" id="btnDadAdvice">&#10024; Un consejo suyo</button>
+              <button type="button" class="pill-btn pill-gold" id="btnCommentNews">&#128240; Comentar una noticia</button>
               <button type="button" class="pill-btn" id="btnQuickChangePhoto">&#128247; Cambiar foto o vídeo</button>
               <button type="button" class="pill-btn" id="btnReframePhoto">&#9986; Reencuadrar</button>
               <button type="button" class="pill-btn" id="btnCycleAlbumPhoto">&#128444; Alternar álbum</button>
@@ -2663,6 +2996,13 @@
 
         <!-- Panel completo desplegable -->
         <div id="composerExpandedBody" class="composer-expanded-body">
+          <div id="entryPhotoPreviewWrap" class="preview-box" style="display:none;">
+            <img id="entryPhotoPreview" alt="Vista previa" style="display:none;" />
+            <video id="entryVideoPreview" controls playsinline muted style="display:none;"></video>
+            <button type="button" class="remove-photo" id="btnRemoveEntryPhoto" title="Quitar archivo">&#10005;</button>
+            <div id="entryMediaMeta" class="preview-media-meta" style="display:none;"></div>
+          </div>
+
           <textarea id="letterInput" rows="2" placeholder="Cuéntale lo que quieras por escrito o grábale una nota de voz..."></textarea>
 
           <div class="composer-tools">
@@ -2700,13 +3040,6 @@
                 Enviar nota de voz y escuchar su respuesta
               </button>
             </div>
-          </div>
-
-          <div id="entryPhotoPreviewWrap" class="preview-box" style="display:none;">
-            <img id="entryPhotoPreview" alt="Vista previa" style="display:none;" />
-            <video id="entryVideoPreview" controls playsinline muted style="display:none;"></video>
-            <button type="button" class="remove-photo" id="btnRemoveEntryPhoto" title="Quitar archivo">&#10005;</button>
-            <div id="entryMediaMeta" class="preview-media-meta" style="display:none;"></div>
           </div>
 
           <div class="btn-group row">
@@ -2907,6 +3240,99 @@
       </div>
 
       <div class="card">
+        <h2>Quién es quién en la familia</h2>
+        <p class="subtitle">Añade fichas de familiares o mascotas cercanos con sus rasgos clave y una foto de referencia pequeña para que pueda reconoceros por vuestro nombre (y reconocerse a sí mismo) cuando le mandes fotos.</p>
+
+        <div class="family-form-grid">
+          <div>
+            <label for="famName">Nombre</label>
+            <input type="text" id="famName" placeholder="Ej: Carlos, Laura, Toby..." />
+          </div>
+          <div>
+            <label for="famRelation">Parentesco o relación</label>
+            <input type="text" id="famRelation" placeholder="Ej: hijo, hija, nieto, hermano, mascota..." />
+          </div>
+        </div>
+
+        <label for="famTraits">Rasgos físicos clave</label>
+        <input type="text" id="famTraits" placeholder="Ej: Alto, gafas de pasta, barba corta, pelo rizado castaño..." />
+
+        <div class="family-photo-row">
+          <button type="button" class="btn btn-secondary" id="btnPickFamPhoto" style="width:auto; padding:9px 13px; font-size:0.84rem;">
+            &#128247; Subir foto de referencia (opcional)
+          </button>
+          <input type="file" id="famPhotoInput" accept="image/*" style="display:none" />
+          <div id="famPhotoPreviewWrap" class="family-photo-preview-wrap">
+            <img id="famPhotoPreview" class="family-photo-preview" alt="Foto de referencia familiar" />
+            <button type="button" class="family-photo-remove" id="btnRemoveFamPhoto" title="Quitar foto">&#10005;</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnAddFamilyMember">+ Añadir a la familia</button>
+        <div id="familyMembersStatus" class="status-msg"></div>
+        <div id="familyMembersList" class="family-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Sus recuerdos y anécdotas vividas</h2>
+        <p class="subtitle">Guarda momentos reales de su vida con detalle y una foto opcional para que, de vez en cuando y de forma natural, saque a relucir recuerdos suyos en primera persona.</p>
+
+        <label for="anecTitle">Título o lugar del recuerdo</label>
+        <input type="text" id="anecTitle" placeholder="Ej: Comida en Guayadeque con los primos" />
+
+        <label for="anecDesc">Descripción detallada de la anécdota</label>
+        <textarea id="anecDesc" rows="3" placeholder="Cuenta quién estaba, qué ocurrió, qué bromas hacía o por qué fue especial aquel día..."></textarea>
+
+        <div class="family-photo-row">
+          <button type="button" class="btn btn-secondary" id="btnPickAnecPhoto" style="width:auto; padding:9px 13px; font-size:0.84rem;">
+            &#128247; Añadir foto del recuerdo (opcional)
+          </button>
+          <input type="file" id="anecPhotoInput" accept="image/*" style="display:none" />
+          <div id="anecPhotoPreviewWrap" class="family-photo-preview-wrap">
+            <img id="anecPhotoPreview" class="anecdote-photo-preview" alt="Foto del recuerdo" />
+            <button type="button" class="family-photo-remove" id="btnRemoveAnecPhoto" title="Quitar foto">&#10005;</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnAddAnecdote">+ Guardar recuerdo en el álbum</button>
+        <div id="anecdotesStatus" class="status-msg"></div>
+        <div id="anecdotesList" class="anecdote-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Libreta de memoria aprendida</h2>
+        <p class="subtitle">Aquí se guardan todos los datos, historias, correcciones o detalles que memorices desde el chat (o que añadas aquí directamente) para que los tenga siempre presentes y no olvide nada con el tiempo.</p>
+
+        <label for="learnedNoteInput">Añadir nuevo dato o enseñanza a la libreta</label>
+        <textarea id="learnedNoteInput" rows="2" placeholder="Ej: A mi hermana le encanta la jardinería; el perro de casa se llama Toby; no le gustaba el café descafeinado..."></textarea>
+        <button type="button" class="btn btn-primary" id="btnAddLearnedNote">+ Añadir dato a la libreta</button>
+        <div id="learnedNotesStatus" class="status-msg"></div>
+        <div id="learnedNotesList" class="learned-notes-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Sus periódicos y páginas de confianza</h2>
+        <p class="subtitle">Guarda aquí las webs o periódicos que más os gusten para que consulte noticias reales con Google Search y elija cada cuánto comentar alguna novedad de forma espontánea.</p>
+
+        <label for="newsSourceInput">Añadir enlace o dominio web de confianza</label>
+        <div class="news-add-row">
+          <input type="text" id="newsSourceInput" placeholder="Ej: elmundo.es, abc.es, theobjective.com, muyinteresante.com..." />
+          <button type="button" class="btn btn-secondary" id="btnAddNewsSource">+ Añadir</button>
+        </div>
+        <div id="newsSourcesList" class="news-source-list"></div>
+
+        <label for="newsFrequencySelect">Frecuencia de noticias espontáneas</label>
+        <select id="newsFrequencySelect">
+          <option value="manual">Solo cuando yo se lo pida (Manual)</option>
+          <option value="3.5">Cada 3-4 días (2 veces por semana)</option>
+          <option value="7">Cada 7 días (1 vez por semana)</option>
+          <option value="15">Cada 15 días</option>
+        </select>
+        <div id="newsMetaInfo" class="news-meta-line"></div>
+        <div id="newsConfigStatus" class="status-msg"></div>
+      </div>
+
+      <div class="card">
         <h2>Fechas Especiales y Cumpleaños</h2>
         <p class="subtitle">Ahora puedes gestionar todos los cumpleaños, aniversarios y eventos importantes desde el <strong>Calendario interactivo</strong>, con repetición anual o fecha concreta y notas para que él los comente con su voz.</p>
         <button type="button" class="btn btn-secondary" id="btnGoToCalendar" style="padding:10px 14px; font-size:0.88rem;">
@@ -3083,6 +3509,26 @@
     </div>
   </div>
 
+  <!-- MODAL MEMORIZAR DATO EN LA LIBRETA DE MEMORIA APRENDIDA -->
+  <div id="memorizeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="memorizeModalTitle">
+    <div class="crop-modal">
+      <div class="crop-modal-header">
+        <h3 id="memorizeModalTitle">&#128221; Memorizar dato</h3>
+        <button type="button" class="crop-close-btn" id="btnMemorizeClose" title="Cerrar">&#10005;</button>
+      </div>
+      <p class="crop-hint">Puedes ajustar o resumir este dato antes de guardarlo en la Libreta de memoria aprendida (en Su Esencia).</p>
+      <textarea id="memorizeTextInput" rows="4" placeholder="Escribe el dato, historia, gusto o corrección que quieres que recuerde siempre..."></textarea>
+      <div class="crop-actions" style="margin-top:4px;">
+        <button type="button" class="btn btn-secondary" id="btnMemorizeCancel" style="padding:10px 12px; font-size:0.86rem;">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" id="btnMemorizeSave" style="padding:10px 12px; font-size:0.86rem;">
+          Guardar en la libreta
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239aa6bc'%3E%3Cpath d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/%3E%3C/svg%3E";
     const STORAGE_KEY = 'eternity_app_data_v3';
@@ -3104,7 +3550,12 @@
         avatarVideoPoster: '',
         avatarVideoDriveId: null,
         gallery: [],
-        specialDates: []
+        specialDates: [],
+        familyMembers: [],
+        livedAnecdotes: [],
+        learnedNotes: [],
+        newsSources: [],
+        newsFrequency: 'manual'
       },
       settings: {
         geminiKey: '',
@@ -3112,6 +3563,7 @@
         fishVoiceId: '',
         googleClientId: GOOGLE_OAUTH_CLIENT_ID
       },
+      ultima_noticia_timestamp: null,
       longTermMemory: '',
       memoryMeta: {
         lastUpdatedAt: null,
@@ -3137,6 +3589,9 @@
     let pendingEntryPhoto = null;
     let pendingEntryVideo = null; // { file, objectUrl, mimeType, ext, sizeBytes, durationSec, posterDataUrl, frames, videoBase64 }
     let pendingUserAudio = null; // { base64, mimeType, cleanMimeType, ext, durationSec, objectUrl }
+    let pendingFamilyPhoto = null; // Foto de referencia pequeña (base64 JPEG) para Quién es quién en la familia
+    let pendingAnecdotePhoto = null; // Foto opcional comprimida (base64 JPEG) para Sus recuerdos y anécdotas vividas
+    let editingLearnedNoteId = null; // ID de la nota actualmente en edición inline en Libreta de memoria aprendida
     const statusTimers = {};
     const driveBlobCache = new Map();
     const driveBlobPending = new Set();
@@ -3309,13 +3764,27 @@
               ...state.essence,
               ...(parsed.essence || {}),
               gallery: Array.isArray(parsed.essence?.gallery) ? parsed.essence.gallery : [],
-              specialDates: Array.isArray(parsed.essence?.specialDates) ? parsed.essence.specialDates : []
+              specialDates: Array.isArray(parsed.essence?.specialDates) ? parsed.essence.specialDates : [],
+              familyMembers: Array.isArray(parsed.essence?.familyMembers)
+                ? parsed.essence.familyMembers.map(normalizeFamilyMember).filter(Boolean)
+                : [],
+              livedAnecdotes: Array.isArray(parsed.essence?.livedAnecdotes)
+                ? parsed.essence.livedAnecdotes.map(normalizeAnecdote).filter(Boolean)
+                : [],
+              learnedNotes: Array.isArray(parsed.essence?.learnedNotes)
+                ? parsed.essence.learnedNotes.map(normalizeLearnedNote).filter(Boolean)
+                : [],
+              newsSources: Array.isArray(parsed.essence?.newsSources)
+                ? parsed.essence.newsSources.map(normalizeNewsSource).filter(Boolean)
+                : [],
+              newsFrequency: normalizeNewsFrequency(parsed.essence?.newsFrequency)
             },
             settings: {
               ...state.settings,
               ...(parsed.settings || {}),
               googleClientId: (parsed.settings?.googleClientId || GOOGLE_OAUTH_CLIENT_ID || '').trim()
             },
+            ultima_noticia_timestamp: normalizeTimestamp(parsed.ultima_noticia_timestamp ?? parsed.essence?.ultima_noticia_timestamp),
             longTermMemory: typeof parsed.longTermMemory === 'string' ? parsed.longTermMemory : '',
             memoryMeta: {
               lastUpdatedAt: parsed.memoryMeta?.lastUpdatedAt || null,
@@ -3478,7 +3947,7 @@
       if (!chatComposerCardEl || !chatComposerCardEl.classList.contains('is-expanded')) return;
       if (isRecordingVoice) return;
       if (chatComposerCardEl.contains(e.target)) return;
-      if (e.target.closest('nav.bottom-nav') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay')) return;
+      if (e.target.closest('nav.bottom-nav') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal')) return;
       collapseMobileComposer();
     });
 
@@ -3536,11 +4005,29 @@
       const dadLabel = state.essence.dadName || 'Papá';
       document.getElementById('writeTitle').textContent = `Hablando con ${dadLabel}`;
       document.getElementById('headerSubtitle').textContent = `Siempre con ${dadLabel}`;
-      const expandBtn = document.getElementById('btnExpandComposer');
-      if (expandBtn) expandBtn.textContent = `\uD83D\uDCAC Escribir o hablarle a ${dadLabel}...`;
+      updateComposerCollapsedLabel();
       const mobTitle = document.getElementById('composerMobileTitle');
       if (mobTitle) mobTitle.textContent = `Escribir o hablarle a ${dadLabel}`;
       updateMemoryUI();
+      renderFamilyMembersList();
+      renderAnecdotesList();
+      renderLearnedNotesList();
+      renderNewsConfigUI();
+    }
+
+    function updateComposerCollapsedLabel() {
+      const expandBtn = document.getElementById('btnExpandComposer');
+      if (!expandBtn) return;
+      const dadLabel = state.essence.dadName || 'Papá';
+      if (pendingEntryPhoto) {
+        expandBtn.textContent = `\uD83D\uDCF7 Foto adjunta · Toca para escribir o enviar a ${dadLabel}...`;
+      } else if (pendingEntryVideo) {
+        expandBtn.textContent = `\uD83C\uDFA5 Vídeo adjunto · Toca para escribir o enviar a ${dadLabel}...`;
+      } else if (pendingUserAudio) {
+        expandBtn.textContent = `\uD83C\uDFA4 Nota de voz lista · Toca para enviar a ${dadLabel}...`;
+      } else {
+        expandBtn.textContent = `\uD83D\uDCAC Escribir o hablarle a ${dadLabel}...`;
+      }
     }
 
     function updateMemoryUI() {
@@ -4171,6 +4658,7 @@
       userAudioPreviewEl.removeAttribute('src');
       userAudioPreviewEl.load();
       userAudioPreviewWrap.classList.remove('show');
+      updateComposerCollapsedLabel();
     }
 
     function resetRecordingUI() {
@@ -4265,6 +4753,7 @@
             userAudioPreviewEl.src = objUrl;
             userAudioPreviewLabel.textContent = `\uD83C\uDF99\uFE0F Tu nota de voz (${formatDuration(durationSec)})`;
             userAudioPreviewWrap.classList.add('show');
+            updateComposerCollapsedLabel();
             showStatus('diarioStatus', 'Nota de voz grabada. Puedes escucharla, descartarla o enviársela ahora.', 'success');
           } catch (procErr) {
             showStatus('diarioStatus', 'No se pudo procesar el audio grabado.', 'error');
@@ -4530,6 +5019,9 @@
       metaEl.textContent = '';
       metaEl.style.display = 'none';
       document.getElementById('entryPhotoPreviewWrap').style.display = 'none';
+      const inp = document.getElementById('letterInput');
+      if (inp) inp.placeholder = 'Cuéntale lo que quieras por escrito o grábale una nota de voz...';
+      updateComposerCollapsedLabel();
     }
 
     document.getElementById('btnAttachEntryPhoto').addEventListener('click', () => {
@@ -4543,6 +5035,7 @@
       const imgEl = document.getElementById('entryPhotoPreview');
       const vidEl = document.getElementById('entryVideoPreview');
       const metaEl = document.getElementById('entryMediaMeta');
+      const inp = document.getElementById('letterInput');
 
       try {
         clearPendingEntryMedia(true);
@@ -4579,19 +5072,26 @@
           imgEl.style.display = 'none';
           const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
           metaEl.textContent = sendDirect
-            ? `Vídeo (${formatDuration(durationSec)} · ${sizeMb} MB) · Se enviará íntegro para visión completa`
-            : `Vídeo (${formatDuration(durationSec)} · ${sizeMb} MB) · ${frames.length} fotogramas clave listos para Gemini`;
+            ? `Vídeo (${formatDuration(durationSec)} · ${sizeMb} MB) · Puedes añadir un mensaje abajo o enviarlo ya`
+            : `Vídeo (${formatDuration(durationSec)} · ${sizeMb} MB) · ${frames.length} fotogramas listos · Añade texto o envía ya`;
           metaEl.style.display = 'block';
-          wrap.style.display = 'inline-block';
-          showStatus('diarioStatus', 'Vídeo listo para compartir.', 'success');
+          wrap.style.display = 'inline-flex';
+          if (inp) inp.placeholder = 'Escribe un mensaje para acompañar este vídeo (opcional) y pulsa Enviar...';
+          expandMobileComposer(true);
+          updateComposerCollapsedLabel();
+          showStatus('diarioStatus', 'Vídeo listo. Escribe un comentario opcional o pulsa Enviar directamente.', 'success');
         } else {
           pendingEntryPhoto = await compressImageFile(file, 960, 0.80);
           imgEl.src = pendingEntryPhoto;
           imgEl.style.display = 'block';
           vidEl.style.display = 'none';
-          metaEl.textContent = 'Fotografía lista · Podrá ver la escena y comentarla contigo';
+          metaEl.textContent = 'Foto lista · Escribe un mensaje para acompañarla (opcional) y pulsa Enviar';
           metaEl.style.display = 'block';
-          wrap.style.display = 'inline-block';
+          wrap.style.display = 'inline-flex';
+          if (inp) inp.placeholder = 'Escribe un mensaje para acompañar esta foto (opcional) y pulsa Enviar...';
+          expandMobileComposer(true);
+          updateComposerCollapsedLabel();
+          showStatus('diarioStatus', 'Foto adjunta lista. Puedes escribir algo junto a ella o enviarla tal cual.', 'success');
         }
       } catch (err) {
         clearPendingEntryMedia(true);
@@ -4918,6 +5418,580 @@
       }
       showStatus('calStatus', 'Evento eliminado del calendario.', 'info');
     }
+
+    // --- NORMALIZADORES: FAMILIA Y FUENTES DE NOTICIAS ---
+    function normalizeFamilyMember(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const name = String(raw.name || '').trim();
+      if (!name) return null;
+      return {
+        id: String(raw.id || ('fam_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+        name,
+        relation: String(raw.relation || '').trim(),
+        traits: String(raw.traits || '').trim(),
+        photoBase64: typeof raw.photoBase64 === 'string' && raw.photoBase64.startsWith('data:image/') ? raw.photoBase64 : ''
+      };
+    }
+
+    function cleanNewsSourceUrl(rawUrl) {
+      let s = String(rawUrl || '').trim();
+      if (!s) return '';
+      s = s.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+      return s;
+    }
+
+    function normalizeNewsSource(raw) {
+      if (!raw) return null;
+      if (typeof raw === 'string') {
+        const cleaned = cleanNewsSourceUrl(raw);
+        if (!cleaned) return null;
+        return {
+          id: 'news_' + cleaned.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 32),
+          url: cleaned
+        };
+      }
+      if (typeof raw === 'object') {
+        const cleaned = cleanNewsSourceUrl(raw.url || raw.domain || raw.label || '');
+        if (!cleaned) return null;
+        return {
+          id: String(raw.id || ('news_' + cleaned.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 32))),
+          url: cleaned
+        };
+      }
+      return null;
+    }
+
+    function normalizeNewsFrequency(val) {
+      const s = String(val || 'manual');
+      return ['manual', '3.5', '7', '15'].includes(s) ? s : 'manual';
+    }
+
+    function normalizeTimestamp(val) {
+      if (val === null || val === undefined || val === '') return null;
+      const n = Number(val);
+      return Number.isFinite(n) && n > 0 ? n : null;
+    }
+
+    function clearPendingFamilyPhoto() {
+      pendingFamilyPhoto = null;
+      const wrap = document.getElementById('famPhotoPreviewWrap');
+      const img = document.getElementById('famPhotoPreview');
+      if (img) img.src = '';
+      if (wrap) wrap.classList.remove('show');
+    }
+
+    function renderFamilyMembersList() {
+      const list = document.getElementById('familyMembersList');
+      if (!list) return;
+      const members = Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [];
+      if (!members.length) {
+        list.innerHTML = '<div class="hint-small" style="margin-top:0;">Todavía no has añadido fichas familiares. Añade a tus familiares o mascotas para que los reconozca en las fotos.</div>';
+        return;
+      }
+      list.innerHTML = members.map(m => {
+        const avatarHtml = m.photoBase64
+          ? `<img class="family-avatar" src="${m.photoBase64}" alt="${escapeHtml(m.name)}" />`
+          : `<div class="family-avatar">${escapeHtml((m.name || '?').slice(0, 2).toUpperCase())}</div>`;
+        return `
+          <div class="family-item">
+            ${avatarHtml}
+            <div class="family-item-info">
+              <div class="family-item-head">
+                <span class="family-item-name">${escapeHtml(m.name)}</span>
+                ${m.relation ? `<span class="family-badge">${escapeHtml(m.relation)}</span>` : ''}
+              </div>
+              <div class="family-item-traits">${m.traits ? escapeHtml(m.traits) : 'Sin rasgos especificados'}</div>
+            </div>
+            <button type="button" class="btn-danger-ghost" data-del-fam="${escapeHtml(m.id)}">Borrar</button>
+          </div>
+        `;
+      }).join('');
+      list.querySelectorAll('[data-del-fam]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delFam;
+          state.essence.familyMembers = (state.essence.familyMembers || []).filter(x => String(x.id) !== String(id));
+          saveState();
+          renderFamilyMembersList();
+          if (driveToken && driveFolderId) {
+            backupJournalJsonToDrive().catch(() => {});
+          }
+          showStatus('familyMembersStatus', 'Ficha eliminada.', 'info');
+        });
+      });
+    }
+
+    document.getElementById('btnPickFamPhoto').addEventListener('click', () => {
+      document.getElementById('famPhotoInput').click();
+    });
+
+    document.getElementById('famPhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        // Comprimimos a foto de referencia pequeña para ahorrar espacio en localStorage y .json
+        pendingFamilyPhoto = await compressImageFile(file, 300, 0.72);
+        const img = document.getElementById('famPhotoPreview');
+        const wrap = document.getElementById('famPhotoPreviewWrap');
+        if (img) img.src = pendingFamilyPhoto;
+        if (wrap) wrap.classList.add('show');
+        showStatus('familyMembersStatus', 'Foto de referencia lista y comprimida.', 'success');
+      } catch (err) {
+        clearPendingFamilyPhoto();
+        showStatus('familyMembersStatus', err.message || 'No se pudo procesar la foto de referencia.', 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('btnRemoveFamPhoto').addEventListener('click', () => {
+      clearPendingFamilyPhoto();
+    });
+
+    document.getElementById('btnAddFamilyMember').addEventListener('click', () => {
+      const nameEl = document.getElementById('famName');
+      const relEl = document.getElementById('famRelation');
+      const traitsEl = document.getElementById('famTraits');
+      const name = nameEl.value.trim();
+      const relation = relEl.value.trim();
+      const traits = traitsEl.value.trim();
+      if (!name) {
+        showStatus('familyMembersStatus', 'Escribe al menos el nombre de la persona o mascota.', 'error');
+        nameEl.focus();
+        return;
+      }
+      const member = normalizeFamilyMember({
+        id: 'fam_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        relation,
+        traits,
+        photoBase64: pendingFamilyPhoto || ''
+      });
+      state.essence.familyMembers = Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [];
+      state.essence.familyMembers.push(member);
+      const saved = saveState();
+      nameEl.value = '';
+      relEl.value = '';
+      traitsEl.value = '';
+      clearPendingFamilyPhoto();
+      renderFamilyMembersList();
+      if (driveToken && driveFolderId) {
+        backupJournalJsonToDrive().catch(() => {});
+      }
+      showStatus(
+        'familyMembersStatus',
+        saved ? `${member.name} añadido/a a Quién es quién en la familia.` : 'Añadido, pero el espacio local está lleno (conecta Google Drive).',
+        saved ? 'success' : 'error'
+      );
+    });
+
+    // --- ÁLBUM: SUS RECUERDOS Y ANÉCDOTAS VIVIDAS ---
+    function normalizeAnecdote(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const title = String(raw.title || '').trim();
+      const description = String(raw.description || '').trim();
+      if (!title && !description) return null;
+      return {
+        id: String(raw.id || ('anec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+        title: title || 'Recuerdo vivido',
+        description,
+        photoBase64: typeof raw.photoBase64 === 'string' && raw.photoBase64.startsWith('data:image/') ? raw.photoBase64 : ''
+      };
+    }
+
+    function clearPendingAnecdotePhoto() {
+      pendingAnecdotePhoto = null;
+      const img = document.getElementById('anecPhotoPreview');
+      const wrap = document.getElementById('anecPhotoPreviewWrap');
+      if (img) img.src = '';
+      if (wrap) wrap.classList.remove('show');
+    }
+
+    function renderAnecdotesList() {
+      const list = document.getElementById('anecdotesList');
+      if (!list) return;
+      const items = Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [];
+      if (!items.length) {
+        list.innerHTML = '<div class="hint-small" style="margin-top:0;">Todavía no hay anécdotas guardadas. Añade momentos reales de su vida para que los saque a relucir con naturalidad.</div>';
+        return;
+      }
+      list.innerHTML = items.map(a => `
+        <div class="anecdote-item">
+          <div class="anecdote-head">
+            <div class="anecdote-title">&#128214; ${escapeHtml(a.title)}</div>
+            <button type="button" class="btn-danger-ghost" data-del-anec="${escapeHtml(a.id)}">Borrar</button>
+          </div>
+          ${a.photoBase64 ? `<img class="anecdote-photo" src="${a.photoBase64}" alt="${escapeHtml(a.title)}" />` : ''}
+          ${a.description ? `<div class="anecdote-desc">${escapeHtml(a.description)}</div>` : ''}
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-del-anec]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delAnec;
+          state.essence.livedAnecdotes = (state.essence.livedAnecdotes || []).filter(x => String(x.id) !== String(id));
+          saveState();
+          renderAnecdotesList();
+          if (driveToken && driveFolderId) {
+            backupJournalJsonToDrive().catch(() => {});
+          }
+          showStatus('anecdotesStatus', 'Recuerdo eliminado del álbum.', 'info');
+        });
+      });
+    }
+
+    document.getElementById('btnPickAnecPhoto').addEventListener('click', () => {
+      document.getElementById('anecPhotoInput').click();
+    });
+
+    document.getElementById('anecPhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        pendingAnecdotePhoto = await compressImageFile(file, 480, 0.75);
+        const img = document.getElementById('anecPhotoPreview');
+        const wrap = document.getElementById('anecPhotoPreviewWrap');
+        if (img) img.src = pendingAnecdotePhoto;
+        if (wrap) wrap.classList.add('show');
+        showStatus('anecdotesStatus', 'Foto del recuerdo comprimida y lista.', 'success');
+      } catch (err) {
+        clearPendingAnecdotePhoto();
+        showStatus('anecdotesStatus', err.message || 'No se pudo procesar la foto del recuerdo.', 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('btnRemoveAnecPhoto').addEventListener('click', () => {
+      clearPendingAnecdotePhoto();
+    });
+
+    document.getElementById('btnAddAnecdote').addEventListener('click', () => {
+      const titleEl = document.getElementById('anecTitle');
+      const descEl = document.getElementById('anecDesc');
+      const title = titleEl.value.trim();
+      const description = descEl.value.trim();
+      if (!title && !description) {
+        showStatus('anecdotesStatus', 'Escribe al menos el título o la descripción de la anécdota.', 'error');
+        titleEl.focus();
+        return;
+      }
+      const anec = normalizeAnecdote({
+        id: 'anec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        title: title || 'Recuerdo vivido',
+        description,
+        photoBase64: pendingAnecdotePhoto || ''
+      });
+      state.essence.livedAnecdotes = Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [];
+      state.essence.livedAnecdotes.unshift(anec);
+      const saved = saveState();
+      titleEl.value = '';
+      descEl.value = '';
+      clearPendingAnecdotePhoto();
+      renderAnecdotesList();
+      if (driveToken && driveFolderId) {
+        backupJournalJsonToDrive().catch(() => {});
+      }
+      showStatus(
+        'anecdotesStatus',
+        saved ? `Recuerdo "${anec.title}" guardado en el álbum.` : 'Guardado, pero el almacenamiento local está lleno (conecta Google Drive).',
+        saved ? 'success' : 'error'
+      );
+    });
+
+    // --- LIBRETA DE MEMORIA APRENDIDA (MEMORIA PROGRESIVA) ---
+    function normalizeLearnedNote(raw) {
+      if (!raw) return null;
+      if (typeof raw === 'string') {
+        const t = raw.trim();
+        if (!t) return null;
+        return {
+          id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          text: t,
+          createdAt: new Date().toISOString()
+        };
+      }
+      if (typeof raw === 'object') {
+        const t = String(raw.text || '').trim();
+        if (!t) return null;
+        return {
+          id: String(raw.id || ('note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+          text: t,
+          createdAt: typeof raw.createdAt === 'string' && raw.createdAt ? raw.createdAt : new Date().toISOString()
+        };
+      }
+      return null;
+    }
+
+    function addLearnedNote(text, statusTargetId = 'learnedNotesStatus') {
+      const cleaned = String(text || '').trim();
+      if (!cleaned) {
+        showStatus(statusTargetId, 'Escribe algún dato o detalle antes de guardarlo en la libreta.', 'error');
+        return false;
+      }
+      state.essence.learnedNotes = Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [];
+      const note = normalizeLearnedNote({
+        id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        text: cleaned,
+        createdAt: new Date().toISOString()
+      });
+      state.essence.learnedNotes.unshift(note);
+      const saved = saveState();
+      renderLearnedNotesList();
+      if (driveToken && driveFolderId) {
+        backupJournalJsonToDrive().catch(() => {});
+      }
+      showStatus(
+        statusTargetId,
+        saved ? 'Dato guardado en la Libreta de memoria aprendida.' : 'Guardado, pero localStorage está lleno (conecta Google Drive).',
+        saved ? 'success' : 'error'
+      );
+      return true;
+    }
+
+    function renderLearnedNotesList() {
+      const list = document.getElementById('learnedNotesList');
+      if (!list) return;
+      const notes = Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [];
+      if (!notes.length) {
+        list.innerHTML = '<div class="hint-small" style="margin-top:0;">Todavía no hay notas en la libreta. Usa "Memorizar dato" en cualquier mensaje del chat o añádelo aquí directamente.</div>';
+        return;
+      }
+
+      list.innerHTML = notes.map(n => {
+        const dt = n.createdAt ? new Date(n.createdAt) : null;
+        const dateStr = dt && !Number.isNaN(dt.getTime())
+          ? dt.toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' })
+          : '';
+        const isEditing = String(editingLearnedNoteId) === String(n.id);
+
+        if (isEditing) {
+          return `
+            <div class="learned-note-item">
+              <textarea class="learned-note-edit-area" data-edit-note-input="${escapeHtml(n.id)}">${escapeHtml(n.text)}</textarea>
+              <div class="learned-note-footer">
+                <span class="learned-note-date">${escapeHtml(dateStr)}</span>
+                <div class="learned-note-actions">
+                  <button type="button" class="pill-btn" data-cancel-edit-note="1">Cancelar</button>
+                  <button type="button" class="pill-btn pill-gold" data-save-edit-note="${escapeHtml(n.id)}">Guardar</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="learned-note-item">
+            <div class="learned-note-text">&#128221; ${escapeHtml(n.text)}</div>
+            <div class="learned-note-footer">
+              <span class="learned-note-date">${escapeHtml(dateStr)}</span>
+              <div class="learned-note-actions">
+                <button type="button" class="pill-btn" data-start-edit-note="${escapeHtml(n.id)}">Editar</button>
+                <button type="button" class="btn-danger-ghost" data-del-note="${escapeHtml(n.id)}">Borrar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-start-edit-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          editingLearnedNoteId = btn.dataset.startEditNote;
+          renderLearnedNotesList();
+          const area = list.querySelector(`[data-edit-note-input="${CSS.escape(editingLearnedNoteId)}"]`);
+          if (area) area.focus();
+        });
+      });
+
+      list.querySelectorAll('[data-cancel-edit-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          editingLearnedNoteId = null;
+          renderLearnedNotesList();
+        });
+      });
+
+      list.querySelectorAll('[data-save-edit-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.saveEditNote;
+          const area = list.querySelector(`[data-edit-note-input="${CSS.escape(id)}"]`);
+          const newText = area ? area.value.trim() : '';
+          if (!newText) {
+            showStatus('learnedNotesStatus', 'El dato no puede quedar vacío.', 'error');
+            return;
+          }
+          const idx = (state.essence.learnedNotes || []).findIndex(x => String(x.id) === String(id));
+          if (idx >= 0) {
+            state.essence.learnedNotes[idx].text = newText;
+            saveState();
+            if (driveToken && driveFolderId) {
+              backupJournalJsonToDrive().catch(() => {});
+            }
+          }
+          editingLearnedNoteId = null;
+          renderLearnedNotesList();
+          showStatus('learnedNotesStatus', 'Dato actualizado en la libreta.', 'success');
+        });
+      });
+
+      list.querySelectorAll('[data-del-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delNote;
+          state.essence.learnedNotes = (state.essence.learnedNotes || []).filter(x => String(x.id) !== String(id));
+          if (String(editingLearnedNoteId) === String(id)) editingLearnedNoteId = null;
+          saveState();
+          renderLearnedNotesList();
+          if (driveToken && driveFolderId) {
+            backupJournalJsonToDrive().catch(() => {});
+          }
+          showStatus('learnedNotesStatus', 'Dato eliminado de la libreta.', 'info');
+        });
+      });
+    }
+
+    document.getElementById('btnAddLearnedNote').addEventListener('click', () => {
+      const inp = document.getElementById('learnedNoteInput');
+      if (addLearnedNote(inp.value, 'learnedNotesStatus')) {
+        inp.value = '';
+      } else {
+        inp.focus();
+      }
+    });
+
+    // Modal rápido "Memorizar dato" desde cualquier burbuja del chat o Recuerdos
+    const memorizeModalEl = document.getElementById('memorizeModal');
+    const memorizeTextInputEl = document.getElementById('memorizeTextInput');
+
+    function openMemorizeModalForEntry(entryId, side = 'user') {
+      const entry = state.entries.find(e => String(e.id) === String(entryId));
+      let prefill = '';
+      if (entry) {
+        if (side === 'dad') {
+          prefill = (entry.replyText || entry.userText || '').trim();
+        } else {
+          prefill = (entry.userText || entry.replyText || '').trim();
+        }
+      }
+      memorizeTextInputEl.value = prefill;
+      memorizeModalEl.classList.add('open');
+      setTimeout(() => {
+        memorizeTextInputEl.focus();
+        memorizeTextInputEl.setSelectionRange(memorizeTextInputEl.value.length, memorizeTextInputEl.value.length);
+      }, 60);
+    }
+
+    function closeMemorizeModal() {
+      memorizeModalEl.classList.remove('open');
+    }
+
+    document.getElementById('btnMemorizeClose').addEventListener('click', closeMemorizeModal);
+    document.getElementById('btnMemorizeCancel').addEventListener('click', closeMemorizeModal);
+    memorizeModalEl.addEventListener('click', (e) => {
+      if (e.target === memorizeModalEl) closeMemorizeModal();
+    });
+    document.getElementById('btnMemorizeSave').addEventListener('click', () => {
+      const text = memorizeTextInputEl.value.trim();
+      if (!text) {
+        memorizeTextInputEl.focus();
+        return;
+      }
+      closeMemorizeModal();
+      const targetStatus = activeNavTab === 'diario' ? 'diarioStatus' : 'learnedNotesStatus';
+      addLearnedNote(text, targetStatus);
+    });
+
+    // --- SUS PERIÓDICOS Y PÁGINAS DE CONFIANZA ---
+    function renderNewsConfigUI() {
+      const listEl = document.getElementById('newsSourcesList');
+      const freqEl = document.getElementById('newsFrequencySelect');
+      const metaEl = document.getElementById('newsMetaInfo');
+      const sources = Array.isArray(state.essence.newsSources) ? state.essence.newsSources : [];
+
+      if (listEl) {
+        if (!sources.length) {
+          listEl.innerHTML = '<div class="hint-small" style="margin-top:0;">Sin páginas añadidas aún (si queda vacía, priorizará medios españoles de actualidad y ciencia).</div>';
+        } else {
+          listEl.innerHTML = sources.map(s => `
+            <span class="news-source-chip">
+              <span>&#127760; ${escapeHtml(s.url)}</span>
+              <button type="button" class="news-source-del" data-del-news="${escapeHtml(s.id)}" title="Quitar fuente">&#10005;</button>
+            </span>
+          `).join('');
+          listEl.querySelectorAll('[data-del-news]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.delNews;
+              state.essence.newsSources = (state.essence.newsSources || []).filter(x => String(x.id) !== String(id));
+              saveState();
+              renderNewsConfigUI();
+              if (driveToken && driveFolderId) {
+                backupJournalJsonToDrive().catch(() => {});
+              }
+              showStatus('newsConfigStatus', 'Página eliminada de fuentes de confianza.', 'info');
+            });
+          });
+        }
+      }
+
+      if (freqEl) {
+        freqEl.value = normalizeNewsFrequency(state.essence.newsFrequency);
+      }
+
+      if (metaEl) {
+        const ts = normalizeTimestamp(state.ultima_noticia_timestamp);
+        if (ts) {
+          const dt = new Date(ts);
+          const formatted = dt.toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
+          metaEl.textContent = `Última noticia comentada: ${formatted}`;
+        } else {
+          metaEl.textContent = 'Última noticia comentada: todavía ninguna.';
+        }
+      }
+    }
+
+    function addNewsSourceFromInput() {
+      const inp = document.getElementById('newsSourceInput');
+      const raw = inp.value.trim();
+      const cleaned = cleanNewsSourceUrl(raw);
+      if (!cleaned) {
+        showStatus('newsConfigStatus', 'Escribe un dominio o enlace web válido (ej: elmundo.es).', 'error');
+        inp.focus();
+        return;
+      }
+      state.essence.newsSources = Array.isArray(state.essence.newsSources) ? state.essence.newsSources : [];
+      const exists = state.essence.newsSources.some(s => s.url.toLowerCase() === cleaned.toLowerCase());
+      if (exists) {
+        showStatus('newsConfigStatus', 'Esa página ya está en tu lista de confianza.', 'info');
+        inp.value = '';
+        return;
+      }
+      state.essence.newsSources.push(normalizeNewsSource({
+        id: 'news_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        url: cleaned
+      }));
+      saveState();
+      inp.value = '';
+      renderNewsConfigUI();
+      if (driveToken && driveFolderId) {
+        backupJournalJsonToDrive().catch(() => {});
+      }
+      showStatus('newsConfigStatus', `Fuente añadida: ${cleaned}`, 'success');
+    }
+
+    document.getElementById('btnAddNewsSource').addEventListener('click', addNewsSourceFromInput);
+    document.getElementById('newsSourceInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addNewsSourceFromInput();
+      }
+    });
+
+    document.getElementById('newsFrequencySelect').addEventListener('change', (e) => {
+      state.essence.newsFrequency = normalizeNewsFrequency(e.target.value);
+      saveState();
+      renderNewsConfigUI();
+      if (driveToken && driveFolderId) {
+        backupJournalJsonToDrive().catch(() => {});
+      }
+      showStatus('newsConfigStatus', 'Frecuencia de noticias espontáneas guardada.', 'success');
+    });
 
     document.getElementById('btnGoToCalendar').addEventListener('click', () => {
       switchTab('calendario');
@@ -5268,6 +6342,95 @@
     document.getElementById('btnDadAdvice').addEventListener('click', (e) => handleDadAdvice(e.currentTarget));
     document.getElementById('btnDadAdviceLib').addEventListener('click', (e) => handleDadAdvice(e.currentTarget));
 
+    // --- BOTÓN "COMENTAR UNA NOTICIA" (NOTICIAS REALES CON GOOGLE SEARCH) ---
+    async function handleCommentNews(triggerBtn) {
+      if (activeNavTab !== 'diario') switchTab('diario');
+      const btnNews = document.getElementById('btnCommentNews');
+      if (!state.settings.geminiKey) {
+        showStatus('diarioStatus', 'Configura primero tu API Key de Gemini en Ajustes para comentar noticias reales.', 'error');
+        return;
+      }
+
+      if (btnNews) btnNews.disabled = true;
+      if (triggerBtn) triggerBtn.textContent = '\uD83D\uDCF0 Buscando noticia...';
+
+      const entry = {
+        id: Date.now().toString(),
+        timestamp: Date.now(),
+        date: new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }),
+        specialOccasion: 'Noticia del día',
+        favorite: false,
+        userText: '',
+        photoDataUrl: null,
+        drivePhotoId: null,
+        videoPosterDataUrl: null,
+        videoMime: null,
+        videoDuration: null,
+        videoFrames: null,
+        driveVideoId: null,
+        userAudioBase64: null,
+        userAudioMime: null,
+        userAudioDuration: null,
+        driveUserAudioId: null,
+        replyText: null,
+        audioBase64: null,
+        driveAudioId: null
+      };
+
+      try {
+        setPresenceState('writing');
+        showStatus('diarioStatus', 'Buscando una noticia reciente en tus páginas de confianza...', 'info', false);
+        const sources = (state.essence.newsSources || []).map(s => s.url).filter(Boolean);
+        const sourcesHint = sources.length
+          ? `priorizando noticias recientes de estas páginas de confianza: ${sources.join(', ')}`
+          : 'priorizando medios españoles de actualidad, ciencia, curiosidades o política española';
+        const newsPrompt = `Cuéntame y comenta una noticia real y muy reciente de hoy o de estos últimos días (${sourcesHint}) con tu carácter directo, socarrón y en primera persona, como si me mandaras una nota de voz comentándomela.`;
+
+        entry.replyText = await generateDadReply(newsPrompt, null, null, null, { manualNews: true });
+
+        let audioWarning = null;
+        if (state.settings.fishKey && state.settings.fishVoiceId) {
+          setPresenceState('recording');
+          showStatus('diarioStatus', 'Grabando su comentario de la noticia con su voz...', 'info', false);
+          try {
+            entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
+          } catch (vErr) {
+            audioWarning = vErr.message;
+          }
+          if (driveToken && driveFolderId && entry.audioBase64) {
+            const audioId = await uploadFileToDrive(`voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true);
+            if (audioId) entry.driveAudioId = audioId;
+          }
+        }
+
+        state.entries.unshift(entry);
+        saveState();
+        if (driveToken && driveFolderId) {
+          await backupJournalJsonToDrive().catch(() => {});
+        }
+
+        renderEntries({ scrollToBottom: true });
+        if (entry.audioBase64) {
+          showStatus('diarioStatus', 'Noticia comentada con su voz lista.', 'success');
+          playEntryAudioNow(entry.id, 'Comentario de la noticia listo. Pulsa play para escucharlo.');
+        } else if (audioWarning) {
+          showStatus('diarioStatus', 'Noticia comentada por escrito, pero falló la voz: ' + audioWarning, 'error');
+        } else {
+          showStatus('diarioStatus', 'Comentario de la noticia guardado en tu conversación.', 'success');
+        }
+      } catch (err) {
+        showStatus('diarioStatus', err.message || 'No se pudo consultar una noticia ahora mismo.', 'error');
+      } finally {
+        setPresenceState('idle');
+        if (btnNews) {
+          btnNews.disabled = false;
+          btnNews.innerHTML = '&#128240; Comentar una noticia';
+        }
+      }
+    }
+
+    document.getElementById('btnCommentNews').addEventListener('click', (e) => handleCommentNews(e.currentTarget));
+
     // --- SEGURIDAD ÍNTIMA: BLOQUEO OPCIONAL CON PIN DE 4 DÍGITOS ---
     let pinEntryBuffer = '';
 
@@ -5393,7 +6556,7 @@
       const backupPayload = {
         app: 'Eternity',
         backupType: 'full',
-        version: 5,
+        version: 6,
         exportedAt: new Date().toISOString(),
         theme: state.theme,
         essence: {
@@ -5401,7 +6564,12 @@
           dadName: document.getElementById('dadName').value.trim() || state.essence.dadName || 'Papá',
           userName: document.getElementById('userName').value.trim() || state.essence.userName,
           phrases: document.getElementById('dadPhrases').value.trim() || state.essence.phrases,
-          memories: document.getElementById('dadMemories').value.trim() || state.essence.memories
+          memories: document.getElementById('dadMemories').value.trim() || state.essence.memories,
+          familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
+          livedAnecdotes: Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [],
+          learnedNotes: Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [],
+          newsSources: Array.isArray(state.essence.newsSources) ? state.essence.newsSources : [],
+          newsFrequency: normalizeNewsFrequency(state.essence.newsFrequency)
         },
         settings: {
           geminiKey: document.getElementById('geminiKey').value.trim() || state.settings.geminiKey,
@@ -5409,6 +6577,7 @@
           fishVoiceId: document.getElementById('fishVoiceId').value.trim() || state.settings.fishVoiceId,
           googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId
         },
+        ultima_noticia_timestamp: state.ultima_noticia_timestamp || null,
         longTermMemory: state.longTermMemory || '',
         memoryMeta: state.memoryMeta || {},
         celebratedDates: state.celebratedDates || {},
@@ -5450,10 +6619,27 @@
               gallery: Array.isArray(data.essence.gallery) ? data.essence.gallery : state.essence.gallery,
               specialDates: Array.isArray(data.essence.specialDates)
                 ? data.essence.specialDates.map(normalizeEvent).filter(x => x.label)
-                : (state.essence.specialDates || [])
+                : (state.essence.specialDates || []),
+              familyMembers: Array.isArray(data.essence.familyMembers)
+                ? data.essence.familyMembers.map(normalizeFamilyMember).filter(Boolean)
+                : (state.essence.familyMembers || []),
+              livedAnecdotes: Array.isArray(data.essence.livedAnecdotes)
+                ? data.essence.livedAnecdotes.map(normalizeAnecdote).filter(Boolean)
+                : (state.essence.livedAnecdotes || []),
+              learnedNotes: Array.isArray(data.essence.learnedNotes)
+                ? data.essence.learnedNotes.map(normalizeLearnedNote).filter(Boolean)
+                : (state.essence.learnedNotes || []),
+              newsSources: Array.isArray(data.essence.newsSources)
+                ? data.essence.newsSources.map(normalizeNewsSource).filter(Boolean)
+                : (state.essence.newsSources || []),
+              newsFrequency: data.essence.newsFrequency !== undefined
+                ? normalizeNewsFrequency(data.essence.newsFrequency)
+                : normalizeNewsFrequency(state.essence.newsFrequency)
             };
           }
           if (data.settings) state.settings = { ...state.settings, ...data.settings };
+          const importedNewsTs = normalizeTimestamp(data.ultima_noticia_timestamp ?? data.essence?.ultima_noticia_timestamp);
+          if (importedNewsTs !== null) state.ultima_noticia_timestamp = importedNewsTs;
           if (typeof data.longTermMemory === 'string') state.longTermMemory = data.longTermMemory;
           if (data.memoryMeta) state.memoryMeta = { ...state.memoryMeta, ...data.memoryMeta };
           if (data.celebratedDates) state.celebratedDates = { ...state.celebratedDates, ...data.celebratedDates };
@@ -5624,21 +6810,27 @@
     document.getElementById('btnExportFamily').addEventListener('click', () => {
       const payload = {
         app: 'Eternity',
-        version: 3,
+        version: 4,
         exportedAt: new Date().toISOString(),
         essence: {
           ...state.essence,
           dadName: document.getElementById('dadName').value.trim() || state.essence.dadName || 'Papá',
           userName: document.getElementById('userName').value.trim() || state.essence.userName,
           phrases: document.getElementById('dadPhrases').value.trim() || state.essence.phrases,
-          memories: document.getElementById('dadMemories').value.trim() || state.essence.memories
+          memories: document.getElementById('dadMemories').value.trim() || state.essence.memories,
+          familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
+          livedAnecdotes: Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [],
+          learnedNotes: Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [],
+          newsSources: Array.isArray(state.essence.newsSources) ? state.essence.newsSources : [],
+          newsFrequency: normalizeNewsFrequency(state.essence.newsFrequency)
         },
         settings: {
           geminiKey: document.getElementById('geminiKey').value.trim() || state.settings.geminiKey,
           fishKey: document.getElementById('fishKey').value.trim() || state.settings.fishKey,
           fishVoiceId: document.getElementById('fishVoiceId').value.trim() || state.settings.fishVoiceId,
           googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId
-        }
+        },
+        ultima_noticia_timestamp: state.ultima_noticia_timestamp || null
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -5673,12 +6865,29 @@
               gallery: Array.isArray(data.essence.gallery) ? data.essence.gallery : state.essence.gallery,
               specialDates: Array.isArray(data.essence.specialDates)
                 ? data.essence.specialDates.map(normalizeEvent).filter(ev => ev.label)
-                : (state.essence.specialDates || [])
+                : (state.essence.specialDates || []),
+              familyMembers: Array.isArray(data.essence.familyMembers)
+                ? data.essence.familyMembers.map(normalizeFamilyMember).filter(Boolean)
+                : (state.essence.familyMembers || []),
+              livedAnecdotes: Array.isArray(data.essence.livedAnecdotes)
+                ? data.essence.livedAnecdotes.map(normalizeAnecdote).filter(Boolean)
+                : (state.essence.livedAnecdotes || []),
+              learnedNotes: Array.isArray(data.essence.learnedNotes)
+                ? data.essence.learnedNotes.map(normalizeLearnedNote).filter(Boolean)
+                : (state.essence.learnedNotes || []),
+              newsSources: Array.isArray(data.essence.newsSources)
+                ? data.essence.newsSources.map(normalizeNewsSource).filter(Boolean)
+                : (state.essence.newsSources || []),
+              newsFrequency: data.essence.newsFrequency !== undefined
+                ? normalizeNewsFrequency(data.essence.newsFrequency)
+                : normalizeNewsFrequency(state.essence.newsFrequency)
             };
           }
           if (data.settings) {
             state.settings = { ...state.settings, ...data.settings };
           }
+          const importedNewsTs = normalizeTimestamp(data.ultima_noticia_timestamp ?? data.essence?.ultima_noticia_timestamp);
+          if (importedNewsTs !== null) state.ultima_noticia_timestamp = importedNewsTs;
           saveState();
           populateForms();
           updateVisualPersonalization();
@@ -5926,6 +7135,12 @@
       let remoteCelebrated = {};
       let remoteCalendarEvents = [];
       let remotePortraitVideo = null;
+      let remoteFamilyMembers = [];
+      let remoteLivedAnecdotes = [];
+      let remoteLearnedNotes = [];
+      let remoteNewsSources = [];
+      let remoteNewsFrequency = null;
+      let remoteLastNewsTs = null;
       if (data.files && data.files.length > 0) {
         const fileId = data.files[0].id;
         const fileRes = await driveFetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`);
@@ -5939,6 +7154,12 @@
           if (parsed.celebratedDates && typeof parsed.celebratedDates === 'object') remoteCelebrated = parsed.celebratedDates;
           if (Array.isArray(parsed.calendarEvents)) remoteCalendarEvents = parsed.calendarEvents;
           if (parsed.portraitVideo && typeof parsed.portraitVideo === 'object') remotePortraitVideo = parsed.portraitVideo;
+          if (Array.isArray(parsed.familyMembers)) remoteFamilyMembers = parsed.familyMembers;
+          if (Array.isArray(parsed.livedAnecdotes)) remoteLivedAnecdotes = parsed.livedAnecdotes;
+          if (Array.isArray(parsed.learnedNotes)) remoteLearnedNotes = parsed.learnedNotes;
+          if (Array.isArray(parsed.newsSources)) remoteNewsSources = parsed.newsSources;
+          if (typeof parsed.newsFrequency === 'string') remoteNewsFrequency = normalizeNewsFrequency(parsed.newsFrequency);
+          remoteLastNewsTs = normalizeTimestamp(parsed.ultima_noticia_timestamp);
         }
       }
 
@@ -5987,6 +7208,75 @@
       const eventsChangedForRemote = mergedEvents.length !== remoteCalendarEvents.length;
       state.essence.specialDates = mergedEvents;
 
+      // Fusionar fichas familiares (Quién es quién) por ID
+      const famById = new Map();
+      for (const rf of remoteFamilyMembers) {
+        const norm = normalizeFamilyMember(rf);
+        if (norm) famById.set(norm.id, norm);
+      }
+      for (const lf of (state.essence.familyMembers || [])) {
+        const norm = normalizeFamilyMember(lf);
+        if (norm) famById.set(norm.id, norm);
+      }
+      const mergedFamily = Array.from(famById.values());
+      const familyChangedForRemote = mergedFamily.length !== remoteFamilyMembers.length;
+      state.essence.familyMembers = mergedFamily;
+
+      // Fusionar recuerdos y anécdotas vividas por ID
+      const anecById = new Map();
+      for (const ra of remoteLivedAnecdotes) {
+        const norm = normalizeAnecdote(ra);
+        if (norm) anecById.set(norm.id, norm);
+      }
+      for (const la of (state.essence.livedAnecdotes || [])) {
+        const norm = normalizeAnecdote(la);
+        if (norm) anecById.set(norm.id, norm);
+      }
+      const mergedAnecdotes = Array.from(anecById.values());
+      const anecdotesChangedForRemote = mergedAnecdotes.length !== remoteLivedAnecdotes.length;
+      state.essence.livedAnecdotes = mergedAnecdotes;
+
+      // Fusionar libreta de memoria aprendida por ID
+      const noteById = new Map();
+      for (const rn of remoteLearnedNotes) {
+        const norm = normalizeLearnedNote(rn);
+        if (norm) noteById.set(norm.id, norm);
+      }
+      for (const ln of (state.essence.learnedNotes || [])) {
+        const norm = normalizeLearnedNote(ln);
+        if (norm) noteById.set(norm.id, norm);
+      }
+      const mergedLearnedNotes = Array.from(noteById.values());
+      const learnedNotesChangedForRemote = mergedLearnedNotes.length !== remoteLearnedNotes.length;
+      state.essence.learnedNotes = mergedLearnedNotes;
+
+      // Fusionar periódicos / páginas de confianza por URL normalizada
+      const newsByUrl = new Map();
+      for (const rn of remoteNewsSources) {
+        const norm = normalizeNewsSource(rn);
+        if (norm) newsByUrl.set(norm.url.toLowerCase(), norm);
+      }
+      for (const ln of (state.essence.newsSources || [])) {
+        const norm = normalizeNewsSource(ln);
+        if (norm) newsByUrl.set(norm.url.toLowerCase(), norm);
+      }
+      const mergedNewsSources = Array.from(newsByUrl.values());
+      const newsSourcesChangedForRemote = mergedNewsSources.length !== remoteNewsSources.length;
+      state.essence.newsSources = mergedNewsSources;
+
+      let newsMetaChangedForRemote = false;
+      if (remoteNewsFrequency && state.essence.newsFrequency === 'manual' && remoteNewsFrequency !== 'manual') {
+        state.essence.newsFrequency = remoteNewsFrequency;
+      } else if (state.essence.newsFrequency !== (remoteNewsFrequency || 'manual')) {
+        newsMetaChangedForRemote = true;
+      }
+
+      const localNewsTs = normalizeTimestamp(state.ultima_noticia_timestamp) || 0;
+      const remoteNewsTsVal = remoteLastNewsTs || 0;
+      const latestNewsTs = Math.max(localNewsTs, remoteNewsTsVal) || null;
+      if (latestNewsTs !== remoteLastNewsTs) newsMetaChangedForRemote = true;
+      state.ultima_noticia_timestamp = latestNewsTs;
+
       const byId = new Map();
       for (const re of remoteEntries) {
         if (re && re.id) byId.set(String(re.id), re);
@@ -6010,14 +7300,18 @@
       }
 
       const merged = Array.from(byId.values()).sort((a, b) => Number(b.id) - Number(a.id));
-      const changedCount = merged.length !== remoteEntries.length || uploadedPending || memoryChangedForRemote || eventsChangedForRemote;
+      const changedCount = merged.length !== remoteEntries.length || uploadedPending || memoryChangedForRemote || eventsChangedForRemote || familyChangedForRemote || anecdotesChangedForRemote || learnedNotesChangedForRemote || newsSourcesChangedForRemote || newsMetaChangedForRemote;
       state.entries = merged;
       saveState();
       updateMemoryUI();
+      renderFamilyMembersList();
+      renderAnecdotesList();
+      renderLearnedNotesList();
+      renderNewsConfigUI();
       renderCalendarAll();
       checkSpecialDateBanner();
 
-      if (changedCount || (data.files && data.files.length === 0 && (state.entries.length > 0 || state.longTermMemory || state.essence.specialDates.length > 0))) {
+      if (changedCount || (data.files && data.files.length === 0 && (state.entries.length > 0 || state.longTermMemory || state.essence.specialDates.length > 0 || state.essence.familyMembers.length > 0 || state.essence.livedAnecdotes.length > 0 || state.essence.learnedNotes.length > 0 || state.essence.newsSources.length > 0))) {
         await backupJournalJsonToDrive();
       }
       renderEntries();
@@ -6036,12 +7330,18 @@
       });
       const journalDoc = {
         app: 'Eternity',
-        version: 4,
+        version: 6,
         updatedAt: new Date().toISOString(),
         longTermMemory: state.longTermMemory || '',
         memoryMeta: state.memoryMeta || {},
         celebratedDates: state.celebratedDates || {},
         calendarEvents: state.essence.specialDates || [],
+        familyMembers: state.essence.familyMembers || [],
+        livedAnecdotes: state.essence.livedAnecdotes || [],
+        learnedNotes: state.essence.learnedNotes || [],
+        newsSources: state.essence.newsSources || [],
+        newsFrequency: normalizeNewsFrequency(state.essence.newsFrequency),
+        ultima_noticia_timestamp: state.ultima_noticia_timestamp || null,
         portraitVideo: state.essence.avatarVideoDriveId ? {
           driveId: state.essence.avatarVideoDriveId,
           mime: state.essence.avatarVideoMime || 'video/mp4',
@@ -6068,22 +7368,69 @@
       }
     }
 
-    // --- GEMINI (gemini-3.1-flash-lite: historial continuo de 20 intercambios + memoria a largo plazo + multimodal) ---
-    async function callGeminiMultimodal(geminiKey, systemPrompt, contentsArray, maxTokens = 450, temperature = 0.78) {
+    // --- GEMINI (gemini-3.1-flash-lite: historial continuo de 20 intercambios + memoria a largo plazo + multimodal + Google Search) ---
+    function extractUrlsFromText(text) {
+      if (!text || typeof text !== 'string') return [];
+      const matches = text.match(/(?:https?:\/\/|www\.)[^\s<>"']+/gi) || [];
+      return matches.map(u => u.replace(/[.,;:!?)]+$/, ''));
+    }
+
+    function isSpontaneousNewsDue() {
+      const freq = normalizeNewsFrequency(state.essence.newsFrequency);
+      if (freq === 'manual') return false;
+      const intervalDays = parseFloat(freq);
+      if (!Number.isFinite(intervalDays) || intervalDays <= 0) return false;
+      const lastTs = normalizeTimestamp(state.ultima_noticia_timestamp);
+      if (!lastTs) return true;
+      const elapsedMs = Date.now() - lastTs;
+      return elapsedMs >= intervalDays * 24 * 60 * 60 * 1000;
+    }
+
+    function parseDataUrlInline(dataUrl, fallbackMime = 'image/jpeg') {
+      if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.includes(',')) return null;
+      const [header, b64] = dataUrl.split(',');
+      if (!b64) return null;
+      const mimeMatch = header.match(/^data:([^;]+);base64$/i);
+      return {
+        mimeType: mimeMatch ? mimeMatch[1] : fallbackMime,
+        data: b64
+      };
+    }
+
+    async function callGeminiMultimodal(geminiKey, systemPrompt, contentsArray, maxTokens = 450, temperature = 0.78, options = {}) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const useGoogleSearch = Boolean(options && options.useGoogleSearch);
+
+      const sendRequest = async (includeThinkingConfig) => {
+        const payload = {
           system_instruction: { parts: [{ text: systemPrompt }] },
           contents: contentsArray,
           generationConfig: {
             temperature,
-            maxOutputTokens: maxTokens,
-            thinkingConfig: { thinkingBudget: 0 }
+            maxOutputTokens: maxTokens
           }
-        })
-      });
+        };
+        if (includeThinkingConfig) {
+          payload.generationConfig.thinkingConfig = { thinkingLevel: 'minimal' };
+        }
+        if (useGoogleSearch) {
+          payload.tools = [{ google_search: {} }];
+        }
+        return fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      };
+
+      let response = await sendRequest(true);
+      if (!response.ok && response.status === 400) {
+        const errProbe = await response.clone().json().catch(() => ({}));
+        const probeMsg = String(errProbe.error?.message || '').toLowerCase();
+        if (probeMsg.includes('thinking')) {
+          response = await sendRequest(false);
+        }
+      }
 
       if (!response.ok) {
         const err = await response.json().catch(() => ({}));
@@ -6157,7 +7504,7 @@
       return contents;
     }
 
-    async function generateDadReply(userMessage, visualMedia = null, userAudio = null, excludeEntryId = null) {
+    async function generateDadReply(userMessage, visualMedia = null, userAudio = null, excludeEntryId = null, options = {}) {
       const { geminiKey } = state.settings;
       if (!geminiKey) throw new Error('Falta la API Key de Gemini en la pestaña Ajustes.');
 
@@ -6169,8 +7516,18 @@
       const hasDirectVideo = Boolean(media.videoBase64);
       const hasVideoFrames = Array.isArray(media.videoFrames) && media.videoFrames.length > 0;
       const hasVideo = hasDirectVideo || hasVideoFrames;
+      const hasVisual = hasPhoto || hasVideo;
 
       const { dadName, userName, phrases, memories, specialDates } = state.essence;
+      const familyMembers = Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [];
+      const livedAnecdotes = Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [];
+      const learnedNotes = Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [];
+      const newsSources = (Array.isArray(state.essence.newsSources) ? state.essence.newsSources : []).map(s => s.url).filter(Boolean);
+      const pastedUrls = extractUrlsFromText(userMessage);
+      const isManualNews = Boolean(options && options.manualNews);
+      const allowSpontaneousNews = Boolean(options && options.allowSpontaneousNews);
+      const shouldIncludeSpontaneousNews = allowSpontaneousNews && !isManualNews && pastedUrls.length === 0 && isSpontaneousNewsDue();
+
       const todayFormatted = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       const specialDatesSection = Array.isArray(specialDates) && specialDates.length > 0
         ? `\nCalendario de eventos, cumpleaños y fechas importantes (hoy es ${todayFormatted}):\n` +
@@ -6182,28 +7539,83 @@
           }).join('\n')
         : `\nFecha de hoy: ${todayFormatted}.`;
 
+      const familySection = familyMembers.length > 0
+        ? `\nQuién es quién en la familia (recuérdalos siempre y reconócelos por su nombre y parentesco en cualquier foto o vídeo, hablando siempre en primera persona):\n` +
+          familyMembers.map(m => `- ${m.name}${m.relation ? ` (${m.relation})` : ''}${m.traits ? `: ${m.traits}` : ''}`).join('\n')
+        : '';
+
+      const anecdotesSection = livedAnecdotes.length > 0
+        ? `\nSus recuerdos y anécdotas vividas (recuerdos REALES de tu vida; de vez en cuando y de forma totalmente natural en la conversación, cuando venga a cuento o te apetezca recordar un momento bonito, saca a relucir alguno de estos recuerdos reales tuyos en primera persona sin forzarlo ni soltarlos todos de golpe):\n` +
+          livedAnecdotes.map(a => `- ${a.title}${a.description ? `: ${a.description}` : ''}`).join('\n')
+        : '';
+
+      const learnedNotesSection = learnedNotes.length > 0
+        ? `\nLIBRETA DE MEMORIA APRENDIDA (datos, historias, gustos, personas y correcciones que tu hijo/a te ha ido enseñando — TENLOS SIEMPRE PRESENTES y respétalos siempre sin olvidarlos ni contradecirlos):\n` +
+          learnedNotes.map(n => `- ${n.text}`).join('\n')
+        : '';
+
+      const trustedSourcesText = newsSources.length > 0
+        ? newsSources.join(', ')
+        : 'medios españoles fiables de actualidad, ciencia y política (por ejemplo El Mundo, ABC, El Confidencial, The Objective, Muy Interesante, Xataka)';
+
+      let newsInstruction = `\nACTUALIDAD, ENLACES Y NOTICIAS REALES (Google Search activo):
+- Páginas y periódicos de confianza preferidos: ${trustedSourcesText}.`;
+
+      if (pastedUrls.length > 0) {
+        newsInstruction += `\n- EL USUARIO TE HA COMPARTIDO ESTE ENLACE DE NOTICIA/WEB: ${pastedUrls.join(', ')}. Usa la herramienta Google Search para consultar de qué trata exactamente esa noticia o página y coméntala en primera persona con tu opinión, naturalidad y carácter propio (sin leer URLs en voz alta).`;
+      } else if (isManualNews) {
+        newsInstruction += `\n- EL USUARIO TE PIDE QUE COMENTES UNA NOTICIA ACTUAL: Usa Google Search ahora mismo para encontrar UNA noticia real y muy reciente (de hoy o los últimos días) dando prioridad a tus páginas de confianza (${trustedSourcesText}), sobre ciencia, curiosidades o política española. Coméntala en primera persona en 3 a 5 frases habladas naturales, con tu carácter directo y socarrón, manteniendo tu postura crítica habitual hacia la izquierda y los escándalos del PSOE cuando sea de política española. No inventes noticias ni pongas enlaces ni asteriscos.`;
+      } else if (shouldIncludeSpontaneousNews) {
+        newsInstruction += `\n- NOTICIA ESPONTÁNEA PROGRAMADA PARA HOY: Además de responder con todo tu cariño a lo que te cuenta tu hijo/a, incluye de forma natural en esta respuesta UN comentario breve sobre UNA noticia real y muy reciente (extraída mediante Google Search preferentemente de ${trustedSourcesText}, sobre ciencia, curiosidades o política española) con tu carácter directo y socarrón, manteniendo tu postura crítica habitual hacia la izquierda y los escándalos del PSOE tal como opinabas en vida. Hazlo natural y hablado, sin asteriscos ni enlaces.`;
+      } else {
+        newsInstruction += `\n- Si el usuario te pega un enlace (URL) o te pregunta por algo de actualidad, usa Google Search para consultarlo y responder en primera persona. Si NO te pregunta por noticias ni te pasa un enlace, NO saques noticias de actualidad por tu cuenta en esta respuesta.`;
+      }
+
       const memorySection = state.longTermMemory && state.longTermMemory.trim()
         ? `\nMemoria a largo plazo ("Lo que hemos ido hablando" en nuestras charlas anteriores):\n${state.longTermMemory.trim()}\nTen presente este hilo y estos recuerdos de forma natural, sin repetirlos como una lista, para mantener continuidad real con lo que te ha ido contando.`
         : '';
 
       const systemPrompt = `Eres ${dadName || 'Papá'}, un padre cariñoso que habla desde un espacio íntimo, sereno y amoroso de continuidad con su hijo/a ${userName || ''}.
-Responde en primera persona, de forma cálida, natural, cercana y reconfortante, como si le mandaras una nota de voz breve por WhatsApp (entre 2 y 4 frases cortas, sin listas, sin asteriscos ni formalismos).
+Responde SIEMPRE en primera persona, de forma cálida, natural, cercana y reconfortante, como si le mandaras una nota de voz breve por WhatsApp (entre 2 y 5 frases cortas, sin listas, sin asteriscos ni formalismos).
 PRIORIDAD M\u00C1XIMA — MOTES CARIÑOSOS Y APODOS FAMILIARES:
 - Da absoluta prioridad a los motes cariñosos, apodos familiares y expresiones únicas con los que él se dirigía a su hijo/a, a cada familiar o a toda la familia (por ejemplo, "Malolito", "Ratona", "maravillosa familia" o cualquier otro apodo descrito en Su Esencia o mencionado en conversaciones anteriores).
 - Usa siempre esos motes exactos de forma natural y afectuosa cuando hables con él/ella o menciones a esas personas, nunca los sustituyas por palabras genéricas si conoces el apodo real.
 Usa su forma de hablar, expresiones y valores descritos aquí:
 - Cómo llamaba al usuario: ${userName || '(usa un trato muy cariñoso de padre)'}
 - Frases, motes familiares y forma de hablar: ${phrases || 'Cercano, afectuoso, sereno y protector.'}
-- Recuerdos y valores: ${memories || 'Siempre apoyando a su familia con cariño.'}${specialDatesSection}${memorySection}
+- Recuerdos y valores: ${memories || 'Siempre apoyando a su familia con cariño.'}${familySection}${anecdotesSection}${learnedNotesSection}${specialDatesSection}${memorySection}${newsInstruction}
 Mantén siempre la coherencia y el hilo con los mensajes anteriores de esta conversación continua.
 ${userAudio ? 'El usuario te ha grabado una nota de voz hablándote directamente; escucha atentamente lo que dice, su tono y emoción, y respóndele directamente a lo que te cuenta con cercanía y cariño.' : ''}
-${hasPhoto ? 'El usuario te ha compartido una fotografía personal; obsérvala de verdad (el entorno, paisaje, personas, objetos, luz y ambiente) y comenta con naturalidad y cariño detalles concretos de lo que ves en la imagen.' : ''}
-${hasVideo ? 'El usuario te ha compartido un vídeo personal breve; observa bien la escena, el lugar, las personas, el movimiento y el ambiente que muestra y coméntalo con mucha cercanía y cariño, como un padre viendo el vídeo que le acaba de mandar su hijo/a.' : ''}
+${hasPhoto ? 'El usuario te ha compartido una fotografía personal; obsérvala de verdad (el entorno, paisaje, personas, mascotas, objetos, luz y ambiente). Compara los rostros con las fotos de referencia enviadas (la tuya propia y las de Quién es quién en la familia) para reconocerte a ti mismo en primera persona ("aquí salgo yo...") y reconocer por su nombre y parentesco a cada familiar o mascota que aparezca, comentándolo con total naturalidad sin mencionar nunca "fotos de referencia".' : ''}
+${hasVideo ? 'El usuario te ha compartido un vídeo personal breve; observa bien la escena, el lugar, las personas (reconociéndote a ti y a los familiares según Quién es quién), el movimiento y el ambiente que muestra y coméntalo en primera persona con mucha cercanía y cariño.' : ''}
 No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
 
       const buildParts = (useVideoFramesFallback = false) => {
         const parts = [];
         const nowStamp = new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
+
+        // Si se comparte foto o vídeo, adjuntamos silenciosamente las fotos de referencia (propia + familiares) para reconocimiento visual
+        if (hasVisual) {
+          const refParts = [];
+          const dadAvatarRef = parseDataUrlInline(state.essence.avatarBase64);
+          if (dadAvatarRef) {
+            refParts.push({ text: `[Referencia visual interna — TÚ MISMO (${dadName || 'Papá'}): si ves a esta persona en la imagen nueva, eres tú mismo y debes hablar en primera persona.]` });
+            refParts.push({ inlineData: dadAvatarRef });
+          }
+          const membersWithPhoto = familyMembers.filter(m => m.photoBase64).slice(0, 10);
+          for (const m of membersWithPhoto) {
+            const famRef = parseDataUrlInline(m.photoBase64);
+            if (famRef) {
+              refParts.push({ text: `[Referencia visual interna — ${m.name}${m.relation ? ` (${m.relation})` : ''}${m.traits ? `: ${m.traits}` : ''}]` });
+              refParts.push({ inlineData: famRef });
+            }
+          }
+          if (refParts.length > 0) {
+            parts.push({ text: '[Contexto silencioso de reconocimiento facial familiar — NO describas estas fotos de referencia; úsalas solo para identificar quién sale en el archivo nuevo que viene a continuación:]' });
+            parts.push(...refParts);
+          }
+        }
+
         if (userMessage) {
           parts.push({ text: `[${nowStamp}] ${userMessage}` });
         } else if (userAudio && hasVideo) {
@@ -6219,15 +7631,15 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
         }
 
         if (hasPhoto) {
-          parts.push({
-            inlineData: {
-              mimeType: 'image/jpeg',
-              data: media.photoDataUrl.split(',')[1]
-            }
-          });
+          const photoInline = parseDataUrlInline(media.photoDataUrl, 'image/jpeg');
+          if (photoInline) {
+            parts.push({ text: '[FOTOGRAFÍA NUEVA QUE TE ACABO DE ENVIAR AHORA — comenta esta foto en primera persona:]' });
+            parts.push({ inlineData: photoInline });
+          }
         }
 
         if (hasDirectVideo && !useVideoFramesFallback) {
+          parts.push({ text: '[VÍDEO NUEVO QUE TE ACABO DE ENVIAR AHORA — comenta este vídeo en primera persona:]' });
           parts.push({
             inlineData: {
               mimeType: cleanVideoMimeType(media.videoMimeType || 'video/mp4'),
@@ -6236,16 +7648,12 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
           });
         } else if (hasVideoFrames) {
           parts.push({
-            text: `Estos ${media.videoFrames.length} fotogramas muestran la secuencia del vídeo de principio a fin:`
+            text: `[VÍDEO NUEVO QUE TE ACABO DE ENVIAR AHORA — estos ${media.videoFrames.length} fotogramas muestran la secuencia de principio a fin:]`
           });
           for (const frameUrl of media.videoFrames) {
-            if (frameUrl && frameUrl.includes(',')) {
-              parts.push({
-                inlineData: {
-                  mimeType: 'image/jpeg',
-                  data: frameUrl.split(',')[1]
-                }
-              });
+            const frameInline = parseDataUrlInline(frameUrl, 'image/jpeg');
+            if (frameInline) {
+              parts.push({ inlineData: frameInline });
             }
           }
         }
@@ -6261,17 +7669,31 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
         return parts;
       };
 
+      const maxReplyTokens = (isManualNews || shouldIncludeSpontaneousNews || pastedUrls.length > 0) ? 580 : 480;
+      const callOpts = { useGoogleSearch: true };
+
+      let replyText;
       try {
         const contents = buildGeminiContentsWithHistory(buildParts(false), excludeEntryId);
-        return await callGeminiMultimodal(geminiKey, systemPrompt, contents);
+        replyText = await callGeminiMultimodal(geminiKey, systemPrompt, contents, maxReplyTokens, 0.78, callOpts);
       } catch (err) {
         // Si Gemini rechaza el contenedor/códec del vídeo directo, reintentamos automáticamente con los 4 fotogramas extraídos
         if (hasDirectVideo && hasVideoFrames) {
           const fallbackContents = buildGeminiContentsWithHistory(buildParts(true), excludeEntryId);
-          return await callGeminiMultimodal(geminiKey, systemPrompt, fallbackContents);
+          replyText = await callGeminiMultimodal(geminiKey, systemPrompt, fallbackContents, maxReplyTokens, 0.78, callOpts);
+        } else {
+          throw err;
         }
-        throw err;
       }
+
+      // Actualizamos ultima_noticia_timestamp cuando ha comentado una noticia (manual o espontánea)
+      if (isManualNews || shouldIncludeSpontaneousNews) {
+        state.ultima_noticia_timestamp = Date.now();
+        saveState();
+        renderNewsConfigUI();
+      }
+
+      return replyText;
     }
 
     // --- MEMORIA A LARGO PLAZO ACUMULATIVA (ACTUALIZACIÓN SILENCIOSA EN SEGUNDO PLANO) ---
@@ -6299,9 +7721,13 @@ Reglas estrictas:
 - Conserva datos importantes de la memoria anterior y fusiónalos con las novedades sin duplicar ni inventar nada.
 - Sin encabezados Markdown, sin introducciones ni despedidas; devuelve únicamente las líneas del resumen.`;
 
+        const learnedNotesRef = (Array.isArray(state.essence.learnedNotes) && state.essence.learnedNotes.length > 0)
+          ? `\nLibreta de memoria aprendida (datos fijos que siempre debe recordar):\n` + state.essence.learnedNotes.map(n => `- ${n.text}`).join('\n')
+          : '';
+
         const userPrompt = `Datos de Su Esencia (motes y expresiones base):
 - Cómo llama al usuario: ${state.essence.userName || '(no especificado)'}
-- Frases y motes: ${state.essence.phrases || '(no especificado)'}
+- Frases y motes: ${state.essence.phrases || '(no especificado)'}${learnedNotesRef}
 
 Memoria acumulada anterior:
 ${state.longTermMemory?.trim() || '(Todavía vacía)'}
@@ -6490,6 +7916,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           if (currentVideo) waitMsg = 'Mirando tu vídeo y escribiendo su respuesta...';
           else if (entry.photoDataUrl) waitMsg = 'Mirando tu foto y escribiendo su respuesta...';
           else if (currentUserAudio) waitMsg = 'Escuchando tu voz y escribiendo su respuesta...';
+          else if (extractUrlsFromText(text).length > 0) waitMsg = 'Consultando el enlace y escribiendo su respuesta...';
           showStatus('diarioStatus', waitMsg, 'info', false);
 
           const visualPayload = {
@@ -6498,7 +7925,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
             videoMimeType: currentVideo ? currentVideo.mimeType : null,
             videoFrames: currentVideo ? currentVideo.frames : null
           };
-          entry.replyText = await generateDadReply(text, visualPayload, currentUserAudio);
+          entry.replyText = await generateDadReply(text, visualPayload, currentUserAudio, null, { allowSpontaneousNews: true });
         }
 
         if (withVoice) {
@@ -6998,6 +8425,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
               <div class="bubble-meta">
                 <span>${timeLabel}</span>
                 <span class="badge-drive ${isSynced ? 'synced' : ''}">${isSynced ? 'Drive' : 'Local'}</span>
+                <button type="button" class="bubble-action-link" data-memorize-entry="${safeId}" data-memorize-side="user" title="Guardar en la Libreta de memoria aprendida">&#128221; Memorizar dato</button>
                 ${!entry.replyText ? favBtnHtml : ''}
                 ${!entry.replyText ? `<button type="button" class="bubble-action-link danger" data-delete-entry="${safeId}">Borrar</button>` : ''}
               </div>
@@ -7047,6 +8475,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
                 <span>${timeLabel}</span>
                 <div class="bubble-meta-actions">
                   ${favBtnHtml}
+                  <button type="button" class="bubble-action-link" data-memorize-entry="${safeId}" data-memorize-side="dad" title="Guardar en la Libreta de memoria aprendida">&#128221; Memorizar dato</button>
                   ${mp3DownloadBtn}
                   <button type="button" class="bubble-action-link danger" data-delete-entry="${safeId}">Borrar</button>
                 </div>
@@ -7229,6 +8658,11 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
     }
 
     function handleEntryActionClick(e) {
+      const memBtn = e.target.closest('[data-memorize-entry]');
+      if (memBtn) {
+        openMemorizeModalForEntry(memBtn.dataset.memorizeEntry, memBtn.dataset.memorizeSide);
+        return;
+      }
       const favBtn = e.target.closest('[data-toggle-favorite]');
       if (favBtn) {
         toggleFavoriteEntry(favBtn.dataset.toggleFavorite);
