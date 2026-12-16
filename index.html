@@ -4436,6 +4436,47 @@
     .chat-avatar-sm.chat-avatar-user {
       border-width: 2px;
     }
+
+    /* --- SELECTOR DE UBICACIÓN DEL VÍDEO EN BUCLE DE PAPÁ (SU RETRATO) --- */
+    .video-placement-box {
+      margin: 12px 0 16px;
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .video-placement-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .video-placement-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .video-placement-label {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .video-placement-label strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .video-placement-label span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.32;
+    }
   </style>
 </head>
 <body>
@@ -4482,6 +4523,7 @@
   <header>
     <div class="brand-wrap">
       <img id="headerAvatar" class="avatar-header" alt="Foto de perfil" />
+      <video id="headerAvatarVideo" class="avatar-header" autoplay loop muted playsinline></video>
       <div class="brand">
         <h1>Eternity</h1>
         <span id="headerSubtitle">Tu espacio de continuidad</span>
@@ -4912,6 +4954,51 @@
             <input type="file" id="avatarInput" accept="image/*" style="display:none" />
             <input type="file" id="avatarVideoInput" accept="video/mp4,video/quicktime,video/*" style="display:none" />
           </div>
+        </div>
+
+        <div class="video-placement-box">
+          <div class="feature-title-row" style="margin-bottom:4px;">
+            <span style="font-size:0.87rem; font-weight:700; color:var(--accent);">&#127916; Dónde mostrar el vídeo en bucle de Papá</span>
+            <button type="button" class="feature-info-btn feature-info-btn-sm" data-feature-info="dad-video-placement" title="Elegir entre foto fija o vídeo en bucle en cada zona" aria-label="Ayuda sobre vídeo en bucle en cabecera y burbujas">&#9432;</button>
+          </div>
+          <p id="videoPlacementHint" class="hint-small" style="margin:0 0 8px;">Elige de forma independiente dónde quieres ver su vídeo en bucle silencioso (si hay vídeo cargado) o mantener la foto fija.</p>
+
+          <div class="video-placement-row">
+            <div class="video-placement-label">
+              <strong>Círculo grande de "Hablar"</strong>
+              <span>Retrato protagonista arriba de la conversación</span>
+            </div>
+            <label class="toggle-switch" aria-label="Vídeo en círculo grande de Hablar">
+              <input type="checkbox" id="chkVideoHero" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="video-placement-row">
+            <div class="video-placement-label">
+              <strong>Cabecera superior ("Eternity")</strong>
+              <span>Avatar pequeño arriba a la izquierda junto al título</span>
+            </div>
+            <label class="toggle-switch" aria-label="Vídeo en cabecera superior">
+              <input type="checkbox" id="chkVideoHeader" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="video-placement-row">
+            <div class="video-placement-label">
+              <strong>Burbujas de Papá en el chat</strong>
+              <span>Mini vídeo en bucle optimizado para ahorrar batería</span>
+            </div>
+            <label class="toggle-switch" aria-label="Vídeo en burbujas de Papá">
+              <input type="checkbox" id="chkVideoBubbles" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <button type="button" class="btn btn-secondary" id="btnEnableVideoEverywhere" style="margin-top:8px; padding:8px 12px; font-size:0.81rem;">
+            &#10024; Usar vídeo también en cabecera y burbujas
+          </button>
         </div>
 
         <label>Álbum de fotos comentado ("Mirar fotos juntos", hasta 20 fotos)</label>
@@ -5665,7 +5752,7 @@
         <summary>f) Avatares del chat, sonido celestial y compartir cambios</summary>
         <div class="guide-accordion-body">
           <ul>
-            <li><strong>Avatar de las burbujas de Papá:</strong> En <em>Ajustes</em> puedes elegir si junto a cada mensaje suyo aparece su <strong>vídeo animado del perfil</strong> (en movimiento en su último mensaje o mientras habla), su <strong>foto fija del perfil</strong> o una <strong>imagen específica distinta</strong> elegida por ti.</li>
+            <li><strong>Avatar y vídeo en bucle de Papá:</strong> En <em>Su Esencia &rarr; Su Retrato</em> puedes activar o desactivar de forma independiente dónde se ve su <strong>vídeo corto en bucle silencioso</strong> (en el círculo grande de <em>Hablar</em>, en la cabecera superior de <em>Eternity</em> y/o en sus burbujas del chat, con pausa automática fuera de pantalla para cuidar la batería), o elegir una imagen específica distinta desde <em>Ajustes</em>.</li>
             <li><strong>Tu propia foto o vídeo corto de perfil (cada familiar):</strong> Desde el selector <strong>¿Quién habla?</strong> (tanto en <em>Hablar</em> como en <em>Ajustes</em>), cada familiar puede pulsar <strong>&#128247; Foto</strong> o <strong>&#127916; Vídeo corto</strong> (en bucle silencioso) para que su avatar circular aparezca junto a sus mensajes tanto en el <em>Chat Privado</em> como en el <em>Grupo Familiar</em>.</li>
             <li><strong>&#10024; Sonido celestial al recibir respuesta:</strong> En <em>Ajustes &rarr; Sonido al recibir respuesta de Papá</em> puedes activar, probar, regular el volumen o silenciar el aviso suave (<em>Arpa celestial</em>, <em>Campanilla etérea</em> o <em>Silencio</em>).</li>
             <li><strong>Compartir mejoras con la familia:</strong> Cada vez que alguien añada fotos al álbum, nuevos recuerdos, perfiles familiares, cápsulas del tiempo o audios analizados, puede pulsar <strong>Compartir con hermanos (.json)</strong> en <em>Ajustes</em> y enviar el archivo por WhatsApp. Así todos reciben las novedades sin compartir la clave personal de Gemini.</li>
@@ -5741,6 +5828,11 @@
         avatarVideoDriveId: null,
         chatAvatarMode: 'photo',
         chatAvatarCustomBase64: '',
+        videoPlacement: {
+          hero: true,
+          header: false,
+          bubbles: false
+        },
         realVoiceSamples: [],
         realSpeechProfile: '',
         realSpeechProfileUpdatedAt: null,
@@ -6118,6 +6210,7 @@
                 : [],
               chatAvatarMode: normalizeChatAvatarMode(parsed.essence?.chatAvatarMode),
               chatAvatarCustomBase64: typeof parsed.essence?.chatAvatarCustomBase64 === 'string' && parsed.essence.chatAvatarCustomBase64.startsWith('data:image/') ? parsed.essence.chatAvatarCustomBase64 : '',
+              videoPlacement: normalizeVideoPlacement(parsed.essence?.videoPlacement, parsed.essence?.avatarMode, parsed.essence?.chatAvatarMode),
               realVoiceSamples: Array.isArray(parsed.essence?.realVoiceSamples)
                 ? parsed.essence.realVoiceSamples.map(normalizeRealVoiceSample).filter(Boolean)
                 : [],
@@ -6606,8 +6699,10 @@
       if (target === 'diario') {
         scrollChatToBottom(false);
         ensureGroupAutoSyncTimer();
+        observeChatMiniVideos();
       } else {
         stopGroupAutoSyncTimer();
+        pauseAllChatMiniVideos();
         if (target === 'recuerdos') renderLibrary();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         updateScrollBottomButton();
@@ -6720,11 +6815,13 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         stopGroupAutoSyncTimer();
+        pauseAllChatMiniVideos();
       } else {
         if (isGroupChatMode() && activeNavTab === 'diario' && driveToken && (ensureFamilyGroupState().folderId || driveFolderId)) {
           syncFamilyGroupDrive({ silent: true, fromAutoPoll: true }).catch(() => {});
         }
         ensureGroupAutoSyncTimer();
+        if (activeNavTab === 'diario') observeChatMiniVideos();
       }
     });
 
@@ -8098,8 +8195,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
     document.getElementById('chatAvatarModeSelect').addEventListener('change', (e) => {
       state.essence.chatAvatarMode = normalizeChatAvatarMode(e.target.value);
+      const vp = ensureVideoPlacement();
+      vp.bubbles = state.essence.chatAvatarMode === 'video';
       state.essence.updatedAt = new Date().toISOString();
       saveState();
+      updateVisualPersonalization();
       renderChatAvatarSettingsUI();
       renderEntries();
       if (driveToken && driveFolderId) {
@@ -8549,6 +8649,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         title: '&#128247; Avatares de cada familiar ("¿Quién habla?")',
         body: '<p>Cada hermano o familiar puede elegir su propia <strong>&#128247; Foto</strong> circular o un <strong>&#127916; Vídeo corto</strong> en bucle silencioso para que aparezca junto a sus burbujas tanto en el <em>Chat Privado</em> como en el <em>Grupo Familiar</em>.</p><p>Conviene subir una <strong>foto ligera</strong> o un <strong>vídeo muy corto</strong> (de unos 2 a 5 segundos), ya que estos avatares se sincronizan y comparten con toda la familia a través de <code>grupo_familiar.json</code> y del archivo <code>.json</code> familiar.</p>',
         tip: 'Puedes cambiarlo o quitarlo cuando quieras tanto aquí en Ajustes como desde los botones rápidos junto a "¿Quién habla?" en Hablar.'
+      },
+      'dad-video-placement': {
+        title: '&#127916; Foto fija o vídeo en bucle de Papá',
+        body: '<p>Cuando subes un vídeo corto de Papá, puedes elegir libremente en qué zonas quieres verlo en bucle silencioso y en cuáles prefieres mantener su foto fija:</p><ul><li><strong>Círculo grande de "Hablar":</strong> su retrato principal.</li><li><strong>Cabecera superior:</strong> el avatar pequeño junto a "Eternity / Siempre con Papá".</li><li><strong>Burbujas de Papá en el chat:</strong> mini vídeo en bucle que se pausa automáticamente al salir de pantalla para cuidar la batería.</li></ul>',
+        tip: 'Pulsa "Usar vídeo también en cabecera y burbujas" para activar las 3 zonas de golpe o desactivarlas con un solo toque.'
       }
     };
 
@@ -8621,8 +8726,92 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       }
     }
 
+    function normalizeVideoPlacement(raw, fallbackAvatarMode, fallbackChatMode) {
+      const obj = raw && typeof raw === 'object' ? raw : null;
+      return {
+        hero: obj && typeof obj.hero === 'boolean' ? obj.hero : (fallbackAvatarMode !== 'photo'),
+        header: obj && typeof obj.header === 'boolean' ? obj.header : false,
+        bubbles: obj && typeof obj.bubbles === 'boolean' ? obj.bubbles : (fallbackChatMode === 'video')
+      };
+    }
+
+    function ensureVideoPlacement() {
+      state.essence.videoPlacement = normalizeVideoPlacement(
+        state.essence.videoPlacement,
+        state.essence.avatarMode,
+        state.essence.chatAvatarMode
+      );
+      return state.essence.videoPlacement;
+    }
+
+    let chatMiniVideoObserver = null;
+    const MAX_CONCURRENT_CHAT_MINI_VIDEOS = 6;
+
+    function pauseAllChatMiniVideos() {
+      document.querySelectorAll('#entriesContainer video.chat-avatar-sm').forEach(v => {
+        try { v.pause(); } catch (_) {}
+      });
+    }
+
+    function enforceChatMiniVideoPlaybackBudget() {
+      if (document.hidden || activeNavTab !== 'diario') {
+        pauseAllChatMiniVideos();
+        return;
+      }
+      const visible = Array.from(document.querySelectorAll('#entriesContainer video.chat-avatar-sm[data-mini-inview="1"]'));
+      // Priorizamos los más recientes (últimos en el DOM) con un tope de 6 vídeos simultáneos para ahorrar batería y mantener 60fps
+      const allowStartIdx = Math.max(0, visible.length - MAX_CONCURRENT_CHAT_MINI_VIDEOS);
+      visible.forEach((vid, idx) => {
+        if (idx >= allowStartIdx) {
+          vid.play().catch(() => {});
+        } else {
+          try { vid.pause(); } catch (_) {}
+        }
+      });
+    }
+
+    function observeChatMiniVideos() {
+      if (chatMiniVideoObserver) {
+        chatMiniVideoObserver.disconnect();
+        chatMiniVideoObserver = null;
+      }
+      const videos = Array.from(document.querySelectorAll('#entriesContainer video.chat-avatar-sm'));
+      if (!videos.length) return;
+      if (document.hidden || activeNavTab !== 'diario') {
+        pauseAllChatMiniVideos();
+        return;
+      }
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        chatMiniVideoObserver = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            const vid = entry.target;
+            if (entry.isIntersecting) {
+              vid.dataset.miniInview = '1';
+            } else {
+              vid.dataset.miniInview = '0';
+              try { vid.pause(); } catch (_) {}
+            }
+          }
+          enforceChatMiniVideoPlaybackBudget();
+        }, { rootMargin: '60px 0px', threshold: 0.05 });
+
+        videos.forEach(vid => {
+          vid.dataset.miniInview = '0';
+          chatMiniVideoObserver.observe(vid);
+        });
+      } else {
+        const allowStartIdx = Math.max(0, videos.length - MAX_CONCURRENT_CHAT_MINI_VIDEOS);
+        videos.forEach((vid, idx) => {
+          if (idx >= allowStartIdx) vid.play().catch(() => {});
+          else try { vid.pause(); } catch (_) {}
+        });
+      }
+    }
+
     function updateVisualPersonalization() {
       const headerAvatar = document.getElementById('headerAvatar');
+      const headerAvatarVideo = document.getElementById('headerAvatarVideo');
       const essencePreview = document.getElementById('essenceAvatarPreview');
       const essenceVideo = document.getElementById('essenceVideoPreview');
       const companionImg = document.getElementById('companionPhotoImg');
@@ -8631,15 +8820,17 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const toggleModeBtn = document.getElementById('btnToggleAvatarMode');
       const removeVideoBtn = document.getElementById('btnRemoveAvatarVideo');
 
+      const vp = ensureVideoPlacement();
       const activePhoto = state.essence.avatarBase64 || state.essence.avatarVideoPoster || DEFAULT_AVATAR;
       const hasVideoLoaded = Boolean(activePortraitVideoUrl);
       const hasVideoRef = hasVideoLoaded || Boolean(state.essence.avatarVideoDriveId);
-      const showVideo = state.essence.avatarMode === 'video' && hasVideoLoaded;
+      const showHeroVideo = hasVideoLoaded && vp.hero && state.essence.avatarMode === 'video';
+      const showHeaderVideo = hasVideoLoaded && vp.header;
 
       companionImg.src = activePhoto;
       essencePreview.src = activePhoto;
 
-      if (showVideo) {
+      if (showHeroVideo) {
         if (companionVideo.getAttribute('src') !== activePortraitVideoUrl) {
           companionVideo.src = activePortraitVideoUrl;
           companionVideo.poster = state.essence.avatarVideoPoster || activePhoto;
@@ -8671,7 +8862,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       if (toggleModeBtn) {
         if (hasVideoLoaded && state.essence.avatarBase64) {
           toggleModeBtn.style.display = 'inline-flex';
-          toggleModeBtn.textContent = showVideo ? '\uD83D\uDDBC\uFE0F Cambiar a foto fija' : '\uD83C\uDFAC Mostrar v\u00EDdeo en bucle';
+          toggleModeBtn.textContent = showHeroVideo ? '\uD83D\uDDBC\uFE0F Cambiar a foto fija' : '\uD83C\uDFAC Mostrar v\u00EDdeo en bucle';
         } else {
           toggleModeBtn.style.display = 'none';
         }
@@ -8680,11 +8871,58 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const pinAvatar = document.getElementById('pinLockAvatar');
       if (pinAvatar) pinAvatar.src = activePhoto;
 
-      if (state.essence.avatarBase64 || state.essence.avatarVideoPoster) {
-        headerAvatar.src = activePhoto;
-        headerAvatar.classList.add('visible');
-      } else {
+      // Avatar pequeño de la cabecera superior (vídeo en bucle silencioso o foto fija)
+      if (showHeaderVideo && headerAvatarVideo) {
+        if (headerAvatarVideo.getAttribute('src') !== activePortraitVideoUrl) {
+          headerAvatarVideo.src = activePortraitVideoUrl;
+          headerAvatarVideo.poster = state.essence.avatarVideoPoster || activePhoto;
+        }
+        headerAvatarVideo.classList.add('visible');
         headerAvatar.classList.remove('visible');
+        headerAvatarVideo.play().catch(() => {});
+      } else {
+        if (headerAvatarVideo) {
+          headerAvatarVideo.pause();
+          headerAvatarVideo.classList.remove('visible');
+        }
+        if (state.essence.avatarBase64 || state.essence.avatarVideoPoster) {
+          headerAvatar.src = activePhoto;
+          headerAvatar.classList.add('visible');
+        } else {
+          headerAvatar.classList.remove('visible');
+        }
+      }
+
+      // Sincronizar los controles de ubicación de vídeo en "Su Esencia -> Su Retrato"
+      const chkHero = document.getElementById('chkVideoHero');
+      const chkHeader = document.getElementById('chkVideoHeader');
+      const chkBubbles = document.getElementById('chkVideoBubbles');
+      const btnEverywhere = document.getElementById('btnEnableVideoEverywhere');
+      const hintEl = document.getElementById('videoPlacementHint');
+
+      if (chkHero) chkHero.checked = Boolean(vp.hero && state.essence.avatarMode === 'video');
+      if (chkHeader) chkHeader.checked = Boolean(vp.header);
+      if (chkBubbles) chkBubbles.checked = Boolean(vp.bubbles);
+      if (btnEverywhere) {
+        const allOn = Boolean(vp.hero && state.essence.avatarMode === 'video' && vp.header && vp.bubbles);
+        btnEverywhere.innerHTML = allOn
+          ? '&#128444; Volver a foto fija en cabecera y burbujas'
+          : '&#10024; Usar vídeo también en cabecera y burbujas';
+      }
+      if (hintEl) {
+        if (hasVideoLoaded) {
+          const activeZones = [];
+          if (vp.hero && state.essence.avatarMode === 'video') activeZones.push('círculo grande');
+          if (vp.header) activeZones.push('cabecera');
+          if (vp.bubbles) activeZones.push('burbujas del chat');
+          hintEl.textContent = activeZones.length
+            ? `Vídeo en bucle activo en: ${activeZones.join(', ')}.`
+            : 'Vídeo guardado. Activa cualquier interruptor para mostrarlo en bucle.';
+        } else if (hasVideoRef) {
+          hintEl.textContent = 'Vídeo guardado en Google Drive. Conecta Drive para verlo en bucle en las zonas activadas.';
+        } else {
+          hintEl.textContent = 'Sube un vídeo corto arriba para activar estas opciones en bucle (tus preferencias ya se guardan).';
+        }
       }
 
       const galleryList = state.essence.gallery || [];
@@ -9380,10 +9618,66 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
     document.getElementById('btnToggleAvatarMode').addEventListener('click', () => {
       if (!activePortraitVideoUrl) return;
-      state.essence.avatarMode = state.essence.avatarMode === 'video' ? 'photo' : 'video';
+      const nextIsVideo = state.essence.avatarMode !== 'video';
+      state.essence.avatarMode = nextIsVideo ? 'video' : 'photo';
+      ensureVideoPlacement().hero = nextIsVideo;
       saveState();
       updateVisualPersonalization();
-      showStatus('galleryStatus', state.essence.avatarMode === 'video' ? 'Mostrando vídeo en bucle en "Hablar".' : 'Mostrando foto fija en "Hablar".', 'info');
+      showStatus('galleryStatus', nextIsVideo ? 'Mostrando vídeo en bucle en "Hablar".' : 'Mostrando foto fija en "Hablar".', 'info');
+    });
+
+    function saveVideoPlacementAndRefresh(message) {
+      state.essence.updatedAt = new Date().toISOString();
+      saveState();
+      updateVisualPersonalization();
+      renderChatAvatarSettingsUI();
+      renderEntries();
+      if (driveToken && driveFolderId) {
+        backupJournalJsonToDrive().catch(() => {});
+      }
+      if (message) showStatus('galleryStatus', message, 'success');
+    }
+
+    document.getElementById('chkVideoHero').addEventListener('change', (e) => {
+      const on = Boolean(e.target.checked);
+      ensureVideoPlacement().hero = on;
+      state.essence.avatarMode = on ? 'video' : 'photo';
+      saveVideoPlacementAndRefresh(on ? 'Vídeo en bucle activado en el círculo grande de "Hablar".' : 'Usando foto fija en el círculo grande de "Hablar".');
+    });
+
+    document.getElementById('chkVideoHeader').addEventListener('change', (e) => {
+      const on = Boolean(e.target.checked);
+      ensureVideoPlacement().header = on;
+      saveVideoPlacementAndRefresh(on ? 'Vídeo en bucle activado en la cabecera superior.' : 'Usando foto fija en la cabecera superior.');
+    });
+
+    document.getElementById('chkVideoBubbles').addEventListener('change', (e) => {
+      const on = Boolean(e.target.checked);
+      ensureVideoPlacement().bubbles = on;
+      if (on) {
+        state.essence.chatAvatarMode = 'video';
+      } else if (state.essence.chatAvatarMode === 'video') {
+        state.essence.chatAvatarMode = 'photo';
+      }
+      saveVideoPlacementAndRefresh(on ? 'Vídeo en bucle activado en las burbujas de Papá.' : 'Usando foto fija en las burbujas de Papá.');
+    });
+
+    document.getElementById('btnEnableVideoEverywhere').addEventListener('click', () => {
+      const vp = ensureVideoPlacement();
+      const allOn = Boolean(vp.hero && state.essence.avatarMode === 'video' && vp.header && vp.bubbles);
+      if (allOn) {
+        vp.header = false;
+        vp.bubbles = false;
+        if (state.essence.chatAvatarMode === 'video') state.essence.chatAvatarMode = 'photo';
+        saveVideoPlacementAndRefresh('Foto fija restaurada en cabecera y burbujas del chat.');
+      } else {
+        vp.hero = true;
+        vp.header = true;
+        vp.bubbles = true;
+        state.essence.avatarMode = 'video';
+        state.essence.chatAvatarMode = 'video';
+        saveVideoPlacementAndRefresh('Vídeo en bucle activado en círculo grande, cabecera y burbujas del chat.');
+      }
     });
 
     document.getElementById('btnRemoveAvatarVideo').addEventListener('click', async () => {
@@ -11951,6 +12245,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           updatedAt: state.essence.updatedAt || new Date().toISOString(),
           chatAvatarMode: normalizeChatAvatarMode(state.essence.chatAvatarMode),
           chatAvatarCustomBase64: state.essence.chatAvatarCustomBase64 || '',
+          videoPlacement: ensureVideoPlacement(),
           realSpeechProfile: state.essence.realSpeechProfile || '',
           realSpeechProfileUpdatedAt: state.essence.realSpeechProfileUpdatedAt || null,
           realVoiceSamples: (Array.isArray(state.essence.realVoiceSamples) ? state.essence.realVoiceSamples : []).map(s => {
@@ -12036,6 +12331,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               chatAvatarCustomBase64: typeof importedEssence.chatAvatarCustomBase64 === 'string' && importedEssence.chatAvatarCustomBase64.startsWith('data:image/')
                 ? importedEssence.chatAvatarCustomBase64
                 : (importedEssence.chatAvatarCustomBase64 === '' ? '' : (state.essence.chatAvatarCustomBase64 || '')),
+              videoPlacement: importedEssence.videoPlacement !== undefined
+                ? normalizeVideoPlacement(importedEssence.videoPlacement, importedEssence.avatarMode, importedEssence.chatAvatarMode)
+                : ensureVideoPlacement(),
               realSpeechProfile: typeof importedEssence.realSpeechProfile === 'string'
                 ? importedEssence.realSpeechProfile
                 : (state.essence.realSpeechProfile || ''),
@@ -12302,6 +12600,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           updatedAt: state.essence.updatedAt || new Date().toISOString(),
           chatAvatarMode: normalizeChatAvatarMode(state.essence.chatAvatarMode),
           chatAvatarCustomBase64: state.essence.chatAvatarCustomBase64 || '',
+          videoPlacement: ensureVideoPlacement(),
           realSpeechProfile: state.essence.realSpeechProfile || '',
           realSpeechProfileUpdatedAt: state.essence.realSpeechProfileUpdatedAt || null,
           realVoiceSamples: (Array.isArray(state.essence.realVoiceSamples) ? state.essence.realVoiceSamples : []).map(s => {
@@ -12378,6 +12677,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               chatAvatarCustomBase64: typeof importedEssence.chatAvatarCustomBase64 === 'string' && importedEssence.chatAvatarCustomBase64.startsWith('data:image/')
                 ? importedEssence.chatAvatarCustomBase64
                 : (importedEssence.chatAvatarCustomBase64 === '' ? '' : (state.essence.chatAvatarCustomBase64 || '')),
+              videoPlacement: importedEssence.videoPlacement !== undefined
+                ? normalizeVideoPlacement(importedEssence.videoPlacement, importedEssence.avatarMode, importedEssence.chatAvatarMode)
+                : ensureVideoPlacement(),
               realSpeechProfile: typeof importedEssence.realSpeechProfile === 'string'
                 ? importedEssence.realSpeechProfile
                 : (state.essence.realSpeechProfile || ''),
@@ -13484,6 +13786,16 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           essenceChangedForRemote = true;
         }
 
+        if (remoteEssenceProfile.videoPlacement && typeof remoteEssenceProfile.videoPlacement === 'object') {
+          const rVp = normalizeVideoPlacement(remoteEssenceProfile.videoPlacement, remoteEssenceProfile.avatarMode, remoteEssenceProfile.chatAvatarMode);
+          const lVp = ensureVideoPlacement();
+          if (remoteIsNewer) {
+            state.essence.videoPlacement = rVp;
+          } else if (JSON.stringify(lVp) !== JSON.stringify(rVp)) {
+            essenceChangedForRemote = true;
+          }
+        }
+
         const rSpeechProfile = typeof remoteEssenceProfile.realSpeechProfile === 'string' ? remoteEssenceProfile.realSpeechProfile.trim() : '';
         const localSpeechProfile = (state.essence.realSpeechProfile || '').trim();
         const localSpeechTs = state.essence.realSpeechProfileUpdatedAt ? Date.parse(state.essence.realSpeechProfileUpdatedAt) : 0;
@@ -13767,6 +14079,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           avatarBase64: state.essence.avatarBase64 || '',
           chatAvatarMode: normalizeChatAvatarMode(state.essence.chatAvatarMode),
           chatAvatarCustomBase64: state.essence.chatAvatarCustomBase64 || '',
+          videoPlacement: ensureVideoPlacement(),
           realSpeechProfile: state.essence.realSpeechProfile || '',
           realSpeechProfileUpdatedAt: state.essence.realSpeechProfileUpdatedAt || null,
           updatedAt: state.essence.updatedAt || null
@@ -15072,15 +15385,14 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
     function buildDadChatAvatarHtml(dadLabel, avatarSrc, isLatestDadBubble = false) {
       const mode = normalizeChatAvatarMode(state.essence.chatAvatarMode);
+      const vp = ensureVideoPlacement();
       if (mode === 'custom' && state.essence.chatAvatarCustomBase64) {
         return `<img class="chat-avatar-sm" src="${state.essence.chatAvatarCustomBase64}" alt="${dadLabel}" />`;
       }
-      if (mode === 'video' && activePortraitVideoUrl) {
+      if ((vp.bubbles || mode === 'video') && activePortraitVideoUrl) {
         const posterSrc = state.essence.avatarVideoPoster || avatarSrc || DEFAULT_AVATAR;
-        if (isLatestDadBubble) {
-          return `<video class="chat-avatar-sm" data-chat-avatar-always-video="1" src="${activePortraitVideoUrl}" poster="${posterSrc}" autoplay loop muted playsinline></video>`;
-        }
-        return `<img class="chat-avatar-sm" data-chat-avatar-static-video="1" src="${posterSrc}" alt="${dadLabel}" />`;
+        const latestAttr = isLatestDadBubble ? ' data-chat-avatar-always-video="1"' : '';
+        return `<video class="chat-avatar-sm chat-bubble-loop-video"${latestAttr} src="${activePortraitVideoUrl}" poster="${posterSrc}" autoplay loop muted playsinline preload="metadata"></video>`;
       }
       return `<img class="chat-avatar-sm" src="${avatarSrc || DEFAULT_AVATAR}" alt="${dadLabel}" />`;
     }
@@ -15435,6 +15747,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       renderLibrary();
       hydrateDriveMediaInDom();
       bindWaVoicePlayers();
+      observeChatMiniVideos();
       if (options.scrollToBottom) {
         scrollChatToBottom(options.smooth !== false);
       } else {
