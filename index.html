@@ -5243,6 +5243,29 @@
       </div>
 
       <div class="card">
+        <h2>&#10024; Sonido al recibir respuesta de Papá</h2>
+        <p class="subtitle">Reproduce un aviso celestial suave (generado en tu dispositivo sin archivos externos) cada vez que llegue una respuesta nueva de Papá en Chat Privado o Grupo Familiar, sin superponerse nunca con su voz.</p>
+
+        <label for="celestialSoundTypeSelect">Estilo del sonido</label>
+        <select id="celestialSoundTypeSelect">
+          <option value="harp">&#10024; Arpa celestial</option>
+          <option value="bell">&#128276; Campanilla etérea</option>
+          <option value="silent">&#128263; Silencio</option>
+        </select>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin:6px 0 4px;">
+          <label for="celestialSoundVolRange" style="margin:0;">Volumen suave</label>
+          <strong id="celestialSoundVolLabel" style="font-size:0.84rem; color:var(--accent);">45%</strong>
+        </div>
+        <input type="range" id="celestialSoundVolRange" min="5" max="100" step="5" value="45" style="width:100%; margin-bottom:12px; accent-color:var(--accent);" />
+
+        <button type="button" class="btn btn-secondary" id="btnTestCelestialSound" style="padding:10px 14px; font-size:0.86rem;">
+          &#128266; Probar sonido
+        </button>
+        <div id="celestialSoundStatus" class="status-msg"></div>
+      </div>
+
+      <div class="card">
         <h2>Privacidad (Bloqueo con PIN) y Avisos</h2>
         <p class="subtitle">Protege este espacio íntimo con un PIN opcional de 4 dígitos al abrir la app y gestiona los avisos suaves del calendario a las 09:30.</p>
 
@@ -5711,7 +5734,9 @@
         fishKey: '',
         fishVoiceId: '',
         googleClientId: GOOGLE_OAUTH_CLIENT_ID,
-        textOnlyMode: false
+        textOnlyMode: false,
+        celestialSoundType: 'harp',
+        celestialSoundVolume: 45
       },
       ultima_noticia_timestamp: null,
       longTermMemory: '',
@@ -6091,7 +6116,9 @@
               ...state.settings,
               ...(parsed.settings || {}),
               googleClientId: (parsed.settings?.googleClientId || GOOGLE_OAUTH_CLIENT_ID || '').trim(),
-              textOnlyMode: Boolean(parsed.settings?.textOnlyMode)
+              textOnlyMode: Boolean(parsed.settings?.textOnlyMode),
+              celestialSoundType: normalizeCelestialSoundType(parsed.settings?.celestialSoundType),
+              celestialSoundVolume: normalizeCelestialSoundVolume(parsed.settings?.celestialSoundVolume)
             },
             ultima_noticia_timestamp: normalizeTimestamp(parsed.ultima_noticia_timestamp ?? parsed.essence?.ultima_noticia_timestamp),
             longTermMemory: typeof parsed.longTermMemory === 'string' ? parsed.longTermMemory : '',
@@ -6580,6 +6607,7 @@
       document.getElementById('fishVoiceId').value = state.settings.fishVoiceId || '';
       document.getElementById('googleClientId').value = state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID || '';
       updateTextOnlyModeUI();
+      updateCelestialSoundUI();
 
       const dadLabel = state.essence.dadName || 'Papá';
       document.getElementById('writeTitle').textContent = `Hablando con ${dadLabel}`;
@@ -8214,6 +8242,211 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       });
     });
 
+    // --- SONIDO CELESTIAL INTEGRADO (WEB AUDIO API, SIN ARCHIVOS EXTERNOS) ---
+    let celestialAudioCtx = null;
+
+    function normalizeCelestialSoundType(raw) {
+      if (raw === 'bell' || raw === 'silent' || raw === 'harp') return raw;
+      return 'harp';
+    }
+
+    function normalizeCelestialSoundVolume(raw) {
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return 45;
+      return Math.max(5, Math.min(100, Math.round(n)));
+    }
+
+    function getCelestialAudioContext() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!celestialAudioCtx) {
+        celestialAudioCtx = new Ctx();
+      }
+      return celestialAudioCtx;
+    }
+
+    function isAnyChatAudioPlaying() {
+      return Array.from(document.querySelectorAll('#entriesContainer audio')).some(a => !a.paused && !a.ended);
+    }
+
+    async function playCelestialReplyChime(options = {}) {
+      const { compact = false, force = false } = options || {};
+      const type = normalizeCelestialSoundType(state.settings?.celestialSoundType);
+      const volPct = normalizeCelestialSoundVolume(state.settings?.celestialSoundVolume);
+      if (type === 'silent') return false;
+      if (!force && isAnyChatAudioPlaying()) return false;
+
+      const ctx = getCelestialAudioContext();
+      if (!ctx) return false;
+      try {
+        if (ctx.state === 'suspended') {
+          await ctx.resume();
+        }
+      } catch (_) {
+        return false;
+      }
+
+      const now = ctx.currentTime + 0.02;
+      const masterGain = ctx.createGain();
+      const masterPeak = (volPct / 100) * 0.28;
+      masterGain.gain.setValueAtTime(Math.max(0.001, masterPeak), now);
+
+      // Filtro paso-bajo cálido para un timbre cristalino y envolvente (nunca estridente)
+      const warmthFilter = ctx.createBiquadFilter();
+      warmthFilter.type = 'lowpass';
+      warmthFilter.frequency.setValueAtTime(type === 'harp' ? 3400 : 4200, now);
+      warmthFilter.Q.setValueAtTime(0.7, now);
+      warmthFilter.connect(masterGain);
+      masterGain.connect(ctx.destination);
+
+      if (type === 'harp') {
+        // Arpa celestial: acorde ascendente cálido (D5 - F#5 - A5 - C#6 - E6) con fade-out de ~1.5s
+        const notes = compact
+          ? [587.33, 739.99, 880.00]
+          : [587.33, 739.99, 880.00, 1108.73, 1318.51];
+        const step = compact ? 0.075 : 0.095;
+        const tail = compact ? 0.48 : 1.15;
+
+        notes.forEach((freq, idx) => {
+          const t0 = now + idx * step;
+          const oscMain = ctx.createOscillator();
+          const oscHarm = ctx.createOscillator();
+          const gMain = ctx.createGain();
+          const gHarm = ctx.createGain();
+
+          oscMain.type = 'sine';
+          oscMain.frequency.setValueAtTime(freq, t0);
+
+          oscHarm.type = 'triangle';
+          oscHarm.frequency.setValueAtTime(freq * 2, t0);
+
+          const amp = (1 - idx * 0.08) * 0.42;
+          gMain.gain.setValueAtTime(0.0001, t0);
+          gMain.gain.linearRampToValueAtTime(amp, t0 + 0.018);
+          gMain.gain.exponentialRampToValueAtTime(0.0001, t0 + tail);
+
+          gHarm.gain.setValueAtTime(0.0001, t0);
+          gHarm.gain.linearRampToValueAtTime(amp * 0.16, t0 + 0.014);
+          gHarm.gain.exponentialRampToValueAtTime(0.0001, t0 + tail * 0.55);
+
+          oscMain.connect(gMain);
+          gMain.connect(warmthFilter);
+          oscHarm.connect(gHarm);
+          gHarm.connect(warmthFilter);
+
+          oscMain.start(t0);
+          oscMain.stop(t0 + tail + 0.05);
+          oscHarm.start(t0);
+          oscHarm.stop(t0 + tail * 0.6 + 0.05);
+        });
+      } else if (type === 'bell') {
+        // Campanilla etérea: dos notas agudas suaves con reverberación sutil mediante retardo suave
+        const delayNode = ctx.createDelay(0.6);
+        delayNode.delayTime.setValueAtTime(0.16, now);
+        const fbGain = ctx.createGain();
+        fbGain.gain.setValueAtTime(compact ? 0.18 : 0.30, now);
+        const wetGain = ctx.createGain();
+        wetGain.gain.setValueAtTime(compact ? 0.22 : 0.34, now);
+        delayNode.connect(fbGain);
+        fbGain.connect(delayNode);
+        delayNode.connect(wetGain);
+        wetGain.connect(warmthFilter);
+
+        const bellNotes = compact ? [880.0, 1318.51] : [987.77, 1479.98];
+        const step = compact ? 0.13 : 0.19;
+        const tail = compact ? 0.42 : 1.18;
+
+        bellNotes.forEach((freq, idx) => {
+          const t0 = now + idx * step;
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const g = ctx.createGain();
+          const g2 = ctx.createGain();
+
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, t0);
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(freq * 2.004, t0);
+
+          const amp = idx === 0 ? 0.38 : 0.44;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(amp, t0 + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + tail);
+
+          g2.gain.setValueAtTime(0.0001, t0);
+          g2.gain.linearRampToValueAtTime(amp * 0.12, t0 + 0.01);
+          g2.gain.exponentialRampToValueAtTime(0.0001, t0 + tail * 0.45);
+
+          osc1.connect(g);
+          osc2.connect(g2);
+          g.connect(warmthFilter);
+          g.connect(delayNode);
+          g2.connect(warmthFilter);
+
+          osc1.start(t0);
+          osc1.stop(t0 + tail + 0.05);
+          osc2.start(t0);
+          osc2.stop(t0 + tail * 0.5 + 0.05);
+        });
+      }
+
+      if (compact) {
+        await new Promise(resolve => setTimeout(resolve, 560));
+      }
+      return true;
+    }
+
+    function updateCelestialSoundUI() {
+      const sel = document.getElementById('celestialSoundTypeSelect');
+      const rng = document.getElementById('celestialSoundVolRange');
+      const lbl = document.getElementById('celestialSoundVolLabel');
+      const type = normalizeCelestialSoundType(state.settings?.celestialSoundType);
+      const vol = normalizeCelestialSoundVolume(state.settings?.celestialSoundVolume);
+      if (sel) sel.value = type;
+      if (rng) {
+        rng.value = String(vol);
+        rng.disabled = type === 'silent';
+      }
+      if (lbl) lbl.textContent = type === 'silent' ? 'Silencio' : `${vol}%`;
+    }
+
+    document.getElementById('celestialSoundTypeSelect').addEventListener('change', (e) => {
+      state.settings.celestialSoundType = normalizeCelestialSoundType(e.target.value);
+      saveState();
+      updateCelestialSoundUI();
+      if (state.settings.celestialSoundType === 'silent') {
+        showStatus('celestialSoundStatus', 'Aviso sonoro desactivado (Silencio).', 'info');
+      } else {
+        showStatus('celestialSoundStatus', 'Preferencia de sonido guardada.', 'success');
+      }
+    });
+
+    document.getElementById('celestialSoundVolRange').addEventListener('input', (e) => {
+      state.settings.celestialSoundVolume = normalizeCelestialSoundVolume(e.target.value);
+      updateCelestialSoundUI();
+    });
+
+    document.getElementById('celestialSoundVolRange').addEventListener('change', (e) => {
+      state.settings.celestialSoundVolume = normalizeCelestialSoundVolume(e.target.value);
+      saveState();
+      updateCelestialSoundUI();
+      showStatus('celestialSoundStatus', `Volumen guardado al ${state.settings.celestialSoundVolume}%.`, 'success');
+    });
+
+    document.getElementById('btnTestCelestialSound').addEventListener('click', async () => {
+      if (normalizeCelestialSoundType(state.settings?.celestialSoundType) === 'silent') {
+        showStatus('celestialSoundStatus', 'El aviso está en Silencio. Elige "Arpa celestial" o "Campanilla etérea" para probarlo.', 'info');
+        return;
+      }
+      const played = await playCelestialReplyChime({ compact: false, force: true });
+      if (played) {
+        const label = state.settings.celestialSoundType === 'bell' ? 'Campanilla etérea' : 'Arpa celestial';
+        showStatus('celestialSoundStatus', `Reproduciendo "${label}" (${state.settings.celestialSoundVolume}%).`, 'success');
+      } else {
+        showStatus('celestialSoundStatus', 'No se pudo inicializar el audio en este navegador.', 'error');
+      }
+    });
+
     // --- MANUAL DE INSTRUCCIONES Y GUÍA RÁPIDA ---
     const manualModalEl = document.getElementById('manualModal');
     function openUserManual() {
@@ -8993,10 +9226,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
         if (entry.audioBase64) {
           showStatus('diarioStatus', 'Recuerdo comentado con su voz listo.', 'success');
+          await playCelestialReplyChime({ compact: true });
           playEntryAudioNow(entry.id, 'Comentario listo. Pulsa play para escucharlo.');
         } else if (audioWarn) {
+          playCelestialReplyChime({ compact: false });
           showStatus('diarioStatus', 'Comentario escrito guardado, pero falló la voz: ' + audioWarn, 'error');
         } else {
+          playCelestialReplyChime({ compact: false });
           showStatus('diarioStatus', 'Comentario del recuerdo guardado en el chat.', 'success');
         }
       } catch (err) {
@@ -9355,6 +9591,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         if (!inGroupNow) maybeScheduleLongTermMemoryUpdate();
 
         if (entry.audioBase64) {
+          // En Modo Walkie-Talkie, suena brevemente justo antes de empezar a hablar sin superponerse
+          await playCelestialReplyChime({ compact: true });
           setWalkieUiState('speaking');
           showStatus('diarioStatus', 'Escuchando la respuesta de voz.', 'success');
           requestAnimationFrame(() => {
@@ -9375,6 +9613,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           });
         } else {
           setWalkieUiState('idle');
+          playCelestialReplyChime({ compact: false });
           showStatus(
             'diarioStatus',
             audioErrorMsg
@@ -11419,10 +11658,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         renderEntries({ scrollToBottom: true });
         if (entry.audioBase64) {
           showStatus('diarioStatus', 'Aquí tienes un consejo suyo.', 'success');
+          await playCelestialReplyChime({ compact: true });
           playEntryAudioNow(entry.id, 'Consejo listo. Pulsa play para escucharlo.');
         } else if (audioWarning) {
+          playCelestialReplyChime({ compact: false });
           showStatus('diarioStatus', 'Consejo escrito guardado, pero falló la voz: ' + audioWarning, 'error');
         } else {
+          playCelestialReplyChime({ compact: false });
           showStatus('diarioStatus', 'Consejo guardado en tu conversación.', 'success');
         }
       } catch (err) {
@@ -11507,10 +11749,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         renderEntries({ scrollToBottom: true });
         if (entry.audioBase64) {
           showStatus('diarioStatus', 'Noticia comentada con su voz lista.', 'success');
+          await playCelestialReplyChime({ compact: true });
           playEntryAudioNow(entry.id, 'Comentario de la noticia listo. Pulsa play para escucharlo.');
         } else if (audioWarning) {
+          playCelestialReplyChime({ compact: false });
           showStatus('diarioStatus', 'Noticia comentada por escrito, pero falló la voz: ' + audioWarning, 'error');
         } else {
+          playCelestialReplyChime({ compact: false });
           showStatus('diarioStatus', 'Comentario de la noticia guardado en tu conversación.', 'success');
         }
       } catch (err) {
@@ -11690,7 +11935,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           fishKey: document.getElementById('fishKey').value.trim() || state.settings.fishKey || '',
           fishVoiceId: document.getElementById('fishVoiceId').value.trim() || state.settings.fishVoiceId || '',
           googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID,
-          textOnlyMode: Boolean(state.settings.textOnlyMode)
+          textOnlyMode: Boolean(state.settings.textOnlyMode),
+          celestialSoundType: normalizeCelestialSoundType(state.settings.celestialSoundType),
+          celestialSoundVolume: normalizeCelestialSoundVolume(state.settings.celestialSoundVolume)
         },
         ultima_noticia_timestamp: state.ultima_noticia_timestamp || null,
         longTermMemory: state.longTermMemory || '',
@@ -11798,7 +12045,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               ...data.settings,
               geminiKey: (data.settings.geminiKey || '').trim() || state.settings.geminiKey || '',
               googleClientId: (data.settings.googleClientId || '').trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID,
-              textOnlyMode: data.settings.textOnlyMode !== undefined ? Boolean(data.settings.textOnlyMode) : Boolean(state.settings.textOnlyMode)
+              textOnlyMode: data.settings.textOnlyMode !== undefined ? Boolean(data.settings.textOnlyMode) : Boolean(state.settings.textOnlyMode),
+              celestialSoundType: data.settings.celestialSoundType !== undefined
+                ? normalizeCelestialSoundType(data.settings.celestialSoundType)
+                : normalizeCelestialSoundType(state.settings.celestialSoundType),
+              celestialSoundVolume: data.settings.celestialSoundVolume !== undefined
+                ? normalizeCelestialSoundVolume(data.settings.celestialSoundVolume)
+                : normalizeCelestialSoundVolume(state.settings.celestialSoundVolume)
             };
           }
           const importedNewsTs = normalizeTimestamp(data.ultima_noticia_timestamp ?? data.essence?.ultima_noticia_timestamp);
@@ -12032,7 +12285,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           geminiKey: '', // Vacía a propósito: cada hermano pega su propia clave gratuita de Gemini
           fishKey: document.getElementById('fishKey').value.trim() || state.settings.fishKey || '',
           fishVoiceId: document.getElementById('fishVoiceId').value.trim() || state.settings.fishVoiceId || '',
-          googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID
+          googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID,
+          celestialSoundType: normalizeCelestialSoundType(state.settings.celestialSoundType),
+          celestialSoundVolume: normalizeCelestialSoundVolume(state.settings.celestialSoundVolume)
         },
         familyGroup: {
           name: getGroupDisplayName(),
@@ -12133,7 +12388,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               ...data.settings,
               // Si el archivo compartido trae la clave de Gemini vacía, conservamos la que ya tuviera este dispositivo (o la dejamos vacía si es nueva instalación)
               geminiKey: incomingGemini || state.settings.geminiKey || '',
-              googleClientId: (data.settings.googleClientId || '').trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID
+              googleClientId: (data.settings.googleClientId || '').trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID,
+              celestialSoundType: data.settings.celestialSoundType !== undefined
+                ? normalizeCelestialSoundType(data.settings.celestialSoundType)
+                : normalizeCelestialSoundType(state.settings.celestialSoundType),
+              celestialSoundVolume: data.settings.celestialSoundVolume !== undefined
+                ? normalizeCelestialSoundVolume(data.settings.celestialSoundVolume)
+                : normalizeCelestialSoundVolume(state.settings.celestialSoundVolume)
             };
           }
           if (data.familyGroup && typeof data.familyGroup === 'object') {
@@ -13370,6 +13631,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
         // 4. Fusionar mensajes del grupo por ID sin sobrescribir IDs de audio/media compartidos con null
         const prevLocalSnapshot = fg.entries.map(e => `${e.id}:${e.driveAudioId || ''}:${e.drivePhotoId || ''}:${e.replyText ? 1 : 0}:${e.favorite ? 1 : 0}`).join('|');
+        const prevDadReplyIds = new Set(fg.entries.filter(e => e && e.replyText).map(e => String(e.id)));
         const byId = new Map();
         for (const re of remoteEntries) {
           if (re && re.id) byId.set(String(re.id), { ...re });
@@ -13414,9 +13676,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         }
 
         // En auto-sync cada 9s, solo re-renderizamos el hilo si realmente llegaron mensajes, audios o cambios nuevos (no corta audios en reproducción)
+        const hasNewRemoteDadReply = fromAutoPoll && fg.entries.some(e => e && e.replyText && !prevDadReplyIds.has(String(e.id)));
         const anyPlayingAudio = fromAutoPoll && Array.from(document.querySelectorAll('#entriesContainer audio')).some(a => !a.paused && !a.ended);
         if (isGroupChatMode() && (!fromAutoPoll || ((localEntriesChanged || avatarsChangedLocally) && !anyPlayingAudio))) {
           renderEntries();
+        }
+        if (hasNewRemoteDadReply && !anyPlayingAudio) {
+          playCelestialReplyChime({ compact: false });
         }
         if (!silent) {
           showStatus(statusTargetId, `Grupo "${getGroupDisplayName()}" sincronizado (${fg.entries.length} mensajes en grupo_familiar.json).`, 'success');
@@ -14244,8 +14510,10 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
         if (effectiveWithVoice && entry.audioBase64) {
           showStatus('diarioStatus', 'Nota de voz lista y guardada.', 'success');
+          await playCelestialReplyChime({ compact: true });
           playEntryAudioNow(entry.id, 'Nota de voz lista. Pulsa play para escucharla.');
         } else if (entry.replyText) {
+          playCelestialReplyChime({ compact: false });
           const savedVoiceNote = state.settings.textOnlyMode
             ? 'Respuesta escrita lista (Modo solo texto activo · ahorrando voz).'
             : 'Respuesta escrita lista (modo ahorro de voz). Puedes pulsar "Escuchar con su voz" cuando quieras.';
