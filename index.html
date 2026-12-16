@@ -1284,6 +1284,7 @@
       margin-top: 10px;
       display: none;
       line-height: 1.4;
+      white-space: pre-line;
     }
 
     .status-msg.show {
@@ -3890,7 +3891,7 @@
         <p class="subtitle">Tus claves se guardan de forma privada en el almacenamiento local de tu dispositivo.</p>
 
         <div class="label-with-help">
-          <label for="geminiKey">API Key de Gemini (modelo gemini-3.5-flash-lite)</label>
+          <label for="geminiKey">API Key de Gemini (modelo gemini-2.5-flash-lite)</label>
           <button type="button" class="help-info-btn" data-help-toggle="helpGemini" title="Cómo conseguir tu clave gratuita de Gemini" aria-label="Ayuda sobre API Key de Gemini">&#9432;</button>
         </div>
         <div id="helpGemini" class="help-popover">
@@ -8916,7 +8917,7 @@
       }
     }
 
-    // --- GEMINI (gemini-3.5-flash-lite principal + fallback automático a gemini-3.5-flash y gemini-2.5-flash-lite) ---
+    // --- GEMINI (gemini-2.5-flash-lite principal + fallback automático a gemini-2.0-flash y gemini-3.5-flash-lite) ---
     function extractUrlsFromText(text) {
       if (!text || typeof text !== 'string') return [];
       const matches = text.match(/(?:https?:\/\/|www\.)[^\s<>"']+/gi) || [];
@@ -8946,20 +8947,36 @@
     }
 
     const GEMINI_MODELS_PRIORITY = [
-      'gemini-3.5-flash-lite',
-      'gemini-3.5-flash',
-      'gemini-2.5-flash-lite'
+      'gemini-2.5-flash-lite',
+      'gemini-2.0-flash',
+      'gemini-3.5-flash-lite'
     ];
+
+    function formatGemini429Detail(modelName, rawMsg) {
+      const msg = String(rawMsg || '').replace(/\s+/g, ' ').trim();
+      const kinds = [];
+      if (/per\s*day|daily|requestsperday|\brpd\b/i.test(msg)) kinds.push('límite diario RPD');
+      if (/tokensperminute|\btpm\b/i.test(msg)) kinds.push('límite de tokens/min TPM');
+      if (/per\s*minute|requestsperminute|\brpm\b/i.test(msg)) kinds.push('límite por minuto RPM');
+      if (/limit:\s*0\b/i.test(msg)) kinds.push('cuota gratuita = 0 en este modelo');
+      if (/search|grounding/i.test(msg)) kinds.push('cuota de Google Search');
+      const kindText = kinds.length ? kinds.join(' / ') : 'cuota o límite temporal (429)';
+      const retryMatch = msg.match(/retry\s+in\s+([0-9.]+s)/i);
+      const retryText = retryMatch ? ` · espera sugerida: ${retryMatch[1]}` : '';
+      const snippet = msg ? ` · API: ${msg.slice(0, 150)}${msg.length > 150 ? '…' : ''}` : '';
+      return `Modelo: ${modelName} · ${kindText}${retryText}${snippet}`;
+    }
 
     async function callGeminiMultimodal(geminiKey, systemPrompt, contentsArray, maxTokens = 380, temperature = 0.78, options = {}) {
       const useGoogleSearch = Boolean(options && options.useGoogleSearch);
       let lastError = null;
+      const rateLimitDetails = [];
 
       for (let i = 0; i < GEMINI_MODELS_PRIORITY.length; i++) {
         const modelName = GEMINI_MODELS_PRIORITY[i];
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(geminiKey)}`;
 
-        const sendRequest = async (includeThinkingConfig) => {
+        const sendRequest = async (includeThinkingConfig, includeTools) => {
           const payload = {
             system_instruction: { parts: [{ text: systemPrompt }] },
             contents: contentsArray,
@@ -8969,11 +8986,13 @@
             }
           };
           if (includeThinkingConfig) {
-            payload.generationConfig.thinkingConfig = modelName.startsWith('gemini-2.5')
-              ? { thinkingBudget: 0 }
-              : { thinkingLevel: 'minimal' };
+            if (modelName.startsWith('gemini-2.5')) {
+              payload.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+            } else if (modelName.startsWith('gemini-3')) {
+              payload.generationConfig.thinkingConfig = { thinkingLevel: 'minimal' };
+            }
           }
-          if (useGoogleSearch) {
+          if (includeTools && useGoogleSearch) {
             payload.tools = [{ google_search: {} }];
           }
           return fetch(url, {
@@ -8983,12 +9002,12 @@
           });
         };
 
-        let response = await sendRequest(true);
+        let response = await sendRequest(true, useGoogleSearch);
         if (!response.ok && response.status === 400) {
           const errProbe = await response.clone().json().catch(() => ({}));
           const probeMsg = String(errProbe.error?.message || '').toLowerCase();
           if (probeMsg.includes('thinking')) {
-            response = await sendRequest(false);
+            response = await sendRequest(false, useGoogleSearch);
           }
         }
 
@@ -8998,6 +9017,9 @@
           const isModelUnavailable =
             response.status === 404 ||
             /no longer available|not found|is not supported for generatecontent|deprecated|unknown model/i.test(rawMsg);
+          const isRateLimited =
+            response.status === 429 ||
+            /resource_exhausted|quota|rate\s*limit/i.test(rawMsg);
 
           if (isModelUnavailable && i < GEMINI_MODELS_PRIORITY.length - 1) {
             console.warn(`Modelo ${modelName} no disponible (${response.status}), reintentando con ${GEMINI_MODELS_PRIORITY[i + 1]}...`);
@@ -9005,11 +9027,20 @@
             continue;
           }
 
-          const isRateLimited = response.status === 429 || /resource_exhausted|quota|rate\s*limit/i.test(rawMsg);
-          const msg = isRateLimited
-            ? 'Un segundito, estoy tomando aire... reintenta en 30 segundos'
-            : (rawMsg || `Error conectando con Gemini (${response.status}).`);
-          const error = new Error(msg);
+          if (isRateLimited) {
+            const detail = formatGemini429Detail(modelName, rawMsg);
+            rateLimitDetails.push(detail);
+            if (i < GEMINI_MODELS_PRIORITY.length - 1) {
+              console.warn(`Cuota 429 en ${modelName}, probando respaldo ${GEMINI_MODELS_PRIORITY[i + 1]}...`, rawMsg);
+              continue;
+            }
+            const combinedDetails = rateLimitDetails.join(' | ');
+            const error = new Error(`Un segundito, estoy tomando aire... reintenta en 30 segundos\n(${combinedDetails})`);
+            error.status = 429;
+            throw error;
+          }
+
+          const error = new Error(rawMsg || `Error conectando con Gemini (${response.status}).`);
           error.status = response.status;
           throw error;
         }
@@ -9026,6 +9057,11 @@
         return reply;
       }
 
+      if (rateLimitDetails.length) {
+        const error = new Error(`Un segundito, estoy tomando aire... reintenta en 30 segundos\n(${rateLimitDetails.join(' | ')})`);
+        error.status = 429;
+        throw error;
+      }
       throw lastError || new Error('Ningún modelo de Gemini respondió. Inténtalo de nuevo.');
     }
 
@@ -9263,7 +9299,9 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
       };
 
       const maxReplyTokens = (isManualNews || shouldIncludeSpontaneousNews || pastedUrls.length > 0) ? 420 : 340;
-      const callOpts = { useGoogleSearch: true };
+      const asksCurrentEvents = /\b(noticia|noticias|actualidad|periódico|periodico|prensa|última hora|ultima hora|qué ha pasado|que ha pasado|busca en|internet|google|tiempo hoy|partido de hoy)\b/i.test(userMessage || '');
+      const needsGoogleSearch = Boolean(isManualNews || shouldIncludeSpontaneousNews || pastedUrls.length > 0 || asksCurrentEvents);
+      const callOpts = { useGoogleSearch: needsGoogleSearch };
 
       let replyText;
       try {
