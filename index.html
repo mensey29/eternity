@@ -8969,8 +8969,9 @@
 
     async function callGeminiMultimodal(geminiKey, systemPrompt, contentsArray, maxTokens = 380, temperature = 0.78, options = {}) {
       const useGoogleSearch = Boolean(options && options.useGoogleSearch);
+      const sleepMs = (ms) => new Promise(resolve => setTimeout(resolve, ms));
       let lastError = null;
-      const rateLimitDetails = [];
+      const fallbackDetails = [];
 
       for (let i = 0; i < GEMINI_MODELS_PRIORITY.length; i++) {
         const modelName = GEMINI_MODELS_PRIORITY[i];
@@ -9020,6 +9021,10 @@
           const isRateLimited =
             response.status === 429 ||
             /resource_exhausted|quota|rate\s*limit/i.test(rawMsg);
+          const isOverloaded =
+            response.status === 503 ||
+            response.status === 500 ||
+            /high demand|overloaded|unavailable/i.test(rawMsg);
 
           if (isModelUnavailable && i < GEMINI_MODELS_PRIORITY.length - 1) {
             console.warn(`Modelo ${modelName} no disponible (${response.status}), reintentando con ${GEMINI_MODELS_PRIORITY[i + 1]}...`);
@@ -9027,16 +9032,20 @@
             continue;
           }
 
-          if (isRateLimited) {
-            const detail = formatGemini429Detail(modelName, rawMsg);
-            rateLimitDetails.push(detail);
+          if (isRateLimited || isOverloaded) {
+            const detail = isRateLimited
+              ? formatGemini429Detail(modelName, rawMsg)
+              : `Modelo: ${modelName} · saturación temporal (${response.status})${rawMsg ? ` · API: ${rawMsg.replace(/\s+/g, ' ').trim().slice(0, 140)}` : ''}`;
+            fallbackDetails.push(detail);
+
             if (i < GEMINI_MODELS_PRIORITY.length - 1) {
-              console.warn(`Cuota 429 en ${modelName}, probando respaldo ${GEMINI_MODELS_PRIORITY[i + 1]}...`, rawMsg);
+              console.warn(`Error ${response.status} en ${modelName}, esperando 1.5s para reintentar con ${GEMINI_MODELS_PRIORITY[i + 1]}...`, rawMsg);
+              await sleepMs(1500);
               continue;
             }
-            const combinedDetails = rateLimitDetails.join(' | ');
+            const combinedDetails = fallbackDetails.join(' | ');
             const error = new Error(`Un segundito, estoy tomando aire... reintenta en 30 segundos\n(${combinedDetails})`);
-            error.status = 429;
+            error.status = response.status;
             throw error;
           }
 
@@ -9057,9 +9066,9 @@
         return reply;
       }
 
-      if (rateLimitDetails.length) {
-        const error = new Error(`Un segundito, estoy tomando aire... reintenta en 30 segundos\n(${rateLimitDetails.join(' | ')})`);
-        error.status = 429;
+      if (fallbackDetails.length) {
+        const error = new Error(`Un segundito, estoy tomando aire... reintenta en 30 segundos\n(${fallbackDetails.join(' | ')})`);
+        error.status = 503;
         throw error;
       }
       throw lastError || new Error('Ningún modelo de Gemini respondió. Inténtalo de nuevo.');
