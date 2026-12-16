@@ -8860,9 +8860,10 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         removeVideoBtn.style.display = hasVideoRef ? 'inline-block' : 'none';
       }
       if (toggleModeBtn) {
-        if (hasVideoLoaded && state.essence.avatarBase64) {
+        if (hasVideoLoaded) {
+          const anyVideoOn = Boolean(showHeroVideo || showHeaderVideo || vp.bubbles);
           toggleModeBtn.style.display = 'inline-flex';
-          toggleModeBtn.textContent = showHeroVideo ? '\uD83D\uDDBC\uFE0F Cambiar a foto fija' : '\uD83C\uDFAC Mostrar v\u00EDdeo en bucle';
+          toggleModeBtn.textContent = anyVideoOn ? '\uD83D\uDDBC\uFE0F Cambiar a foto fija' : '\uD83C\uDFAC Mostrar v\u00EDdeo en bucle';
         } else {
           toggleModeBtn.style.display = 'none';
         }
@@ -9576,6 +9577,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         setActivePortraitVideoFromBlob(file);
 
         state.essence.avatarMode = 'video';
+        const vpNew = ensureVideoPlacement();
+        vpNew.hero = true;
+        vpNew.header = true;
+        vpNew.bubbles = true;
+        state.essence.chatAvatarMode = 'video';
         state.essence.avatarVideoMime = cleanMime;
         state.essence.avatarVideoExt = ext;
         state.essence.avatarVideoPoster = posterDataUrl;
@@ -9585,6 +9591,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         }
         saveState();
         updateVisualPersonalization();
+        renderChatAvatarSettingsUI();
         renderEntries();
 
         if (driveToken && driveFolderId) {
@@ -9618,12 +9625,19 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
     document.getElementById('btnToggleAvatarMode').addEventListener('click', () => {
       if (!activePortraitVideoUrl) return;
-      const nextIsVideo = state.essence.avatarMode !== 'video';
+      const vp = ensureVideoPlacement();
+      const anyVideoOn = Boolean((vp.hero && state.essence.avatarMode === 'video') || vp.header || vp.bubbles);
+      const nextIsVideo = !anyVideoOn;
       state.essence.avatarMode = nextIsVideo ? 'video' : 'photo';
-      ensureVideoPlacement().hero = nextIsVideo;
-      saveState();
-      updateVisualPersonalization();
-      showStatus('galleryStatus', nextIsVideo ? 'Mostrando vídeo en bucle en "Hablar".' : 'Mostrando foto fija en "Hablar".', 'info');
+      vp.hero = nextIsVideo;
+      vp.header = nextIsVideo;
+      vp.bubbles = nextIsVideo;
+      state.essence.chatAvatarMode = nextIsVideo ? 'video' : 'photo';
+      saveVideoPlacementAndRefresh(
+        nextIsVideo
+          ? 'Vídeo en bucle activado en el retrato principal, la cabecera y las burbujas del chat.'
+          : 'Foto fija activada en el retrato principal, la cabecera y las burbujas del chat.'
+      );
     });
 
     function saveVideoPlacementAndRefresh(message) {
@@ -9685,11 +9699,18 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       await deletePortraitVideoBlob();
       setActivePortraitVideoFromBlob(null);
       state.essence.avatarMode = 'photo';
+      const vpRem = ensureVideoPlacement();
+      vpRem.hero = false;
+      vpRem.header = false;
+      vpRem.bubbles = false;
+      if (state.essence.chatAvatarMode === 'video') state.essence.chatAvatarMode = 'photo';
       state.essence.avatarVideoMime = '';
       state.essence.avatarVideoPoster = '';
       state.essence.avatarVideoDriveId = null;
       saveState();
       updateVisualPersonalization();
+      renderChatAvatarSettingsUI();
+      renderEntries();
       if (driveToken && driveFolderId) {
         backupJournalJsonToDrive().catch(() => {});
       }
