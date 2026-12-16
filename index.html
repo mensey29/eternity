@@ -2128,6 +2128,59 @@
       flex-shrink: 0;
     }
 
+    /* --- BIBLIOTECA DE VOZ REAL (NOTAS DE WHATSAPP) --- */
+    .real-voice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .real-voice-item {
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .real-voice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .real-voice-title {
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .real-voice-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .real-voice-item audio {
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+    }
+
+    .real-speech-profile-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
     .bubble {
       max-width: 86%;
       padding: 12px 14px 10px 14px;
@@ -3900,6 +3953,38 @@
       </div>
 
       <div class="card">
+        <h2>Biblioteca de Voz Real (Notas de WhatsApp)</h2>
+        <p class="subtitle">Sube notas de voz reales suyas (<code>.opus</code> de WhatsApp, <code>.ogg</code>, <code>.mp3</code>, <code>.m4a</code> o <code>.wav</code>) para que Gemini escuche cómo hablaba de verdad y cree su <strong>Perfil de Habla Real</strong>.</p>
+
+        <label for="realVoiceTitleInput">Título o contexto opcional para el audio (o lote)</label>
+        <input type="text" id="realVoiceTitleInput" placeholder="Ej: Audio mandando ánimo, Contando una anécdota, Felicitación..." />
+
+        <button type="button" class="btn btn-secondary" id="btnPickRealVoiceFiles" style="padding:10px 13px; font-size:0.86rem; margin-bottom:6px;">
+          &#127908; Subir notas de voz reales (.opus, .ogg, .mp3, .m4a, .wav)
+        </button>
+        <input type="file" id="realVoiceFilesInput" accept=".opus,.ogg,.mp3,.m4a,.wav,audio/*" multiple style="display:none" />
+
+        <div id="realVoiceList" class="real-voice-list"></div>
+
+        <button type="button" class="btn btn-primary" id="btnAnalyzeRealVoice">
+          &#10024; Analizar su forma de hablar con IA
+        </button>
+        <div id="realVoiceStatus" class="status-msg"></div>
+
+        <div class="real-speech-profile-wrap">
+          <label for="realSpeechProfileInput">Perfil de Habla Real (guía principal de estilo y naturalidad)</label>
+          <p class="subtitle" style="margin-bottom:8px; font-size:0.79rem;">
+            Se genera automáticamente al analizar sus audios reales y se guarda en tu dispositivo, en Google Drive y al compartir con hermanos. Puedes editarlo o afinarlo cuando quieras.
+          </p>
+          <textarea id="realSpeechProfileInput" rows="6" placeholder="Aún sin analizar. Sube una o varias notas de voz reales y pulsa 'Analizar su forma de hablar con IA' para extraer su entonación, ritmo, vocabulario cotidiano, saludos, consejos y despedidas..."></textarea>
+          <div id="realSpeechProfileMeta" class="memory-meta-line"></div>
+          <button type="button" class="btn btn-secondary" id="btnSaveRealSpeechProfile" style="padding:9px 12px; font-size:0.84rem;">
+            Guardar Perfil de Habla Real
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
         <h2>Quién es quién en la familia</h2>
         <p class="subtitle">Añade fichas de familiares o mascotas cercanos con sus rasgos clave y una foto de referencia pequeña para que pueda reconoceros por vuestro nombre (y reconocerse a sí mismo) cuando le mandes fotos.</p>
 
@@ -4340,6 +4425,9 @@
         avatarVideoDriveId: null,
         chatAvatarMode: 'photo',
         chatAvatarCustomBase64: '',
+        realVoiceSamples: [],
+        realSpeechProfile: '',
+        realSpeechProfileUpdatedAt: null,
         gallery: [],
         specialDates: [],
         familyMembers: [],
@@ -4395,6 +4483,7 @@
     const driveBlobCache = new Map();
     const driveBlobPending = new Set();
     const localVideoCache = new Map(); // entryId -> { objectUrl, blob, mimeType, ext }
+    const realVoiceLocalCache = new Map(); // sampleId -> { base64, objectUrl, mimeType }
     let activePortraitVideoUrl = null;
     let activePortraitVideoBlob = null;
 
@@ -4606,6 +4695,11 @@
               gallery: Array.isArray(parsed.essence?.gallery) ? parsed.essence.gallery : [],
               chatAvatarMode: normalizeChatAvatarMode(parsed.essence?.chatAvatarMode),
               chatAvatarCustomBase64: typeof parsed.essence?.chatAvatarCustomBase64 === 'string' && parsed.essence.chatAvatarCustomBase64.startsWith('data:image/') ? parsed.essence.chatAvatarCustomBase64 : '',
+              realVoiceSamples: Array.isArray(parsed.essence?.realVoiceSamples)
+                ? parsed.essence.realVoiceSamples.map(normalizeRealVoiceSample).filter(Boolean)
+                : [],
+              realSpeechProfile: typeof parsed.essence?.realSpeechProfile === 'string' ? parsed.essence.realSpeechProfile : '',
+              realSpeechProfileUpdatedAt: parsed.essence?.realSpeechProfileUpdatedAt || null,
               specialDates: Array.isArray(parsed.essence?.specialDates) ? parsed.essence.specialDates : [],
               familyMembers: Array.isArray(parsed.essence?.familyMembers)
                 ? parsed.essence.familyMembers.map(normalizeFamilyMember).filter(Boolean)
@@ -4679,6 +4773,16 @@
           if (entry.replyText && entry.videoFrames) delete entry.videoFrames;
           return entry;
         });
+        if (toSave.essence && Array.isArray(toSave.essence.realVoiceSamples)) {
+          toSave.essence.realVoiceSamples = toSave.essence.realVoiceSamples.map(s => {
+            const copy = { ...s };
+            // Mantenemos audios ligeros en localStorage; si ya están en Drive y superan ~220KB, liberamos espacio local
+            if (copy.driveFileId && copy.audioBase64 && copy.audioBase64.length > 300000) {
+              delete copy.audioBase64;
+            }
+            return copy;
+          });
+        }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
         return true;
       } catch (e) {
@@ -5089,7 +5193,354 @@
       renderLearnedNotesList();
       renderNewsConfigUI();
       renderChatAvatarSettingsUI();
+      renderRealVoiceLibraryUI();
     }
+
+    // --- BIBLIOTECA DE VOZ REAL (NOTAS DE WHATSAPP .OPUS / .OGG / .MP3 / .M4A / .WAV) ---
+    function detectRealVoiceMime(file) {
+      const name = String(file?.name || '').toLowerCase();
+      const extMatch = name.match(/\.([a-z0-9]+)$/);
+      const rawExt = extMatch ? extMatch[1] : '';
+      if (rawExt === 'opus') return { mimeType: 'audio/ogg', ext: 'opus' };
+      if (rawExt === 'ogg' || rawExt === 'oga') return { mimeType: 'audio/ogg', ext: 'ogg' };
+      if (rawExt === 'mp3') return { mimeType: 'audio/mpeg', ext: 'mp3' };
+      if (rawExt === 'm4a' || rawExt === 'mp4') return { mimeType: 'audio/mp4', ext: 'm4a' };
+      if (rawExt === 'wav') return { mimeType: 'audio/wav', ext: 'wav' };
+      if (rawExt === 'webm') return { mimeType: 'audio/webm', ext: 'webm' };
+      if (rawExt === 'aac') return { mimeType: 'audio/aac', ext: 'aac' };
+
+      const typeClean = cleanAudioMimeType(file?.type || '');
+      if (typeClean === 'audio/opus') return { mimeType: 'audio/ogg', ext: 'opus' };
+      if (typeClean.startsWith('audio/')) return { mimeType: typeClean, ext: rawExt || getAudioExtension(typeClean) };
+      return { mimeType: 'audio/ogg', ext: rawExt || 'ogg' };
+    }
+
+    function normalizeRealVoiceSample(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const id = String(raw.id || ('rvs_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)));
+      const fileName = String(raw.fileName || 'audio_real.opus').trim();
+      const title = String(raw.title || fileName.replace(/\.[^.]+$/, '') || 'Nota de voz real').trim();
+      let mimeType = String(raw.mimeType || 'audio/ogg').split(';')[0].trim().toLowerCase();
+      if (mimeType === 'audio/opus' || !mimeType.startsWith('audio/')) mimeType = 'audio/ogg';
+      return {
+        id,
+        title,
+        fileName,
+        mimeType,
+        ext: String(raw.ext || 'opus').replace(/[^a-z0-9]/gi, '').toLowerCase() || 'opus',
+        sizeBytes: Number(raw.sizeBytes) || 0,
+        audioBase64: typeof raw.audioBase64 === 'string' && raw.audioBase64.length > 20 ? raw.audioBase64 : '',
+        driveFileId: raw.driveFileId ? String(raw.driveFileId) : null,
+        addedAt: typeof raw.addedAt === 'string' && raw.addedAt ? raw.addedAt : new Date().toISOString()
+      };
+    }
+
+    function formatFileSizeKb(bytes) {
+      const n = Number(bytes) || 0;
+      if (!n) return '';
+      if (n < 1024 * 1024) return `${Math.max(1, Math.round(n / 1024))} KB`;
+      return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function getRealVoicePlayableSrc(sample) {
+      const cached = realVoiceLocalCache.get(String(sample.id));
+      if (cached && cached.objectUrl) return cached.objectUrl;
+      if (sample.audioBase64) {
+        return `data:${sample.mimeType || 'audio/ogg'};base64,${sample.audioBase64}`;
+      }
+      if (sample.driveFileId) {
+        const driveUrl = driveBlobCache.get(sample.driveFileId);
+        if (driveUrl) return driveUrl;
+      }
+      return '';
+    }
+
+    function renderRealVoiceLibraryUI() {
+      const listEl = document.getElementById('realVoiceList');
+      const profileInput = document.getElementById('realSpeechProfileInput');
+      const profileMeta = document.getElementById('realSpeechProfileMeta');
+
+      if (profileInput && document.activeElement !== profileInput) {
+        profileInput.value = state.essence.realSpeechProfile || '';
+      }
+      if (profileMeta) {
+        if (state.essence.realSpeechProfileUpdatedAt) {
+          const dt = new Date(state.essence.realSpeechProfileUpdatedAt);
+          const formatted = Number.isNaN(dt.getTime())
+            ? state.essence.realSpeechProfileUpdatedAt
+            : dt.toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
+          profileMeta.textContent = `Perfil actualizado: ${formatted}`;
+        } else {
+          profileMeta.textContent = 'Sin análisis guardado todavía.';
+        }
+      }
+
+      if (!listEl) return;
+      const samples = Array.isArray(state.essence.realVoiceSamples) ? state.essence.realVoiceSamples : [];
+      if (!samples.length) {
+        listEl.innerHTML = '<div class="hint-small" style="margin-top:0;">Todavía no has subido notas de voz reales. Sube audios de WhatsApp (.opus) u otros audios para que Gemini escuche su forma auténtica de hablar.</div>';
+        return;
+      }
+
+      listEl.innerHTML = samples.map(s => {
+        const safeId = escapeHtml(s.id);
+        const playableSrc = getRealVoicePlayableSrc(s);
+        const sizeLabel = formatFileSizeKb(s.sizeBytes);
+        const extBadge = `.${escapeHtml(s.ext || 'opus')}`;
+        const driveBadge = s.driveFileId ? '<span class="badge-drive synced">Drive</span>' : '<span class="badge-drive">Local</span>';
+
+        let playerHtml = '';
+        if (playableSrc) {
+          playerHtml = `<audio controls preload="metadata" src="${playableSrc}"></audio>`;
+        } else if (s.driveFileId) {
+          playerHtml = `
+            <div class="drive-media-placeholder" data-drive-realvoice-id="${escapeHtml(s.driveFileId)}" data-realvoice-mime="${escapeHtml(s.mimeType || 'audio/ogg')}" style="margin-bottom:0;">
+              <span>${driveToken ? 'Cargando audio real desde Drive...' : 'Audio real guardado en Drive'}</span>
+              ${!driveToken ? '<button type="button" class="pill-btn" data-trigger-drive="1">Conectar</button>' : ''}
+            </div>
+          `;
+        } else {
+          playerHtml = '<div class="hint-small" style="margin:0;">Audio no disponible en caché local.</div>';
+        }
+
+        return `
+          <div class="real-voice-item">
+            <div class="real-voice-head">
+              <div>
+                <div class="real-voice-title">&#127908; ${escapeHtml(s.title)}</div>
+                <div class="real-voice-meta">
+                  <span>${escapeHtml(s.fileName)}</span>
+                  <span>&middot;</span>
+                  <span>${extBadge}${sizeLabel ? ` (${sizeLabel})` : ''}</span>
+                  ${driveBadge}
+                </div>
+              </div>
+              <button type="button" class="btn-danger-ghost" data-del-realvoice="${safeId}">Borrar</button>
+            </div>
+            ${playerHtml}
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-del-realvoice]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delRealvoice;
+          const cached = realVoiceLocalCache.get(String(id));
+          if (cached && cached.objectUrl) URL.revokeObjectURL(cached.objectUrl);
+          realVoiceLocalCache.delete(String(id));
+          state.essence.realVoiceSamples = (state.essence.realVoiceSamples || []).filter(x => String(x.id) !== String(id));
+          state.essence.updatedAt = new Date().toISOString();
+          saveState();
+          renderRealVoiceLibraryUI();
+          if (driveToken && driveFolderId) {
+            backupJournalJsonToDrive().catch(() => {});
+          }
+          showStatus('realVoiceStatus', 'Audio eliminado de la Biblioteca de Voz Real.', 'info');
+        });
+      });
+
+      listEl.querySelectorAll('[data-trigger-drive]').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById('btnDriveAction').click());
+      });
+
+      hydrateDriveMediaInDom();
+    }
+
+    document.getElementById('btnPickRealVoiceFiles').addEventListener('click', () => {
+      document.getElementById('realVoiceFilesInput').click();
+    });
+
+    document.getElementById('realVoiceFilesInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const titleInput = document.getElementById('realVoiceTitleInput');
+      const customTitle = titleInput ? titleInput.value.trim() : '';
+
+      showStatus('realVoiceStatus', `Cargando ${files.length} audio${files.length > 1 ? 's' : ''}...`, 'info', false);
+      state.essence.realVoiceSamples = Array.isArray(state.essence.realVoiceSamples) ? state.essence.realVoiceSamples : [];
+
+      let addedCount = 0;
+      const skippedNames = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        if (f.size > 10 * 1024 * 1024) {
+          skippedNames.push(`${f.name} (>10 MB)`);
+          continue;
+        }
+        try {
+          const { mimeType, ext } = detectRealVoiceMime(f);
+          const buf = await f.arrayBuffer();
+          const b64 = arrayBufferToBase64(buf);
+          const objUrl = URL.createObjectURL(new Blob([buf], { type: mimeType }));
+          const defaultTitle = f.name.replace(/\.[^.]+$/, '') || 'Nota de voz real';
+          const title = customTitle
+            ? (files.length > 1 ? `${customTitle} (${i + 1})` : customTitle)
+            : defaultTitle;
+
+          const sample = normalizeRealVoiceSample({
+            id: 'rvs_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
+            title,
+            fileName: f.name,
+            mimeType,
+            ext,
+            sizeBytes: f.size,
+            audioBase64: b64,
+            driveFileId: null,
+            addedAt: new Date().toISOString()
+          });
+
+          realVoiceLocalCache.set(String(sample.id), { base64: b64, objectUrl: objUrl, mimeType });
+
+          if (driveToken && driveFolderId) {
+            const driveId = await uploadFileToDrive(`voz_real_${sample.id}.${sample.ext}`, sample.mimeType, b64, true).catch(() => null);
+            if (driveId) sample.driveFileId = driveId;
+          }
+
+          state.essence.realVoiceSamples.push(sample);
+          addedCount++;
+        } catch (_) {
+          skippedNames.push(f.name);
+        }
+      }
+
+      if (addedCount > 0) {
+        if (titleInput) titleInput.value = '';
+        state.essence.updatedAt = new Date().toISOString();
+        saveState();
+        renderRealVoiceLibraryUI();
+        if (driveToken && driveFolderId) {
+          backupJournalJsonToDrive().catch(() => {});
+        }
+        const warnPart = skippedNames.length ? ` (Omitidos: ${skippedNames.join(', ')})` : '';
+        showStatus('realVoiceStatus', `${addedCount} nota${addedCount > 1 ? 's' : ''} de voz añadida${addedCount > 1 ? 's' : ''}. Ahora puedes pulsar "Analizar su forma de hablar con IA".${warnPart}`, 'success');
+      } else {
+        showStatus('realVoiceStatus', `No se pudo añadir ningún audio${skippedNames.length ? ': ' + skippedNames.join(', ') : ''}.`, 'error');
+      }
+      e.target.value = '';
+    });
+
+    async function resolveRealVoiceBase64(sample) {
+      if (!sample) return '';
+      if (sample.audioBase64) return sample.audioBase64;
+      const cached = realVoiceLocalCache.get(String(sample.id));
+      if (cached && cached.base64) return cached.base64;
+      if (sample.driveFileId && driveToken) {
+        try {
+          const res = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(sample.driveFileId)}?alt=media`);
+          const buf = await res.arrayBuffer();
+          const b64 = arrayBufferToBase64(buf);
+          const objUrl = URL.createObjectURL(new Blob([buf], { type: sample.mimeType || 'audio/ogg' }));
+          realVoiceLocalCache.set(String(sample.id), { base64: b64, objectUrl: objUrl, mimeType: sample.mimeType || 'audio/ogg' });
+          return b64;
+        } catch (_) {
+          return '';
+        }
+      }
+      return '';
+    }
+
+    async function analyzeRealVoiceSamples() {
+      const geminiKey = (state.settings.geminiKey || document.getElementById('geminiKey')?.value || '').trim();
+      if (!geminiKey) {
+        showStatus('realVoiceStatus', 'Configura primero tu API Key de Gemini en Ajustes para analizar sus audios.', 'error');
+        return;
+      }
+
+      const samples = Array.isArray(state.essence.realVoiceSamples) ? state.essence.realVoiceSamples : [];
+      if (!samples.length) {
+        showStatus('realVoiceStatus', 'Sube primero al menos una nota de voz real (.opus, .ogg, .mp3, .m4a o .wav).', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnAnalyzeRealVoice');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Escuchando y analizando sus audios...';
+      showStatus('realVoiceStatus', 'Enviando sus notas de voz reales a Gemini para escuchar cómo hablaba de verdad...', 'info', false);
+
+      try {
+        // Analizamos hasta 8 audios reales para cuidar la cuota gratuita
+        const batch = samples.slice(0, 8);
+        const parts = [];
+        const dadLabel = state.essence.dadName || 'Papá';
+
+        parts.push({
+          text: `Escucha atentamente las siguientes notas de voz reales de ${dadLabel}. Analiza cómo habla de verdad: su entonación, ritmo, pausas, vocabulario cotidiano, regionalismos, giros habituales, sentido del humor, cómo saluda, cómo aconseja o anima y cómo se despide. Crea un "Perfil de Habla Real" claro, estructurado y práctico en español con ejemplos reales tomados de estos audios.`
+        });
+
+        let attachedCount = 0;
+        for (let i = 0; i < batch.length; i++) {
+          const s = batch[i];
+          const b64 = await resolveRealVoiceBase64(s);
+          if (!b64) continue;
+          parts.push({
+            text: `Audio real #${attachedCount + 1} — Título/contexto: "${s.title}" (${s.fileName})`
+          });
+          parts.push({
+            inlineData: {
+              mimeType: s.mimeType || 'audio/ogg',
+              data: b64
+            }
+          });
+          attachedCount++;
+        }
+
+        if (attachedCount === 0) {
+          throw new Error('Los audios están en Google Drive: conecta tu Drive arriba primero para poder analizarlos.');
+        }
+
+        const analysisSystemPrompt = `Eres un experto en análisis lingüístico y de voz hablada en español.
+Tu tarea es escuchar atentamente audios reales de una persona querida (${dadLabel}) y redactar un bloque estructurado llamado "Perfil de Habla Real" que sirva como guía auténtica de su estilo cotidiano.
+Devuelve texto limpio (sin Markdown con asteriscos ni tablas), organizado exactamente con estas secciones breves y concretas:
+RITMO Y ENTONACIÓN:
+VOCABULARIO COTIDIANO Y GIROS HABITUALES:
+CÓMO SALUDA Y ARRANCA UNA CHARLA:
+CÓMO ACONSEJA, ANIMA Y OPINA:
+CÓMO SE DESPIDE:
+EJEMPLOS REALES DE SU ESTILO: (4 a 7 frases o giros reales escuchados en los audios, entre comillas)
+Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no aparezcan.`;
+
+        const profileText = await callGeminiMultimodal(
+          geminiKey,
+          analysisSystemPrompt,
+          [{ role: 'user', parts }],
+          950,
+          0.45,
+          { useGoogleSearch: false }
+        );
+
+        state.essence.realSpeechProfile = profileText.trim();
+        state.essence.realSpeechProfileUpdatedAt = new Date().toISOString();
+        state.essence.updatedAt = new Date().toISOString();
+        saveState();
+        renderRealVoiceLibraryUI();
+        if (driveToken && driveFolderId) {
+          backupJournalJsonToDrive().catch(() => {});
+        }
+        showStatus('realVoiceStatus', `Perfil de Habla Real generado escuchando ${attachedCount} audio${attachedCount > 1 ? 's' : ''} real${attachedCount > 1 ? 'es' : ''} y guardado correctamente.`, 'success');
+      } catch (err) {
+        showStatus('realVoiceStatus', err.message || 'No se pudo analizar la biblioteca de voz en este momento.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    document.getElementById('btnAnalyzeRealVoice').addEventListener('click', analyzeRealVoiceSamples);
+
+    document.getElementById('btnSaveRealSpeechProfile').addEventListener('click', () => {
+      const inp = document.getElementById('realSpeechProfileInput');
+      state.essence.realSpeechProfile = inp ? inp.value.trim() : '';
+      state.essence.realSpeechProfileUpdatedAt = new Date().toISOString();
+      state.essence.updatedAt = new Date().toISOString();
+      saveState();
+      renderRealVoiceLibraryUI();
+      if (driveToken && driveFolderId) {
+        backupJournalJsonToDrive().catch(() => {});
+      }
+      showStatus('realVoiceStatus', 'Perfil de Habla Real guardado y actualizado.', 'success');
+    });
 
     // --- SELECTOR DE AVATAR PARA LAS BURBUJAS DEL CHAT (VÍDEO / FOTO / IMAGEN PERSONALIZADA) ---
     function normalizeChatAvatarMode(val) {
@@ -7879,6 +8330,13 @@
           updatedAt: state.essence.updatedAt || new Date().toISOString(),
           chatAvatarMode: normalizeChatAvatarMode(state.essence.chatAvatarMode),
           chatAvatarCustomBase64: state.essence.chatAvatarCustomBase64 || '',
+          realSpeechProfile: state.essence.realSpeechProfile || '',
+          realSpeechProfileUpdatedAt: state.essence.realSpeechProfileUpdatedAt || null,
+          realVoiceSamples: (Array.isArray(state.essence.realVoiceSamples) ? state.essence.realVoiceSamples : []).map(s => {
+            const copy = { ...s };
+            if (copy.audioBase64 && copy.audioBase64.length > 350000) delete copy.audioBase64;
+            return copy;
+          }),
           familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
           livedAnecdotes: Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [],
           learnedNotes: Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [],
@@ -7943,6 +8401,13 @@
               chatAvatarCustomBase64: typeof importedEssence.chatAvatarCustomBase64 === 'string' && importedEssence.chatAvatarCustomBase64.startsWith('data:image/')
                 ? importedEssence.chatAvatarCustomBase64
                 : (importedEssence.chatAvatarCustomBase64 === '' ? '' : (state.essence.chatAvatarCustomBase64 || '')),
+              realSpeechProfile: typeof importedEssence.realSpeechProfile === 'string'
+                ? importedEssence.realSpeechProfile
+                : (state.essence.realSpeechProfile || ''),
+              realSpeechProfileUpdatedAt: importedEssence.realSpeechProfileUpdatedAt || state.essence.realSpeechProfileUpdatedAt || null,
+              realVoiceSamples: Array.isArray(importedEssence.realVoiceSamples)
+                ? importedEssence.realVoiceSamples.map(normalizeRealVoiceSample).filter(Boolean)
+                : (state.essence.realVoiceSamples || []),
               gallery: Array.isArray(importedEssence.gallery) ? importedEssence.gallery : state.essence.gallery,
               specialDates: Array.isArray(importedEssence.specialDates)
                 ? importedEssence.specialDates.map(normalizeEvent).filter(x => x.label)
@@ -8161,6 +8626,13 @@
           updatedAt: state.essence.updatedAt || new Date().toISOString(),
           chatAvatarMode: normalizeChatAvatarMode(state.essence.chatAvatarMode),
           chatAvatarCustomBase64: state.essence.chatAvatarCustomBase64 || '',
+          realSpeechProfile: state.essence.realSpeechProfile || '',
+          realSpeechProfileUpdatedAt: state.essence.realSpeechProfileUpdatedAt || null,
+          realVoiceSamples: (Array.isArray(state.essence.realVoiceSamples) ? state.essence.realVoiceSamples : []).map(s => {
+            const copy = { ...s };
+            if (copy.audioBase64 && copy.audioBase64.length > 350000) delete copy.audioBase64;
+            return copy;
+          }),
           familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
           livedAnecdotes: Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [],
           learnedNotes: Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [],
@@ -8217,6 +8689,13 @@
               chatAvatarCustomBase64: typeof importedEssence.chatAvatarCustomBase64 === 'string' && importedEssence.chatAvatarCustomBase64.startsWith('data:image/')
                 ? importedEssence.chatAvatarCustomBase64
                 : (importedEssence.chatAvatarCustomBase64 === '' ? '' : (state.essence.chatAvatarCustomBase64 || '')),
+              realSpeechProfile: typeof importedEssence.realSpeechProfile === 'string'
+                ? importedEssence.realSpeechProfile
+                : (state.essence.realSpeechProfile || ''),
+              realSpeechProfileUpdatedAt: importedEssence.realSpeechProfileUpdatedAt || state.essence.realSpeechProfileUpdatedAt || null,
+              realVoiceSamples: Array.isArray(importedEssence.realVoiceSamples)
+                ? importedEssence.realVoiceSamples.map(normalizeRealVoiceSample).filter(Boolean)
+                : (state.essence.realVoiceSamples || []),
               gallery: Array.isArray(importedEssence.gallery) ? importedEssence.gallery : state.essence.gallery,
               specialDates: Array.isArray(importedEssence.specialDates)
                 ? importedEssence.specialDates.map(normalizeEvent).filter(ev => ev.label)
@@ -8942,6 +9421,18 @@
         }
       }
 
+      // 1b. Subir notas de voz reales de la Biblioteca que aún no tengan respaldo en Drive
+      for (const sample of (state.essence.realVoiceSamples || [])) {
+        const localB64 = sample.audioBase64 || realVoiceLocalCache.get(String(sample.id))?.base64 || '';
+        if (localB64 && !sample.driveFileId) {
+          const rvid = await uploadFileToDrive(`voz_real_${sample.id}.${sample.ext || 'opus'}`, sample.mimeType || 'audio/ogg', localB64, true).catch(() => null);
+          if (rvid) {
+            sample.driveFileId = rvid;
+            uploadedPending = true;
+          }
+        }
+      }
+
       // 2. Leer diario.json remoto (compatible con formato antiguo array y nuevo objeto con longTermMemory)
       const q = encodeURIComponent(`'${driveFolderId}' in parents and name='diario.json' and trashed=false`);
       const res = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`);
@@ -8955,6 +9446,7 @@
       let remotePortraitVideo = null;
       let remoteEssenceProfile = null;
       let remoteFamilyMembers = [];
+      let remoteRealVoiceSamples = [];
       let remoteLivedAnecdotes = [];
       let remoteLearnedNotes = [];
       let remoteNewsSources = [];
@@ -8976,6 +9468,7 @@
           if (parsed.essenceProfile && typeof parsed.essenceProfile === 'object') remoteEssenceProfile = parsed.essenceProfile;
           else if (parsed.essence && typeof parsed.essence === 'object') remoteEssenceProfile = parsed.essence;
           if (Array.isArray(parsed.familyMembers)) remoteFamilyMembers = parsed.familyMembers;
+          if (Array.isArray(parsed.realVoiceSamples)) remoteRealVoiceSamples = parsed.realVoiceSamples;
           if (Array.isArray(parsed.livedAnecdotes)) remoteLivedAnecdotes = parsed.livedAnecdotes;
           if (Array.isArray(parsed.learnedNotes)) remoteLearnedNotes = parsed.learnedNotes;
           if (Array.isArray(parsed.newsSources)) remoteNewsSources = parsed.newsSources;
@@ -9042,6 +9535,23 @@
       const mergedFamily = Array.from(famById.values());
       const familyChangedForRemote = mergedFamily.length !== remoteFamilyMembers.length;
       state.essence.familyMembers = mergedFamily;
+
+      // Fusionar Biblioteca de Voz Real por ID
+      const rvsById = new Map();
+      for (const rr of remoteRealVoiceSamples) {
+        const norm = normalizeRealVoiceSample(rr);
+        if (norm) rvsById.set(norm.id, norm);
+      }
+      for (const lr of (state.essence.realVoiceSamples || [])) {
+        const norm = normalizeRealVoiceSample(lr);
+        if (norm) {
+          const prev = rvsById.get(norm.id);
+          rvsById.set(norm.id, prev ? { ...prev, ...norm, audioBase64: norm.audioBase64 || prev.audioBase64 || '', driveFileId: norm.driveFileId || prev.driveFileId || null } : norm);
+        }
+      }
+      const mergedRealVoiceSamples = Array.from(rvsById.values());
+      const realVoiceChangedForRemote = mergedRealVoiceSamples.length !== remoteRealVoiceSamples.length;
+      state.essence.realVoiceSamples = mergedRealVoiceSamples;
 
       // Fusionar recuerdos y anécdotas vividas por ID
       const anecById = new Map();
@@ -9184,6 +9694,19 @@
           essenceChangedForRemote = true;
         }
 
+        const rSpeechProfile = typeof remoteEssenceProfile.realSpeechProfile === 'string' ? remoteEssenceProfile.realSpeechProfile.trim() : '';
+        const localSpeechProfile = (state.essence.realSpeechProfile || '').trim();
+        const localSpeechTs = state.essence.realSpeechProfileUpdatedAt ? Date.parse(state.essence.realSpeechProfileUpdatedAt) : 0;
+        const remoteSpeechTs = remoteEssenceProfile.realSpeechProfileUpdatedAt ? Date.parse(remoteEssenceProfile.realSpeechProfileUpdatedAt) : 0;
+        if (rSpeechProfile && (!localSpeechProfile || remoteSpeechTs > localSpeechTs)) {
+          state.essence.realSpeechProfile = rSpeechProfile;
+          if (remoteEssenceProfile.realSpeechProfileUpdatedAt) {
+            state.essence.realSpeechProfileUpdatedAt = remoteEssenceProfile.realSpeechProfileUpdatedAt;
+          }
+        } else if (localSpeechProfile && localSpeechProfile !== rSpeechProfile) {
+          essenceChangedForRemote = true;
+        }
+
         if (remoteIsNewer && remoteEssenceProfile.updatedAt) {
           state.essence.updatedAt = remoteEssenceProfile.updatedAt;
         }
@@ -9193,7 +9716,7 @@
       }
 
       const merged = Array.from(byId.values()).sort((a, b) => Number(b.id) - Number(a.id));
-      const changedCount = merged.length !== remoteEntries.length || uploadedPending || essenceChangedForRemote || memoryChangedForRemote || eventsChangedForRemote || familyChangedForRemote || anecdotesChangedForRemote || learnedNotesChangedForRemote || newsSourcesChangedForRemote || newsMetaChangedForRemote;
+      const changedCount = merged.length !== remoteEntries.length || uploadedPending || essenceChangedForRemote || memoryChangedForRemote || eventsChangedForRemote || familyChangedForRemote || realVoiceChangedForRemote || anecdotesChangedForRemote || learnedNotesChangedForRemote || newsSourcesChangedForRemote || newsMetaChangedForRemote;
       state.entries = merged;
       saveState();
       populateForms();
@@ -9201,7 +9724,7 @@
       renderCalendarAll();
       checkSpecialDateBanner();
 
-      if (changedCount || (data.files && data.files.length === 0 && (state.entries.length > 0 || state.longTermMemory || state.essence.specialDates.length > 0 || state.essence.familyMembers.length > 0 || state.essence.livedAnecdotes.length > 0 || state.essence.learnedNotes.length > 0 || state.essence.newsSources.length > 0 || essenceChangedForRemote))) {
+      if (changedCount || (data.files && data.files.length === 0 && (state.entries.length > 0 || state.longTermMemory || state.essence.specialDates.length > 0 || state.essence.familyMembers.length > 0 || state.essence.realVoiceSamples.length > 0 || state.essence.livedAnecdotes.length > 0 || state.essence.learnedNotes.length > 0 || state.essence.newsSources.length > 0 || essenceChangedForRemote))) {
         await backupJournalJsonToDrive();
       }
       renderEntries();
@@ -9218,9 +9741,14 @@
         if (copy.replyText && copy.videoFrames) delete copy.videoFrames;
         return copy;
       });
+      const cleanRealVoices = (state.essence.realVoiceSamples || []).map(s => {
+        const copy = { ...s };
+        if (copy.driveFileId && copy.audioBase64 && copy.audioBase64.length > 300000) delete copy.audioBase64;
+        return copy;
+      });
       const journalDoc = {
         app: 'Eternity',
-        version: 7,
+        version: 8,
         updatedAt: new Date().toISOString(),
         essenceProfile: {
           dadName: state.essence.dadName || 'Papá',
@@ -9230,6 +9758,8 @@
           avatarBase64: state.essence.avatarBase64 || '',
           chatAvatarMode: normalizeChatAvatarMode(state.essence.chatAvatarMode),
           chatAvatarCustomBase64: state.essence.chatAvatarCustomBase64 || '',
+          realSpeechProfile: state.essence.realSpeechProfile || '',
+          realSpeechProfileUpdatedAt: state.essence.realSpeechProfileUpdatedAt || null,
           updatedAt: state.essence.updatedAt || null
         },
         longTermMemory: state.longTermMemory || '',
@@ -9237,6 +9767,7 @@
         celebratedDates: state.celebratedDates || {},
         calendarEvents: state.essence.specialDates || [],
         familyMembers: state.essence.familyMembers || [],
+        realVoiceSamples: cleanRealVoices,
         livedAnecdotes: state.essence.livedAnecdotes || [],
         learnedNotes: state.essence.learnedNotes || [],
         newsSources: state.essence.newsSources || [],
@@ -9553,10 +10084,14 @@
         : '';
 
       const replyToQuote = options && options.replyTo && options.replyTo.text ? options.replyTo : null;
+      const realSpeechProfileText = typeof state.essence.realSpeechProfile === 'string' ? state.essence.realSpeechProfile.trim() : '';
+      const realSpeechSection = realSpeechProfileText
+        ? `\nGUÍA PRINCIPAL DE ESTILO Y NATURALIDAD — "PERFIL DE HABLA REAL" (aprendido al escuchar sus notas de voz reales — sigue su entonación, ritmo, vocabulario cotidiano y forma real de hablar, SIN repetir jamás muletillas ni frases idénticas en mensajes consecutivos):\n${realSpeechProfileText}\n`
+        : '';
 
       const systemPrompt = `Eres ${dadName || 'Papá'}, un padre cariñoso que conversa con naturalidad, cercanía y calidez cotidiana con su hijo/a ${userName || ''}.
 Responde SIEMPRE en primera persona, con tu habla natural de cada día y de forma CONCISA: entre 2 y 4 frases cortas (como una nota de voz espontánea de WhatsApp, sin listas, sin asteriscos ni formalismos).
-
+${realSpeechSection}
 ESTILO DE CONVERSACIÓN NATURAL Y EQUILIBRADO (REGLAS OBLIGATORIAS):
 1. Prioriza responder de forma espontánea y directa al tema actual de lo que estáis hablando ahora mismo, como un padre de verdad en una charla cotidiana.
 2. USO EQUILIBRADO DE "SU ESENCIA": Los recuerdos, aficiones, frases, anécdotas y datos de "Su Esencia" que aparecen abajo son tu CONTEXTO DE FONDO para mantener tu personalidad y coherencia. NO debes forzar ni meter recuerdos, aficiones ni frases de "Su Esencia" en cada respuesta; sácalos únicamente cuando vengan de forma totalmente natural a cuento del tema actual.
@@ -10295,6 +10830,27 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
     function hydrateDriveMediaInDom() {
       if (!driveToken) return;
+
+      document.querySelectorAll('[data-drive-realvoice-id]').forEach(container => {
+        const fileId = container.dataset.driveRealvoiceId;
+        const mime = container.dataset.realvoiceMime || 'audio/ogg';
+        if (!fileId) return;
+        const cached = driveBlobCache.get(fileId);
+        if (cached) {
+          container.outerHTML = `<audio controls preload="metadata" src="${cached}"></audio>`;
+          return;
+        }
+        if (driveBlobPending.has(fileId)) return;
+        driveBlobPending.add(fileId);
+        fetchDriveBlobUrl(fileId, mime)
+          .then(url => {
+            document.querySelectorAll(`[data-drive-realvoice-id="${CSS.escape(fileId)}"]`).forEach(el => {
+              el.outerHTML = `<audio controls preload="metadata" src="${url}"></audio>`;
+            });
+          })
+          .catch(() => {})
+          .finally(() => driveBlobPending.delete(fileId));
+      });
 
       document.querySelectorAll('[data-drive-photo-id]').forEach(container => {
         const fileId = container.dataset.drivePhotoId;
