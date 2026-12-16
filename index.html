@@ -3554,6 +3554,348 @@
       overflow: hidden;
       word-break: break-word;
     }
+
+    /* --- V3.0: BOTÓN ÚNICO GRABAR/DETENER + MODO WALKIE-TALKIE --- */
+    .btn-mic.recording {
+      background: linear-gradient(135deg, rgba(188, 52, 46, 0.94), rgba(214, 148, 62, 0.94)) !important;
+      color: #fffdf8 !important;
+      border-color: rgba(255, 214, 142, 0.85) !important;
+      box-shadow: 0 0 0 0 rgba(214, 96, 62, 0.55);
+      animation: micPulseRing 1.45s ease-out infinite;
+    }
+
+    @keyframes micPulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(218, 92, 62, 0.52); }
+      70% { box-shadow: 0 0 0 11px rgba(218, 92, 62, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(218, 92, 62, 0); }
+    }
+
+    #view-diario.walkie-mode-active #chatComposerCard {
+      display: none !important;
+    }
+
+    .walkie-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 18px 16px 22px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      text-align: center;
+    }
+
+    #view-diario.walkie-mode-active .walkie-panel {
+      display: block;
+    }
+
+    .walkie-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .walkie-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .walkie-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0 4px;
+    }
+
+    .walkie-circle-btn {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent);
+      background: radial-gradient(circle at 35% 30%, rgba(232, 194, 122, 0.34), var(--surface-alt) 72%);
+      color: var(--text);
+      font-size: 2.55rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px var(--aura-outer), inset 0 1px 8px rgba(255, 255, 255, 0.16);
+      transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .walkie-circle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .walkie-circle-btn.is-listening {
+      background: linear-gradient(145deg, #c63e38, #d89548);
+      color: #fff;
+      border-color: #ffe2a8;
+      animation: micPulseRing 1.3s ease-out infinite;
+    }
+
+    .walkie-circle-btn.is-thinking {
+      background: linear-gradient(145deg, rgba(182, 137, 66, 0.45), rgba(44, 62, 112, 0.55));
+      border-color: var(--accent);
+      animation: walkieBreathe 1.8s ease-in-out infinite;
+    }
+
+    .walkie-circle-btn.is-speaking {
+      background: linear-gradient(145deg, #c69a52, #e8c682);
+      color: #1a1308;
+      border-color: #fff2ce;
+      box-shadow: 0 0 0 8px var(--aura-outer), 0 12px 32px var(--aura-inner);
+      animation: walkieBreathe 1.3s ease-in-out infinite;
+    }
+
+    @keyframes walkieBreathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .walkie-state-label {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .walkie-sub-hint {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 310px;
+      line-height: 1.4;
+    }
+
+    /* --- V3.0: SELECTOR "¿QUIÉN HABLA CON PAPÁ?" --- */
+    .speaker-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 6px 0 8px;
+    }
+
+    .speaker-bar-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .speaker-bar select {
+      width: auto;
+      min-width: 120px;
+      max-width: 190px;
+      margin-bottom: 0;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .speaker-profile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .speaker-profile-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .speaker-profile-item.is-current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft);
+    }
+
+    /* --- V3.0: CÁPSULA DEL TIEMPO (BAÚL DE MENSAJES PROGRAMADOS) --- */
+    .capsule-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(182, 137, 66, 0.24), rgba(88, 66, 138, 0.24));
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 28px rgba(182, 137, 66, 0.18);
+      backdrop-filter: blur(14px);
+    }
+
+    .capsule-banner.show {
+      display: block;
+    }
+
+    .capsule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .capsule-card {
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .capsule-card.is-ready {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-alt));
+    }
+
+    .capsule-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .capsule-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .capsule-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .capsule-reveal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 24px 20px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #121a30 0%, #1d2542 100%);
+      color: #f6f0e4;
+      border: 1.5px solid rgba(226, 188, 114, 0.72);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.58), 0 0 38px rgba(217, 180, 111, 0.25);
+      text-align: center;
+      animation: capsuleRevealAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes capsuleRevealAnim {
+      0% { opacity: 0; transform: scale(0.86) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .capsule-reveal-letter {
+      margin: 14px 0 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(217, 180, 111, 0.32);
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: #fbf5ea;
+      white-space: pre-wrap;
+      text-align: left;
+    }
+
+    /* --- V3.0: ÁLBUM DE FOTOS COMENTADO ("MIRAR FOTOS JUNTOS") --- */
+    .album-modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 20px 18px;
+      border-radius: 24px;
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .album-commented-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 420px) {
+      .album-commented-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .album-photo-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .album-photo-card img {
+      width: 100%;
+      height: 148px;
+      object-fit: cover;
+      cursor: pointer;
+      display: block;
+    }
+
+    .album-photo-body {
+      padding: 9px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .album-photo-note {
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .album-photo-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
   </style>
 </head>
 <body>
@@ -3645,6 +3987,20 @@
         </button>
       </div>
 
+      <!-- Banner especial cuando llega la fecha de una Cápsula del Tiempo -->
+      <div id="capsuleReadyBanner" class="capsule-banner" role="region" aria-label="Cápsula del Tiempo lista para abrir">
+        <div class="special-banner-top">
+          <span class="special-banner-icon" aria-hidden="true">&#127873;</span>
+          <div>
+            <p class="special-banner-title" id="capsuleBannerTitle">¡Tienes una Cápsula del Tiempo lista!</p>
+            <p class="special-banner-sub" id="capsuleBannerSub">Hoy se abre un mensaje programado de Papá</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnOpenReadyCapsuleFromBanner">
+          &#10024; Abrir Cápsula del Tiempo
+        </button>
+      </div>
+
       <div class="card chat-hero-card">
         <!-- Retrato circular grande protagonista -->
         <div class="chat-companion">
@@ -3658,13 +4014,19 @@
           <div class="companion-info">
             <h2 id="writeTitle">Hablando con Papá</h2>
             <p class="companion-presence" id="companionPresence">Aquí contigo, te escucho...</p>
+            <div class="speaker-bar">
+              <span class="speaker-bar-label">&#128100; ¿Quién habla?</span>
+              <select id="activeSpeakerSelect" aria-label="¿Quién habla con Papá?"></select>
+              <button type="button" class="pill-btn" id="btnQuickAddSpeaker" style="padding:4px 9px; font-size:0.74rem;">+ Añadir familiar</button>
+            </div>
             <div class="companion-actions">
               <button type="button" class="pill-btn pill-gold" id="btnDadAdvice">&#10024; Un consejo suyo</button>
               <button type="button" class="pill-btn pill-gold" id="btnCommentNews">&#128240; Comentar una noticia</button>
+              <button type="button" class="pill-btn pill-gold" id="btnToggleWalkieMode">&#127897;&#65039; Modo Walkie</button>
               <button type="button" class="pill-btn" id="btnToggleTextOnlyTop" title="Activa para recibir respuestas solo por escrito y ahorrar créditos de voz">&#128263; Solo texto: OFF</button>
               <button type="button" class="pill-btn" id="btnQuickChangePhoto">&#128247; Cambiar foto o vídeo</button>
               <button type="button" class="pill-btn" id="btnReframePhoto">&#9986; Reencuadrar</button>
-              <button type="button" class="pill-btn" id="btnCycleAlbumPhoto">&#128444; Alternar álbum</button>
+              <button type="button" class="pill-btn" id="btnCycleAlbumPhoto">&#128444; Mirar fotos juntos</button>
             </div>
           </div>
           <input type="file" id="quickAvatarInput" accept="image/*,video/*" style="display:none" />
@@ -3732,13 +4094,10 @@
           <div id="recordingBar" class="recording-bar" role="status" aria-live="polite">
             <div class="recording-info">
               <span class="rec-dot"></span>
-              <span>Grabando tu voz... <strong id="recordingTimer">0:00</strong></span>
+              <span>Grabando nota de voz · <strong id="recordingTimer">0:00</strong></span>
             </div>
             <div class="recording-bar-actions">
               <button type="button" class="pill-btn" id="btnCancelRecording">Cancelar</button>
-              <button type="button" class="btn btn-primary" id="btnStopRecording" style="width:auto; padding:6px 12px; font-size:0.8rem;">
-                &#9209; Detener
-              </button>
             </div>
           </div>
 
@@ -3763,6 +4122,24 @@
               Enviar y escuchar su voz
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- PANEL OPCIONAL Y PLEGABLE: MODO WALKIE-TALKIE -->
+      <div id="walkiePanel" class="walkie-panel" role="region" aria-label="Modo Walkie-Talkie">
+        <div class="walkie-header">
+          <h3 class="walkie-title">&#127897;&#65039; Modo Walkie-Talkie</h3>
+          <button type="button" class="pill-btn" id="btnCloseWalkieMode" style="padding:5px 11px; font-size:0.78rem;">
+            &#10005; Volver al chat escrito
+          </button>
+        </div>
+        <div class="walkie-stage">
+          <button type="button" class="walkie-circle-btn" id="btnWalkieCircle" aria-label="Toca para hablar">
+            <span id="walkieCircleIcon">&#127897;&#65039;</span>
+          </button>
+          <p class="walkie-state-label" id="walkieStateLabel">Toca para hablar</p>
+          <p class="walkie-sub-hint" id="walkieSubHint">Un toque para empezar, otro toque en el mismo botón para detener y escuchar a Papá al instante.</p>
+          <button type="button" class="pill-btn" id="btnWalkieCancelRec" style="display:none; font-size:0.78rem;">Cancelar grabación</button>
         </div>
       </div>
 
@@ -3865,6 +4242,42 @@
       </div>
 
       <div class="card">
+        <h2>&#9203; Cápsula del Tiempo (Baúl de Mensajes Programados)</h2>
+        <p class="subtitle">Guarda mensajes de Papá sellados hasta una fecha futura concreta (cumpleaños, Navidades, aniversarios). Permanecen cerrados con candado y cuenta atrás hasta el día señalado.</p>
+
+        <div class="family-form-grid">
+          <div>
+            <label for="capRecipient">Destinatario</label>
+            <input type="text" id="capRecipient" placeholder="Ej: Juan, Gema, Toda la familia..." />
+          </div>
+          <div>
+            <label for="capOpenDate">Fecha de apertura</label>
+            <input type="date" id="capOpenDate" />
+          </div>
+        </div>
+
+        <label for="capTitle">Título de la ocasión</label>
+        <input type="text" id="capTitle" placeholder="Ej: Tu próximo cumpleaños, Nochebuena 2027, Aniversario..." />
+
+        <label for="capMessage">Mensaje de Papá</label>
+        <textarea id="capMessage" rows="3" placeholder="Escribe el mensaje o pulsa el botón dorado para redactarlo con IA con su forma de hablar..."></textarea>
+
+        <button type="button" class="btn btn-secondary" id="btnGenerateCapsuleAI" style="padding:9px 12px; font-size:0.84rem; margin-bottom:10px;">
+          &#10024; Redactar mensaje con IA (estilo de Papá)
+        </button>
+
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.83rem; font-weight:500; margin-bottom:12px; cursor:pointer;">
+          <input type="checkbox" id="capPregenAudioChk" style="width:auto; margin:0;" />
+          <span>&#127908; Pregenerar y guardar también su nota de voz (Fish Audio)</span>
+        </label>
+
+        <button type="button" class="btn btn-primary" id="btnSaveTimeCapsule">&#128274; Sellar Cápsula del Tiempo</button>
+        <div id="capsuleStatus" class="status-msg"></div>
+
+        <div id="timeCapsulesList" class="capsule-list"></div>
+      </div>
+
+      <div class="card">
         <h2>Todos tus eventos y cumpleaños</h2>
         <p class="subtitle">Se guardan en tu dispositivo, en tu Google Drive y también al exportar el perfil familiar para tus hermanos.</p>
         <div id="specialDatesList" class="special-dates-list"></div>
@@ -3900,9 +4313,10 @@
           </div>
         </div>
 
-        <label>álbum de fotos para alternar en "Hablar"</label>
+        <label>Álbum de fotos comentado ("Mirar fotos juntos", hasta 20 fotos)</label>
+        <input type="text" id="galleryNoteInput" placeholder="Título o contexto opcional (ej: Comida en el campo, Verano en la playa...)" />
         <button type="button" class="btn btn-secondary" id="btnAddGalleryPhotos" style="padding:9px 12px; font-size:0.85rem; margin-bottom:8px;">
-          + Añadir varias fotos al álbum
+          + Añadir fotos al álbum (máx. 20)
         </button>
         <input type="file" id="galleryInput" accept="image/*" multiple style="display:none" />
         <div id="galleryGrid" class="gallery-grid"></div>
@@ -4146,6 +4560,21 @@
 
         <button type="button" class="btn btn-primary" id="btnSaveSettings">Guardar configuración</button>
         <div id="settingsStatus" class="status-msg"></div>
+      </div>
+
+      <div class="card">
+        <h2>¿Quién habla con Papá? (Perfiles familiares)</h2>
+        <p class="subtitle">Crea un perfil para cada hermano o familiar (Juan, Gema, Antonio...) para que Papá sepa siempre quién le habla en ese momento, su trato particular y sus recuerdos propios.</p>
+
+        <label for="activeSpeakerSelectSettings">Familiar activo actualmente</label>
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+          <select id="activeSpeakerSelectSettings" style="flex:1; margin-bottom:0;"></select>
+          <button type="button" class="btn btn-secondary" id="btnAddSpeakerFromSettings" style="width:auto; padding:10px 13px; font-size:0.84rem;">
+            + Añadir familiar
+          </button>
+        </div>
+        <div id="speakerProfilesList" class="speaker-profile-list"></div>
+        <div id="speakerStatus" class="status-msg"></div>
       </div>
 
       <div class="card">
@@ -4399,6 +4828,82 @@
     </div>
   </div>
 
+  <!-- MODAL AÑADIR PERFIL FAMILIAR ("¿QUIÉN HABLA CON PAPÁ?") -->
+  <div id="speakerProfileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="speakerModalTitle">
+    <div class="crop-modal" style="max-width:440px;">
+      <div class="crop-modal-header">
+        <h3 id="speakerModalTitle">&#128100; Añadir familiar</h3>
+        <button type="button" class="crop-close-btn" id="btnCloseSpeakerModal" title="Cerrar">&#10005;</button>
+      </div>
+      <p class="crop-hint">Configura quién habla con Papá para que se dirija a cada uno por su nombre, mote y recuerdos propios.</p>
+
+      <label for="spkNameInput">Nombre</label>
+      <input type="text" id="spkNameInput" placeholder="Ej: Juan, Gema, Antonio..." />
+
+      <label for="spkRelationInput">Parentesco con Papá</label>
+      <input type="text" id="spkRelationInput" placeholder="Ej: Hijo, Hija, Nieto, Esposa..." />
+
+      <label for="spkNicknameInput">¿Cómo te llamaba Papá? (opcional)</label>
+      <input type="text" id="spkNicknameInput" placeholder="Ej: Malolito, Ratona, campeón..." />
+
+      <label for="spkNotesInput">Detalle o anécdota propia de vuestra relación</label>
+      <textarea id="spkNotesInput" rows="3" placeholder="Ej: Íbamos juntos a pescar los sábados, siempre me preguntaba por mi trabajo..."></textarea>
+
+      <div class="crop-actions" style="margin-top:4px;">
+        <button type="button" class="btn btn-secondary" id="btnCancelSpeakerModal" style="padding:10px 12px; font-size:0.86rem;">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" id="btnSaveSpeakerModal" style="padding:10px 12px; font-size:0.86rem;">
+          Guardar familiar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL APERTURA ANIMADA DE CÁPSULA DEL TIEMPO -->
+  <div id="capsuleOpenModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="capsuleModalTitle">
+    <div class="capsule-reveal-box">
+      <div style="font-size:2.2rem; margin-bottom:6px;" aria-hidden="true">&#10024;&#127873;&#10024;</div>
+      <div id="capsuleModalBadge" class="capsule-countdown" style="margin:0 auto 8px; display:inline-flex;">Cápsula del Tiempo abierta</div>
+      <h3 id="capsuleModalTitle" style="margin:4px 0 4px; font-family:var(--font-serif); font-size:1.3rem; color:#f3d599;">Mensaje de Papá</h3>
+      <p id="capsuleModalMeta" style="margin:0; font-size:0.84rem; color:#c9d2e3;"></p>
+      <div id="capsuleModalLetter" class="capsule-reveal-letter"></div>
+      <div id="capsuleModalAudioWrap" style="margin-bottom:14px;"></div>
+      <div class="btn-group row">
+        <button type="button" class="btn btn-secondary" id="btnCapsuleSaveToChat" style="padding:10px 12px; font-size:0.84rem;">
+          Guardar en el chat
+        </button>
+        <button type="button" class="btn btn-primary" id="btnCloseCapsuleModal" style="padding:10px 12px; font-size:0.84rem;">
+          Cerrar cápsula
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ÁLBUM DE FOTOS COMENTADO ("MIRAR FOTOS JUNTOS") -->
+  <div id="photoAlbumModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="photoAlbumModalTitle">
+    <div class="album-modal-box">
+      <div class="crop-modal-header" style="margin-bottom:6px;">
+        <h3 id="photoAlbumModalTitle" style="margin:0; font-family:var(--font-serif); color:var(--accent);">&#128444; Mirar fotos juntos</h3>
+        <button type="button" class="crop-close-btn" id="btnCloseAlbumModal" title="Cerrar">&#10005;</button>
+      </div>
+      <p class="subtitle" style="margin-bottom:10px; font-size:0.82rem;">
+        Toca cualquier foto familiar guardada para que Papá comente ese recuerdo contigo en el chat (hasta 20 fotos comprimidas).
+      </p>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <input type="text" id="albumQuickNoteInput" placeholder="Contexto de la nueva foto (ej: Navidad en casa...)" style="flex:1; min-width:170px; margin-bottom:0;" />
+        <button type="button" class="btn btn-secondary" id="btnAlbumQuickAddPhoto" style="width:auto; padding:9px 12px; font-size:0.82rem;">
+          + Añadir foto
+        </button>
+        <button type="button" class="pill-btn" id="btnAlbumCyclePortrait" title="Cambiar foto del retrato principal">&#128260; Alternar retrato</button>
+        <input type="file" id="albumQuickFileInput" accept="image/*" multiple style="display:none" />
+      </div>
+      <div id="albumModalStatus" class="status-msg"></div>
+      <div id="commentedAlbumGrid" class="album-commented-grid"></div>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239aa6bc'%3E%3Cpath d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/%3E%3C/svg%3E";
     const STORAGE_KEY = 'eternity_app_data_v3';
@@ -4428,6 +4933,9 @@
         realVoiceSamples: [],
         realSpeechProfile: '',
         realSpeechProfileUpdatedAt: null,
+        speakerProfiles: [],
+        activeSpeakerId: '',
+        timeCapsules: [],
         gallery: [],
         specialDates: [],
         familyMembers: [],
@@ -4692,7 +5200,9 @@
             essence: {
               ...state.essence,
               ...(parsed.essence || {}),
-              gallery: Array.isArray(parsed.essence?.gallery) ? parsed.essence.gallery : [],
+              gallery: Array.isArray(parsed.essence?.gallery)
+                ? parsed.essence.gallery.map(normalizeGalleryPhoto).filter(Boolean).slice(0, 20)
+                : [],
               chatAvatarMode: normalizeChatAvatarMode(parsed.essence?.chatAvatarMode),
               chatAvatarCustomBase64: typeof parsed.essence?.chatAvatarCustomBase64 === 'string' && parsed.essence.chatAvatarCustomBase64.startsWith('data:image/') ? parsed.essence.chatAvatarCustomBase64 : '',
               realVoiceSamples: Array.isArray(parsed.essence?.realVoiceSamples)
@@ -4700,6 +5210,13 @@
                 : [],
               realSpeechProfile: typeof parsed.essence?.realSpeechProfile === 'string' ? parsed.essence.realSpeechProfile : '',
               realSpeechProfileUpdatedAt: parsed.essence?.realSpeechProfileUpdatedAt || null,
+              speakerProfiles: Array.isArray(parsed.essence?.speakerProfiles)
+                ? parsed.essence.speakerProfiles.map(normalizeSpeakerProfile).filter(Boolean)
+                : [],
+              activeSpeakerId: typeof parsed.essence?.activeSpeakerId === 'string' ? parsed.essence.activeSpeakerId : '',
+              timeCapsules: Array.isArray(parsed.essence?.timeCapsules)
+                ? parsed.essence.timeCapsules.map(normalizeTimeCapsule).filter(Boolean)
+                : [],
               specialDates: Array.isArray(parsed.essence?.specialDates) ? parsed.essence.specialDates : [],
               familyMembers: Array.isArray(parsed.essence?.familyMembers)
                 ? parsed.essence.familyMembers.map(normalizeFamilyMember).filter(Boolean)
@@ -5125,7 +5642,7 @@
       if (!chatComposerCardEl || !chatComposerCardEl.classList.contains('is-expanded')) return;
       if (isRecordingVoice) return;
       if (chatComposerCardEl.contains(e.target)) return;
-      if (e.target.closest('nav.bottom-nav') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal')) return;
+      if (e.target.closest('nav.bottom-nav') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal') || e.target.closest('#speakerProfileModal') || e.target.closest('#capsuleOpenModal') || e.target.closest('#photoAlbumModal')) return;
       collapseMobileComposer();
     });
 
@@ -5194,7 +5711,167 @@
       renderNewsConfigUI();
       renderChatAvatarSettingsUI();
       renderRealVoiceLibraryUI();
+      renderSpeakerProfilesUI();
+      renderTimeCapsulesUI();
+      checkReadyTimeCapsulesBanner();
     }
+
+    // --- SELECTOR "¿QUIÉN HABLA CON PAPÁ?" (PERFILES INDIVIDUALES POR FAMILIAR) ---
+    function normalizeSpeakerProfile(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const name = String(raw.name || '').trim();
+      if (!name) return null;
+      return {
+        id: String(raw.id || ('spk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+        name,
+        relation: String(raw.relation || '').trim(),
+        nickname: String(raw.nickname || '').trim(),
+        notes: String(raw.notes || '').trim()
+      };
+    }
+
+    function getActiveSpeakerProfile() {
+      const id = state.essence.activeSpeakerId || '';
+      if (!id) return null;
+      return (state.essence.speakerProfiles || []).find(s => String(s.id) === String(id)) || null;
+    }
+
+    function renderSpeakerProfilesUI() {
+      const selChat = document.getElementById('activeSpeakerSelect');
+      const selSettings = document.getElementById('activeSpeakerSelectSettings');
+      const listEl = document.getElementById('speakerProfilesList');
+      const profiles = Array.isArray(state.essence.speakerProfiles) ? state.essence.speakerProfiles : [];
+      const activeId = state.essence.activeSpeakerId || '';
+
+      const defaultLabel = state.essence.userName
+        ? `Yo (${state.essence.userName})`
+        : 'Perfil principal';
+
+      const optionsHtml = `<option value="">${escapeHtml(defaultLabel)}</option>` +
+        profiles.map(p => {
+          const tag = p.relation ? `${p.name} (${p.relation})` : p.name;
+          return `<option value="${escapeHtml(p.id)}">${escapeHtml(tag)}</option>`;
+        }).join('');
+
+      if (selChat) {
+        selChat.innerHTML = optionsHtml;
+        selChat.value = profiles.some(p => String(p.id) === String(activeId)) ? activeId : '';
+      }
+      if (selSettings) {
+        selSettings.innerHTML = optionsHtml;
+        selSettings.value = profiles.some(p => String(p.id) === String(activeId)) ? activeId : '';
+      }
+
+      if (listEl) {
+        if (!profiles.length) {
+          listEl.innerHTML = '<div class="hint-small" style="margin-top:0;">Todavía no hay perfiles adicionales. Pulsa "+ Añadir familiar" para crear perfiles individuales para cada hermano o familiar.</div>';
+        } else {
+          listEl.innerHTML = profiles.map(p => {
+            const isCurr = String(p.id) === String(activeId);
+            return `
+              <div class="speaker-profile-item ${isCurr ? 'is-current' : ''}">
+                <div style="flex:1; min-width:0;">
+                  <div class="family-item-head">
+                    <span class="family-item-name">${escapeHtml(p.name)}</span>
+                    ${p.relation ? `<span class="family-badge">${escapeHtml(p.relation)}</span>` : ''}
+                    ${p.nickname ? `<span class="family-badge">Mote: ${escapeHtml(p.nickname)}</span>` : ''}
+                    ${isCurr ? '<span class="badge-drive synced">Hablando ahora</span>' : ''}
+                  </div>
+                  <div class="family-item-traits">${p.notes ? escapeHtml(p.notes) : 'Sin anécdota específica añadida.'}</div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
+                  ${!isCurr ? `<button type="button" class="pill-btn" style="padding:3px 9px; font-size:0.74rem;" data-select-speaker="${escapeHtml(p.id)}">Elegir</button>` : ''}
+                  <button type="button" class="btn-danger-ghost" data-del-speaker="${escapeHtml(p.id)}">Borrar</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          listEl.querySelectorAll('[data-select-speaker]').forEach(btn => {
+            btn.addEventListener('click', () => setActiveSpeaker(btn.dataset.selectSpeaker, 'speakerStatus'));
+          });
+          listEl.querySelectorAll('[data-del-speaker]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.delSpeaker;
+              state.essence.speakerProfiles = (state.essence.speakerProfiles || []).filter(x => String(x.id) !== String(id));
+              if (String(state.essence.activeSpeakerId) === String(id)) state.essence.activeSpeakerId = '';
+              saveState();
+              renderSpeakerProfilesUI();
+              if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+              showStatus('speakerStatus', 'Perfil familiar eliminado.', 'info');
+            });
+          });
+        }
+      }
+    }
+
+    function setActiveSpeaker(speakerId, statusElId = 'diarioStatus') {
+      state.essence.activeSpeakerId = String(speakerId || '');
+      saveState();
+      renderSpeakerProfilesUI();
+      const spk = getActiveSpeakerProfile();
+      const msg = spk
+        ? `Ahora habla ${spk.name}${spk.relation ? ` (${spk.relation})` : ''} con ${state.essence.dadName || 'Papá'}.`
+        : `Usando el perfil principal para hablar con ${state.essence.dadName || 'Papá'}.`;
+      showStatus(statusElId, msg, 'success');
+    }
+
+    document.getElementById('activeSpeakerSelect').addEventListener('change', (e) => {
+      setActiveSpeaker(e.target.value, 'diarioStatus');
+    });
+    document.getElementById('activeSpeakerSelectSettings').addEventListener('change', (e) => {
+      setActiveSpeaker(e.target.value, 'speakerStatus');
+    });
+
+    const speakerModalEl = document.getElementById('speakerProfileModal');
+    function openSpeakerModal() {
+      document.getElementById('spkNameInput').value = '';
+      document.getElementById('spkRelationInput').value = '';
+      document.getElementById('spkNicknameInput').value = '';
+      document.getElementById('spkNotesInput').value = '';
+      if (speakerModalEl) speakerModalEl.classList.add('open');
+      setTimeout(() => document.getElementById('spkNameInput')?.focus(), 60);
+    }
+    function closeSpeakerModal() {
+      if (speakerModalEl) speakerModalEl.classList.remove('open');
+    }
+
+    document.getElementById('btnQuickAddSpeaker').addEventListener('click', openSpeakerModal);
+    document.getElementById('btnAddSpeakerFromSettings').addEventListener('click', openSpeakerModal);
+    document.getElementById('btnCloseSpeakerModal').addEventListener('click', closeSpeakerModal);
+    document.getElementById('btnCancelSpeakerModal').addEventListener('click', closeSpeakerModal);
+    if (speakerModalEl) {
+      speakerModalEl.addEventListener('click', (e) => {
+        if (e.target === speakerModalEl) closeSpeakerModal();
+      });
+    }
+
+    document.getElementById('btnSaveSpeakerModal').addEventListener('click', () => {
+      const name = document.getElementById('spkNameInput').value.trim();
+      const relation = document.getElementById('spkRelationInput').value.trim();
+      const nickname = document.getElementById('spkNicknameInput').value.trim();
+      const notes = document.getElementById('spkNotesInput').value.trim();
+      if (!name) {
+        document.getElementById('spkNameInput').focus();
+        return;
+      }
+      const spk = normalizeSpeakerProfile({
+        id: 'spk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        relation,
+        nickname,
+        notes
+      });
+      state.essence.speakerProfiles = Array.isArray(state.essence.speakerProfiles) ? state.essence.speakerProfiles : [];
+      state.essence.speakerProfiles.push(spk);
+      state.essence.activeSpeakerId = spk.id;
+      saveState();
+      closeSpeakerModal();
+      renderSpeakerProfilesUI();
+      if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+      const targetStatus = activeNavTab === 'ajustes' ? 'speakerStatus' : 'diarioStatus';
+      showStatus(targetStatus, `Perfil de ${spk.name} creado y activado para hablar con ${state.essence.dadName || 'Papá'}.`, 'success');
+    });
 
     // --- BIBLIOTECA DE VOZ REAL (NOTAS DE WHATSAPP .OPUS / .OGG / .MP3 / .M4A / .WAV) ---
     function detectRealVoiceMime(file) {
@@ -5866,13 +6543,14 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       if (galleryList.length > 0) {
         const activeIdx = galleryList.findIndex(g => g.dataUrl === state.essence.avatarBase64);
         if (activeIdx >= 0) currentGalleryIdx = activeIdx;
-        cycleBtn.textContent = `\uD83D\uDDBC\uFE0F Alternar \u00E1lbum (${galleryList.length})`;
+        cycleBtn.textContent = `\uD83D\uDDBC\uFE0F Mirar fotos juntos (${galleryList.length})`;
       } else {
         currentGalleryIdx = -1;
-        cycleBtn.textContent = '\uD83D\uDDBC\uFE0F Alternar \u00E1lbum';
+        cycleBtn.textContent = '\uD83D\uDDBC\uFE0F Mirar fotos juntos';
       }
 
       renderGalleryGrid();
+      renderCommentedAlbumModalGrid();
     }
 
     function renderGalleryGrid() {
@@ -6232,10 +6910,245 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       e.target.value = '';
     });
 
-    document.getElementById('btnCycleAlbumPhoto').addEventListener('click', () => {
+    // --- ÁLBUM DE FOTOS COMENTADO ("MIRAR FOTOS JUNTOS") ---
+    const MAX_GALLERY_PHOTOS = 20;
+
+    function normalizeGalleryPhoto(raw) {
+      if (!raw || typeof raw !== 'object' || typeof raw.dataUrl !== 'string' || !raw.dataUrl.startsWith('data:image/')) {
+        return null;
+      }
+      return {
+        id: String(raw.id || ('gal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+        dataUrl: raw.dataUrl,
+        title: String(raw.title || '').trim(),
+        note: String(raw.note || '').trim()
+      };
+    }
+
+    function openPhotoAlbumModal() {
+      renderCommentedAlbumModalGrid();
+      document.getElementById('photoAlbumModal').classList.add('open');
+    }
+
+    function closePhotoAlbumModal() {
+      document.getElementById('photoAlbumModal').classList.remove('open');
+    }
+
+    function renderCommentedAlbumModalGrid() {
+      const grid = document.getElementById('commentedAlbumGrid');
+      if (!grid) return;
+      const list = (state.essence.gallery || []).map(normalizeGalleryPhoto).filter(Boolean);
+      if (!list.length) {
+        grid.innerHTML = '<div class="hint-small" style="grid-column:1/-1; margin:6px 0;">Todavía no hay fotos guardadas en el álbum. Pulsa "+ Añadir foto" arriba para guardar recuerdos familiares y mirarlos juntos.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map((item, idx) => {
+        const caption = item.note || item.title || `Recuerdo familiar #${idx + 1}`;
+        return `
+          <div class="album-photo-card">
+            <img src="${item.dataUrl}" alt="${escapeHtml(caption)}" data-album-comment="${escapeHtml(item.id)}" title="Toca para que Papá comente este recuerdo" />
+            <div class="album-photo-body">
+              <div class="album-photo-note">${escapeHtml(caption)}</div>
+              <div class="album-photo-actions">
+                <button type="button" class="pill-btn pill-gold" style="padding:4px 9px; font-size:0.74rem;" data-album-comment="${escapeHtml(item.id)}">&#128172; Comentar</button>
+                <button type="button" class="pill-btn" style="padding:4px 8px; font-size:0.72rem;" data-album-set-avatar="${idx}" title="Usar como retrato principal">Retrato</button>
+                <button type="button" class="btn-danger-ghost" style="font-size:0.72rem;" data-album-del="${idx}">Borrar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-album-comment]').forEach(el => {
+        el.addEventListener('click', () => {
+          const wantVoice = !state.settings.textOnlyMode && Boolean(state.settings.fishKey && state.settings.fishVoiceId);
+          commentAlbumPhotoWithDad(el.dataset.albumComment, wantVoice);
+        });
+      });
+
+      grid.querySelectorAll('[data-album-set-avatar]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.albumSetAvatar);
+          const photo = state.essence.gallery[idx];
+          if (!photo) return;
+          currentGalleryIdx = idx;
+          state.essence.avatarBase64 = photo.dataUrl;
+          state.essence.avatarOriginalBase64 = photo.dataUrl;
+          state.essence.avatarMode = 'photo';
+          saveState();
+          updateVisualPersonalization();
+          renderEntries();
+          showStatus('albumModalStatus', 'Foto establecida como retrato principal.', 'success');
+        });
+      });
+
+      grid.querySelectorAll('[data-album-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.albumDel);
+          state.essence.gallery.splice(idx, 1);
+          if (currentGalleryIdx >= state.essence.gallery.length) currentGalleryIdx = -1;
+          saveState();
+          updateVisualPersonalization();
+          if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+          showStatus('albumModalStatus', 'Foto eliminada del álbum.', 'info');
+        });
+      });
+    }
+
+    async function addPhotosToGalleryFromFiles(fileList, noteText = '', statusTargetId = 'galleryStatus') {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      state.essence.gallery = Array.isArray(state.essence.gallery) ? state.essence.gallery : [];
+      const remaining = MAX_GALLERY_PHOTOS - state.essence.gallery.length;
+      if (remaining <= 0) {
+        showStatus(statusTargetId, `El álbum ya tiene el máximo de ${MAX_GALLERY_PHOTOS} fotos para no saturar la memoria. Elimina alguna antes de añadir más.`, 'error');
+        return;
+      }
+
+      try {
+        showStatus(statusTargetId, `Procesando ${Math.min(files.length, remaining)} foto(s)...`, 'info', false);
+        let added = 0;
+        for (const f of files.slice(0, remaining)) {
+          const compressed = await compressImageFile(f, 384, 0.72);
+          state.essence.gallery.push(normalizeGalleryPhoto({
+            id: 'gal_' + Date.now() + '_' + added + '_' + Math.random().toString(36).slice(2, 5),
+            dataUrl: compressed,
+            title: noteText || f.name.replace(/\.[^.]+$/, ''),
+            note: noteText
+          }));
+          added++;
+        }
+        if (!state.essence.avatarBase64 && state.essence.gallery.length > 0) {
+          state.essence.avatarBase64 = state.essence.gallery[0].dataUrl;
+          currentGalleryIdx = 0;
+        }
+        const saved = saveState();
+        updateVisualPersonalization();
+        renderEntries();
+        if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+        showStatus(
+          statusTargetId,
+          saved
+            ? `${added} foto(s) añadidas al álbum (${state.essence.gallery.length}/${MAX_GALLERY_PHOTOS}).`
+            : 'Almacenamiento local casi lleno. Elimina alguna foto antigua o conecta Google Drive.',
+          saved ? 'success' : 'error'
+        );
+      } catch (err) {
+        showStatus(statusTargetId, 'Error al añadir fotos: ' + (err.message || err), 'error');
+      }
+    }
+
+    async function commentAlbumPhotoWithDad(photoId, withVoice = true) {
+      const photo = (state.essence.gallery || []).find(g => String(g.id) === String(photoId));
+      if (!photo) return;
+      if (!state.settings.geminiKey) {
+        showStatus('albumModalStatus', 'Configura primero tu API Key de Gemini en Ajustes para que Papá comente esta foto.', 'error');
+        return;
+      }
+
+      closePhotoAlbumModal();
+      if (activeNavTab !== 'diario') switchTab('diario');
+
+      const contextText = (photo.note || photo.title || '').trim();
+      const userCaption = contextText
+        ? `Mirando esta foto del álbum contigo: "${contextText}"`
+        : 'Mirando esta foto de nuestro álbum contigo';
+
+      const entry = {
+        id: Date.now().toString(),
+        timestamp: Date.now(),
+        date: new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }),
+        specialOccasion: 'Mirando fotos juntos',
+        favorite: false,
+        replyTo: null,
+        userText: userCaption,
+        photoDataUrl: photo.dataUrl,
+        drivePhotoId: null,
+        videoPosterDataUrl: null,
+        videoMime: null,
+        videoDuration: null,
+        videoFrames: null,
+        driveVideoId: null,
+        userAudioBase64: null,
+        userAudioMime: null,
+        userAudioDuration: null,
+        driveUserAudioId: null,
+        replyText: null,
+        audioBase64: null,
+        driveAudioId: null
+      };
+
+      try {
+        setPresenceState('writing');
+        showStatus('diarioStatus', 'Mirando este recuerdo juntos y preparando su comentario...', 'info', false);
+
+        if (driveToken && driveFolderId && entry.photoDataUrl) {
+          const pid = await uploadFileToDrive(`foto_${entry.id}.jpg`, 'image/jpeg', entry.photoDataUrl, true).catch(() => null);
+          if (pid) entry.drivePhotoId = pid;
+        }
+
+        const promptMsg = contextText
+          ? `Estamos mirando juntos esta foto de nuestro álbum familiar. Contexto de la foto: "${contextText}". Obsérvala bien y comenta con calidez y naturalidad qué te trae a la mente este recuerdo.`
+          : 'Estamos mirando juntos esta foto de nuestro álbum familiar. Obsérvala bien y comenta con calidez y naturalidad lo que ves y el recuerdo que te trae.';
+
+        entry.replyText = await generateDadReply(promptMsg, { photoDataUrl: photo.dataUrl }, null);
+
+        let audioWarn = null;
+        if (withVoice && !state.settings.textOnlyMode && state.settings.fishKey && state.settings.fishVoiceId) {
+          setPresenceState('recording');
+          showStatus('diarioStatus', 'Grabando su comentario sobre esta foto...', 'info', false);
+          try {
+            entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
+          } catch (vErr) {
+            audioWarn = vErr.message;
+          }
+          if (driveToken && driveFolderId && entry.audioBase64) {
+            const aid = await uploadFileToDrive(`voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true).catch(() => null);
+            if (aid) entry.driveAudioId = aid;
+          }
+        }
+
+        state.entries.unshift(entry);
+        saveState();
+        if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+        renderEntries({ scrollToBottom: true });
+        maybeScheduleLongTermMemoryUpdate();
+
+        if (entry.audioBase64) {
+          showStatus('diarioStatus', 'Recuerdo comentado con su voz listo.', 'success');
+          playEntryAudioNow(entry.id, 'Comentario listo. Pulsa play para escucharlo.');
+        } else if (audioWarn) {
+          showStatus('diarioStatus', 'Comentario escrito guardado, pero falló la voz: ' + audioWarn, 'error');
+        } else {
+          showStatus('diarioStatus', 'Comentario del recuerdo guardado en el chat.', 'success');
+        }
+      } catch (err) {
+        showStatus('diarioStatus', err.message || 'No se pudo comentar esta foto ahora.', 'error');
+      } finally {
+        setPresenceState('idle');
+      }
+    }
+
+    document.getElementById('btnCycleAlbumPhoto').addEventListener('click', openPhotoAlbumModal);
+    document.getElementById('btnCloseAlbumModal').addEventListener('click', closePhotoAlbumModal);
+    document.getElementById('photoAlbumModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('photoAlbumModal')) closePhotoAlbumModal();
+    });
+    document.getElementById('btnAlbumQuickAddPhoto').addEventListener('click', () => {
+      document.getElementById('albumQuickFileInput').click();
+    });
+    document.getElementById('albumQuickFileInput').addEventListener('change', async (e) => {
+      const noteEl = document.getElementById('albumQuickNoteInput');
+      const noteText = noteEl ? noteEl.value.trim() : '';
+      await addPhotosToGalleryFromFiles(e.target.files, noteText, 'albumModalStatus');
+      if (noteEl) noteEl.value = '';
+      e.target.value = '';
+    });
+    document.getElementById('btnAlbumCyclePortrait').addEventListener('click', () => {
       const list = state.essence.gallery || [];
       if (!list.length) {
-        showStatus('diarioStatus', 'Aún no hay fotos en el álbum. Añade varias en la pestaña "Su Esencia".', 'info');
+        showStatus('albumModalStatus', 'Añade primero alguna foto al álbum.', 'info');
         return;
       }
       currentGalleryIdx = (currentGalleryIdx + 1) % list.length;
@@ -6245,7 +7158,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       saveState();
       updateVisualPersonalization();
       renderEntries();
-      showStatus('diarioStatus', `Mostrando foto ${currentGalleryIdx + 1} de ${list.length} del álbum.`, 'info');
+      showStatus('albumModalStatus', `Retrato cambiado a foto ${currentGalleryIdx + 1} de ${list.length}.`, 'success');
     });
 
     document.getElementById('btnPickAvatar').addEventListener('click', () => {
@@ -6408,6 +7321,204 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       updateComposerCollapsedLabel();
     }
 
+    let isWalkieModeOpen = false;
+    let recordingContextMode = 'chat'; // 'chat' | 'walkie'
+    let walkieBusy = false;
+
+    function setWalkieUiState(phase, timerStr = '0:00') {
+      const btn = document.getElementById('btnWalkieCircle');
+      const icon = document.getElementById('walkieCircleIcon');
+      const label = document.getElementById('walkieStateLabel');
+      const hint = document.getElementById('walkieSubHint');
+      const cancelBtn = document.getElementById('btnWalkieCancelRec');
+      const dadLabel = state.essence.dadName || 'Papá';
+      if (!btn || !icon || !label) return;
+
+      btn.classList.remove('is-listening', 'is-thinking', 'is-speaking');
+      if (cancelBtn) cancelBtn.style.display = 'none';
+
+      if (phase === 'listening') {
+        btn.classList.add('is-listening');
+        icon.innerHTML = '&#9209;&#65039;';
+        label.textContent = `\u23F9\uFE0F Escuchando (${timerStr})... toca para enviar`;
+        if (hint) hint.textContent = 'Habla con tranquilidad. Cuando termines, toca de nuevo el botón central.';
+        if (cancelBtn) cancelBtn.style.display = 'inline-flex';
+      } else if (phase === 'thinking') {
+        btn.classList.add('is-thinking');
+        icon.innerHTML = '&#10024;';
+        label.textContent = 'Pensando...';
+        if (hint) hint.textContent = `${dadLabel} está escuchando tu mensaje y preparando su respuesta...`;
+      } else if (phase === 'speaking') {
+        btn.classList.add('is-speaking');
+        icon.innerHTML = '&#128266;';
+        label.textContent = `${dadLabel} hablando...`;
+        if (hint) hint.textContent = 'Escuchando su nota de voz. Toca el botón si quieres pausarla.';
+      } else {
+        icon.innerHTML = '&#127897;&#65039;';
+        label.textContent = 'Toca para hablar';
+        if (hint) hint.textContent = 'Un toque para empezar, otro toque en el mismo botón para detener y escucharle al instante.';
+      }
+    }
+
+    function openWalkieMode() {
+      isWalkieModeOpen = true;
+      const view = document.getElementById('view-diario');
+      if (view) view.classList.add('walkie-mode-active');
+      collapseMobileComposer();
+      setWalkieUiState('idle');
+      const panel = document.getElementById('walkiePanel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function closeWalkieMode() {
+      if (isRecordingVoice && recordingContextMode === 'walkie') {
+        stopVoiceRecording(true);
+      }
+      isWalkieModeOpen = false;
+      const view = document.getElementById('view-diario');
+      if (view) view.classList.remove('walkie-mode-active');
+      setWalkieUiState('idle');
+    }
+
+    document.getElementById('btnToggleWalkieMode').addEventListener('click', () => {
+      if (isWalkieModeOpen) closeWalkieMode();
+      else openWalkieMode();
+    });
+    document.getElementById('btnCloseWalkieMode').addEventListener('click', closeWalkieMode);
+    document.getElementById('btnWalkieCancelRec').addEventListener('click', () => {
+      if (isRecordingVoice && recordingContextMode === 'walkie') {
+        stopVoiceRecording(true);
+      }
+    });
+
+    async function sendWalkieAudioDirectly(audioPayload) {
+      if (!audioPayload || !audioPayload.base64) {
+        setWalkieUiState('idle');
+        return;
+      }
+      if (!state.settings.geminiKey) {
+        setWalkieUiState('idle');
+        showStatus('diarioStatus', 'Configura tu API Key de Gemini en Ajustes para usar el Modo Walkie-Talkie.', 'error');
+        return;
+      }
+
+      walkieBusy = true;
+      setWalkieUiState('thinking');
+      setPresenceState('writing');
+
+      const entry = {
+        id: Date.now().toString(),
+        timestamp: Date.now(),
+        date: new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }),
+        favorite: false,
+        replyTo: null,
+        userText: '',
+        photoDataUrl: null,
+        drivePhotoId: null,
+        videoPosterDataUrl: null,
+        videoMime: null,
+        videoDuration: null,
+        videoFrames: null,
+        driveVideoId: null,
+        userAudioBase64: audioPayload.base64,
+        userAudioMime: audioPayload.cleanMimeType,
+        userAudioDuration: audioPayload.durationSec,
+        driveUserAudioId: null,
+        replyText: null,
+        audioBase64: null,
+        driveAudioId: null
+      };
+
+      try {
+        if (driveToken && driveFolderId) {
+          const uMime = cleanAudioMimeType(entry.userAudioMime || 'audio/webm');
+          const uExt = getAudioExtension(uMime);
+          const uAudioId = await uploadFileToDrive(`mi_voz_${entry.id}.${uExt}`, uMime, entry.userAudioBase64, true).catch(() => null);
+          if (uAudioId) entry.driveUserAudioId = uAudioId;
+        }
+
+        showStatus('diarioStatus', 'Escuchando tu mensaje y pensando su respuesta...', 'info', false);
+        entry.replyText = await generateDadReply('', null, audioPayload, null, { allowSpontaneousNews: true });
+
+        let audioErrorMsg = null;
+        if (state.settings.fishKey && state.settings.fishVoiceId) {
+          setPresenceState('recording');
+          showStatus('diarioStatus', 'Generando su nota de voz...', 'info', false);
+          try {
+            entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
+          } catch (vErr) {
+            audioErrorMsg = vErr.message;
+          }
+          if (driveToken && driveFolderId && entry.audioBase64) {
+            const audioId = await uploadFileToDrive(`voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true).catch(() => null);
+            if (audioId) entry.driveAudioId = audioId;
+          }
+        }
+
+        state.entries.unshift(entry);
+        saveState();
+        if (driveToken && driveFolderId) {
+          backupJournalJsonToDrive().catch(() => {});
+        }
+        renderEntries({ scrollToBottom: true });
+        maybeScheduleLongTermMemoryUpdate();
+
+        if (entry.audioBase64) {
+          setWalkieUiState('speaking');
+          showStatus('diarioStatus', 'Escuchando la respuesta de voz.', 'success');
+          requestAnimationFrame(() => {
+            const audioEl = document.querySelector(`#entriesContainer .chat-row.from-dad[data-entry-id="${CSS.escape(String(entry.id))}"] audio`);
+            if (audioEl) {
+              const onDone = () => {
+                if (!walkieBusy) setWalkieUiState('idle');
+              };
+              audioEl.addEventListener('ended', onDone, { once: true });
+              audioEl.addEventListener('pause', onDone, { once: true });
+              audioEl.play().catch(() => {
+                setWalkieUiState('idle');
+                showStatus('diarioStatus', 'Nota de voz lista. Pulsa play en el mensaje para escucharla.', 'info');
+              });
+            } else {
+              setWalkieUiState('idle');
+            }
+          });
+        } else {
+          setWalkieUiState('idle');
+          showStatus(
+            'diarioStatus',
+            audioErrorMsg
+              ? 'Respuesta guardada en el chat, pero falló Fish Audio: ' + audioErrorMsg
+              : 'Respuesta guardada en el chat (configura Fish Audio en Ajustes para oír su voz automáticamente).',
+            audioErrorMsg ? 'error' : 'success'
+          );
+        }
+      } catch (err) {
+        setWalkieUiState('idle');
+        showStatus('diarioStatus', err.message || 'No se pudo procesar tu mensaje de Walkie-Talkie.', 'error');
+      } finally {
+        walkieBusy = false;
+        setPresenceState('idle');
+      }
+    }
+
+    document.getElementById('btnWalkieCircle').addEventListener('click', () => {
+      if (walkieBusy) return;
+      const activeAudio = Array.from(document.querySelectorAll('#entriesContainer .from-dad audio')).find(a => !a.paused && !a.ended);
+      if (activeAudio) {
+        activeAudio.pause();
+        setWalkieUiState('idle');
+        return;
+      }
+      if (isRecordingVoice && recordingContextMode === 'walkie') {
+        stopVoiceRecording(false);
+        return;
+      }
+      if (isRecordingVoice) {
+        stopVoiceRecording(true);
+      }
+      startVoiceRecording('walkie');
+    });
+
     function resetRecordingUI() {
       isRecordingVoice = false;
       clearInterval(recordingTimerInterval);
@@ -6417,14 +7528,18 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       micBtnIcon.innerHTML = '&#127908;';
       micBtnLabel.textContent = 'Mantener o pulsar para hablarle';
       recordingTimerEl.textContent = '0:00';
+      if (recordingContextMode === 'walkie' && !walkieBusy) {
+        setWalkieUiState('idle');
+      }
       if (micStream) {
         micStream.getTracks().forEach(t => t.stop());
         micStream = null;
       }
     }
 
-    async function startVoiceRecording() {
+    async function startVoiceRecording(mode = 'chat') {
       if (isRecordingVoice) return;
+      recordingContextMode = mode === 'walkie' ? 'walkie' : 'chat';
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         showStatus(
           'diarioStatus',
@@ -6451,7 +7566,6 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         });
         const permDelay = Date.now() - permStart;
 
-        // Si el diálogo de permisos tardó y el usuario ya soltó, pasamos a modo pulsar-para-detener
         if (permDelay > 350 && !micPressDown) {
           micStartedThisPress = false;
         }
@@ -6467,6 +7581,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         };
 
         mediaRecorder.onstop = async () => {
+          const stoppedMode = recordingContextMode;
           const durationSec = Math.max(0.1, (Date.now() - recordingStartMs) / 1000);
           const actualMime = mediaRecorder.mimeType || preferredMime || 'audio/webm';
           const wasDiscarded = discardRecordingFlag;
@@ -6478,7 +7593,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           }
 
           if (durationSec < 0.45) {
-            showStatus('diarioStatus', 'La nota de voz fue demasiado corta. Pulsa para empezar y vuelve a pulsar al terminar, o mantén pulsado.', 'info');
+            showStatus('diarioStatus', 'La nota de voz fue demasiado corta. Toca una vez para grabar y vuelve a tocar para detener.', 'info');
             return;
           }
 
@@ -6487,9 +7602,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
             const blob = new Blob(recordedChunks, { type: cleanMime });
             const buffer = await blob.arrayBuffer();
             const base64 = arrayBufferToBase64(buffer);
-            clearPendingUserAudio();
             const objUrl = URL.createObjectURL(blob);
-            pendingUserAudio = {
+            const audioPayload = {
               base64,
               mimeType: actualMime,
               cleanMimeType: cleanMime,
@@ -6497,6 +7611,15 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               durationSec: Math.round(durationSec),
               objectUrl: objUrl
             };
+
+            if (stoppedMode === 'walkie') {
+              URL.revokeObjectURL(objUrl);
+              await sendWalkieAudioDirectly(audioPayload);
+              return;
+            }
+
+            clearPendingUserAudio();
+            pendingUserAudio = audioPayload;
             userAudioPreviewEl.src = objUrl;
             userAudioPreviewLabel.textContent = `\uD83C\uDF99\uFE0F Tu nota de voz (${formatDuration(durationSec)})`;
             userAudioPreviewWrap.classList.add('show');
@@ -6515,16 +7638,26 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         mediaRecorder.start(250);
         isRecordingVoice = true;
         recordingStartMs = Date.now();
-        btnRecordVoice.classList.add('recording');
-        micBtnIcon.innerHTML = '<span class="rec-dot"></span>';
-        micBtnLabel.textContent = 'Grabando... (suelta o pulsa para parar)';
-        recordingBar.classList.add('show');
-        recordingTimerEl.textContent = '0:00';
+
+        if (recordingContextMode === 'walkie') {
+          setWalkieUiState('listening', '0:00');
+        } else {
+          btnRecordVoice.classList.add('recording');
+          micBtnIcon.innerHTML = '&#9209;&#65039;';
+          micBtnLabel.textContent = 'Grabando (0:00)... toca para detener';
+          recordingBar.classList.add('show');
+          recordingTimerEl.textContent = '0:00';
+        }
 
         recordingTimerInterval = setInterval(() => {
           const elapsed = (Date.now() - recordingStartMs) / 1000;
-          recordingTimerEl.textContent = formatDuration(elapsed);
-          // Límite prudente de 2 minutos para mantener el audio manejable para Gemini y Drive
+          const formatted = formatDuration(elapsed);
+          if (recordingContextMode === 'walkie') {
+            setWalkieUiState('listening', formatted);
+          } else {
+            recordingTimerEl.textContent = formatted;
+            micBtnLabel.textContent = `Grabando (${formatted})... toca para detener`;
+          }
           if (elapsed >= 120) {
             stopVoiceRecording(false);
           }
@@ -6569,7 +7702,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       micPressStartMs = Date.now();
       micStartedThisPress = true;
       micStopPendingRelease = false;
-      startVoiceRecording();
+      startVoiceRecording('chat');
     });
 
     window.addEventListener('pointerup', () => {
@@ -6580,12 +7713,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       }
       if (!micPressDown) return;
       micPressDown = false;
-      if (isRecordingVoice && micStartedThisPress) {
+      if (isRecordingVoice && micStartedThisPress && recordingContextMode === 'chat') {
         const heldMs = Date.now() - micPressStartMs;
-        if (heldMs >= 450) {
+        // Si mantuvo pulsado más de 1 segundo y soltó, detiene automáticamente
+        if (heldMs >= 1000) {
           stopVoiceRecording(false);
-        } else {
-          micBtnLabel.textContent = 'Grabando... pulsa aquí para detener';
         }
       }
       micStartedThisPress = false;
@@ -6597,7 +7729,6 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       micStopPendingRelease = false;
     });
 
-    document.getElementById('btnStopRecording').addEventListener('click', () => stopVoiceRecording(false));
     document.getElementById('btnCancelRecording').addEventListener('click', () => stopVoiceRecording(true));
     document.getElementById('btnDiscardUserAudio').addEventListener('click', () => {
       clearPendingUserAudio();
@@ -6610,38 +7741,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     });
 
     document.getElementById('galleryInput').addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      try {
-        showStatus('galleryStatus', `Procesando ${files.length} foto(s)...`, 'info', false);
-        let added = 0;
-        for (const f of files.slice(0, 12)) {
-          const compressed = await compressImageFile(f, 520, 0.78);
-          state.essence.gallery.push({
-            id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
-            dataUrl: compressed
-          });
-          added++;
-        }
-        if (!state.essence.avatarBase64 && state.essence.gallery.length > 0) {
-          state.essence.avatarBase64 = state.essence.gallery[0].dataUrl;
-          currentGalleryIdx = 0;
-        }
-        const saved = saveState();
-        updateVisualPersonalization();
-        renderEntries();
-        showStatus(
-          'galleryStatus',
-          saved
-            ? `${added} foto(s) añadidas al álbum.`
-            : 'Almacenamiento local casi lleno. Elimina alguna foto antigua o exporta tu perfil.',
-          saved ? 'success' : 'error'
-        );
-      } catch (err) {
-        showStatus('galleryStatus', 'Error al añadir fotos: ' + err.message, 'error');
-      } finally {
-        e.target.value = '';
-      }
+      const noteEl = document.getElementById('galleryNoteInput');
+      const noteText = noteEl ? noteEl.value.trim() : '';
+      await addPhotosToGalleryFromFiles(e.target.files, noteText, 'galleryStatus');
+      if (noteEl) noteEl.value = '';
+      e.target.value = '';
     });
 
     const MAX_DIRECT_VIDEO_BYTES = 8 * 1024 * 1024; // 8 MB
@@ -8006,6 +9110,348 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       }, 60);
     }
 
+    // --- CÁPSULA DEL TIEMPO (BAÚL DE MENSAJES PROGRAMADOS) ---
+    let currentOpenedCapsuleId = null;
+
+    function normalizeTimeCapsule(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const openDate = String(raw.openDate || '').trim();
+      const title = String(raw.title || '').trim();
+      const message = String(raw.message || '').trim();
+      if (!openDate || (!title && !message)) return null;
+      return {
+        id: String(raw.id || ('cap_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+        recipient: String(raw.recipient || 'Toda la familia').trim(),
+        openDate,
+        title: title || 'Mensaje programado',
+        message,
+        audioBase64: typeof raw.audioBase64 === 'string' && raw.audioBase64.length > 20 ? raw.audioBase64 : '',
+        driveAudioId: raw.driveAudioId ? String(raw.driveAudioId) : null,
+        opened: Boolean(raw.opened),
+        openedAt: raw.openedAt || null,
+        createdAt: raw.createdAt || new Date().toISOString()
+      };
+    }
+
+    function formatIsoToSpanishDate(iso) {
+      const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return iso || '';
+      return `${m[3]}/${m[2]}/${m[1]}`;
+    }
+
+    function daysUntilIsoDate(iso) {
+      const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return 0;
+      const today = new Date();
+      const startToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return Math.round((target.getTime() - startToday.getTime()) / (24 * 60 * 60 * 1000));
+    }
+
+    function checkReadyTimeCapsulesBanner() {
+      const banner = document.getElementById('capsuleReadyBanner');
+      const titleEl = document.getElementById('capsuleBannerTitle');
+      const subEl = document.getElementById('capsuleBannerSub');
+      if (!banner) return;
+      const todayIso = getTodayDateParts().iso;
+      const readyUnopened = (state.essence.timeCapsules || []).filter(c => c.openDate <= todayIso && !c.opened);
+      if (!readyUnopened.length) {
+        banner.classList.remove('show');
+        return;
+      }
+      const first = readyUnopened[0];
+      if (titleEl) {
+        titleEl.textContent = readyUnopened.length === 1
+          ? `¡Cápsula lista: "${first.title}"!`
+          : `¡Tienes ${readyUnopened.length} Cápsulas del Tiempo listas!`;
+      }
+      if (subEl) {
+        subEl.textContent = `Para ${first.recipient} · Fecha de apertura: ${formatIsoToSpanishDate(first.openDate)}`;
+      }
+      banner.dataset.readyCapsuleId = first.id;
+      banner.classList.add('show');
+    }
+
+    function renderTimeCapsulesUI() {
+      const listEl = document.getElementById('timeCapsulesList');
+      if (!listEl) return;
+      const capsules = (Array.isArray(state.essence.timeCapsules) ? state.essence.timeCapsules : [])
+        .slice()
+        .sort((a, b) => String(a.openDate).localeCompare(String(b.openDate)));
+
+      if (!capsules.length) {
+        listEl.innerHTML = '<div class="hint-small" style="margin-top:0;">Todavía no hay cápsulas selladas. Programa un mensaje de Papá para un cumpleaños, Navidad o fecha futura especial.</div>';
+        return;
+      }
+
+      const todayIso = getTodayDateParts().iso;
+      listEl.innerHTML = capsules.map(c => {
+        const isUnlocked = c.openDate <= todayIso;
+        const daysLeft = daysUntilIsoDate(c.openDate);
+        const dateEs = formatIsoToSpanishDate(c.openDate);
+        const hasAudio = Boolean(c.audioBase64 || c.driveAudioId);
+
+        let statusBadge = '';
+        let actionBtn = '';
+        if (!isUnlocked) {
+          const daysTxt = daysLeft === 1 ? 'falta 1 día' : `faltan ${daysLeft} días`;
+          statusBadge = `<span class="capsule-countdown">&#128274; Se abre el ${escapeHtml(dateEs)} · ${daysTxt}</span>`;
+        } else if (!c.opened) {
+          statusBadge = `<span class="capsule-countdown">&#10024; ¡Lista para abrir! (${escapeHtml(dateEs)})</span>`;
+          actionBtn = `<button type="button" class="btn btn-primary" style="padding:8px 12px; font-size:0.83rem;" data-open-capsule="${escapeHtml(c.id)}">&#127873; Abrir cápsula ahora</button>`;
+        } else {
+          statusBadge = `<span class="capsule-countdown">&#128214; Abierta (${escapeHtml(dateEs)})</span>`;
+          actionBtn = `<button type="button" class="btn btn-secondary" style="padding:8px 12px; font-size:0.83rem;" data-open-capsule="${escapeHtml(c.id)}">Volver a leer / escuchar</button>`;
+        }
+
+        return `
+          <div class="capsule-card ${isUnlocked ? 'is-ready' : ''}">
+            <div class="capsule-head">
+              <div>
+                <div class="capsule-title">${isUnlocked ? '&#127873;' : '&#128274;'} ${escapeHtml(c.title)}</div>
+                <div class="hint-small" style="margin:2px 0 0;">Para: <strong>${escapeHtml(c.recipient)}</strong>${hasAudio ? ' · &#127908; Con voz' : ''}</div>
+              </div>
+              <button type="button" class="btn-danger-ghost" data-del-capsule="${escapeHtml(c.id)}">Borrar</button>
+            </div>
+            ${statusBadge}
+            ${!isUnlocked ? '<div class="hint-small" style="margin:0;">Mensaje sellado hasta la fecha de apertura.</div>' : ''}
+            ${actionBtn}
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-open-capsule]').forEach(btn => {
+        btn.addEventListener('click', () => openTimeCapsuleModal(btn.dataset.openCapsule));
+      });
+      listEl.querySelectorAll('[data-del-capsule]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delCapsule;
+          if (!confirm('¿Deseas eliminar esta Cápsula del Tiempo?')) return;
+          state.essence.timeCapsules = (state.essence.timeCapsules || []).filter(x => String(x.id) !== String(id));
+          saveState();
+          renderTimeCapsulesUI();
+          checkReadyTimeCapsulesBanner();
+          if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+          showStatus('capsuleStatus', 'Cápsula del Tiempo eliminada.', 'info');
+        });
+      });
+    }
+
+    async function openTimeCapsuleModal(capsuleId) {
+      const cap = (state.essence.timeCapsules || []).find(c => String(c.id) === String(capsuleId));
+      if (!cap) return;
+      const todayIso = getTodayDateParts().iso;
+      if (cap.openDate > todayIso) {
+        showStatus('capsuleStatus', `Esta cápsula está sellada hasta el ${formatIsoToSpanishDate(cap.openDate)}.`, 'info');
+        return;
+      }
+
+      currentOpenedCapsuleId = cap.id;
+      if (!cap.opened) {
+        cap.opened = true;
+        cap.openedAt = new Date().toISOString();
+        saveState();
+        renderTimeCapsulesUI();
+        checkReadyTimeCapsulesBanner();
+        if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+      }
+
+      const dadLabel = state.essence.dadName || 'Papá';
+      document.getElementById('capsuleModalBadge').textContent = `Cápsula del Tiempo · ${formatIsoToSpanishDate(cap.openDate)}`;
+      document.getElementById('capsuleModalTitle').textContent = cap.title;
+      document.getElementById('capsuleModalMeta').textContent = `De ${dadLabel} para ${cap.recipient}`;
+      document.getElementById('capsuleModalLetter').textContent = cap.message;
+
+      const audioWrap = document.getElementById('capsuleModalAudioWrap');
+      audioWrap.innerHTML = '';
+
+      let playableUrl = '';
+      if (cap.audioBase64) {
+        playableUrl = `data:audio/mpeg;base64,${cap.audioBase64}`;
+      } else if (cap.driveAudioId) {
+        playableUrl = driveBlobCache.get(cap.driveAudioId) || '';
+        if (!playableUrl && driveToken) {
+          audioWrap.innerHTML = '<div class="hint-small" style="color:#d6deed;">Cargando su nota de voz desde Google Drive...</div>';
+          try {
+            playableUrl = await fetchDriveBlobUrl(cap.driveAudioId, 'audio/mpeg');
+          } catch (_) {}
+        }
+      }
+
+      if (playableUrl) {
+        audioWrap.innerHTML = `<audio id="capsuleModalAudioEl" controls autoplay style="width:100%; border-radius:12px;" src="${playableUrl}"></audio>`;
+        const aEl = document.getElementById('capsuleModalAudioEl');
+        if (aEl) aEl.play().catch(() => {});
+      } else {
+        audioWrap.innerHTML = `<button type="button" class="pill-btn pill-gold" id="btnGenCapsuleModalVoice">&#128266; Escuchar esta cápsula con su voz</button>`;
+        document.getElementById('btnGenCapsuleModalVoice').addEventListener('click', async (ev) => {
+          const b = ev.currentTarget;
+          b.disabled = true;
+          b.textContent = 'Generando su voz...';
+          try {
+            cap.audioBase64 = await generateFishVoiceBase64(cap.message);
+            if (driveToken && driveFolderId) {
+              const cid = await uploadFileToDrive(`capsula_${cap.id}.mp3`, 'audio/mpeg', cap.audioBase64, true).catch(() => null);
+              if (cid) cap.driveAudioId = cid;
+            }
+            saveState();
+            if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+            audioWrap.innerHTML = `<audio id="capsuleModalAudioEl" controls autoplay style="width:100%; border-radius:12px;" src="data:audio/mpeg;base64,${cap.audioBase64}"></audio>`;
+            document.getElementById('capsuleModalAudioEl')?.play().catch(() => {});
+          } catch (err) {
+            b.disabled = false;
+            b.innerHTML = '&#128266; Reintentar con su voz';
+            showStatus('diarioStatus', err.message || 'No se pudo generar la voz de la cápsula.', 'error');
+          }
+        });
+      }
+
+      document.getElementById('capsuleOpenModal').classList.add('open');
+    }
+
+    function closeTimeCapsuleModal() {
+      const aEl = document.getElementById('capsuleModalAudioEl');
+      if (aEl) aEl.pause();
+      document.getElementById('capsuleOpenModal').classList.remove('open');
+    }
+
+    document.getElementById('btnCloseCapsuleModal').addEventListener('click', closeTimeCapsuleModal);
+    document.getElementById('capsuleOpenModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('capsuleOpenModal')) closeTimeCapsuleModal();
+    });
+
+    document.getElementById('btnOpenReadyCapsuleFromBanner').addEventListener('click', () => {
+      const id = document.getElementById('capsuleReadyBanner')?.dataset?.readyCapsuleId;
+      if (id) openTimeCapsuleModal(id);
+    });
+
+    document.getElementById('btnCapsuleSaveToChat').addEventListener('click', () => {
+      const cap = (state.essence.timeCapsules || []).find(c => String(c.id) === String(currentOpenedCapsuleId));
+      if (!cap) return;
+      const entry = {
+        id: Date.now().toString(),
+        timestamp: Date.now(),
+        date: new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }),
+        specialOccasion: `Cápsula del Tiempo: ${cap.title} (${cap.recipient})`,
+        favorite: true,
+        replyTo: null,
+        userText: '',
+        photoDataUrl: null,
+        drivePhotoId: null,
+        videoPosterDataUrl: null,
+        videoMime: null,
+        videoDuration: null,
+        videoFrames: null,
+        driveVideoId: null,
+        userAudioBase64: null,
+        userAudioMime: null,
+        userAudioDuration: null,
+        driveUserAudioId: null,
+        replyText: cap.message,
+        audioBase64: cap.audioBase64 || null,
+        driveAudioId: cap.driveAudioId || null
+      };
+      state.entries.unshift(entry);
+      saveState();
+      if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+      closeTimeCapsuleModal();
+      switchTab('diario');
+      renderEntries({ scrollToBottom: true });
+      showStatus('diarioStatus', `Cápsula "${cap.title}" guardada en tu conversación como favorita.`, 'success');
+    });
+
+    document.getElementById('btnGenerateCapsuleAI').addEventListener('click', async () => {
+      const recipient = document.getElementById('capRecipient').value.trim() || 'toda la familia';
+      const title = document.getElementById('capTitle').value.trim() || 'un día muy especial';
+      const openDate = document.getElementById('capOpenDate').value.trim();
+      if (!state.settings.geminiKey) {
+        showStatus('capsuleStatus', 'Configura primero tu API Key de Gemini en Ajustes para redactar con IA.', 'error');
+        return;
+      }
+      const btn = document.getElementById('btnGenerateCapsuleAI');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Redactando con su estilo...';
+      try {
+        const prompt = `Escribe una Cápsula del Tiempo emotiva, cercana y natural en primera persona dirigida a ${recipient} para la ocasión "${title}"${openDate ? ` (que abrirá el ${formatIsoToSpanishDate(openDate)})` : ''}. Hazlo cálido y auténtico en 3 a 5 frases con tu forma real de hablar.`;
+        const generated = await generateDadReply(prompt, null, null);
+        document.getElementById('capMessage').value = generated;
+        showStatus('capsuleStatus', 'Mensaje redactado con su estilo. Puedes revisarlo y pulsar "Sellar Cápsula del Tiempo".', 'success');
+      } catch (err) {
+        showStatus('capsuleStatus', err.message || 'No se pudo generar el mensaje con IA.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    });
+
+    document.getElementById('btnSaveTimeCapsule').addEventListener('click', async () => {
+      const recipient = document.getElementById('capRecipient').value.trim() || 'Toda la familia';
+      const openDate = document.getElementById('capOpenDate').value.trim();
+      const title = document.getElementById('capTitle').value.trim();
+      const message = document.getElementById('capMessage').value.trim();
+      const pregenAudio = Boolean(document.getElementById('capPregenAudioChk')?.checked);
+
+      if (!openDate) {
+        showStatus('capsuleStatus', 'Elige la fecha de apertura de la cápsula.', 'error');
+        document.getElementById('capOpenDate').focus();
+        return;
+      }
+      if (!title || !message) {
+        showStatus('capsuleStatus', 'Escribe el título de la ocasión y el mensaje de Papá.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnSaveTimeCapsule');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+
+      try {
+        let audioBase64 = '';
+        let driveAudioId = null;
+        const capId = 'cap_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+
+        if (pregenAudio && state.settings.fishKey && state.settings.fishVoiceId) {
+          btn.textContent = 'Pregenerando su voz...';
+          showStatus('capsuleStatus', 'Generando el audio de la cápsula con Fish Audio...', 'info', false);
+          audioBase64 = await generateFishVoiceBase64(message);
+          if (driveToken && driveFolderId && audioBase64) {
+            driveAudioId = await uploadFileToDrive(`capsula_${capId}.mp3`, 'audio/mpeg', audioBase64, true).catch(() => null);
+          }
+        }
+
+        const cap = normalizeTimeCapsule({
+          id: capId,
+          recipient,
+          openDate,
+          title,
+          message,
+          audioBase64,
+          driveAudioId,
+          opened: false,
+          createdAt: new Date().toISOString()
+        });
+
+        state.essence.timeCapsules = Array.isArray(state.essence.timeCapsules) ? state.essence.timeCapsules : [];
+        state.essence.timeCapsules.push(cap);
+        saveState();
+        document.getElementById('capRecipient').value = '';
+        document.getElementById('capTitle').value = '';
+        document.getElementById('capMessage').value = '';
+        if (document.getElementById('capPregenAudioChk')) document.getElementById('capPregenAudioChk').checked = false;
+
+        renderTimeCapsulesUI();
+        checkReadyTimeCapsulesBanner();
+        if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+        showStatus('capsuleStatus', `Cápsula "${cap.title}" sellada hasta el ${formatIsoToSpanishDate(cap.openDate)}.`, 'success');
+      } catch (err) {
+        showStatus('capsuleStatus', err.message || 'No se pudo sellar la cápsula.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    });
+
     // --- BOTÓN "? UN CONSEJO SUYO" (FRASCO DE RECUERDOS Y ÁNIMO) ---
     async function handleDadAdvice(triggerBtn) {
       if (activeNavTab !== 'diario') switchTab('diario');
@@ -8337,6 +9783,10 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
             if (copy.audioBase64 && copy.audioBase64.length > 350000) delete copy.audioBase64;
             return copy;
           }),
+          speakerProfiles: Array.isArray(state.essence.speakerProfiles) ? state.essence.speakerProfiles : [],
+          activeSpeakerId: state.essence.activeSpeakerId || '',
+          timeCapsules: Array.isArray(state.essence.timeCapsules) ? state.essence.timeCapsules : [],
+          gallery: (Array.isArray(state.essence.gallery) ? state.essence.gallery : []).map(normalizeGalleryPhoto).filter(Boolean).slice(0, MAX_GALLERY_PHOTOS),
           familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
           livedAnecdotes: Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [],
           learnedNotes: Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [],
@@ -8408,7 +9858,18 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               realVoiceSamples: Array.isArray(importedEssence.realVoiceSamples)
                 ? importedEssence.realVoiceSamples.map(normalizeRealVoiceSample).filter(Boolean)
                 : (state.essence.realVoiceSamples || []),
-              gallery: Array.isArray(importedEssence.gallery) ? importedEssence.gallery : state.essence.gallery,
+              speakerProfiles: Array.isArray(importedEssence.speakerProfiles)
+                ? importedEssence.speakerProfiles.map(normalizeSpeakerProfile).filter(Boolean)
+                : (state.essence.speakerProfiles || []),
+              activeSpeakerId: typeof importedEssence.activeSpeakerId === 'string'
+                ? importedEssence.activeSpeakerId
+                : (state.essence.activeSpeakerId || ''),
+              timeCapsules: Array.isArray(importedEssence.timeCapsules)
+                ? importedEssence.timeCapsules.map(normalizeTimeCapsule).filter(Boolean)
+                : (state.essence.timeCapsules || []),
+              gallery: Array.isArray(importedEssence.gallery)
+                ? importedEssence.gallery.map(normalizeGalleryPhoto).filter(Boolean).slice(0, MAX_GALLERY_PHOTOS)
+                : state.essence.gallery,
               specialDates: Array.isArray(importedEssence.specialDates)
                 ? importedEssence.specialDates.map(normalizeEvent).filter(x => x.label)
                 : (state.essence.specialDates || []),
@@ -8633,6 +10094,10 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
             if (copy.audioBase64 && copy.audioBase64.length > 350000) delete copy.audioBase64;
             return copy;
           }),
+          speakerProfiles: Array.isArray(state.essence.speakerProfiles) ? state.essence.speakerProfiles : [],
+          activeSpeakerId: state.essence.activeSpeakerId || '',
+          timeCapsules: Array.isArray(state.essence.timeCapsules) ? state.essence.timeCapsules : [],
+          gallery: (Array.isArray(state.essence.gallery) ? state.essence.gallery : []).map(normalizeGalleryPhoto).filter(Boolean).slice(0, MAX_GALLERY_PHOTOS),
           familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
           livedAnecdotes: Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [],
           learnedNotes: Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [],
@@ -8696,7 +10161,18 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               realVoiceSamples: Array.isArray(importedEssence.realVoiceSamples)
                 ? importedEssence.realVoiceSamples.map(normalizeRealVoiceSample).filter(Boolean)
                 : (state.essence.realVoiceSamples || []),
-              gallery: Array.isArray(importedEssence.gallery) ? importedEssence.gallery : state.essence.gallery,
+              speakerProfiles: Array.isArray(importedEssence.speakerProfiles)
+                ? importedEssence.speakerProfiles.map(normalizeSpeakerProfile).filter(Boolean)
+                : (state.essence.speakerProfiles || []),
+              activeSpeakerId: typeof importedEssence.activeSpeakerId === 'string'
+                ? importedEssence.activeSpeakerId
+                : (state.essence.activeSpeakerId || ''),
+              timeCapsules: Array.isArray(importedEssence.timeCapsules)
+                ? importedEssence.timeCapsules.map(normalizeTimeCapsule).filter(Boolean)
+                : (state.essence.timeCapsules || []),
+              gallery: Array.isArray(importedEssence.gallery)
+                ? importedEssence.gallery.map(normalizeGalleryPhoto).filter(Boolean).slice(0, MAX_GALLERY_PHOTOS)
+                : state.essence.gallery,
               specialDates: Array.isArray(importedEssence.specialDates)
                 ? importedEssence.specialDates.map(normalizeEvent).filter(ev => ev.label)
                 : (state.essence.specialDates || []),
@@ -9433,6 +10909,17 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         }
       }
 
+      // 1c. Subir audios de Cápsulas del Tiempo que aún no tengan respaldo en Drive
+      for (const cap of (state.essence.timeCapsules || [])) {
+        if (cap.audioBase64 && !cap.driveAudioId) {
+          const cid = await uploadFileToDrive(`capsula_${cap.id}.mp3`, 'audio/mpeg', cap.audioBase64, true).catch(() => null);
+          if (cid) {
+            cap.driveAudioId = cid;
+            uploadedPending = true;
+          }
+        }
+      }
+
       // 2. Leer diario.json remoto (compatible con formato antiguo array y nuevo objeto con longTermMemory)
       const q = encodeURIComponent(`'${driveFolderId}' in parents and name='diario.json' and trashed=false`);
       const res = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`);
@@ -9447,6 +10934,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       let remoteEssenceProfile = null;
       let remoteFamilyMembers = [];
       let remoteRealVoiceSamples = [];
+      let remoteSpeakerProfiles = [];
+      let remoteTimeCapsules = [];
+      let remoteGalleryPhotos = [];
       let remoteLivedAnecdotes = [];
       let remoteLearnedNotes = [];
       let remoteNewsSources = [];
@@ -9469,6 +10959,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           else if (parsed.essence && typeof parsed.essence === 'object') remoteEssenceProfile = parsed.essence;
           if (Array.isArray(parsed.familyMembers)) remoteFamilyMembers = parsed.familyMembers;
           if (Array.isArray(parsed.realVoiceSamples)) remoteRealVoiceSamples = parsed.realVoiceSamples;
+          if (Array.isArray(parsed.speakerProfiles)) remoteSpeakerProfiles = parsed.speakerProfiles;
+          if (Array.isArray(parsed.timeCapsules)) remoteTimeCapsules = parsed.timeCapsules;
+          if (Array.isArray(parsed.galleryPhotos)) remoteGalleryPhotos = parsed.galleryPhotos;
           if (Array.isArray(parsed.livedAnecdotes)) remoteLivedAnecdotes = parsed.livedAnecdotes;
           if (Array.isArray(parsed.learnedNotes)) remoteLearnedNotes = parsed.learnedNotes;
           if (Array.isArray(parsed.newsSources)) remoteNewsSources = parsed.newsSources;
@@ -9552,6 +11045,51 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const mergedRealVoiceSamples = Array.from(rvsById.values());
       const realVoiceChangedForRemote = mergedRealVoiceSamples.length !== remoteRealVoiceSamples.length;
       state.essence.realVoiceSamples = mergedRealVoiceSamples;
+
+      // Fusionar perfiles familiares ("¿Quién habla con Papá?") por ID
+      const spkById = new Map();
+      for (const rs of remoteSpeakerProfiles) {
+        const norm = normalizeSpeakerProfile(rs);
+        if (norm) spkById.set(norm.id, norm);
+      }
+      for (const ls of (state.essence.speakerProfiles || [])) {
+        const norm = normalizeSpeakerProfile(ls);
+        if (norm) spkById.set(norm.id, norm);
+      }
+      const mergedSpeakers = Array.from(spkById.values());
+      const speakersChangedForRemote = mergedSpeakers.length !== remoteSpeakerProfiles.length;
+      state.essence.speakerProfiles = mergedSpeakers;
+
+      // Fusionar Cápsulas del Tiempo por ID
+      const capById = new Map();
+      for (const rc of remoteTimeCapsules) {
+        const norm = normalizeTimeCapsule(rc);
+        if (norm) capById.set(norm.id, norm);
+      }
+      for (const lc of (state.essence.timeCapsules || [])) {
+        const norm = normalizeTimeCapsule(lc);
+        if (norm) {
+          const prev = capById.get(norm.id);
+          capById.set(norm.id, prev ? { ...prev, ...norm, opened: Boolean(prev.opened || norm.opened), audioBase64: norm.audioBase64 || prev.audioBase64 || '', driveAudioId: norm.driveAudioId || prev.driveAudioId || null } : norm);
+        }
+      }
+      const mergedCapsules = Array.from(capById.values());
+      const capsulesChangedForRemote = mergedCapsules.length !== remoteTimeCapsules.length;
+      state.essence.timeCapsules = mergedCapsules;
+
+      // Fusionar Álbum de Fotos Comentado por ID (máx. 20)
+      const galById = new Map();
+      for (const rg of remoteGalleryPhotos) {
+        const norm = normalizeGalleryPhoto(rg);
+        if (norm) galById.set(norm.id, norm);
+      }
+      for (const lg of (state.essence.gallery || [])) {
+        const norm = normalizeGalleryPhoto(lg);
+        if (norm) galById.set(norm.id, norm);
+      }
+      const mergedGallery = Array.from(galById.values()).slice(0, MAX_GALLERY_PHOTOS);
+      const galleryChangedForRemote = mergedGallery.length !== remoteGalleryPhotos.length;
+      state.essence.gallery = mergedGallery;
 
       // Fusionar recuerdos y anécdotas vividas por ID
       const anecById = new Map();
@@ -9716,7 +11254,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       }
 
       const merged = Array.from(byId.values()).sort((a, b) => Number(b.id) - Number(a.id));
-      const changedCount = merged.length !== remoteEntries.length || uploadedPending || essenceChangedForRemote || memoryChangedForRemote || eventsChangedForRemote || familyChangedForRemote || realVoiceChangedForRemote || anecdotesChangedForRemote || learnedNotesChangedForRemote || newsSourcesChangedForRemote || newsMetaChangedForRemote;
+      const changedCount = merged.length !== remoteEntries.length || uploadedPending || essenceChangedForRemote || memoryChangedForRemote || eventsChangedForRemote || familyChangedForRemote || realVoiceChangedForRemote || speakersChangedForRemote || capsulesChangedForRemote || galleryChangedForRemote || anecdotesChangedForRemote || learnedNotesChangedForRemote || newsSourcesChangedForRemote || newsMetaChangedForRemote;
       state.entries = merged;
       saveState();
       populateForms();
@@ -9724,7 +11262,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       renderCalendarAll();
       checkSpecialDateBanner();
 
-      if (changedCount || (data.files && data.files.length === 0 && (state.entries.length > 0 || state.longTermMemory || state.essence.specialDates.length > 0 || state.essence.familyMembers.length > 0 || state.essence.realVoiceSamples.length > 0 || state.essence.livedAnecdotes.length > 0 || state.essence.learnedNotes.length > 0 || state.essence.newsSources.length > 0 || essenceChangedForRemote))) {
+      if (changedCount || (data.files && data.files.length === 0 && (state.entries.length > 0 || state.longTermMemory || state.essence.specialDates.length > 0 || state.essence.familyMembers.length > 0 || state.essence.realVoiceSamples.length > 0 || state.essence.speakerProfiles.length > 0 || state.essence.timeCapsules.length > 0 || state.essence.gallery.length > 0 || state.essence.livedAnecdotes.length > 0 || state.essence.learnedNotes.length > 0 || state.essence.newsSources.length > 0 || essenceChangedForRemote))) {
         await backupJournalJsonToDrive();
       }
       renderEntries();
@@ -9746,9 +11284,14 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         if (copy.driveFileId && copy.audioBase64 && copy.audioBase64.length > 300000) delete copy.audioBase64;
         return copy;
       });
+      const cleanCapsules = (state.essence.timeCapsules || []).map(c => {
+        const copy = { ...c };
+        if (copy.driveAudioId && copy.audioBase64) delete copy.audioBase64;
+        return copy;
+      });
       const journalDoc = {
         app: 'Eternity',
-        version: 8,
+        version: 9,
         updatedAt: new Date().toISOString(),
         essenceProfile: {
           dadName: state.essence.dadName || 'Papá',
@@ -9768,6 +11311,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         calendarEvents: state.essence.specialDates || [],
         familyMembers: state.essence.familyMembers || [],
         realVoiceSamples: cleanRealVoices,
+        speakerProfiles: state.essence.speakerProfiles || [],
+        timeCapsules: cleanCapsules,
+        galleryPhotos: (state.essence.gallery || []).map(normalizeGalleryPhoto).filter(Boolean).slice(0, MAX_GALLERY_PHOTOS),
         livedAnecdotes: state.essence.livedAnecdotes || [],
         learnedNotes: state.essence.learnedNotes || [],
         newsSources: state.essence.newsSources || [],
@@ -10084,14 +11630,21 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         : '';
 
       const replyToQuote = options && options.replyTo && options.replyTo.text ? options.replyTo : null;
+      const activeSpeaker = getActiveSpeakerProfile();
+      const activeSpeakerName = activeSpeaker
+        ? (activeSpeaker.nickname || activeSpeaker.name)
+        : (userName || '');
+      const activeSpeakerSection = activeSpeaker
+        ? `\nQUIÉN ESTÁ HABLANDO CONTIGO EN ESTE TURNO: ${activeSpeaker.name}${activeSpeaker.relation ? ` (tu ${activeSpeaker.relation})` : ''}${activeSpeaker.nickname ? ` — a quien tú llamabas cariñosamente "${activeSpeaker.nickname}"` : ''}.${activeSpeaker.notes ? ` Detalle y recuerdos propios de vuestra relación: ${activeSpeaker.notes}.` : ''} Dirígete específicamente a ${activeSpeaker.name} con vuestro trato particular y sus recuerdos propios.\n`
+        : '';
       const realSpeechProfileText = typeof state.essence.realSpeechProfile === 'string' ? state.essence.realSpeechProfile.trim() : '';
       const realSpeechSection = realSpeechProfileText
         ? `\nGUÍA PRINCIPAL DE ESTILO Y NATURALIDAD — "PERFIL DE HABLA REAL" (aprendido al escuchar sus notas de voz reales — sigue su entonación, ritmo, vocabulario cotidiano y forma real de hablar, SIN repetir jamás muletillas ni frases idénticas en mensajes consecutivos):\n${realSpeechProfileText}\n`
         : '';
 
-      const systemPrompt = `Eres ${dadName || 'Papá'}, un padre cariñoso que conversa con naturalidad, cercanía y calidez cotidiana con su hijo/a ${userName || ''}.
+      const systemPrompt = `Eres ${dadName || 'Papá'}, un padre cariñoso que conversa con naturalidad, cercanía y calidez cotidiana con ${activeSpeaker ? `${activeSpeaker.name}${activeSpeaker.relation ? ` (${activeSpeaker.relation})` : ''}` : `su hijo/a ${userName || ''}`}.
 Responde SIEMPRE en primera persona, con tu habla natural de cada día y de forma CONCISA: entre 2 y 4 frases cortas (como una nota de voz espontánea de WhatsApp, sin listas, sin asteriscos ni formalismos).
-${realSpeechSection}
+${activeSpeakerSection}${realSpeechSection}
 ESTILO DE CONVERSACIÓN NATURAL Y EQUILIBRADO (REGLAS OBLIGATORIAS):
 1. Prioriza responder de forma espontánea y directa al tema actual de lo que estáis hablando ahora mismo, como un padre de verdad en una charla cotidiana.
 2. USO EQUILIBRADO DE "SU ESENCIA": Los recuerdos, aficiones, frases, anécdotas y datos de "Su Esencia" que aparecen abajo son tu CONTEXTO DE FONDO para mantener tu personalidad y coherencia. NO debes forzar ni meter recuerdos, aficiones ni frases de "Su Esencia" en cada respuesta; sácalos únicamente cuando vengan de forma totalmente natural a cuento del tema actual.
