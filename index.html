@@ -3890,7 +3890,7 @@
         <p class="subtitle">Tus claves se guardan de forma privada en el almacenamiento local de tu dispositivo.</p>
 
         <div class="label-with-help">
-          <label for="geminiKey">API Key de Gemini (modelo gemini-2.5-flash)</label>
+          <label for="geminiKey">API Key de Gemini (modelo gemini-3.5-flash-lite)</label>
           <button type="button" class="help-info-btn" data-help-toggle="helpGemini" title="Cómo conseguir tu clave gratuita de Gemini" aria-label="Ayuda sobre API Key de Gemini">&#9432;</button>
         </div>
         <div id="helpGemini" class="help-popover">
@@ -8916,7 +8916,7 @@
       }
     }
 
-    // --- GEMINI (gemini-3.1-flash-lite: historial continuo de 20 intercambios + memoria a largo plazo + multimodal + Google Search) ---
+    // --- GEMINI (gemini-3.5-flash-lite principal + fallback automático a gemini-3.5-flash y gemini-2.5-flash-lite) ---
     function extractUrlsFromText(text) {
       if (!text || typeof text !== 'string') return [];
       const matches = text.match(/(?:https?:\/\/|www\.)[^\s<>"']+/gi) || [];
@@ -8945,62 +8945,88 @@
       };
     }
 
+    const GEMINI_MODELS_PRIORITY = [
+      'gemini-3.5-flash-lite',
+      'gemini-3.5-flash',
+      'gemini-2.5-flash-lite'
+    ];
+
     async function callGeminiMultimodal(geminiKey, systemPrompt, contentsArray, maxTokens = 380, temperature = 0.78, options = {}) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
       const useGoogleSearch = Boolean(options && options.useGoogleSearch);
+      let lastError = null;
 
-      const sendRequest = async (includeThinkingConfig) => {
-        const payload = {
-          system_instruction: { parts: [{ text: systemPrompt }] },
-          contents: contentsArray,
-          generationConfig: {
-            temperature,
-            maxOutputTokens: maxTokens
+      for (let i = 0; i < GEMINI_MODELS_PRIORITY.length; i++) {
+        const modelName = GEMINI_MODELS_PRIORITY[i];
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+
+        const sendRequest = async (includeThinkingConfig) => {
+          const payload = {
+            system_instruction: { parts: [{ text: systemPrompt }] },
+            contents: contentsArray,
+            generationConfig: {
+              temperature,
+              maxOutputTokens: maxTokens
+            }
+          };
+          if (includeThinkingConfig) {
+            payload.generationConfig.thinkingConfig = modelName.startsWith('gemini-2.5')
+              ? { thinkingBudget: 0 }
+              : { thinkingLevel: 'minimal' };
           }
+          if (useGoogleSearch) {
+            payload.tools = [{ google_search: {} }];
+          }
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
         };
-        if (includeThinkingConfig) {
-          payload.generationConfig.thinkingConfig = { thinkingBudget: 0 };
-        }
-        if (useGoogleSearch) {
-          payload.tools = [{ google_search: {} }];
-        }
-        return fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      };
 
-      let response = await sendRequest(true);
-      if (!response.ok && response.status === 400) {
-        const errProbe = await response.clone().json().catch(() => ({}));
-        const probeMsg = String(errProbe.error?.message || '').toLowerCase();
-        if (probeMsg.includes('thinking')) {
-          response = await sendRequest(false);
+        let response = await sendRequest(true);
+        if (!response.ok && response.status === 400) {
+          const errProbe = await response.clone().json().catch(() => ({}));
+          const probeMsg = String(errProbe.error?.message || '').toLowerCase();
+          if (probeMsg.includes('thinking')) {
+            response = await sendRequest(false);
+          }
         }
+
+        if (!response.ok) {
+          const err = await response.json().catch(() => ({}));
+          const rawMsg = String(err.error?.message || '');
+          const isModelUnavailable =
+            response.status === 404 ||
+            /no longer available|not found|is not supported for generatecontent|deprecated|unknown model/i.test(rawMsg);
+
+          if (isModelUnavailable && i < GEMINI_MODELS_PRIORITY.length - 1) {
+            console.warn(`Modelo ${modelName} no disponible (${response.status}), reintentando con ${GEMINI_MODELS_PRIORITY[i + 1]}...`);
+            lastError = new Error(rawMsg || `Modelo ${modelName} no disponible (${response.status}).`);
+            continue;
+          }
+
+          const isRateLimited = response.status === 429 || /resource_exhausted|quota|rate\s*limit/i.test(rawMsg);
+          const msg = isRateLimited
+            ? 'Un segundito, estoy tomando aire... reintenta en 30 segundos'
+            : (rawMsg || `Error conectando con Gemini (${response.status}).`);
+          const error = new Error(msg);
+          error.status = response.status;
+          throw error;
+        }
+
+        const data = await response.json();
+        const parts = data.candidates?.[0]?.content?.parts || [];
+        const reply = parts
+          .filter(p => !p.thought && typeof p.text === 'string')
+          .map(p => p.text)
+          .join('')
+          .trim();
+
+        if (!reply) throw new Error('Gemini no devolvió texto. Inténtalo de nuevo.');
+        return reply;
       }
 
-      if (!response.ok) {
-        const err = await response.json().catch(() => ({}));
-        const rawMsg = String(err.error?.message || '');
-        const isRateLimited = response.status === 429 || /resource_exhausted|quota|rate\s*limit/i.test(rawMsg);
-        const msg = isRateLimited
-          ? 'Un segundito, estoy tomando aire... reintenta en 30 segundos'
-          : (rawMsg || `Error conectando con Gemini (${response.status}).`);
-        const error = new Error(msg);
-        error.status = response.status;
-        throw error;
-      }
-      const data = await response.json();
-      const parts = data.candidates?.[0]?.content?.parts || [];
-      const reply = parts
-        .filter(p => !p.thought && typeof p.text === 'string')
-        .map(p => p.text)
-        .join('')
-        .trim();
-
-      if (!reply) throw new Error('Gemini no devolvió texto. Inténtalo de nuevo.');
-      return reply;
+      throw lastError || new Error('Ningún modelo de Gemini respondió. Inténtalo de nuevo.');
     }
 
     function formatHistoricalUserEntry(entry) {
