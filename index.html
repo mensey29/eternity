@@ -5172,7 +5172,10 @@
       </div>
 
       <div class="card">
-        <h2>¿Quién habla con Papá? (Perfiles familiares)</h2>
+        <div class="feature-title-row">
+          <h2>¿Quién habla con Papá? (Perfiles familiares)</h2>
+          <button type="button" class="feature-info-btn" data-feature-info="speaker-avatars" title="Consejo sobre fotos y vídeos de perfil familiares" aria-label="Ayuda sobre avatares de perfiles familiares">&#9432;</button>
+        </div>
         <p class="subtitle">Crea un perfil para cada hermano o familiar (Juan, Gema, Antonio...) para que Papá sepa siempre quién le habla en ese momento, su trato particular y sus recuerdos propios.</p>
 
         <label for="activeSpeakerSelectSettings">Familiar activo actualmente</label>
@@ -5659,10 +5662,12 @@
       </details>
 
       <details class="guide-accordion">
-        <summary>f) Avatar del chat y compartir cambios con tus hermanos</summary>
+        <summary>f) Avatares del chat, sonido celestial y compartir cambios</summary>
         <div class="guide-accordion-body">
           <ul>
             <li><strong>Avatar de las burbujas de Papá:</strong> En <em>Ajustes</em> puedes elegir si junto a cada mensaje suyo aparece su <strong>vídeo animado del perfil</strong> (en movimiento en su último mensaje o mientras habla), su <strong>foto fija del perfil</strong> o una <strong>imagen específica distinta</strong> elegida por ti.</li>
+            <li><strong>Tu propia foto o vídeo corto de perfil (cada familiar):</strong> Desde el selector <strong>¿Quién habla?</strong> (tanto en <em>Hablar</em> como en <em>Ajustes</em>), cada familiar puede pulsar <strong>&#128247; Foto</strong> o <strong>&#127916; Vídeo corto</strong> (en bucle silencioso) para que su avatar circular aparezca junto a sus mensajes tanto en el <em>Chat Privado</em> como en el <em>Grupo Familiar</em>.</li>
+            <li><strong>&#10024; Sonido celestial al recibir respuesta:</strong> En <em>Ajustes &rarr; Sonido al recibir respuesta de Papá</em> puedes activar, probar, regular el volumen o silenciar el aviso suave (<em>Arpa celestial</em>, <em>Campanilla etérea</em> o <em>Silencio</em>).</li>
             <li><strong>Compartir mejoras con la familia:</strong> Cada vez que alguien añada fotos al álbum, nuevos recuerdos, perfiles familiares, cápsulas del tiempo o audios analizados, puede pulsar <strong>Compartir con hermanos (.json)</strong> en <em>Ajustes</em> y enviar el archivo por WhatsApp. Así todos reciben las novedades sin compartir la clave personal de Gemini.</li>
           </ul>
           <div class="guide-why-note">
@@ -8539,6 +8544,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         title: '&#128444; Mirar fotos juntos',
         body: '<p>Es vuestra galería permanente de hasta <strong>20 fotos familiares importantes</strong> (comprimidas para no ocupar memoria), cada una con una breve nota de contexto sobre qué ocurría en ese momento.</p><p>Al tocar cualquier foto guardada, Papá la mira y comenta ese recuerdo contigo de forma cercana en el chat (y con su voz si está activa).</p>',
         tip: 'Desde dentro de este álbum también puedes añadir fotos nuevas o usar "Alternar retrato" para cambiar la foto principal de Papá.'
+      },
+      'speaker-avatars': {
+        title: '&#128247; Avatares de cada familiar ("¿Quién habla?")',
+        body: '<p>Cada hermano o familiar puede elegir su propia <strong>&#128247; Foto</strong> circular o un <strong>&#127916; Vídeo corto</strong> en bucle silencioso para que aparezca junto a sus burbujas tanto en el <em>Chat Privado</em> como en el <em>Grupo Familiar</em>.</p><p>Conviene subir una <strong>foto ligera</strong> o un <strong>vídeo muy corto</strong> (de unos 2 a 5 segundos), ya que estos avatares se sincronizan y comparten con toda la familia a través de <code>grupo_familiar.json</code> y del archivo <code>.json</code> familiar.</p>',
+        tip: 'Puedes cambiarlo o quitarlo cuando quieras tanto aquí en Ajustes como desde los botones rápidos junto a "¿Quién habla?" en Hablar.'
       }
     };
 
