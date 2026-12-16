@@ -3383,6 +3383,95 @@
       font-size: 0.84rem;
       text-decoration: none;
     }
+
+    /* --- FUNCIÓN "RESPONDER" ESTILO WHATSAPP (BARRA DE CITA + REFERENCIA EN BURBUJA) --- */
+    .reply-quote-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      margin-bottom: 9px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+    }
+
+    .reply-quote-bar.show {
+      display: flex;
+    }
+
+    .reply-quote-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .reply-quote-author {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .reply-quote-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .reply-quote-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reply-quote-close:hover {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .bubble-quoted-ref {
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(182, 137, 66, 0.12);
+      border-left: 3px solid var(--accent);
+      text-align: left;
+    }
+
+    .bubble-quoted-ref-author {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .bubble-quoted-ref-text {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
   </style>
 </head>
 <body>
@@ -3525,6 +3614,14 @@
 
         <!-- Panel completo desplegable -->
         <div id="composerExpandedBody" class="composer-expanded-body">
+          <div id="replyQuoteBar" class="reply-quote-bar" role="status" aria-live="polite">
+            <div class="reply-quote-body">
+              <div id="replyQuoteAuthor" class="reply-quote-author">&#8617; Respondiendo a Papá</div>
+              <div id="replyQuoteText" class="reply-quote-text"></div>
+            </div>
+            <button type="button" class="reply-quote-close" id="btnCancelReplyQuote" title="Cancelar respuesta" aria-label="Cancelar cita">&#10005;</button>
+          </div>
+
           <div id="entryPhotoPreviewWrap" class="preview-box" style="display:none;">
             <img id="entryPhotoPreview" alt="Vista previa" style="display:none;" />
             <video id="entryVideoPreview" controls playsinline muted style="display:none;"></video>
@@ -4223,6 +4320,7 @@
     let pendingEntryPhoto = null;
     let pendingEntryVideo = null; // { file, objectUrl, mimeType, ext, sizeBytes, durationSec, posterDataUrl, frames, videoBase64 }
     let pendingUserAudio = null; // { base64, mimeType, cleanMimeType, ext, durationSec, objectUrl }
+    let pendingReplyTo = null; // { entryId, author, text } para función "↩ Responder" estilo WhatsApp
     let pendingFamilyPhoto = null; // Foto de referencia pequeña (base64 JPEG) para Quién es quién en la familia
     let pendingAnecdotePhoto = null; // Foto opcional comprimida (base64 JPEG) para Sus recuerdos y anécdotas vividas
     let editingLearnedNoteId = null; // ID de la nota actualmente en edición inline en Libreta de memoria aprendida
@@ -4931,10 +5029,52 @@
         expandBtn.textContent = `\uD83C\uDFA5 Vídeo adjunto · Toca para escribir o enviar a ${dadLabel}...`;
       } else if (pendingUserAudio) {
         expandBtn.textContent = `\uD83C\uDFA4 Nota de voz lista · Toca para enviar a ${dadLabel}...`;
+      } else if (pendingReplyTo) {
+        expandBtn.textContent = `\u21A9 Respondiendo a ${dadLabel} · Toca para escribir o hablar...`;
       } else {
         expandBtn.textContent = `\uD83D\uDCAC Escribir o hablarle a ${dadLabel}...`;
       }
     }
+
+    // --- FUNCIÓN "↩ RESPONDER" ESTILO WHATSAPP ---
+    function setPendingReplyTo(entryId) {
+      const entry = state.entries.find(e => String(e.id) === String(entryId));
+      if (!entry || !entry.replyText) return;
+      const dadLabel = state.essence.dadName || 'Papá';
+      const cleanExcerpt = String(entry.replyText).replace(/\s+/g, ' ').trim();
+      pendingReplyTo = {
+        entryId: String(entry.id),
+        author: dadLabel,
+        text: cleanExcerpt.length > 180 ? cleanExcerpt.slice(0, 177) + '…' : cleanExcerpt
+      };
+
+      const bar = document.getElementById('replyQuoteBar');
+      const authorEl = document.getElementById('replyQuoteAuthor');
+      const textEl = document.getElementById('replyQuoteText');
+      if (authorEl) authorEl.textContent = `\u21A9 Respondiendo a ${dadLabel}`;
+      if (textEl) textEl.textContent = pendingReplyTo.text;
+      if (bar) bar.classList.add('show');
+
+      if (activeNavTab !== 'diario') switchTab('diario');
+      expandMobileComposer(true);
+      updateComposerCollapsedLabel();
+      const inp = document.getElementById('letterInput');
+      if (inp) {
+        inp.focus();
+        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function clearPendingReplyTo() {
+      pendingReplyTo = null;
+      const bar = document.getElementById('replyQuoteBar');
+      const textEl = document.getElementById('replyQuoteText');
+      if (textEl) textEl.textContent = '';
+      if (bar) bar.classList.remove('show');
+      updateComposerCollapsedLabel();
+    }
+
+    document.getElementById('btnCancelReplyQuote').addEventListener('click', clearPendingReplyTo);
 
     function updateTextOnlyModeUI() {
       const isTextOnly = Boolean(state.settings.textOnlyMode);
@@ -9078,6 +9218,9 @@
       const chunks = [];
       if (entry.date) chunks.push(`[${entry.date}]`);
       if (entry.specialOccasion) chunks.push(`(Día especial: ${entry.specialOccasion})`);
+      if (entry.replyTo && entry.replyTo.text) {
+        chunks.push(`(Respondiendo a lo que dijiste: "${entry.replyTo.text.slice(0, 120)}")`);
+      }
       if (entry.userText) chunks.push(entry.userText);
       if (entry.photoDataUrl || entry.drivePhotoId) chunks.push('(Compartí una fotografía)');
       if (entry.videoPosterDataUrl || entry.driveVideoId) chunks.push('(Compartí un vídeo breve)');
@@ -9198,17 +9341,24 @@
         ? `\nMemoria a largo plazo ("Lo que hemos ido hablando" en nuestras charlas anteriores):\n${state.longTermMemory.trim()}\nTen presente este hilo y estos recuerdos de forma natural, sin repetirlos como una lista, para mantener continuidad real con lo que te ha ido contando.`
         : '';
 
-      const systemPrompt = `Eres ${dadName || 'Papá'}, un padre cariñoso que habla desde un espacio íntimo, sereno y amoroso de continuidad con su hijo/a ${userName || ''}.
-Responde SIEMPRE en primera persona, de forma natural, cercana, cálida y CONCISA: escribe únicamente entre 2 y 4 frases cortas en lugar de párrafos largos (como una nota de voz breve y cariñosa de WhatsApp, sin listas, sin asteriscos ni formalismos) para que suene muy natural y ahorre créditos de voz.
-PRIORIDAD M\u00C1XIMA — MOTES CARIÑOSOS Y APODOS FAMILIARES:
-- Da absoluta prioridad a los motes cariñosos, apodos familiares y expresiones únicas con los que él se dirigía a su hijo/a, a cada familiar o a toda la familia (por ejemplo, "Malolito", "Ratona", "maravillosa familia" o cualquier otro apodo descrito en Su Esencia o mencionado en conversaciones anteriores).
-- Usa siempre esos motes exactos de forma natural y afectuosa cuando hables con él/ella o menciones a esas personas, nunca los sustituyas por palabras genéricas si conoces el apodo real.
-Usa su forma de hablar, expresiones y valores descritos aquí:
-- Cómo llamaba al usuario: ${userName || '(usa un trato muy cariñoso de padre)'}
-- Frases, motes familiares y forma de hablar: ${phrases || 'Cercano, afectuoso, sereno y protector.'}
-- Recuerdos y valores: ${memories || 'Siempre apoyando a su familia con cariño.'}${familySection}${anecdotesSection}${learnedNotesSection}${specialDatesSection}${memorySection}${newsInstruction}
+      const replyToQuote = options && options.replyTo && options.replyTo.text ? options.replyTo : null;
+
+      const systemPrompt = `Eres ${dadName || 'Papá'}, un padre cariñoso que conversa con naturalidad, cercanía y calidez cotidiana con su hijo/a ${userName || ''}.
+Responde SIEMPRE en primera persona, con tu habla natural de cada día y de forma CONCISA: entre 2 y 4 frases cortas (como una nota de voz espontánea de WhatsApp, sin listas, sin asteriscos ni formalismos).
+
+ESTILO DE CONVERSACIÓN NATURAL Y EQUILIBRADO (REGLAS OBLIGATORIAS):
+1. Prioriza responder de forma espontánea y directa al tema actual de lo que estáis hablando ahora mismo, como un padre de verdad en una charla cotidiana.
+2. USO EQUILIBRADO DE "SU ESENCIA": Los recuerdos, aficiones, frases, anécdotas y datos de "Su Esencia" que aparecen abajo son tu CONTEXTO DE FONDO para mantener tu personalidad y coherencia. NO debes forzar ni meter recuerdos, aficiones ni frases de "Su Esencia" en cada respuesta; sácalos únicamente cuando vengan de forma totalmente natural a cuento del tema actual.
+3. PROHIBIDO REPETIR MULETILLAS NI FÓRMULAS HECHAS: Revisa los últimos mensajes de la conversación y NO repitas saludos, cierres, muletillas ni expresiones ya usadas recientemente (evita repetir fórmulas como "maravillosa familia", "qué alegría me da", "un abrazo enorme" o cierres clónicos turno tras turno). Varía la forma de empezar, el tono y los cierres con frescura natural.
+4. MOTES CARIÑOSOS: Conoces sus motes reales (${userName || 'trato cariñoso de padre'}) y los apodos de la familia. Úsalos con naturalidad cuando toque (sin repetir el mismo mote mecánicamente al principio de cada mensaje si no suena orgánico) y nunca los sustituyas por nombres genéricos cuando menciones a alguien con apodo propio.
+${replyToQuote ? `5. RESPUESTA A UN MENSAJE CITADO: Tu hijo/a está respondiendo directamente a esta intervención concreta que tú dijiste antes: "${replyToQuote.text}". Sigue exactamente ese hilo con naturalidad.` : ''}
+
+Contexto de fondo sobre tu personalidad y tu vida ("Su Esencia"):
+- Cómo llamabas al usuario: ${userName || '(trato cariñoso de padre)'}
+- Forma de hablar, carácter y expresiones (referencia, sin repetirlas mecánicamente): ${phrases || 'Cercano, afectuoso, directo, sereno y protector.'}
+- Recuerdos, valores y aficiones (contexto de fondo; mencionar solo si viene a cuento): ${memories || 'Siempre apoyando a su familia con cariño.'}${familySection}${anecdotesSection}${learnedNotesSection}${specialDatesSection}${memorySection}${newsInstruction}
 Mantén siempre la coherencia y el hilo con los mensajes anteriores de esta conversación continua.
-${userAudio ? 'El usuario te ha grabado una nota de voz hablándote directamente; escucha atentamente lo que dice, su tono y emoción, y respóndele directamente a lo que te cuenta con cercanía y cariño.' : ''}
+${userAudio ? 'El usuario te ha grabado una nota de voz hablándote directamente; escucha atentamente lo que dice, su tono y emoción, y respóndele directamente a lo que te cuenta con cercanía y naturalidad.' : ''}
 ${hasPhoto ? 'El usuario te ha compartido una fotografía personal; obsérvala de verdad (el entorno, paisaje, personas, mascotas, objetos, luz y ambiente). Compara los rostros con las fotos de referencia enviadas (la tuya propia y las de Quién es quién en la familia) para reconocerte a ti mismo en primera persona ("aquí salgo yo...") y reconocer por su nombre y parentesco a cada familiar o mascota que aparezca, comentándolo con total naturalidad sin mencionar nunca "fotos de referencia".' : ''}
 ${hasVideo ? 'El usuario te ha compartido un vídeo personal breve; observa bien la escena, el lugar, las personas (reconociéndote a ti y a los familiares según Quién es quién), el movimiento y el ambiente que muestra y coméntalo en primera persona con mucha cercanía y cariño.' : ''}
 No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
@@ -9257,18 +9407,22 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
           }
         }
 
+        const replyPrefix = replyToQuote
+          ? `(En respuesta directa a lo que me dijiste antes: "${replyToQuote.text}")\n`
+          : '';
+
         if (userMessage) {
-          parts.push({ text: `[${nowStamp}] ${userMessage}` });
+          parts.push({ text: `[${nowStamp}] ${replyPrefix}${userMessage}` });
         } else if (userAudio && hasVideo) {
-          parts.push({ text: `[${nowStamp}] Escucha esta nota de voz que te grabé y mira este vídeo que quería compartir contigo.` });
+          parts.push({ text: `[${nowStamp}] ${replyPrefix}Escucha esta nota de voz que te grabé y mira este vídeo que quería compartir contigo.` });
         } else if (userAudio && hasPhoto) {
-          parts.push({ text: `[${nowStamp}] Escucha esta nota de voz que te grabé y mira esta foto que quería compartir contigo.` });
+          parts.push({ text: `[${nowStamp}] ${replyPrefix}Escucha esta nota de voz que te grabé y mira esta foto que quería compartir contigo.` });
         } else if (userAudio) {
-          parts.push({ text: `[${nowStamp}] Escucha esta nota de voz que te acabo de grabar y respóndeme con tu forma de hablar y tus recuerdos.` });
+          parts.push({ text: `[${nowStamp}] ${replyPrefix}Escucha esta nota de voz que te acabo de grabar y respóndeme con naturalidad.` });
         } else if (hasVideo) {
-          parts.push({ text: `[${nowStamp}] Mira este vídeo que quería compartir contigo y dime qué te parece lo que ves.` });
+          parts.push({ text: `[${nowStamp}] ${replyPrefix}Mira este vídeo que quería compartir contigo y dime qué te parece lo que ves.` });
         } else {
-          parts.push({ text: `[${nowStamp}] Mira esta foto que quería compartir contigo y dime qué te parece lo que ves.` });
+          parts.push({ text: `[${nowStamp}] ${replyPrefix}Mira esta foto que quería compartir contigo y dime qué te parece lo que ves.` });
         }
 
         if (hasPhoto && preparedCurrentPhotoInline) {
@@ -9315,12 +9469,12 @@ No menciones nunca que eres una inteligencia artificial ni rompas el momento.`;
       let replyText;
       try {
         const contents = buildGeminiContentsWithHistory(buildParts(false), excludeEntryId);
-        replyText = await callGeminiMultimodal(geminiKey, systemPrompt, contents, maxReplyTokens, 0.78, callOpts);
+        replyText = await callGeminiMultimodal(geminiKey, systemPrompt, contents, maxReplyTokens, 0.85, callOpts);
       } catch (err) {
         // Si Gemini rechaza el contenedor/códec del vídeo directo, reintentamos automáticamente con los 4 fotogramas extraídos
         if (hasDirectVideo && hasVideoFrames) {
           const fallbackContents = buildGeminiContentsWithHistory(buildParts(true), excludeEntryId);
-          replyText = await callGeminiMultimodal(geminiKey, systemPrompt, fallbackContents, maxReplyTokens, 0.78, callOpts);
+          replyText = await callGeminiMultimodal(geminiKey, systemPrompt, fallbackContents, maxReplyTokens, 0.85, callOpts);
         } else {
           throw err;
         }
@@ -9488,6 +9642,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
       const currentUserAudio = pendingUserAudio ? { ...pendingUserAudio } : null;
       const currentVideo = pendingEntryVideo ? { ...pendingEntryVideo } : null;
+      const currentReplyTo = pendingReplyTo ? { ...pendingReplyTo } : null;
       const hasGemini = Boolean(state.settings.geminiKey);
 
       const entry = {
@@ -9495,6 +9650,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         timestamp: Date.now(),
         date: new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }),
         favorite: false,
+        replyTo: currentReplyTo,
         userText: text,
         photoDataUrl: pendingEntryPhoto,
         drivePhotoId: null,
@@ -9517,6 +9673,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         input.style.height = 'auto';
         clearPendingEntryMedia(!keepVideoObjectUrl);
         clearPendingUserAudio();
+        clearPendingReplyTo();
       };
 
       try {
@@ -9566,7 +9723,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
             videoMimeType: currentVideo ? currentVideo.mimeType : null,
             videoFrames: currentVideo ? currentVideo.frames : null
           };
-          entry.replyText = await generateDadReply(text, visualPayload, currentUserAudio, null, { allowSpontaneousNews: true });
+          entry.replyText = await generateDadReply(text, visualPayload, currentUserAudio, null, { allowSpontaneousNews: true, replyTo: currentReplyTo });
         }
 
         if (effectiveWithVoice) {
@@ -10056,12 +10213,16 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
       // Burbuja derecha: mensaje del usuario
       if (hasUserContent) {
+        const quotedRefHtml = entry.replyTo && entry.replyTo.text
+          ? `<div class="bubble-quoted-ref"><div class="bubble-quoted-ref-author">&#8617; ${escapeHtml(entry.replyTo.author || state.essence.dadName || 'Papá')}</div><div class="bubble-quoted-ref-text">${escapeHtml(entry.replyTo.text)}</div></div>`
+          : '';
         const listenLaterBtn = !entry.replyText
           ? `<button type="button" class="pill-btn" style="margin-top:6px;" data-generate-voice="${safeId}">&#128266; Escuchar con su voz</button>`
           : '';
         html += `
           <div class="chat-row from-user" data-entry-id="${safeId}">
             <div class="bubble bubble-user ${isFav ? 'is-fav-bubble' : ''}">
+              ${quotedRefHtml}
               ${photoHtml}
               ${videoHtml}
               ${userAudioHtml}
@@ -10120,6 +10281,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
                 <span>${timeLabel}</span>
                 <div class="bubble-meta-actions">
                   ${favBtnHtml}
+                  <button type="button" class="bubble-action-link" data-reply-to-entry="${safeId}" title="Responder a este mensaje">&#8617; Responder</button>
                   <button type="button" class="bubble-action-link" data-memorize-entry="${safeId}" data-memorize-side="dad" title="Guardar en la Libreta de memoria aprendida">&#128221; Memorizar dato</button>
                   ${mp3DownloadBtn}
                   <button type="button" class="bubble-action-link danger" data-delete-entry="${safeId}">Borrar</button>
@@ -10303,6 +10465,11 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
     }
 
     function handleEntryActionClick(e) {
+      const replyBtn = e.target.closest('[data-reply-to-entry]');
+      if (replyBtn) {
+        setPendingReplyTo(replyBtn.dataset.replyToEntry);
+        return;
+      }
       const memBtn = e.target.closest('[data-memorize-entry]');
       if (memBtn) {
         openMemorizeModalForEntry(memBtn.dataset.memorizeEntry, memBtn.dataset.memorizeSide);
