@@ -2182,7 +2182,7 @@
     }
 
     .bubble {
-      max-width: 86%;
+      max-width: calc(100% - 44px);
       padding: 12px 14px 10px 14px;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -2250,9 +2250,9 @@
       align-items: center;
       justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-      font-size: 0.71rem;
+      gap: 5px;
+      margin-top: 7px;
+      font-size: 0.7rem;
       color: var(--text-muted);
     }
 
@@ -2263,22 +2263,27 @@
     .bubble-meta-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
     .bubble-action-link {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      border-radius: 10px;
-      padding: 2px 8px;
-      font-size: 0.7rem;
+      border-radius: 9px;
+      padding: 2px 6px;
+      font-size: 0.67rem;
       font-weight: 600;
+      line-height: 1.25;
       text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 3px;
+      white-space: nowrap;
+      word-break: keep-all;
+      flex-shrink: 0;
     }
 
     .bubble-action-link:hover {
@@ -4313,6 +4318,95 @@
       padding: 7px 10px;
       font-size: 0.8rem;
     }
+
+    /* --- AVATARES CIRCULARES DE FAMILIARES (FOTO O VÍDEO EN BUCLE) --- */
+    .speaker-mini-avatar-wrap {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--accent);
+      background: var(--surface-solid);
+      box-shadow: 0 2px 8px var(--aura-outer);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .speaker-mini-avatar-wrap img,
+    .speaker-mini-avatar-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .speaker-list-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--accent);
+      background: var(--surface-solid);
+      box-shadow: 0 3px 10px var(--aura-outer);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .speaker-list-avatar img,
+    .speaker-list-avatar video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .speaker-media-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .speaker-quick-media-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .chat-avatar-user-fallback {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--surface-solid);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px var(--aura-outer);
+      user-select: none;
+    }
+
+    .chat-avatar-sm.chat-avatar-user {
+      border-width: 2px;
+    }
   </style>
 </head>
 <body>
@@ -4475,9 +4569,15 @@
             <h2 id="writeTitle">Hablando con Papá</h2>
             <p class="companion-presence" id="companionPresence">Aquí contigo, te escucho...</p>
             <div class="speaker-bar">
-              <span class="speaker-bar-label">&#128100; ¿Quién habla?</span>
+              <span id="activeSpeakerAvatarChat" class="speaker-mini-avatar-wrap" title="Avatar del familiar activo"></span>
+              <span class="speaker-bar-label">¿Quién habla?</span>
               <select id="activeSpeakerSelect" aria-label="¿Quién habla con Papá?"></select>
               <button type="button" class="pill-btn" id="btnQuickAddSpeaker" style="padding:4px 9px; font-size:0.74rem;">+ Añadir familiar</button>
+              <div class="speaker-quick-media-row">
+                <button type="button" class="pill-btn" id="btnActiveSpeakerPhoto" style="padding:3px 8px; font-size:0.72rem;" title="Subir foto circular de perfil para el familiar activo">&#128247; Foto</button>
+                <button type="button" class="pill-btn" id="btnActiveSpeakerVideo" style="padding:3px 8px; font-size:0.72rem;" title="Subir vídeo corto en bucle para el familiar activo">&#127916; Vídeo corto</button>
+                <button type="button" class="btn-danger-ghost" id="btnActiveSpeakerRemoveMedia" style="display:none; padding:2px 8px; font-size:0.71rem;" title="Quitar foto o vídeo de este perfil">Quitar</button>
+              </div>
             </div>
             <div class="companion-actions">
               <button type="button" class="pill-btn pill-gold" id="btnDadAdvice">&#10024; Un consejo suyo</button>
@@ -5048,12 +5148,15 @@
 
         <label for="activeSpeakerSelectSettings">Familiar activo actualmente</label>
         <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+          <span id="activeSpeakerAvatarSettings" class="speaker-mini-avatar-wrap" title="Avatar del familiar activo"></span>
           <select id="activeSpeakerSelectSettings" style="flex:1; margin-bottom:0;"></select>
           <button type="button" class="btn btn-secondary" id="btnAddSpeakerFromSettings" style="width:auto; padding:10px 13px; font-size:0.84rem;">
             + Añadir familiar
           </button>
         </div>
         <div id="speakerProfilesList" class="speaker-profile-list"></div>
+        <input type="file" id="speakerAvatarPhotoInput" accept="image/*" style="display:none" />
+        <input type="file" id="speakerAvatarVideoInput" accept="video/*" style="display:none" />
         <div id="speakerStatus" class="status-msg"></div>
       </div>
 
@@ -5586,6 +5689,14 @@
         realSpeechProfileUpdatedAt: null,
         speakerProfiles: [],
         activeSpeakerId: '',
+        primaryUserAvatar: {
+          avatarMode: 'none',
+          avatarPhoto: '',
+          avatarVideoPoster: '',
+          avatarVideoBase64: '',
+          avatarVideoMime: '',
+          avatarVideoDriveId: null
+        },
         timeCapsules: [],
         gallery: [],
         specialDates: [],
@@ -5622,6 +5733,7 @@
         nameUpdatedAt: null,
         folderId: '',
         entries: [],
+        speakerAvatars: {},
         lastSyncedAt: null
       },
       entries: []
@@ -5730,6 +5842,88 @@
       }
     }
 
+    const speakerVideoUrlMap = new Map(); // speakerKey -> objectUrl
+    const speakerVideoBlobMap = new Map(); // speakerKey -> Blob
+
+    async function saveSpeakerVideoBlob(speakerKey, blob) {
+      try {
+        const db = await openPortraitDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('media', 'readwrite');
+          tx.objectStore('media').put(blob, 'speakerVideo_' + String(speakerKey));
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+        setSpeakerVideoFromBlob(speakerKey, blob);
+        return true;
+      } catch (e) {
+        console.warn('No se pudo guardar el vídeo del perfil familiar en IndexedDB:', e);
+        return false;
+      }
+    }
+
+    async function loadSpeakerVideoBlob(speakerKey) {
+      try {
+        const db = await openPortraitDB();
+        const blob = await new Promise((resolve, reject) => {
+          const tx = db.transaction('media', 'readonly');
+          const req = tx.objectStore('media').get('speakerVideo_' + String(speakerKey));
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        return blob;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function deleteSpeakerVideoBlob(speakerKey) {
+      try {
+        const db = await openPortraitDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('media', 'readwrite');
+          tx.objectStore('media').delete('speakerVideo_' + String(speakerKey));
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      } catch (_) {}
+      setSpeakerVideoFromBlob(speakerKey, null);
+    }
+
+    function setSpeakerVideoFromBlob(speakerKey, blob) {
+      const k = String(speakerKey || 'primary');
+      const oldUrl = speakerVideoUrlMap.get(k);
+      if (oldUrl) {
+        URL.revokeObjectURL(oldUrl);
+        speakerVideoUrlMap.delete(k);
+      }
+      if (blob) {
+        speakerVideoBlobMap.set(k, blob);
+        speakerVideoUrlMap.set(k, URL.createObjectURL(blob));
+      } else {
+        speakerVideoBlobMap.delete(k);
+      }
+    }
+
+    async function restoreAllSpeakerVideos() {
+      const keys = ['primary', ...(state.essence.speakerProfiles || []).map(p => String(p.id))];
+      let restoredAny = false;
+      for (const k of keys) {
+        const blob = await loadSpeakerVideoBlob(k);
+        if (blob) {
+          setSpeakerVideoFromBlob(k, blob);
+          restoredAny = true;
+        }
+      }
+      if (restoredAny) {
+        renderSpeakerProfilesUI();
+        renderEntries();
+      }
+    }
+
     async function restoreLocalPortraitVideo() {
       const blob = await loadPortraitVideoBlob();
       if (blob) {
@@ -5738,6 +5932,7 @@
         renderChatAvatarSettingsUI();
         renderEntries();
       }
+      await restoreAllSpeakerVideos();
     }
 
     function escapeHtml(str) {
@@ -5873,6 +6068,7 @@
                 ? parsed.essence.speakerProfiles.map(normalizeSpeakerProfile).filter(Boolean)
                 : [],
               activeSpeakerId: typeof parsed.essence?.activeSpeakerId === 'string' ? parsed.essence.activeSpeakerId : '',
+              primaryUserAvatar: normalizeSpeakerMediaObj(parsed.essence?.primaryUserAvatar),
               timeCapsules: Array.isArray(parsed.essence?.timeCapsules)
                 ? parsed.essence.timeCapsules.map(normalizeTimeCapsule).filter(Boolean)
                 : [],
@@ -5919,6 +6115,9 @@
               nameUpdatedAt: parsed.familyGroup?.nameUpdatedAt || null,
               folderId: extractDriveFolderId(parsed.familyGroup?.folderId || ''),
               entries: Array.isArray(parsed.familyGroup?.entries) ? parsed.familyGroup.entries : [],
+              speakerAvatars: parsed.familyGroup?.speakerAvatars && typeof parsed.familyGroup.speakerAvatars === 'object'
+                ? parsed.familyGroup.speakerAvatars
+                : {},
               lastSyncedAt: parsed.familyGroup?.lastSyncedAt || null
             },
             entries: Array.isArray(parsed.entries) ? parsed.entries : []
@@ -5971,6 +6170,16 @@
             }
             return copy;
           });
+        }
+        if (toSave.essence && Array.isArray(toSave.essence.speakerProfiles)) {
+          toSave.essence.speakerProfiles = toSave.essence.speakerProfiles.map(sp => {
+            const c = { ...sp };
+            if (c.avatarVideoBase64 && c.avatarVideoBase64.length > 700000) delete c.avatarVideoBase64;
+            return c;
+          });
+        }
+        if (toSave.essence && toSave.essence.primaryUserAvatar && toSave.essence.primaryUserAvatar.avatarVideoBase64 && toSave.essence.primaryUserAvatar.avatarVideoBase64.length > 700000) {
+          delete toSave.essence.primaryUserAvatar.avatarVideoBase64;
         }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
         return true;
@@ -6828,17 +7037,38 @@
       }
     });
 
-    // --- SELECTOR "¿QUIÉN HABLA CON PAPÁ?" (PERFILES INDIVIDUALES POR FAMILIAR) ---
+    // --- SELECTOR "¿QUIÉN HABLA CON PAPÁ?" (PERFILES INDIVIDUALES POR FAMILIAR CON FOTO / VÍDEO EN BUCLE) ---
+    function normalizeSpeakerMediaObj(raw) {
+      const obj = raw && typeof raw === 'object' ? raw : {};
+      const avatarPhoto = typeof obj.avatarPhoto === 'string' && obj.avatarPhoto.startsWith('data:image/') ? obj.avatarPhoto : '';
+      const avatarVideoPoster = typeof obj.avatarVideoPoster === 'string' && obj.avatarVideoPoster.startsWith('data:image/') ? obj.avatarVideoPoster : '';
+      const avatarVideoBase64 = typeof obj.avatarVideoBase64 === 'string' && obj.avatarVideoBase64.length > 30 ? obj.avatarVideoBase64 : '';
+      const avatarVideoMime = typeof obj.avatarVideoMime === 'string' ? obj.avatarVideoMime : '';
+      const avatarVideoDriveId = obj.avatarVideoDriveId ? String(obj.avatarVideoDriveId) : null;
+      let avatarMode = obj.avatarMode === 'video' ? 'video' : (obj.avatarMode === 'photo' ? 'photo' : 'none');
+      if (avatarMode === 'video' && !avatarVideoBase64 && !avatarVideoDriveId && !avatarVideoPoster) {
+        avatarMode = avatarPhoto ? 'photo' : 'none';
+      } else if (avatarMode === 'photo' && !avatarPhoto) {
+        avatarMode = (avatarVideoBase64 || avatarVideoDriveId || avatarVideoPoster) ? 'video' : 'none';
+      } else if (avatarMode === 'none') {
+        if (avatarVideoBase64 || avatarVideoDriveId) avatarMode = 'video';
+        else if (avatarPhoto) avatarMode = 'photo';
+      }
+      return { avatarMode, avatarPhoto, avatarVideoPoster, avatarVideoBase64, avatarVideoMime, avatarVideoDriveId };
+    }
+
     function normalizeSpeakerProfile(raw) {
       if (!raw || typeof raw !== 'object') return null;
       const name = String(raw.name || '').trim();
       if (!name) return null;
+      const media = normalizeSpeakerMediaObj(raw);
       return {
         id: String(raw.id || ('spk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
         name,
         relation: String(raw.relation || '').trim(),
         nickname: String(raw.nickname || '').trim(),
-        notes: String(raw.notes || '').trim()
+        notes: String(raw.notes || '').trim(),
+        ...media
       };
     }
 
@@ -6848,12 +7078,365 @@
       return (state.essence.speakerProfiles || []).find(s => String(s.id) === String(id)) || null;
     }
 
+    function getSpeakerAvatarTarget(speakerKey) {
+      const k = String(speakerKey || 'primary');
+      if (k === 'primary' || k === '') {
+        state.essence.primaryUserAvatar = normalizeSpeakerMediaObj(state.essence.primaryUserAvatar);
+        return {
+          key: 'primary',
+          label: state.essence.userName ? `Yo (${state.essence.userName})` : 'Perfil principal',
+          media: state.essence.primaryUserAvatar,
+          profile: null
+        };
+      }
+      const spk = (state.essence.speakerProfiles || []).find(s => String(s.id) === k);
+      if (!spk) {
+        state.essence.primaryUserAvatar = normalizeSpeakerMediaObj(state.essence.primaryUserAvatar);
+        return { key: 'primary', label: 'Perfil principal', media: state.essence.primaryUserAvatar, profile: null };
+      }
+      return {
+        key: String(spk.id),
+        label: spk.relation ? `${spk.name} (${spk.relation})` : spk.name,
+        media: spk,
+        profile: spk
+      };
+    }
+
+    function getSpeakerVideoSrc(speakerKey, mediaObj) {
+      const k = String(speakerKey || 'primary');
+      const localUrl = speakerVideoUrlMap.get(k);
+      if (localUrl) return localUrl;
+      if (mediaObj && mediaObj.avatarVideoBase64) {
+        if (mediaObj.avatarVideoBase64.startsWith('data:')) return mediaObj.avatarVideoBase64;
+        const mime = cleanVideoMimeType(mediaObj.avatarVideoMime || 'video/mp4');
+        return `data:${mime};base64,${mediaObj.avatarVideoBase64}`;
+      }
+      if (mediaObj && mediaObj.avatarVideoDriveId) {
+        const cached = driveBlobCache.get(mediaObj.avatarVideoDriveId);
+        if (cached) return cached;
+      }
+      return '';
+    }
+
+    function getSpeakerInitial(label) {
+      const clean = String(label || '').replace(/^Yo\s*\(/i, '').replace(/[()]/g, '').trim();
+      return clean ? clean.charAt(0).toUpperCase() : '\uD83D\uDC64';
+    }
+
+    function buildSpeakerThumbInnerHtml(speakerKey, mediaObj, label) {
+      const m = normalizeSpeakerMediaObj(mediaObj);
+      if (m.avatarMode === 'video') {
+        const vSrc = getSpeakerVideoSrc(speakerKey, m);
+        const posterAttr = m.avatarVideoPoster ? ` poster="${m.avatarVideoPoster}"` : '';
+        if (vSrc) {
+          return `<video src="${vSrc}"${posterAttr} autoplay loop muted playsinline></video>`;
+        }
+        if (m.avatarVideoDriveId) {
+          return `<img src="${m.avatarVideoPoster || DEFAULT_AVATAR}" alt="${escapeHtml(label)}" data-drive-speaker-video-id="${escapeHtml(m.avatarVideoDriveId)}" data-speaker-video-mime="${escapeHtml(m.avatarVideoMime || 'video/mp4')}" data-speaker-video-poster="${m.avatarVideoPoster || ''}" data-speaker-key="${escapeHtml(speakerKey)}" />`;
+        }
+        if (m.avatarVideoPoster) {
+          return `<img src="${m.avatarVideoPoster}" alt="${escapeHtml(label)}" />`;
+        }
+      }
+      if (m.avatarPhoto) {
+        return `<img src="${m.avatarPhoto}" alt="${escapeHtml(label)}" />`;
+      }
+      return `<span>${escapeHtml(getSpeakerInitial(label))}</span>`;
+    }
+
+    function compressSquareAvatarDataUrl(file, size = 192, quality = 0.74) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const minSide = Math.min(img.width, img.height);
+            const sx = Math.floor((img.width - minSide) / 2);
+            const sy = Math.floor((img.height - minSide) / 2);
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('No se pudo leer la imagen seleccionada.'));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error('Error leyendo el archivo de imagen.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function extractSquareVideoPoster(file, size = 192) {
+      return new Promise((resolve) => {
+        const objUrl = URL.createObjectURL(file);
+        const video = document.createElement('video');
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        let settled = false;
+        const finish = (posterUrl) => {
+          if (settled) return;
+          settled = true;
+          URL.revokeObjectURL(objUrl);
+          resolve(posterUrl || '');
+        };
+        video.onloadeddata = () => {
+          try {
+            const vw = video.videoWidth || size;
+            const vh = video.videoHeight || size;
+            const minSide = Math.min(vw, vh);
+            const sx = Math.floor((vw - minSide) / 2);
+            const sy = Math.floor((vh - minSide) / 2);
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            canvas.getContext('2d').drawImage(video, sx, sy, minSide, minSide, 0, 0, size, size);
+            finish(canvas.toDataURL('image/jpeg', 0.72));
+          } catch (_) {
+            finish('');
+          }
+        };
+        video.onerror = () => finish('');
+        setTimeout(() => finish(''), 4000);
+        video.src = objUrl;
+      });
+    }
+
+    function collectSpeakerAvatarsMapForGroup() {
+      const map = { ...(ensureFamilyGroupState().speakerAvatars || {}) };
+      const primLabel = state.essence.userName ? `Yo (${state.essence.userName})` : 'Perfil principal';
+      const prim = normalizeSpeakerMediaObj(state.essence.primaryUserAvatar);
+      if (prim.avatarMode !== 'none') {
+        const copy = { ...prim, label: primLabel };
+        if (copy.avatarVideoBase64 && copy.avatarVideoBase64.length > 550000) delete copy.avatarVideoBase64;
+        map['primary'] = copy;
+        if (state.essence.userName) map['name:' + state.essence.userName.trim().toLowerCase()] = copy;
+      }
+      for (const spk of (state.essence.speakerProfiles || [])) {
+        const m = normalizeSpeakerMediaObj(spk);
+        if (m.avatarMode !== 'none') {
+          const copy = { ...m, label: spk.relation ? `${spk.name} (${spk.relation})` : spk.name };
+          if (copy.avatarVideoBase64 && copy.avatarVideoBase64.length > 550000) delete copy.avatarVideoBase64;
+          map[String(spk.id)] = copy;
+          map['name:' + spk.name.trim().toLowerCase()] = copy;
+          if (spk.relation) map['name:' + `${spk.name} (${spk.relation})`.toLowerCase()] = copy;
+        }
+      }
+      return map;
+    }
+
+    function resolveSpeakerAvatarForEntry(entry) {
+      const fg = ensureFamilyGroupState();
+      const spkId = entry?.speakerId ? String(entry.speakerId) : '';
+      const authorLabel = entry?.authorName || (spkId && spkId !== 'primary'
+        ? (() => {
+            const p = (state.essence.speakerProfiles || []).find(s => String(s.id) === spkId);
+            return p ? (p.relation ? `${p.name} (${p.relation})` : p.name) : getCurrentAuthorLabel();
+          })()
+        : getCurrentAuthorLabel());
+
+      // 1. Buscar en perfiles locales por speakerId
+      if (spkId && spkId !== 'primary') {
+        const found = (state.essence.speakerProfiles || []).find(s => String(s.id) === spkId);
+        if (found) {
+          return { key: String(found.id), media: normalizeSpeakerMediaObj(found), label: authorLabel };
+        }
+      } else if (spkId === 'primary' || (!spkId && !entry?.authorName)) {
+        const activeSpk = !spkId ? getActiveSpeakerProfile() : null;
+        if (activeSpk) {
+          return { key: String(activeSpk.id), media: normalizeSpeakerMediaObj(activeSpk), label: activeSpk.name };
+        }
+        return { key: 'primary', media: normalizeSpeakerMediaObj(state.essence.primaryUserAvatar), label: authorLabel };
+      }
+
+      // 2. Buscar por nombre en speakerProfiles locales
+      if (entry?.authorName) {
+        const rawAuthor = String(entry.authorName).trim().toLowerCase();
+        const baseName = rawAuthor.replace(/\s*\([^)]*\)\s*$/, '').trim();
+        const byName = (state.essence.speakerProfiles || []).find(s =>
+          s.name.trim().toLowerCase() === baseName ||
+          (s.relation && `${s.name} (${s.relation})`.toLowerCase() === rawAuthor)
+        );
+        if (byName) {
+          return { key: String(byName.id), media: normalizeSpeakerMediaObj(byName), label: authorLabel };
+        }
+        // 3. Buscar en el mapa compartido speakerAvatars de grupo_familiar.json
+        const groupMap = fg.speakerAvatars || {};
+        const fromGroup = (spkId && groupMap[spkId]) || groupMap['name:' + rawAuthor] || groupMap['name:' + baseName];
+        if (fromGroup) {
+          return { key: spkId || ('name:' + baseName), media: normalizeSpeakerMediaObj(fromGroup), label: authorLabel };
+        }
+      }
+
+      return { key: spkId || 'primary', media: normalizeSpeakerMediaObj(state.essence.primaryUserAvatar), label: authorLabel };
+    }
+
+    function buildUserChatAvatarHtml(entry, borderColor) {
+      const resolved = resolveSpeakerAvatarForEntry(entry);
+      const m = resolved.media;
+      const safeLabel = escapeHtml(resolved.label || 'Familiar');
+      const styleColor = borderColor || 'var(--accent)';
+      if (m.avatarMode === 'video') {
+        const vSrc = getSpeakerVideoSrc(resolved.key, m);
+        const posterAttr = m.avatarVideoPoster ? ` poster="${m.avatarVideoPoster}"` : '';
+        if (vSrc) {
+          return `<video class="chat-avatar-sm chat-avatar-user" style="border-color:${styleColor};" src="${vSrc}"${posterAttr} autoplay loop muted playsinline title="${safeLabel}"></video>`;
+        }
+        if (m.avatarVideoDriveId) {
+          return `<img class="chat-avatar-sm chat-avatar-user" style="border-color:${styleColor};" src="${m.avatarVideoPoster || DEFAULT_AVATAR}" alt="${safeLabel}" title="${safeLabel}" data-drive-speaker-video-id="${escapeHtml(m.avatarVideoDriveId)}" data-speaker-video-mime="${escapeHtml(m.avatarVideoMime || 'video/mp4')}" data-speaker-video-poster="${m.avatarVideoPoster || ''}" data-speaker-key="${escapeHtml(resolved.key)}" data-speaker-border="${escapeHtml(styleColor)}" />`;
+        }
+        if (m.avatarVideoPoster) {
+          return `<img class="chat-avatar-sm chat-avatar-user" style="border-color:${styleColor};" src="${m.avatarVideoPoster}" alt="${safeLabel}" title="${safeLabel}" />`;
+        }
+      }
+      if (m.avatarPhoto) {
+        return `<img class="chat-avatar-sm chat-avatar-user" style="border-color:${styleColor};" src="${m.avatarPhoto}" alt="${safeLabel}" title="${safeLabel}" />`;
+      }
+      return `<div class="chat-avatar-user-fallback" style="border-color:${styleColor}; color:${styleColor};" title="${safeLabel}">${escapeHtml(getSpeakerInitial(resolved.label))}</div>`;
+    }
+
+    let pendingSpeakerMediaTargetKey = 'primary';
+    let pendingSpeakerMediaStatusId = 'speakerStatus';
+
+    function triggerSpeakerPhotoPicker(speakerKey, statusId = 'speakerStatus') {
+      pendingSpeakerMediaTargetKey = String(speakerKey || 'primary');
+      pendingSpeakerMediaStatusId = statusId;
+      const inp = document.getElementById('speakerAvatarPhotoInput');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    function triggerSpeakerVideoPicker(speakerKey, statusId = 'speakerStatus') {
+      pendingSpeakerMediaTargetKey = String(speakerKey || 'primary');
+      pendingSpeakerMediaStatusId = statusId;
+      const inp = document.getElementById('speakerAvatarVideoInput');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    async function removeSpeakerAvatarMedia(speakerKey, statusId = 'speakerStatus') {
+      const target = getSpeakerAvatarTarget(speakerKey);
+      const m = target.media;
+      m.avatarMode = 'none';
+      m.avatarPhoto = '';
+      m.avatarVideoPoster = '';
+      m.avatarVideoBase64 = '';
+      m.avatarVideoMime = '';
+      m.avatarVideoDriveId = null;
+      await deleteSpeakerVideoBlob(target.key);
+      const fg = ensureFamilyGroupState();
+      if (fg.speakerAvatars) {
+        delete fg.speakerAvatars[target.key];
+      }
+      saveState();
+      renderSpeakerProfilesUI();
+      renderEntries();
+      if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+      if (driveToken && (fg.folderId || driveFolderId)) saveFamilyGroupToDrive().catch(() => {});
+      showStatus(statusId, `Foto/vídeo de perfil quitado para ${target.label}.`, 'info');
+    }
+
+    document.getElementById('speakerAvatarPhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const target = getSpeakerAvatarTarget(pendingSpeakerMediaTargetKey);
+      const statusId = pendingSpeakerMediaStatusId;
+      try {
+        showStatus(statusId, `Guardando foto circular de ${target.label}...`, 'info', false);
+        const compressed = await compressSquareAvatarDataUrl(file, 192, 0.74);
+        target.media.avatarPhoto = compressed;
+        target.media.avatarMode = 'photo';
+        saveState();
+        renderSpeakerProfilesUI();
+        renderEntries();
+        if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+        if (driveToken && (ensureFamilyGroupState().folderId || driveFolderId)) saveFamilyGroupToDrive().catch(() => {});
+        showStatus(statusId, `Foto de perfil actualizada para ${target.label}.`, 'success');
+      } catch (err) {
+        showStatus(statusId, err.message || 'No se pudo procesar la foto de perfil.', 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('speakerAvatarVideoInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const target = getSpeakerAvatarTarget(pendingSpeakerMediaTargetKey);
+      const statusId = pendingSpeakerMediaStatusId;
+      try {
+        if (file.size > 12 * 1024 * 1024) {
+          showStatus(statusId, 'El vídeo corto debe pesar menos de 12 MB (recomendado 2–6 segundos).', 'error');
+          return;
+        }
+        showStatus(statusId, `Preparando vídeo corto en bucle de ${target.label}...`, 'info', false);
+        const mime = cleanVideoMimeType(file.type || 'video/mp4');
+        const ext = getVideoExtension(mime);
+        const poster = await extractSquareVideoPoster(file, 192);
+        await saveSpeakerVideoBlob(target.key, file);
+
+        target.media.avatarVideoPoster = poster || target.media.avatarPhoto || '';
+        target.media.avatarVideoMime = mime;
+        target.media.avatarMode = 'video';
+        target.media.avatarVideoDriveId = null;
+
+        // Si el vídeo es ligero (<= 480KB), guardamos también base64 para que viaje directo en localStorage, .json y grupo_familiar.json
+        if (file.size <= 480 * 1024) {
+          const buf = await file.arrayBuffer();
+          target.media.avatarVideoBase64 = arrayBufferToBase64(buf);
+        } else {
+          target.media.avatarVideoBase64 = '';
+        }
+
+        // Si Google Drive está conectado, subimos el vídeo a la carpeta del grupo (o personal) para que los demás hermanos lo vean en bucle
+        const uploadFolder = ensureFamilyGroupState().folderId || driveFolderId;
+        if (driveToken && uploadFolder) {
+          const vidId = await uploadFileToDrive(`avatar_spk_${target.key}_${Date.now()}.${ext}`, mime, file, false, uploadFolder).catch(() => null);
+          if (vidId) target.media.avatarVideoDriveId = vidId;
+        }
+
+        saveState();
+        renderSpeakerProfilesUI();
+        renderEntries();
+        if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+        if (driveToken && uploadFolder) saveFamilyGroupToDrive().catch(() => {});
+        showStatus(statusId, `Vídeo corto en bucle guardado para ${target.label}.`, 'success');
+      } catch (err) {
+        showStatus(statusId, err.message || 'No se pudo procesar el vídeo corto.', 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('btnActiveSpeakerPhoto').addEventListener('click', () => {
+      const activeKey = state.essence.activeSpeakerId || 'primary';
+      triggerSpeakerPhotoPicker(activeKey, 'diarioStatus');
+    });
+    document.getElementById('btnActiveSpeakerVideo').addEventListener('click', () => {
+      const activeKey = state.essence.activeSpeakerId || 'primary';
+      triggerSpeakerVideoPicker(activeKey, 'diarioStatus');
+    });
+    document.getElementById('btnActiveSpeakerRemoveMedia').addEventListener('click', () => {
+      const activeKey = state.essence.activeSpeakerId || 'primary';
+      removeSpeakerAvatarMedia(activeKey, 'diarioStatus');
+    });
+
     function renderSpeakerProfilesUI() {
       const selChat = document.getElementById('activeSpeakerSelect');
       const selSettings = document.getElementById('activeSpeakerSelectSettings');
       const listEl = document.getElementById('speakerProfilesList');
+      const avatarChatEl = document.getElementById('activeSpeakerAvatarChat');
+      const avatarSettingsEl = document.getElementById('activeSpeakerAvatarSettings');
+      const removeQuickBtn = document.getElementById('btnActiveSpeakerRemoveMedia');
       const profiles = Array.isArray(state.essence.speakerProfiles) ? state.essence.speakerProfiles : [];
       const activeId = state.essence.activeSpeakerId || '';
+      const validActiveId = profiles.some(p => String(p.id) === String(activeId)) ? activeId : '';
 
       const defaultLabel = state.essence.userName
         ? `Yo (${state.essence.userName})`
@@ -6867,54 +7450,123 @@
 
       if (selChat) {
         selChat.innerHTML = optionsHtml;
-        selChat.value = profiles.some(p => String(p.id) === String(activeId)) ? activeId : '';
+        selChat.value = validActiveId;
       }
       if (selSettings) {
         selSettings.innerHTML = optionsHtml;
-        selSettings.value = profiles.some(p => String(p.id) === String(activeId)) ? activeId : '';
+        selSettings.value = validActiveId;
+      }
+
+      // Actualizar miniatura circular del familiar activo en Hablar y en Ajustes
+      const activeTarget = getSpeakerAvatarTarget(validActiveId || 'primary');
+      const activeColor = getParticipantColor(activeTarget.label);
+      const activeThumbHtml = buildSpeakerThumbInnerHtml(activeTarget.key, activeTarget.media, activeTarget.label);
+      if (avatarChatEl) {
+        avatarChatEl.innerHTML = activeThumbHtml;
+        avatarChatEl.style.borderColor = activeColor;
+        avatarChatEl.style.color = activeColor;
+      }
+      if (avatarSettingsEl) {
+        avatarSettingsEl.innerHTML = activeThumbHtml;
+        avatarSettingsEl.style.borderColor = activeColor;
+        avatarSettingsEl.style.color = activeColor;
+      }
+      if (removeQuickBtn) {
+        const hasMedia = normalizeSpeakerMediaObj(activeTarget.media).avatarMode !== 'none';
+        removeQuickBtn.style.display = hasMedia ? 'inline-flex' : 'none';
       }
 
       if (listEl) {
-        if (!profiles.length) {
-          listEl.innerHTML = '<div class="hint-small" style="margin-top:0;">Todavía no hay perfiles adicionales. Pulsa "+ Añadir familiar" para crear perfiles individuales para cada hermano o familiar.</div>';
-        } else {
-          listEl.innerHTML = profiles.map(p => {
-            const isCurr = String(p.id) === String(activeId);
-            return `
-              <div class="speaker-profile-item ${isCurr ? 'is-current' : ''}">
-                <div style="flex:1; min-width:0;">
-                  <div class="family-item-head">
-                    <span class="family-item-name">${escapeHtml(p.name)}</span>
-                    ${p.relation ? `<span class="family-badge">${escapeHtml(p.relation)}</span>` : ''}
-                    ${p.nickname ? `<span class="family-badge">Mote: ${escapeHtml(p.nickname)}</span>` : ''}
-                    ${isCurr ? '<span class="badge-drive synced">Hablando ahora</span>' : ''}
-                  </div>
-                  <div class="family-item-traits">${p.notes ? escapeHtml(p.notes) : 'Sin anécdota específica añadida.'}</div>
+        const primMedia = normalizeSpeakerMediaObj(state.essence.primaryUserAvatar);
+        const primColor = getParticipantColor(defaultLabel);
+        const primIsCurr = !validActiveId;
+        const primHasMedia = primMedia.avatarMode !== 'none';
+        const primCardHtml = `
+          <div class="speaker-profile-item ${primIsCurr ? 'is-current' : ''}">
+            <div class="speaker-list-avatar" style="border-color:${primColor}; color:${primColor};">
+              ${buildSpeakerThumbInnerHtml('primary', primMedia, defaultLabel)}
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div class="family-item-head">
+                <span class="family-item-name">${escapeHtml(defaultLabel)}</span>
+                <span class="family-badge">Principal</span>
+                ${primIsCurr ? '<span class="badge-drive synced">Hablando ahora</span>' : ''}
+              </div>
+              <div class="family-item-traits">Tu perfil por defecto. Sube una foto circular o vídeo corto en bucle para tus mensajes.</div>
+              <div class="speaker-media-actions">
+                <button type="button" class="pill-btn" style="padding:3px 8px; font-size:0.72rem;" data-speaker-photo="primary">&#128247; Foto</button>
+                <button type="button" class="pill-btn" style="padding:3px 8px; font-size:0.72rem;" data-speaker-video="primary">&#127916; Vídeo corto</button>
+                ${primHasMedia ? '<button type="button" class="btn-danger-ghost" style="padding:2px 8px; font-size:0.71rem;" data-speaker-remove-media="primary">Quitar</button>' : ''}
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
+              ${!primIsCurr ? '<button type="button" class="pill-btn" style="padding:3px 9px; font-size:0.74rem;" data-select-speaker="">Elegir</button>' : ''}
+            </div>
+          </div>
+        `;
+
+        const extraCardsHtml = profiles.map(p => {
+          const isCurr = String(p.id) === String(validActiveId);
+          const pLabel = p.relation ? `${p.name} (${p.relation})` : p.name;
+          const pColor = getParticipantColor(pLabel);
+          const pMedia = normalizeSpeakerMediaObj(p);
+          const hasMedia = pMedia.avatarMode !== 'none';
+          return `
+            <div class="speaker-profile-item ${isCurr ? 'is-current' : ''}">
+              <div class="speaker-list-avatar" style="border-color:${pColor}; color:${pColor};">
+                ${buildSpeakerThumbInnerHtml(p.id, pMedia, pLabel)}
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div class="family-item-head">
+                  <span class="family-item-name">${escapeHtml(p.name)}</span>
+                  ${p.relation ? `<span class="family-badge">${escapeHtml(p.relation)}</span>` : ''}
+                  ${p.nickname ? `<span class="family-badge">Mote: ${escapeHtml(p.nickname)}</span>` : ''}
+                  ${isCurr ? '<span class="badge-drive synced">Hablando ahora</span>' : ''}
                 </div>
-                <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
-                  ${!isCurr ? `<button type="button" class="pill-btn" style="padding:3px 9px; font-size:0.74rem;" data-select-speaker="${escapeHtml(p.id)}">Elegir</button>` : ''}
-                  <button type="button" class="btn-danger-ghost" data-del-speaker="${escapeHtml(p.id)}">Borrar</button>
+                <div class="family-item-traits">${p.notes ? escapeHtml(p.notes) : 'Sin anécdota específica añadida.'}</div>
+                <div class="speaker-media-actions">
+                  <button type="button" class="pill-btn" style="padding:3px 8px; font-size:0.72rem;" data-speaker-photo="${escapeHtml(p.id)}">&#128247; Foto</button>
+                  <button type="button" class="pill-btn" style="padding:3px 8px; font-size:0.72rem;" data-speaker-video="${escapeHtml(p.id)}">&#127916; Vídeo corto</button>
+                  ${hasMedia ? `<button type="button" class="btn-danger-ghost" style="padding:2px 8px; font-size:0.71rem;" data-speaker-remove-media="${escapeHtml(p.id)}">Quitar</button>` : ''}
                 </div>
               </div>
-            `;
-          }).join('');
+              <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
+                ${!isCurr ? `<button type="button" class="pill-btn" style="padding:3px 9px; font-size:0.74rem;" data-select-speaker="${escapeHtml(p.id)}">Elegir</button>` : ''}
+                <button type="button" class="btn-danger-ghost" data-del-speaker="${escapeHtml(p.id)}">Borrar</button>
+              </div>
+            </div>
+          `;
+        }).join('');
 
-          listEl.querySelectorAll('[data-select-speaker]').forEach(btn => {
-            btn.addEventListener('click', () => setActiveSpeaker(btn.dataset.selectSpeaker, 'speakerStatus'));
+        listEl.innerHTML = primCardHtml + extraCardsHtml;
+
+        listEl.querySelectorAll('[data-speaker-photo]').forEach(btn => {
+          btn.addEventListener('click', () => triggerSpeakerPhotoPicker(btn.dataset.speakerPhoto, 'speakerStatus'));
+        });
+        listEl.querySelectorAll('[data-speaker-video]').forEach(btn => {
+          btn.addEventListener('click', () => triggerSpeakerVideoPicker(btn.dataset.speakerVideo, 'speakerStatus'));
+        });
+        listEl.querySelectorAll('[data-speaker-remove-media]').forEach(btn => {
+          btn.addEventListener('click', () => removeSpeakerAvatarMedia(btn.dataset.speakerRemoveMedia, 'speakerStatus'));
+        });
+        listEl.querySelectorAll('[data-select-speaker]').forEach(btn => {
+          btn.addEventListener('click', () => setActiveSpeaker(btn.dataset.selectSpeaker, 'speakerStatus'));
+        });
+        listEl.querySelectorAll('[data-del-speaker]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.delSpeaker;
+            state.essence.speakerProfiles = (state.essence.speakerProfiles || []).filter(x => String(x.id) !== String(id));
+            if (String(state.essence.activeSpeakerId) === String(id)) state.essence.activeSpeakerId = '';
+            await deleteSpeakerVideoBlob(id);
+            saveState();
+            renderSpeakerProfilesUI();
+            renderEntries();
+            if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+            showStatus('speakerStatus', 'Perfil familiar eliminado.', 'info');
           });
-          listEl.querySelectorAll('[data-del-speaker]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const id = btn.dataset.delSpeaker;
-              state.essence.speakerProfiles = (state.essence.speakerProfiles || []).filter(x => String(x.id) !== String(id));
-              if (String(state.essence.activeSpeakerId) === String(id)) state.essence.activeSpeakerId = '';
-              saveState();
-              renderSpeakerProfilesUI();
-              if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
-              showStatus('speakerStatus', 'Perfil familiar eliminado.', 'info');
-            });
-          });
-        }
+        });
       }
+      hydrateDriveMediaInDom();
     }
 
     function setActiveSpeaker(speakerId, statusElId = 'diarioStatus') {
@@ -8655,6 +9307,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
       const inGroupNow = isGroupChatMode();
       const targetFolderId = getActiveUploadFolderId();
+      entry.speakerId = state.essence.activeSpeakerId || 'primary';
       if (inGroupNow) {
         entry.authorName = getCurrentAuthorLabel();
       }
@@ -11023,6 +11676,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           }),
           speakerProfiles: Array.isArray(state.essence.speakerProfiles) ? state.essence.speakerProfiles : [],
           activeSpeakerId: state.essence.activeSpeakerId || '',
+          primaryUserAvatar: normalizeSpeakerMediaObj(state.essence.primaryUserAvatar),
           timeCapsules: Array.isArray(state.essence.timeCapsules) ? state.essence.timeCapsules : [],
           gallery: (Array.isArray(state.essence.gallery) ? state.essence.gallery : []).map(normalizeGalleryPhoto).filter(Boolean).slice(0, MAX_GALLERY_PHOTOS),
           familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
@@ -11047,6 +11701,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           name: getGroupDisplayName(),
           nameUpdatedAt: ensureFamilyGroupState().nameUpdatedAt || null,
           folderId: ensureFamilyGroupState().folderId || '',
+          speakerAvatars: collectSpeakerAvatarsMapForGroup(),
           entries: ensureFamilyGroupState().entries || []
         },
         entries: state.entries || []
@@ -11108,6 +11763,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               activeSpeakerId: typeof importedEssence.activeSpeakerId === 'string'
                 ? importedEssence.activeSpeakerId
                 : (state.essence.activeSpeakerId || ''),
+              primaryUserAvatar: importedEssence.primaryUserAvatar
+                ? normalizeSpeakerMediaObj(importedEssence.primaryUserAvatar)
+                : normalizeSpeakerMediaObj(state.essence.primaryUserAvatar),
               timeCapsules: Array.isArray(importedEssence.timeCapsules)
                 ? importedEssence.timeCapsules.map(normalizeTimeCapsule).filter(Boolean)
                 : (state.essence.timeCapsules || []),
@@ -11159,6 +11817,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
             }
             const incFolder = extractDriveFolderId(data.familyGroup.folderId || '');
             if (incFolder) fg.folderId = incFolder;
+            if (data.familyGroup.speakerAvatars && typeof data.familyGroup.speakerAvatars === 'object') {
+              fg.speakerAvatars = { ...(fg.speakerAvatars || {}), ...data.familyGroup.speakerAvatars };
+            }
             if (Array.isArray(data.familyGroup.entries)) {
               const gById = new Map();
               for (const item of fg.entries) if (item && item.id) gById.set(String(item.id), item);
@@ -11358,6 +12019,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           }),
           speakerProfiles: Array.isArray(state.essence.speakerProfiles) ? state.essence.speakerProfiles : [],
           activeSpeakerId: state.essence.activeSpeakerId || '',
+          primaryUserAvatar: normalizeSpeakerMediaObj(state.essence.primaryUserAvatar),
           timeCapsules: Array.isArray(state.essence.timeCapsules) ? state.essence.timeCapsules : [],
           gallery: (Array.isArray(state.essence.gallery) ? state.essence.gallery : []).map(normalizeGalleryPhoto).filter(Boolean).slice(0, MAX_GALLERY_PHOTOS),
           familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
@@ -11375,7 +12037,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         familyGroup: {
           name: getGroupDisplayName(),
           nameUpdatedAt: ensureFamilyGroupState().nameUpdatedAt || null,
-          folderId: ensureFamilyGroupState().folderId || ''
+          folderId: ensureFamilyGroupState().folderId || '',
+          speakerAvatars: collectSpeakerAvatarsMapForGroup()
         },
         ultima_noticia_timestamp: state.ultima_noticia_timestamp || null
       };
@@ -11434,6 +12097,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               activeSpeakerId: typeof importedEssence.activeSpeakerId === 'string'
                 ? importedEssence.activeSpeakerId
                 : (state.essence.activeSpeakerId || ''),
+              primaryUserAvatar: importedEssence.primaryUserAvatar
+                ? normalizeSpeakerMediaObj(importedEssence.primaryUserAvatar)
+                : normalizeSpeakerMediaObj(state.essence.primaryUserAvatar),
               timeCapsules: Array.isArray(importedEssence.timeCapsules)
                 ? importedEssence.timeCapsules.map(normalizeTimeCapsule).filter(Boolean)
                 : (state.essence.timeCapsules || []),
@@ -11481,6 +12147,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
             }
             const incFolder = extractDriveFolderId(data.familyGroup.folderId || '');
             if (incFolder) fg.folderId = incFolder;
+            if (data.familyGroup.speakerAvatars && typeof data.familyGroup.speakerAvatars === 'object') {
+              fg.speakerAvatars = { ...(fg.speakerAvatars || {}), ...data.familyGroup.speakerAvatars };
+            }
           }
           const importedNewsTs = normalizeTimestamp(data.ultima_noticia_timestamp ?? data.essence?.ultima_noticia_timestamp);
           if (importedNewsTs !== null) state.ultima_noticia_timestamp = importedNewsTs;
@@ -12570,10 +13239,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
       const payload = {
         app: 'Eternity',
-        version: 1,
+        version: 2,
         groupName: getGroupDisplayName(),
         groupNameUpdatedAt: fg.nameUpdatedAt || new Date().toISOString(),
         updatedAt: new Date().toISOString(),
+        speakerAvatars: collectSpeakerAvatarsMapForGroup(),
         entries: cleanGroupEntries
       };
       const jsonBlob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -12627,6 +13297,26 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           }
         }
 
+        // 1b. Subir vídeos cortos de perfiles familiares que aún no estén en Drive
+        const localSpeakerMediaPairs = [
+          { key: 'primary', media: state.essence.primaryUserAvatar },
+          ...(state.essence.speakerProfiles || []).map(sp => ({ key: String(sp.id), media: sp }))
+        ];
+        for (const item of localSpeakerMediaPairs) {
+          if (item.media && item.media.avatarMode === 'video' && !item.media.avatarVideoDriveId) {
+            const cachedBlob = speakerVideoBlobMap.get(item.key) || await loadSpeakerVideoBlob(item.key);
+            if (cachedBlob) {
+              const vMime = cleanVideoMimeType(item.media.avatarVideoMime || cachedBlob.type || 'video/mp4');
+              const vExt = getVideoExtension(vMime);
+              const vidId = await uploadFileToDrive(`avatar_spk_${item.key}_${Date.now()}.${vExt}`, vMime, cachedBlob, false, targetFolder).catch(() => null);
+              if (vidId) {
+                item.media.avatarVideoDriveId = vidId;
+                uploadedPending = true;
+              }
+            }
+          }
+        }
+
         // 2. Leer grupo_familiar.json remoto
         const q = encodeURIComponent(`'${targetFolder}' in parents and name='${FAMILY_GROUP_FILE_NAME}' and trashed=false`);
         const res = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=files(id)`);
@@ -12635,6 +13325,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         let remoteEntries = [];
         let remoteName = '';
         let remoteNameUpdatedAt = null;
+        let remoteSpeakerAvatars = {};
         let fileExistsRemote = false;
 
         if (data.files && data.files.length > 0) {
@@ -12647,9 +13338,18 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               remoteName = parsed.groupName.trim().slice(0, 60);
             }
             remoteNameUpdatedAt = parsed.groupNameUpdatedAt || parsed.updatedAt || null;
+            if (parsed.speakerAvatars && typeof parsed.speakerAvatars === 'object') {
+              remoteSpeakerAvatars = parsed.speakerAvatars;
+            }
             if (Array.isArray(parsed.entries)) remoteEntries = parsed.entries;
           }
         }
+
+        // Fusionar avatares compartidos de participantes desde grupo_familiar.json
+        const prevAvatarsJson = JSON.stringify(fg.speakerAvatars || {});
+        fg.speakerAvatars = { ...remoteSpeakerAvatars, ...collectSpeakerAvatarsMapForGroup() };
+        const avatarsChangedForRemote = JSON.stringify(fg.speakerAvatars) !== JSON.stringify(remoteSpeakerAvatars);
+        const avatarsChangedLocally = JSON.stringify(fg.speakerAvatars) !== prevAvatarsJson;
 
         // 3. Sincronizar nombre personalizado del grupo (gana el cambio más reciente para actualizar todos los teléfonos)
         let nameChangedForRemote = false;
@@ -12709,13 +13409,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         saveState();
         renderFamilyGroupUI();
 
-        if (uploadedPending || nameChangedForRemote || entriesChangedForRemote || (!fileExistsRemote && (fg.entries.length > 0 || fg.name !== 'Grupo Familiar' || Boolean(fg.folderId)))) {
+        if (uploadedPending || nameChangedForRemote || entriesChangedForRemote || avatarsChangedForRemote || (!fileExistsRemote && (fg.entries.length > 0 || fg.name !== 'Grupo Familiar' || Boolean(fg.folderId)))) {
           await saveFamilyGroupToDrive();
         }
 
         // En auto-sync cada 9s, solo re-renderizamos el hilo si realmente llegaron mensajes, audios o cambios nuevos (no corta audios en reproducción)
         const anyPlayingAudio = fromAutoPoll && Array.from(document.querySelectorAll('#entriesContainer audio')).some(a => !a.paused && !a.ended);
-        if (isGroupChatMode() && (!fromAutoPoll || (localEntriesChanged && !anyPlayingAudio))) {
+        if (isGroupChatMode() && (!fromAutoPoll || ((localEntriesChanged || avatarsChangedLocally) && !anyPlayingAudio))) {
           renderEntries();
         }
         if (!silent) {
@@ -13417,6 +14117,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         id: Date.now().toString(),
         timestamp: Date.now(),
         date: new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }),
+        speakerId: state.essence.activeSpeakerId || 'primary',
         authorName: inGroupNow ? getCurrentAuthorLabel() : null,
         favorite: false,
         replyTo: currentReplyTo,
@@ -13902,6 +14603,43 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
     function hydrateDriveMediaInDom() {
       if (!driveToken) return;
 
+      document.querySelectorAll('[data-drive-speaker-video-id]').forEach(imgEl => {
+        const fileId = imgEl.dataset.driveSpeakerVideoId;
+        const mime = imgEl.dataset.speakerVideoMime || 'video/mp4';
+        const poster = imgEl.dataset.speakerVideoPoster || '';
+        const border = imgEl.dataset.speakerBorder || '';
+        const cls = imgEl.className || '';
+        const title = imgEl.getAttribute('title') || imgEl.getAttribute('alt') || '';
+        if (!fileId) return;
+        const makeVideoHtml = (url) => {
+          const styleAttr = border ? ` style="border-color:${escapeHtml(border)};"` : '';
+          const posterAttr = poster ? ` poster="${poster}"` : '';
+          return `<video class="${escapeHtml(cls)}"${styleAttr} src="${url}"${posterAttr} autoplay loop muted playsinline title="${escapeHtml(title)}"></video>`;
+        };
+        if (driveBlobCache.has(fileId)) {
+          imgEl.outerHTML = makeVideoHtml(driveBlobCache.get(fileId));
+          return;
+        }
+        if (driveBlobPending.has(fileId)) return;
+        driveBlobPending.add(fileId);
+        fetchDriveMediaUrl(fileId, mime)
+          .then(url => {
+            if (url) {
+              document.querySelectorAll(`[data-drive-speaker-video-id="${CSS.escape(fileId)}"]`).forEach(el => {
+                const elBorder = el.dataset.speakerBorder || '';
+                const elPoster = el.dataset.speakerVideoPoster || '';
+                const elCls = el.className || '';
+                const elTitle = el.getAttribute('title') || el.getAttribute('alt') || '';
+                const sAttr = elBorder ? ` style="border-color:${escapeHtml(elBorder)};"` : '';
+                const pAttr = elPoster ? ` poster="${elPoster}"` : '';
+                el.outerHTML = `<video class="${escapeHtml(elCls)}"${sAttr} src="${url}"${pAttr} autoplay loop muted playsinline title="${escapeHtml(elTitle)}"></video>`;
+              });
+            }
+          })
+          .catch(() => {})
+          .finally(() => driveBlobPending.delete(fileId));
+      });
+
       document.querySelectorAll('[data-drive-realvoice-id]').forEach(container => {
         const fileId = container.dataset.driveRealvoiceId;
         const mime = container.dataset.realvoiceMime || 'audio/ogg';
@@ -14127,11 +14865,14 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         const listenLaterBtn = !entry.replyText
           ? `<button type="button" class="pill-btn" style="margin-top:6px;" data-generate-voice="${safeId}">&#128266; Escuchar con su voz</button>`
           : '';
-        const participantColor = entry.authorName ? getParticipantColor(entry.authorName) : '';
+        const participantColor = entry.authorName
+          ? getParticipantColor(entry.authorName)
+          : getParticipantColor(resolveSpeakerAvatarForEntry(entry).label);
         const authorBadgeHtml = entry.authorName
           ? `<div class="bubble-author-badge" style="color:${participantColor};"><span class="bubble-author-dot" style="background:${participantColor};"></span>${escapeHtml(entry.authorName)}</div>`
           : '';
-        const participantBorderStyle = participantColor ? ` style="border-left: 3px solid ${participantColor};"` : '';
+        const participantBorderStyle = entry.authorName ? ` style="border-left: 3px solid ${participantColor};"` : '';
+        const userAvatarHtml = buildUserChatAvatarHtml(entry, participantColor);
         html += `
           <div class="chat-row from-user" data-entry-id="${safeId}">
             <div class="bubble bubble-user ${isFav ? 'is-fav-bubble' : ''}"${participantBorderStyle}>
@@ -14151,6 +14892,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
                 ${!entry.replyText ? `<button type="button" class="bubble-action-link danger" data-delete-entry="${safeId}">Borrar</button>` : ''}
               </div>
             </div>
+            ${userAvatarHtml}
           </div>
         `;
       }
