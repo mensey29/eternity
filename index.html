@@ -4261,12 +4261,57 @@
     .bubble-author-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 0.72rem;
+      gap: 5px;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 4px;
       letter-spacing: 0.01em;
+    }
+
+    .bubble-author-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .group-first-setup-bar {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px dashed var(--accent);
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .group-first-setup-bar.show {
+      display: flex;
+    }
+
+    .group-first-setup-label {
+      font-size: 0.77rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .group-first-setup-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .group-first-setup-row input {
+      flex: 1;
+      min-width: 165px;
+      margin-bottom: 0;
+      padding: 7px 10px;
+      font-size: 0.8rem;
     }
   </style>
 </head>
@@ -4399,6 +4444,21 @@
             <button type="button" class="pill-btn pill-gold" id="btnSyncGroupNow" style="font-size:0.76rem; padding:5px 10px;">
               &#128260; Sincronizar grupo
             </button>
+          </div>
+          <!-- Configuración rápida al abrir el grupo por primera vez (sin carpeta compartida vinculada) -->
+          <div id="groupFirstSetupBar" class="group-first-setup-bar">
+            <div class="group-first-setup-label">
+              <strong>Conecta la sala compartida con tus hermanos:</strong> pega aquí el enlace o ID de vuestra carpeta compartida de Google Drive (con permisos de edición), o créala ahora para invitarles.
+            </div>
+            <div class="group-first-setup-row">
+              <input type="text" id="groupQuickFolderInput" placeholder="Pega enlace de Drive o ID de carpeta..." autocomplete="off" />
+              <button type="button" class="pill-btn pill-gold" id="btnQuickLinkGroupFolder" style="padding:7px 11px; font-size:0.77rem;">
+                Vincular carpeta
+              </button>
+              <button type="button" class="pill-btn" id="btnQuickCreateGroupFolder" style="padding:7px 11px; font-size:0.77rem;">
+                &#10024; Crear carpeta
+              </button>
+            </div>
           </div>
         </div>
 
@@ -6275,7 +6335,9 @@
       });
       if (target === 'diario') {
         scrollChatToBottom(false);
+        ensureGroupAutoSyncTimer();
       } else {
+        stopGroupAutoSyncTimer();
         if (target === 'recuerdos') renderLibrary();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         updateScrollBottomButton();
@@ -6331,6 +6393,69 @@
 
     // --- GRUPO FAMILIAR (SALA COMPARTIDA EN DRIVE + NOMBRE EDITABLE ✏️) ---
     const FAMILY_GROUP_FILE_NAME = 'grupo_familiar.json';
+    const GROUP_AUTO_SYNC_INTERVAL_MS = 9000;
+    const PARTICIPANT_COLORS = [
+      '#e67e22', // ámbar cálido
+      '#27ae60', // verde esmeralda
+      '#2980b9', // azul cielo intenso
+      '#d63384', // rosa frambuesa
+      '#8e44ad', // violeta suave
+      '#16a085', // turquesa
+      '#d35400', // terracota
+      '#c0392b'  // carmesí cálido
+    ];
+    let groupAutoSyncTimer = null;
+    let isSyncingFamilyGroup = false;
+
+    function getParticipantColor(authorName) {
+      const clean = String(authorName || 'Familiar').trim().toLowerCase();
+      let hash = 0;
+      for (let i = 0; i < clean.length; i++) {
+        hash = ((hash << 5) - hash) + clean.charCodeAt(i);
+        hash |= 0;
+      }
+      return PARTICIPANT_COLORS[Math.abs(hash) % PARTICIPANT_COLORS.length];
+    }
+
+    function stopGroupAutoSyncTimer() {
+      if (groupAutoSyncTimer) {
+        clearInterval(groupAutoSyncTimer);
+        groupAutoSyncTimer = null;
+      }
+    }
+
+    function ensureGroupAutoSyncTimer() {
+      const shouldRun = isGroupChatMode()
+        && activeNavTab === 'diario'
+        && !document.hidden
+        && Boolean(driveToken)
+        && Boolean(ensureFamilyGroupState().folderId || driveFolderId);
+
+      if (!shouldRun) {
+        stopGroupAutoSyncTimer();
+        return;
+      }
+      if (groupAutoSyncTimer) return;
+      groupAutoSyncTimer = setInterval(() => {
+        if (!isGroupChatMode() || activeNavTab !== 'diario' || document.hidden) {
+          stopGroupAutoSyncTimer();
+          return;
+        }
+        if (!driveToken || isSyncingFamilyGroup || isRecordingVoice) return;
+        syncFamilyGroupDrive({ silent: true, fromAutoPoll: true }).catch(() => {});
+      }, GROUP_AUTO_SYNC_INTERVAL_MS);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopGroupAutoSyncTimer();
+      } else {
+        if (isGroupChatMode() && activeNavTab === 'diario' && driveToken && (ensureFamilyGroupState().folderId || driveFolderId)) {
+          syncFamilyGroupDrive({ silent: true, fromAutoPoll: true }).catch(() => {});
+        }
+        ensureGroupAutoSyncTimer();
+      }
+    });
 
     function extractDriveFolderId(rawInput) {
       const val = String(rawInput || '').trim();
@@ -6440,14 +6565,18 @@
       if (syncMetaEl) {
         if (fg.folderId) {
           const syncedStr = fg.lastSyncedAt
-            ? `Última sync: ${new Date(fg.lastSyncedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`
+            ? `Última sync: ${new Date(fg.lastSyncedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
             : 'Carpeta compartida vinculada';
-          syncMetaEl.textContent = `${syncedStr} · Archivo grupo_familiar.json`;
+          syncMetaEl.textContent = `${syncedStr} · Auto-sync cada 9s · grupo_familiar.json`;
         } else if (driveToken && driveFolderId) {
-          syncMetaEl.textContent = 'Respaldado en tu Drive · Vincula una carpeta compartida en Ajustes para chatear con tus hermanos';
+          syncMetaEl.textContent = 'Sin carpeta compartida aún · Pégala abajo para chatear en común con tus hermanos';
         } else {
-          syncMetaEl.textContent = 'Conecta Google Drive y vincula la carpeta compartida en Ajustes para sincronizar con tus hermanos';
+          syncMetaEl.textContent = 'Conecta Google Drive y vincula la carpeta compartida abajo o en Ajustes';
         }
+      }
+      const firstSetupBar = document.getElementById('groupFirstSetupBar');
+      if (firstSetupBar) {
+        firstSetupBar.classList.toggle('show', inGroup && !fg.folderId);
       }
       if (settingsNameInp && document.activeElement !== settingsNameInp) {
         settingsNameInp.value = groupName;
@@ -6455,6 +6584,7 @@
       if (settingsFolderInp && document.activeElement !== settingsFolderInp) {
         settingsFolderInp.value = fg.folderId || '';
       }
+      ensureGroupAutoSyncTimer();
     }
 
     function setChatRoomMode(mode) {
@@ -6621,6 +6751,68 @@
         await syncFamilyGroupDrive({ silent: false, statusTargetId: 'diarioStatus' });
       } catch (err) {
         showStatus('diarioStatus', 'Error al sincronizar el grupo: ' + err.message, 'error');
+      }
+    });
+
+    document.getElementById('btnQuickLinkGroupFolder').addEventListener('click', async () => {
+      const inp = document.getElementById('groupQuickFolderInput');
+      const raw = (inp ? inp.value : '').trim();
+      const parsedId = extractDriveFolderId(raw);
+      if (!parsedId) {
+        showStatus('diarioStatus', 'Pega un enlace o ID válido de carpeta compartida de Google Drive.', 'error');
+        return;
+      }
+      const fg = ensureFamilyGroupState();
+      fg.folderId = parsedId;
+      if (inp) inp.value = '';
+      saveState();
+      renderFamilyGroupUI();
+      if (driveToken) {
+        showStatus('diarioStatus', 'Carpeta compartida vinculada. Sincronizando grupo_familiar.json...', 'info', false);
+        try {
+          await syncFamilyGroupDrive({ silent: false, statusTargetId: 'diarioStatus' });
+        } catch (err) {
+          showStatus('diarioStatus', 'Carpeta vinculada, pero error al leer grupo_familiar.json: ' + err.message, 'error');
+        }
+      } else {
+        showStatus('diarioStatus', 'Carpeta compartida vinculada. Conecta Google Drive arriba para sincronizar.', 'success');
+      }
+    });
+
+    document.getElementById('btnQuickCreateGroupFolder').addEventListener('click', async () => {
+      if (!driveToken) {
+        showStatus('diarioStatus', 'Conecta primero Google Drive arriba para crear la carpeta compartida.', 'error');
+        return;
+      }
+      const btn = document.getElementById('btnQuickCreateGroupFolder');
+      btn.disabled = true;
+      try {
+        const fg = ensureFamilyGroupState();
+        const folderName = `Eternity_${getGroupDisplayName().replace(/[^\w\sáéíóúÁÉÍÓÚñÑ-]/g, '').trim() || 'Grupo_Familiar'}`;
+        showStatus('diarioStatus', `Creando carpeta compartida "${folderName}" en Google Drive...`, 'info', false);
+        const createRes = await driveFetch('https://www.googleapis.com/drive/v3/files?fields=id,name', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: folderName,
+            mimeType: 'application/vnd.google-apps.folder'
+          })
+        });
+        const folder = await createRes.json();
+        if (!folder.id) throw new Error('No se obtuvo el ID de la carpeta.');
+        fg.folderId = folder.id;
+        saveState();
+        renderFamilyGroupUI();
+        await saveFamilyGroupToDrive();
+        const shareUrl = `https://drive.google.com/drive/folders/${folder.id}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).catch(() => {});
+        }
+        showStatus('diarioStatus', 'Carpeta compartida creada y vinculada (enlace copiado). Compártela en Google Drive con tus hermanos con permiso de Editor.', 'success', false);
+      } catch (err) {
+        showStatus('diarioStatus', 'No se pudo crear la carpeta compartida: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
       }
     });
 
@@ -7261,22 +7453,35 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       }
     }
 
-    // --- FUNCIÓN "↩ RESPONDER" ESTILO WHATSAPP ---
-    function setPendingReplyTo(entryId) {
+    // --- FUNCIÓN "↩ RESPONDER" ESTILO WHATSAPP (CUALQUIER INTERVENCIÓN: PAPÁ O FAMILIAR) ---
+    function setPendingReplyTo(entryId, side = 'dad') {
       const { entry } = findEntryWithRoom(entryId);
-      if (!entry || !entry.replyText) return;
+      if (!entry) return;
       const dadLabel = state.essence.dadName || 'Papá';
-      const cleanExcerpt = String(entry.replyText).replace(/\s+/g, ' ').trim();
+      let quoteAuthor = dadLabel;
+      let rawText = '';
+
+      if (side === 'user') {
+        quoteAuthor = entry.authorName || getCurrentAuthorLabel() || 'Familiar';
+        rawText = entry.userText || (entry.userAudioBase64 || entry.driveUserAudioId ? 'Nota de voz' : (entry.photoDataUrl || entry.drivePhotoId ? 'Fotografía compartida' : (entry.videoPosterDataUrl || entry.driveVideoId ? 'Vídeo compartido' : '')));
+      } else {
+        quoteAuthor = dadLabel;
+        rawText = entry.replyText || '';
+      }
+      if (!rawText) return;
+
+      const cleanExcerpt = String(rawText).replace(/\s+/g, ' ').trim();
       pendingReplyTo = {
         entryId: String(entry.id),
-        author: dadLabel,
+        side: side === 'user' ? 'user' : 'dad',
+        author: quoteAuthor,
         text: cleanExcerpt.length > 180 ? cleanExcerpt.slice(0, 177) + '…' : cleanExcerpt
       };
 
       const bar = document.getElementById('replyQuoteBar');
       const authorEl = document.getElementById('replyQuoteAuthor');
       const textEl = document.getElementById('replyQuoteText');
-      if (authorEl) authorEl.textContent = `\u21A9 Respondiendo a ${dadLabel}`;
+      if (authorEl) authorEl.textContent = `\u21A9 Respondiendo a ${quoteAuthor}`;
       if (textEl) textEl.textContent = pendingReplyTo.text;
       if (bar) bar.classList.add('show');
 
@@ -11928,7 +12133,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     async function fetchDriveMediaUrl(fileId, mimeType) {
       if (!fileId || !driveToken) return null;
       if (driveBlobCache.has(fileId)) return driveBlobCache.get(fileId);
-      const res = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`);
+      const res = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&supportsAllDrives=true`);
       const rawBlob = await res.blob();
       const typedBlob = mimeType ? new Blob([rawBlob], { type: mimeType }) : rawBlob;
       const objUrl = URL.createObjectURL(typedBlob);
@@ -12395,97 +12600,133 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     }
 
     async function syncFamilyGroupDrive(options = {}) {
-      const { silent = true, statusTargetId = 'diarioStatus' } = options || {};
+      const { silent = true, statusTargetId = 'diarioStatus', fromAutoPoll = false } = options || {};
       const fg = ensureFamilyGroupState();
       const targetFolder = fg.folderId || driveFolderId;
       if (!driveToken || !targetFolder) return false;
+      if (isSyncingFamilyGroup) return false;
 
-      // 1. Subir adjuntos locales del grupo que aún no tengan ID en Drive
-      let uploadedPending = false;
-      for (const entry of fg.entries) {
-        if (entry.photoDataUrl && !entry.drivePhotoId) {
-          const pid = await uploadFileToDrive(`grupo_foto_${entry.id}.jpg`, 'image/jpeg', entry.photoDataUrl, true, targetFolder).catch(() => null);
-          if (pid) { entry.drivePhotoId = pid; uploadedPending = true; }
-        }
-        if (entry.userAudioBase64 && !entry.driveUserAudioId) {
-          const uMime = cleanAudioMimeType(entry.userAudioMime || 'audio/webm');
-          const uExt = getAudioExtension(uMime);
-          const uaid = await uploadFileToDrive(`grupo_mi_voz_${entry.id}.${uExt}`, uMime, entry.userAudioBase64, true, targetFolder).catch(() => null);
-          if (uaid) { entry.driveUserAudioId = uaid; uploadedPending = true; }
-        }
-        if (entry.audioBase64 && !entry.driveAudioId) {
-          const aid = await uploadFileToDrive(`grupo_voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true, targetFolder).catch(() => null);
-          if (aid) { entry.driveAudioId = aid; uploadedPending = true; }
-        }
-      }
-
-      // 2. Leer grupo_familiar.json remoto
-      const q = encodeURIComponent(`'${targetFolder}' in parents and name='${FAMILY_GROUP_FILE_NAME}' and trashed=false`);
-      const res = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=files(id)`);
-      const data = await res.json();
-
-      let remoteEntries = [];
-      let remoteName = '';
-      let remoteNameUpdatedAt = null;
-      let fileExistsRemote = false;
-
-      if (data.files && data.files.length > 0) {
-        fileExistsRemote = true;
-        const fileId = data.files[0].id;
-        const fileRes = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&supportsAllDrives=true`);
-        const parsed = await fileRes.json().catch(() => null);
-        if (parsed && typeof parsed === 'object') {
-          if (typeof parsed.groupName === 'string' && parsed.groupName.trim()) {
-            remoteName = parsed.groupName.trim().slice(0, 60);
+      isSyncingFamilyGroup = true;
+      try {
+        // 1. Subir adjuntos locales del grupo que aún no tengan ID en Drive
+        let uploadedPending = false;
+        for (const entry of fg.entries) {
+          if (entry.photoDataUrl && !entry.drivePhotoId) {
+            const pid = await uploadFileToDrive(`grupo_foto_${entry.id}.jpg`, 'image/jpeg', entry.photoDataUrl, true, targetFolder).catch(() => null);
+            if (pid) { entry.drivePhotoId = pid; uploadedPending = true; }
           }
-          remoteNameUpdatedAt = parsed.groupNameUpdatedAt || parsed.updatedAt || null;
-          if (Array.isArray(parsed.entries)) remoteEntries = parsed.entries;
+          if (entry.userAudioBase64 && !entry.driveUserAudioId) {
+            const uMime = cleanAudioMimeType(entry.userAudioMime || 'audio/webm');
+            const uExt = getAudioExtension(uMime);
+            const uaid = await uploadFileToDrive(`grupo_mi_voz_${entry.id}.${uExt}`, uMime, entry.userAudioBase64, true, targetFolder).catch(() => null);
+            if (uaid) { entry.driveUserAudioId = uaid; uploadedPending = true; }
+          }
+          if (entry.audioBase64 && !entry.driveAudioId) {
+            const aid = await uploadFileToDrive(`grupo_voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true, targetFolder).catch(() => null);
+            if (aid) { entry.driveAudioId = aid; uploadedPending = true; }
+          }
         }
-      }
 
-      // 3. Sincronizar nombre personalizado del grupo (gana el cambio más reciente para actualizar todos los teléfonos)
-      let nameChangedForRemote = false;
-      const localNameTs = fg.nameUpdatedAt ? Date.parse(fg.nameUpdatedAt) : 0;
-      const remoteNameTs = remoteNameUpdatedAt ? Date.parse(remoteNameUpdatedAt) : 0;
-      if (remoteName) {
-        if (!fg.nameUpdatedAt || remoteNameTs > localNameTs) {
-          fg.name = remoteName;
-          fg.nameUpdatedAt = remoteNameUpdatedAt || new Date().toISOString();
-        } else if (fg.name !== remoteName) {
+        // 2. Leer grupo_familiar.json remoto
+        const q = encodeURIComponent(`'${targetFolder}' in parents and name='${FAMILY_GROUP_FILE_NAME}' and trashed=false`);
+        const res = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=files(id)`);
+        const data = await res.json();
+
+        let remoteEntries = [];
+        let remoteName = '';
+        let remoteNameUpdatedAt = null;
+        let fileExistsRemote = false;
+
+        if (data.files && data.files.length > 0) {
+          fileExistsRemote = true;
+          const fileId = data.files[0].id;
+          const fileRes = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&supportsAllDrives=true`);
+          const parsed = await fileRes.json().catch(() => null);
+          if (parsed && typeof parsed === 'object') {
+            if (typeof parsed.groupName === 'string' && parsed.groupName.trim()) {
+              remoteName = parsed.groupName.trim().slice(0, 60);
+            }
+            remoteNameUpdatedAt = parsed.groupNameUpdatedAt || parsed.updatedAt || null;
+            if (Array.isArray(parsed.entries)) remoteEntries = parsed.entries;
+          }
+        }
+
+        // 3. Sincronizar nombre personalizado del grupo (gana el cambio más reciente para actualizar todos los teléfonos)
+        let nameChangedForRemote = false;
+        let nameChangedLocally = false;
+        const localNameTs = fg.nameUpdatedAt ? Date.parse(fg.nameUpdatedAt) : 0;
+        const remoteNameTs = remoteNameUpdatedAt ? Date.parse(remoteNameUpdatedAt) : 0;
+        if (remoteName) {
+          if (!fg.nameUpdatedAt || remoteNameTs > localNameTs) {
+            if (fg.name !== remoteName) nameChangedLocally = true;
+            fg.name = remoteName;
+            fg.nameUpdatedAt = remoteNameUpdatedAt || new Date().toISOString();
+          } else if (fg.name !== remoteName) {
+            nameChangedForRemote = true;
+          }
+        } else if (fg.name && (fg.name !== 'Grupo Familiar' || fg.nameUpdatedAt)) {
           nameChangedForRemote = true;
         }
-      } else if (fg.name && (fg.name !== 'Grupo Familiar' || fg.nameUpdatedAt)) {
-        nameChangedForRemote = true;
-      }
 
-      // 4. Fusionar mensajes del grupo por ID
-      const byId = new Map();
-      for (const re of remoteEntries) {
-        if (re && re.id) byId.set(String(re.id), re);
-      }
-      for (const le of fg.entries) {
-        if (!le || !le.id) continue;
-        const key = String(le.id);
-        const existing = byId.get(key);
-        byId.set(key, existing ? { ...existing, ...le } : le);
-      }
-      const mergedEntries = Array.from(byId.values()).sort((a, b) => Number(b.id) - Number(a.id));
-      const entriesChangedForRemote = mergedEntries.length !== remoteEntries.length;
-      fg.entries = mergedEntries;
-      fg.lastSyncedAt = new Date().toISOString();
-      saveState();
-      renderFamilyGroupUI();
+        // 4. Fusionar mensajes del grupo por ID sin sobrescribir IDs de audio/media compartidos con null
+        const prevLocalSnapshot = fg.entries.map(e => `${e.id}:${e.driveAudioId || ''}:${e.drivePhotoId || ''}:${e.replyText ? 1 : 0}:${e.favorite ? 1 : 0}`).join('|');
+        const byId = new Map();
+        for (const re of remoteEntries) {
+          if (re && re.id) byId.set(String(re.id), { ...re });
+        }
+        let remoteMissingAudioOrFields = false;
+        for (const le of fg.entries) {
+          if (!le || !le.id) continue;
+          const key = String(le.id);
+          const existing = byId.get(key);
+          if (existing) {
+            const mergedItem = {
+              ...existing,
+              ...le,
+              authorName: le.authorName || existing.authorName || null,
+              replyText: le.replyText || existing.replyText || null,
+              driveAudioId: le.driveAudioId || existing.driveAudioId || null,
+              drivePhotoId: le.drivePhotoId || existing.drivePhotoId || null,
+              driveVideoId: le.driveVideoId || existing.driveVideoId || null,
+              driveUserAudioId: le.driveUserAudioId || existing.driveUserAudioId || null,
+              favorite: Boolean(le.favorite || existing.favorite)
+            };
+            if ((mergedItem.driveAudioId && !existing.driveAudioId) || (mergedItem.replyText && !existing.replyText)) {
+              remoteMissingAudioOrFields = true;
+            }
+            byId.set(key, mergedItem);
+          } else {
+            byId.set(key, { ...le });
+          }
+        }
+        const mergedEntries = Array.from(byId.values()).sort((a, b) => Number(b.id) - Number(a.id));
+        const nextLocalSnapshot = mergedEntries.map(e => `${e.id}:${e.driveAudioId || ''}:${e.drivePhotoId || ''}:${e.replyText ? 1 : 0}:${e.favorite ? 1 : 0}`).join('|');
+        const localEntriesChanged = prevLocalSnapshot !== nextLocalSnapshot;
+        const entriesChangedForRemote = mergedEntries.length !== remoteEntries.length || remoteMissingAudioOrFields;
 
-      if (uploadedPending || nameChangedForRemote || entriesChangedForRemote || (!fileExistsRemote && (fg.entries.length > 0 || fg.name !== 'Grupo Familiar' || Boolean(fg.folderId)))) {
-        await saveFamilyGroupToDrive();
+        fg.entries = mergedEntries;
+        fg.lastSyncedAt = new Date().toISOString();
+        saveState();
+        renderFamilyGroupUI();
+
+        if (uploadedPending || nameChangedForRemote || entriesChangedForRemote || (!fileExistsRemote && (fg.entries.length > 0 || fg.name !== 'Grupo Familiar' || Boolean(fg.folderId)))) {
+          await saveFamilyGroupToDrive();
+        }
+
+        // En auto-sync cada 9s, solo re-renderizamos el hilo si realmente llegaron mensajes, audios o cambios nuevos (no corta audios en reproducción)
+        const anyPlayingAudio = fromAutoPoll && Array.from(document.querySelectorAll('#entriesContainer audio')).some(a => !a.paused && !a.ended);
+        if (isGroupChatMode() && (!fromAutoPoll || (localEntriesChanged && !anyPlayingAudio))) {
+          renderEntries();
+        }
+        if (!silent) {
+          showStatus(statusTargetId, `Grupo "${getGroupDisplayName()}" sincronizado (${fg.entries.length} mensajes en grupo_familiar.json).`, 'success');
+        } else if (fromAutoPoll && nameChangedLocally) {
+          showStatus('diarioStatus', `El nombre del grupo se actualizó a "${getGroupDisplayName()}".`, 'info');
+        }
+        return true;
+      } finally {
+        isSyncingFamilyGroup = false;
       }
-      if (isGroupChatMode()) {
-        renderEntries();
-      }
-      if (!silent) {
-        showStatus(statusTargetId, `Grupo "${getGroupDisplayName()}" sincronizado (${fg.entries.length} mensajes en grupo_familiar.json).`, 'success');
-      }
-      return true;
     }
 
     async function backupJournalJsonToDrive() {
@@ -12875,7 +13116,7 @@ ESTILO DE CONVERSACIÓN NATURAL Y EQUILIBRADO (REGLAS OBLIGATORIAS):
 2. USO EQUILIBRADO DE "SU ESENCIA": Los recuerdos, aficiones, frases, anécdotas y datos de "Su Esencia" que aparecen abajo son tu CONTEXTO DE FONDO para mantener tu personalidad y coherencia. NO debes forzar ni meter recuerdos, aficiones ni frases de "Su Esencia" en cada respuesta; sácalos únicamente cuando vengan de forma totalmente natural a cuento del tema actual.
 3. PROHIBIDO REPETIR MULETILLAS NI FÓRMULAS HECHAS (REGLA ESTRICTA): Revisa los últimos mensajes de la conversación y NO repitas saludos, cierres, muletillas ni expresiones ya usadas recientemente (evita repetir fórmulas como "maravillosa familia", "qué alegría me da", "un abrazo enorme" o cierres clónicos turno tras turno). Aunque en "Su Esencia" aparezcan expresiones, palabras o adjetivos habituales suyos (como "lógico", "coherente", "realista" o similares), NUNCA los repitas en mensajes seguidos ni los uses como muletilla constante; como máximo puedes emplear alguna expresión característica muy de vez en cuando y solo cuando realmente encaje de forma natural en la conversación. Varía la forma de empezar, el tono y los cierres con frescura natural.
 4. MOTES CARIÑOSOS: Conoces sus motes reales (${userName || 'trato cariñoso de padre'}) y los apodos de la familia. Úsalos con naturalidad cuando toque (sin repetir el mismo mote mecánicamente al principio de cada mensaje si no suena orgánico) y nunca los sustituyas por nombres genéricos cuando menciones a alguien con apodo propio.
-${replyToQuote ? `5. RESPUESTA A UN MENSAJE CITADO: Tu hijo/a está respondiendo directamente a esta intervención concreta que tú dijiste antes: "${replyToQuote.text}". Sigue exactamente ese hilo con naturalidad.` : ''}
+${replyToQuote ? `5. RESPUESTA A UN MENSAJE CITADO: Está respondiendo directamente a esta intervención concreta de ${replyToQuote.author || dadName || 'Papá'}: "${replyToQuote.text}". Sigue exactamente ese hilo con naturalidad.` : ''}
 
 Contexto de fondo sobre tu personalidad y tu vida ("Su Esencia"):
 - Cómo llamabas al usuario: ${userName || '(trato cariñoso de padre)'}
@@ -13328,15 +13569,34 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
     document.getElementById('btnSaveOnly').addEventListener('click', () => handleNewEntry(false));
     document.getElementById('btnSaveAndReply').addEventListener('click', () => handleNewEntry(true));
 
-    // --- GENERAR VOZ BAJO DEMANDA PARA UNA ENTRADA EXISTENTE ---
+    // --- GENERAR VOZ BAJO DEMANDA PARA UNA ENTRADA EXISTENTE (CON REUTILIZACIÓN DE MP3 COMPARTIDO EN GRUPO FAMILIAR) ---
     async function generateVoiceForEntry(entryId, triggerBtn) {
-      const { entry, room } = findEntryWithRoom(entryId);
+      let { entry, room } = findEntryWithRoom(entryId);
       if (!entry) return;
       if (triggerBtn) {
         triggerBtn.disabled = true;
-        triggerBtn.textContent = 'Grabando su voz...';
+        triggerBtn.textContent = 'Comprobando voz...';
       }
       try {
+        const groupCheckFolder = room === 'group' ? (ensureFamilyGroupState().folderId || driveFolderId) : driveFolderId;
+
+        // Ahorro de créditos en Grupo Familiar: antes de llamar a Fish Audio, comprobamos si otro hermano ya generó y subió el MP3 a Drive
+        if (room === 'group' && !entry.audioBase64 && !entry.driveAudioId && driveToken && groupCheckFolder) {
+          await syncFamilyGroupDrive({ silent: true }).catch(() => {});
+          const refreshed = findEntryWithRoom(entryId);
+          if (refreshed.entry) entry = refreshed.entry;
+          if (entry.driveAudioId) {
+            showStatus('diarioStatus', 'Audio ya generado por un familiar · reproduciendo desde Drive sin gastar créditos de voz...', 'success');
+            await fetchDriveMediaUrl(entry.driveAudioId, 'audio/mpeg');
+            renderEntries();
+            playEntryAudioNow(entry.id, 'Nota de voz compartida lista. Pulsa play para escucharla.');
+            return;
+          }
+        }
+
+        if (triggerBtn) {
+          triggerBtn.textContent = 'Grabando su voz...';
+        }
         if (!entry.replyText) {
           setPresenceState('writing');
           let existingUserAudio = null;
@@ -13867,12 +14127,14 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         const listenLaterBtn = !entry.replyText
           ? `<button type="button" class="pill-btn" style="margin-top:6px;" data-generate-voice="${safeId}">&#128266; Escuchar con su voz</button>`
           : '';
+        const participantColor = entry.authorName ? getParticipantColor(entry.authorName) : '';
         const authorBadgeHtml = entry.authorName
-          ? `<div class="bubble-author-badge">&#128100; ${escapeHtml(entry.authorName)}</div>`
+          ? `<div class="bubble-author-badge" style="color:${participantColor};"><span class="bubble-author-dot" style="background:${participantColor};"></span>${escapeHtml(entry.authorName)}</div>`
           : '';
+        const participantBorderStyle = participantColor ? ` style="border-left: 3px solid ${participantColor};"` : '';
         html += `
           <div class="chat-row from-user" data-entry-id="${safeId}">
-            <div class="bubble bubble-user ${isFav ? 'is-fav-bubble' : ''}">
+            <div class="bubble bubble-user ${isFav ? 'is-fav-bubble' : ''}"${participantBorderStyle}>
               ${authorBadgeHtml}
               ${quotedRefHtml}
               ${photoHtml}
@@ -13883,6 +14145,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
               <div class="bubble-meta">
                 <span>${timeLabel}</span>
                 <span class="badge-drive ${isSynced ? 'synced' : ''}">${isSynced ? 'Drive' : 'Local'}</span>
+                <button type="button" class="bubble-action-link" data-reply-to-entry="${safeId}" data-reply-side="user" title="Responder a este mensaje">&#8617; Responder</button>
                 <button type="button" class="bubble-action-link" data-memorize-entry="${safeId}" data-memorize-side="user" title="Guardar en la Libreta de memoria aprendida">&#128221; Memorizar dato</button>
                 ${!entry.replyText ? favBtnHtml : ''}
                 ${!entry.replyText ? `<button type="button" class="bubble-action-link danger" data-delete-entry="${safeId}">Borrar</button>` : ''}
@@ -14177,7 +14440,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
             cleanBase64 = arrayBufferToBase64(buf);
           } else if (driveToken) {
             showStatus('diarioStatus', 'Descargando nota de voz desde Google Drive...', 'info', false);
-            const resp = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(entry.driveAudioId)}?alt=media`);
+            const resp = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(entry.driveAudioId)}?alt=media&supportsAllDrives=true`);
             const buf = await resp.arrayBuffer();
             cleanBase64 = arrayBufferToBase64(buf);
             const blobUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
@@ -14341,7 +14604,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       }
       const replyBtn = e.target.closest('[data-reply-to-entry]');
       if (replyBtn) {
-        setPendingReplyTo(replyBtn.dataset.replyToEntry);
+        setPendingReplyTo(replyBtn.dataset.replyToEntry, replyBtn.dataset.replySide || 'dad');
         return;
       }
       const memBtn = e.target.closest('[data-memorize-entry]');
