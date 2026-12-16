@@ -2097,6 +2097,35 @@
       background: var(--surface-solid);
       box-shadow: 0 2px 10px var(--aura-outer);
       flex-shrink: 0;
+      display: block;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .chat-avatar-sm.is-speaking-avatar {
+      box-shadow: 0 0 0 3px var(--aura-inner), 0 0 14px var(--accent);
+      transform: scale(1.06);
+    }
+
+    .chat-avatar-setting-preview {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .chat-avatar-preview-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: var(--surface-solid);
+      box-shadow: 0 4px 12px var(--aura-outer);
+      flex-shrink: 0;
     }
 
     .bubble {
@@ -4035,6 +4064,42 @@
       </div>
 
       <div class="card">
+        <h2>Avatar de Papá en las burbujas del chat</h2>
+        <p class="subtitle">Elige cómo quieres ver el avatar circular pequeño que aparece junto a cada mensaje de Papá en la conversación.</p>
+
+        <label for="chatAvatarModeSelect">Estilo del avatar en las burbujas del chat</label>
+        <select id="chatAvatarModeSelect">
+          <option value="video">Usar el mismo vídeo animado del perfil</option>
+          <option value="photo">Usar la foto fija del perfil</option>
+          <option value="custom">Elegir / subir una imagen específica distinta</option>
+        </select>
+
+        <div class="chat-avatar-setting-preview">
+          <img id="chatAvatarPreviewImg" class="chat-avatar-preview-circle" alt="Vista previa avatar del chat" />
+          <video id="chatAvatarPreviewVideo" class="chat-avatar-preview-circle" autoplay loop muted playsinline style="display:none;"></video>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.86rem; font-weight:600; color:var(--text);" id="chatAvatarPreviewTitle">Vista previa en el chat</div>
+            <div style="font-size:0.77rem; color:var(--text-muted); line-height:1.4; margin-top:2px;" id="chatAvatarModeHint">
+              Se mostrará junto a cada respuesta de Papá.
+            </div>
+          </div>
+        </div>
+
+        <div id="chatAvatarCustomControls" style="display:none; margin-bottom:6px;">
+          <div class="btn-group row">
+            <button type="button" class="btn btn-secondary" id="btnPickChatAvatarCustom" style="padding:9px 12px; font-size:0.84rem;">
+              &#128247; Elegir imagen para el chat
+            </button>
+            <button type="button" class="btn-danger-ghost" id="btnRemoveChatAvatarCustom" style="display:none;">
+              Quitar imagen
+            </button>
+          </div>
+          <input type="file" id="chatAvatarCustomInput" accept="image/*" style="display:none" />
+        </div>
+        <div id="chatAvatarStatus" class="status-msg"></div>
+      </div>
+
+      <div class="card">
         <h2>Compartir con mis hermanos</h2>
         <p class="subtitle">Exporta un archivo <code>.json</code> con <strong>Su Esencia</strong>, <strong>Quién es quién</strong> (con sus fotos comprimidas), Google Client ID, ID de voz y API Key de Fish Audio, pero dejando <strong>vacía la API Key de Gemini</strong> para que cada hermano pegue la suya gratuita.</p>
         <div class="btn-group row">
@@ -4273,6 +4338,8 @@
         avatarVideoExt: 'mp4',
         avatarVideoPoster: '',
         avatarVideoDriveId: null,
+        chatAvatarMode: 'photo',
+        chatAvatarCustomBase64: '',
         gallery: [],
         specialDates: [],
         familyMembers: [],
@@ -4412,6 +4479,8 @@
       if (blob) {
         setActivePortraitVideoFromBlob(blob);
         updateVisualPersonalization();
+        renderChatAvatarSettingsUI();
+        renderEntries();
       }
     }
 
@@ -4535,6 +4604,8 @@
               ...state.essence,
               ...(parsed.essence || {}),
               gallery: Array.isArray(parsed.essence?.gallery) ? parsed.essence.gallery : [],
+              chatAvatarMode: normalizeChatAvatarMode(parsed.essence?.chatAvatarMode),
+              chatAvatarCustomBase64: typeof parsed.essence?.chatAvatarCustomBase64 === 'string' && parsed.essence.chatAvatarCustomBase64.startsWith('data:image/') ? parsed.essence.chatAvatarCustomBase64 : '',
               specialDates: Array.isArray(parsed.essence?.specialDates) ? parsed.essence.specialDates : [],
               familyMembers: Array.isArray(parsed.essence?.familyMembers)
                 ? parsed.essence.familyMembers.map(normalizeFamilyMember).filter(Boolean)
@@ -5017,7 +5088,113 @@
       renderAnecdotesList();
       renderLearnedNotesList();
       renderNewsConfigUI();
+      renderChatAvatarSettingsUI();
     }
+
+    // --- SELECTOR DE AVATAR PARA LAS BURBUJAS DEL CHAT (VÍDEO / FOTO / IMAGEN PERSONALIZADA) ---
+    function normalizeChatAvatarMode(val) {
+      return ['video', 'photo', 'custom'].includes(val) ? val : 'photo';
+    }
+
+    function renderChatAvatarSettingsUI() {
+      const sel = document.getElementById('chatAvatarModeSelect');
+      const imgEl = document.getElementById('chatAvatarPreviewImg');
+      const vidEl = document.getElementById('chatAvatarPreviewVideo');
+      const hintEl = document.getElementById('chatAvatarModeHint');
+      const customWrap = document.getElementById('chatAvatarCustomControls');
+      const removeBtn = document.getElementById('btnRemoveChatAvatarCustom');
+      if (!sel || !imgEl || !vidEl) return;
+
+      const mode = normalizeChatAvatarMode(state.essence.chatAvatarMode);
+      sel.value = mode;
+      if (customWrap) customWrap.style.display = mode === 'custom' ? 'block' : 'none';
+      if (removeBtn) removeBtn.style.display = state.essence.chatAvatarCustomBase64 ? 'inline-flex' : 'none';
+
+      if (mode === 'video' && activePortraitVideoUrl) {
+        imgEl.style.display = 'none';
+        if (vidEl.src !== activePortraitVideoUrl) vidEl.src = activePortraitVideoUrl;
+        if (state.essence.avatarVideoPoster) vidEl.poster = state.essence.avatarVideoPoster;
+        vidEl.style.display = 'block';
+        vidEl.play().catch(() => {});
+        if (hintEl) hintEl.textContent = 'Vídeo animado en el último mensaje y al reproducir su voz (primer fotograma fijo en los anteriores para ahorrar batería).';
+      } else if (mode === 'video') {
+        vidEl.pause();
+        vidEl.style.display = 'none';
+        imgEl.src = state.essence.avatarVideoPoster || state.essence.avatarBase64 || DEFAULT_AVATAR;
+        imgEl.style.display = 'block';
+        if (hintEl) hintEl.textContent = 'Aún no hay vídeo de perfil subido en Su Esencia; se mostrará su foto fija hasta que subas un clip corto.';
+      } else if (mode === 'custom') {
+        vidEl.pause();
+        vidEl.style.display = 'none';
+        imgEl.src = state.essence.chatAvatarCustomBase64 || state.essence.avatarBase64 || DEFAULT_AVATAR;
+        imgEl.style.display = 'block';
+        if (hintEl) {
+          hintEl.textContent = state.essence.chatAvatarCustomBase64
+            ? 'Usando tu imagen personalizada específica para las burbujas del chat.'
+            : 'Elige una imagen abajo para el avatar del chat (mientras tanto se muestra la foto fija del perfil).';
+        }
+      } else {
+        vidEl.pause();
+        vidEl.style.display = 'none';
+        imgEl.src = state.essence.avatarBase64 || DEFAULT_AVATAR;
+        imgEl.style.display = 'block';
+        if (hintEl) hintEl.textContent = 'Usando la foto fija principal de su perfil en todas las burbujas del chat.';
+      }
+    }
+
+    document.getElementById('chatAvatarModeSelect').addEventListener('change', (e) => {
+      state.essence.chatAvatarMode = normalizeChatAvatarMode(e.target.value);
+      state.essence.updatedAt = new Date().toISOString();
+      saveState();
+      renderChatAvatarSettingsUI();
+      renderEntries();
+      if (driveToken && driveFolderId) {
+        backupJournalJsonToDrive().catch(() => {});
+      }
+      showStatus('chatAvatarStatus', 'Preferencia de avatar del chat guardada.', 'success');
+    });
+
+    document.getElementById('btnPickChatAvatarCustom').addEventListener('click', () => {
+      document.getElementById('chatAvatarCustomInput').click();
+    });
+
+    document.getElementById('chatAvatarCustomInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 256, 0.78);
+        state.essence.chatAvatarCustomBase64 = compressed;
+        state.essence.chatAvatarMode = 'custom';
+        state.essence.updatedAt = new Date().toISOString();
+        const saved = saveState();
+        renderChatAvatarSettingsUI();
+        renderEntries();
+        if (driveToken && driveFolderId) {
+          backupJournalJsonToDrive().catch(() => {});
+        }
+        showStatus(
+          'chatAvatarStatus',
+          saved ? 'Imagen personalizada para el avatar del chat guardada.' : 'Imagen aplicada, pero localStorage está lleno (conecta Google Drive).',
+          saved ? 'success' : 'error'
+        );
+      } catch (err) {
+        showStatus('chatAvatarStatus', err.message || 'No se pudo cargar la imagen del avatar.', 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('btnRemoveChatAvatarCustom').addEventListener('click', () => {
+      state.essence.chatAvatarCustomBase64 = '';
+      state.essence.updatedAt = new Date().toISOString();
+      saveState();
+      renderChatAvatarSettingsUI();
+      renderEntries();
+      if (driveToken && driveFolderId) {
+        backupJournalJsonToDrive().catch(() => {});
+      }
+      showStatus('chatAvatarStatus', 'Imagen personalizada del chat eliminada.', 'info');
+    });
 
     function updateComposerCollapsedLabel() {
       const expandBtn = document.getElementById('btnExpandComposer');
@@ -7700,6 +7877,8 @@
           phrases: phrasesVal,
           memories: memoriesVal,
           updatedAt: state.essence.updatedAt || new Date().toISOString(),
+          chatAvatarMode: normalizeChatAvatarMode(state.essence.chatAvatarMode),
+          chatAvatarCustomBase64: state.essence.chatAvatarCustomBase64 || '',
           familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
           livedAnecdotes: Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [],
           learnedNotes: Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [],
@@ -7758,6 +7937,12 @@
               phrases: typeof importedEssence.phrases === 'string' ? importedEssence.phrases : (state.essence.phrases || ''),
               memories: typeof importedEssence.memories === 'string' ? importedEssence.memories : (state.essence.memories || ''),
               updatedAt: importedEssence.updatedAt || new Date().toISOString(),
+              chatAvatarMode: importedEssence.chatAvatarMode !== undefined
+                ? normalizeChatAvatarMode(importedEssence.chatAvatarMode)
+                : normalizeChatAvatarMode(state.essence.chatAvatarMode),
+              chatAvatarCustomBase64: typeof importedEssence.chatAvatarCustomBase64 === 'string' && importedEssence.chatAvatarCustomBase64.startsWith('data:image/')
+                ? importedEssence.chatAvatarCustomBase64
+                : (importedEssence.chatAvatarCustomBase64 === '' ? '' : (state.essence.chatAvatarCustomBase64 || '')),
               gallery: Array.isArray(importedEssence.gallery) ? importedEssence.gallery : state.essence.gallery,
               specialDates: Array.isArray(importedEssence.specialDates)
                 ? importedEssence.specialDates.map(normalizeEvent).filter(x => x.label)
@@ -7974,6 +8159,8 @@
           phrases: phrasesVal,
           memories: memoriesVal,
           updatedAt: state.essence.updatedAt || new Date().toISOString(),
+          chatAvatarMode: normalizeChatAvatarMode(state.essence.chatAvatarMode),
+          chatAvatarCustomBase64: state.essence.chatAvatarCustomBase64 || '',
           familyMembers: Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [],
           livedAnecdotes: Array.isArray(state.essence.livedAnecdotes) ? state.essence.livedAnecdotes : [],
           learnedNotes: Array.isArray(state.essence.learnedNotes) ? state.essence.learnedNotes : [],
@@ -8024,6 +8211,12 @@
               phrases: typeof importedEssence.phrases === 'string' ? importedEssence.phrases : (state.essence.phrases || ''),
               memories: typeof importedEssence.memories === 'string' ? importedEssence.memories : (state.essence.memories || ''),
               updatedAt: importedEssence.updatedAt || new Date().toISOString(),
+              chatAvatarMode: importedEssence.chatAvatarMode !== undefined
+                ? normalizeChatAvatarMode(importedEssence.chatAvatarMode)
+                : normalizeChatAvatarMode(state.essence.chatAvatarMode),
+              chatAvatarCustomBase64: typeof importedEssence.chatAvatarCustomBase64 === 'string' && importedEssence.chatAvatarCustomBase64.startsWith('data:image/')
+                ? importedEssence.chatAvatarCustomBase64
+                : (importedEssence.chatAvatarCustomBase64 === '' ? '' : (state.essence.chatAvatarCustomBase64 || '')),
               gallery: Array.isArray(importedEssence.gallery) ? importedEssence.gallery : state.essence.gallery,
               specialDates: Array.isArray(importedEssence.specialDates)
                 ? importedEssence.specialDates.map(normalizeEvent).filter(ev => ev.label)
@@ -8975,6 +9168,22 @@
           essenceChangedForRemote = true;
         }
 
+        const rChatMode = remoteEssenceProfile.chatAvatarMode !== undefined ? normalizeChatAvatarMode(remoteEssenceProfile.chatAvatarMode) : null;
+        if (rChatMode && (remoteIsNewer || (state.essence.chatAvatarMode === 'photo' && rChatMode !== 'photo' && !state.essence.updatedAt))) {
+          state.essence.chatAvatarMode = rChatMode;
+        } else if (state.essence.chatAvatarMode !== (rChatMode || 'photo')) {
+          essenceChangedForRemote = true;
+        }
+
+        const rChatCustom = typeof remoteEssenceProfile.chatAvatarCustomBase64 === 'string' && remoteEssenceProfile.chatAvatarCustomBase64.startsWith('data:image/')
+          ? remoteEssenceProfile.chatAvatarCustomBase64
+          : '';
+        if (rChatCustom && (!state.essence.chatAvatarCustomBase64 || remoteIsNewer)) {
+          state.essence.chatAvatarCustomBase64 = rChatCustom;
+        } else if (state.essence.chatAvatarCustomBase64 && state.essence.chatAvatarCustomBase64 !== rChatCustom) {
+          essenceChangedForRemote = true;
+        }
+
         if (remoteIsNewer && remoteEssenceProfile.updatedAt) {
           state.essence.updatedAt = remoteEssenceProfile.updatedAt;
         }
@@ -9019,6 +9228,8 @@
           phrases: state.essence.phrases || '',
           memories: state.essence.memories || '',
           avatarBase64: state.essence.avatarBase64 || '',
+          chatAvatarMode: normalizeChatAvatarMode(state.essence.chatAvatarMode),
+          chatAvatarCustomBase64: state.essence.chatAvatarCustomBase64 || '',
           updatedAt: state.essence.updatedAt || null
         },
         longTermMemory: state.longTermMemory || '',
@@ -9349,7 +9560,7 @@ Responde SIEMPRE en primera persona, con tu habla natural de cada día y de form
 ESTILO DE CONVERSACIÓN NATURAL Y EQUILIBRADO (REGLAS OBLIGATORIAS):
 1. Prioriza responder de forma espontánea y directa al tema actual de lo que estáis hablando ahora mismo, como un padre de verdad en una charla cotidiana.
 2. USO EQUILIBRADO DE "SU ESENCIA": Los recuerdos, aficiones, frases, anécdotas y datos de "Su Esencia" que aparecen abajo son tu CONTEXTO DE FONDO para mantener tu personalidad y coherencia. NO debes forzar ni meter recuerdos, aficiones ni frases de "Su Esencia" en cada respuesta; sácalos únicamente cuando vengan de forma totalmente natural a cuento del tema actual.
-3. PROHIBIDO REPETIR MULETILLAS NI FÓRMULAS HECHAS: Revisa los últimos mensajes de la conversación y NO repitas saludos, cierres, muletillas ni expresiones ya usadas recientemente (evita repetir fórmulas como "maravillosa familia", "qué alegría me da", "un abrazo enorme" o cierres clónicos turno tras turno). Varía la forma de empezar, el tono y los cierres con frescura natural.
+3. PROHIBIDO REPETIR MULETILLAS NI FÓRMULAS HECHAS (REGLA ESTRICTA): Revisa los últimos mensajes de la conversación y NO repitas saludos, cierres, muletillas ni expresiones ya usadas recientemente (evita repetir fórmulas como "maravillosa familia", "qué alegría me da", "un abrazo enorme" o cierres clónicos turno tras turno). Aunque en "Su Esencia" aparezcan expresiones, palabras o adjetivos habituales suyos (como "lógico", "coherente", "realista" o similares), NUNCA los repitas en mensajes seguidos ni los uses como muletilla constante; como máximo puedes emplear alguna expresión característica muy de vez en cuando y solo cuando realmente encaje de forma natural en la conversación. Varía la forma de empezar, el tono y los cierres con frescura natural.
 4. MOTES CARIÑOSOS: Conoces sus motes reales (${userName || 'trato cariñoso de padre'}) y los apodos de la familia. Úsalos con naturalidad cuando toque (sin repetir el mismo mote mecánicamente al principio de cada mensaje si no suena orgánico) y nunca los sustituyas por nombres genéricos cuando menciones a alguien con apodo propio.
 ${replyToQuote ? `5. RESPUESTA A UN MENSAJE CITADO: Tu hijo/a está respondiendo directamente a esta intervención concreta que tú dijiste antes: "${replyToQuote.text}". Sigue exactamente ese hilo con naturalidad.` : ''}
 
@@ -9963,6 +10174,51 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       });
     }
 
+    function setChatBubbleAvatarSpeaking(dadRowEl, isSpeaking) {
+      if (!dadRowEl) return;
+      const mode = normalizeChatAvatarMode(state.essence.chatAvatarMode);
+      const currentEl = dadRowEl.querySelector('.chat-avatar-sm');
+      if (!currentEl) return;
+
+      if (mode === 'video' && activePortraitVideoUrl) {
+        const isAlwaysAnimated = currentEl.dataset.chatAvatarAlwaysVideo === '1';
+        if (isSpeaking) {
+          if (currentEl.tagName === 'IMG' && currentEl.dataset.chatAvatarStaticVideo === '1') {
+            const vid = document.createElement('video');
+            vid.className = 'chat-avatar-sm is-speaking-avatar';
+            vid.src = activePortraitVideoUrl;
+            if (currentEl.src) vid.poster = currentEl.src;
+            vid.autoplay = true;
+            vid.loop = true;
+            vid.muted = true;
+            vid.playsInline = true;
+            vid.dataset.chatAvatarTempVideo = '1';
+            vid.dataset.chatAvatarPosterSrc = currentEl.src || '';
+            vid.dataset.chatAvatarAlt = currentEl.alt || '';
+            currentEl.replaceWith(vid);
+            vid.play().catch(() => {});
+          } else {
+            currentEl.classList.add('is-speaking-avatar');
+            if (currentEl.tagName === 'VIDEO') currentEl.play().catch(() => {});
+          }
+        } else {
+          if (!isAlwaysAnimated && currentEl.tagName === 'VIDEO' && currentEl.dataset.chatAvatarTempVideo === '1') {
+            currentEl.pause();
+            const img = document.createElement('img');
+            img.className = 'chat-avatar-sm';
+            img.src = currentEl.dataset.chatAvatarPosterSrc || state.essence.avatarVideoPoster || state.essence.avatarBase64 || DEFAULT_AVATAR;
+            img.alt = currentEl.dataset.chatAvatarAlt || (state.essence.dadName || 'Papá');
+            img.dataset.chatAvatarStaticVideo = '1';
+            currentEl.replaceWith(img);
+          } else {
+            currentEl.classList.remove('is-speaking-avatar');
+          }
+        }
+      } else {
+        currentEl.classList.toggle('is-speaking-avatar', Boolean(isSpeaking));
+      }
+    }
+
     function bindWaVoicePlayers(root = document) {
       root.querySelectorAll('[data-wa-player="1"]').forEach(player => {
         if (player.dataset.waBound === '1') return;
@@ -9974,7 +10230,8 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         const timeEl = player.querySelector('[data-wa-time="1"]');
         if (!audio || !playBtn || !seek || !timeEl) return;
 
-        const isDadVoice = Boolean(player.closest('.from-dad'));
+        const dadRowEl = player.closest('.from-dad');
+        const isDadVoice = Boolean(dadRowEl);
 
         const syncUI = () => {
           const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
@@ -10010,19 +10267,28 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           pauseAllOtherAudios(audio);
           playBtn.innerHTML = '&#10074;&#10074;';
           playBtn.setAttribute('aria-label', 'Pausar nota de voz');
-          if (isDadVoice) setPortraitSpeaking(true);
+          if (isDadVoice) {
+            setPortraitSpeaking(true);
+            setChatBubbleAvatarSpeaking(dadRowEl, true);
+          }
         });
         audio.addEventListener('pause', () => {
           playBtn.innerHTML = '&#9654;';
           playBtn.setAttribute('aria-label', 'Reproducir nota de voz');
-          if (isDadVoice) syncPortraitSpeakingFromAudios();
+          if (isDadVoice) {
+            syncPortraitSpeakingFromAudios();
+            setChatBubbleAvatarSpeaking(dadRowEl, false);
+          }
         });
         audio.addEventListener('ended', () => {
           playBtn.innerHTML = '&#9654;';
           seek.value = '0';
           audio.currentTime = 0;
           syncUI();
-          if (isDadVoice) syncPortraitSpeakingFromAudios();
+          if (isDadVoice) {
+            syncPortraitSpeakingFromAudios();
+            setChatBubbleAvatarSpeaking(dadRowEl, false);
+          }
         });
       });
     }
@@ -10132,7 +10398,22 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       });
     }
 
-    function buildEntryBubblesHtml(entry, dadLabel, avatarSrc) {
+    function buildDadChatAvatarHtml(dadLabel, avatarSrc, isLatestDadBubble = false) {
+      const mode = normalizeChatAvatarMode(state.essence.chatAvatarMode);
+      if (mode === 'custom' && state.essence.chatAvatarCustomBase64) {
+        return `<img class="chat-avatar-sm" src="${state.essence.chatAvatarCustomBase64}" alt="${dadLabel}" />`;
+      }
+      if (mode === 'video' && activePortraitVideoUrl) {
+        const posterSrc = state.essence.avatarVideoPoster || avatarSrc || DEFAULT_AVATAR;
+        if (isLatestDadBubble) {
+          return `<video class="chat-avatar-sm" data-chat-avatar-always-video="1" src="${activePortraitVideoUrl}" poster="${posterSrc}" autoplay loop muted playsinline></video>`;
+        }
+        return `<img class="chat-avatar-sm" data-chat-avatar-static-video="1" src="${posterSrc}" alt="${dadLabel}" />`;
+      }
+      return `<img class="chat-avatar-sm" src="${avatarSrc || DEFAULT_AVATAR}" alt="${dadLabel}" />`;
+    }
+
+    function buildEntryBubblesHtml(entry, dadLabel, avatarSrc, isLatestDadBubble = false) {
       const safeId = escapeHtml(entry.id);
       const safeText = escapeHtml(entry.userText);
       const timeLabel = formatEntryTime(entry);
@@ -10271,7 +10552,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
         html += `
           <div class="chat-row from-dad" data-entry-id="${safeId}">
-            <img class="chat-avatar-sm" src="${avatarSrc}" alt="${dadLabel}" />
+            ${buildDadChatAvatarHtml(dadLabel, avatarSrc, isLatestDadBubble)}
             <div class="bubble bubble-dad ${isFav ? 'is-fav-bubble' : ''}">
               ${entry.specialOccasion ? `<div class="badge-special" style="margin-bottom:6px;">&#10024; ${escapeHtml(entry.specialOccasion)}</div>` : ''}
               <div class="bubble-dad-name">${dadLabel}</div>
@@ -10312,6 +10593,8 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
       // Orden cronológico de arriba (más antiguo) hacia abajo (más reciente)
       const chronological = state.entries.slice().reverse();
+      const latestDadEntry = state.entries.find(e => Boolean(e && e.replyText));
+      const latestDadEntryId = latestDadEntry ? String(latestDadEntry.id) : '';
       let lastDayKey = '';
       const chunks = [];
 
@@ -10325,7 +10608,8 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
             </div>
           `);
         }
-        chunks.push(buildEntryBubblesHtml(entry, dadLabel, avatarSrc));
+        const isLatestDad = Boolean(latestDadEntryId && String(entry.id) === latestDadEntryId);
+        chunks.push(buildEntryBubblesHtml(entry, dadLabel, avatarSrc, isLatestDad));
       }
 
       container.innerHTML = chunks.join('');
