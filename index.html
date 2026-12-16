@@ -4142,6 +4142,132 @@
       color: #f4e6c9;
       margin-bottom: 14px;
     }
+
+    /* --- GRUPO FAMILIAR (SALA COMPARTIDA + NOMBRE EDITABLE ✏️) --- */
+    .chat-room-switcher-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chat-room-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .room-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.16s, color 0.16s, box-shadow 0.16s;
+      min-width: 0;
+    }
+
+    .room-tab-btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .room-tab-btn.active {
+      background: var(--accent);
+      color: #1a1308;
+      box-shadow: 0 3px 10px rgba(182, 137, 66, 0.28);
+    }
+
+    .group-room-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-alt));
+      border: 1px solid var(--accent);
+    }
+
+    .group-room-banner.active {
+      display: flex;
+    }
+
+    .group-room-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .group-room-title-text {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent);
+      word-break: break-word;
+    }
+
+    .group-rename-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.16s, background-color 0.16s;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .group-rename-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: scale(1.06);
+    }
+
+    .group-room-sub {
+      width: 100%;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .bubble-author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      letter-spacing: 0.01em;
+    }
   </style>
 </head>
 <body>
@@ -4248,6 +4374,34 @@
       </div>
 
       <div class="card chat-hero-card">
+        <!-- Conmutador Chat Privado vs. Grupo Familiar -->
+        <div class="chat-room-switcher-row">
+          <div class="chat-room-switcher" role="tablist" aria-label="Modo de conversación">
+            <button type="button" class="room-tab-btn active" id="btnRoomPrivate" role="tab" aria-selected="true">
+              &#128274; <span>Chat Privado</span>
+            </button>
+            <button type="button" class="room-tab-btn" id="btnRoomGroup" role="tab" aria-selected="false">
+              &#128106; <span id="tabGroupRoomName">Grupo Familiar</span>
+            </button>
+          </div>
+          <button type="button" class="feature-info-btn" data-feature-info="family-chat" title="Información sobre Chat Privado y Grupo Familiar" aria-label="Ayuda sobre Grupo Familiar">&#9432;</button>
+        </div>
+
+        <!-- Cabecera editable del Grupo Familiar (visible solo en modo Grupo) -->
+        <div id="groupRoomBanner" class="group-room-banner" role="region" aria-label="Sala del Grupo Familiar">
+          <div class="group-room-title-wrap">
+            <span>&#128106;</span>
+            <span id="groupChatTitleDisplay" class="group-room-title-text">Grupo Familiar</span>
+            <button type="button" class="group-rename-btn" id="btnEditGroupNameChat" title="Cambiar nombre del grupo" aria-label="Cambiar nombre del grupo">&#9999;&#65039;</button>
+            <div id="groupRoomSyncMeta" class="group-room-sub">Sala compartida familiar · Sincroniza con grupo_familiar.json en Drive</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="pill-btn pill-gold" id="btnSyncGroupNow" style="font-size:0.76rem; padding:5px 10px;">
+              &#128260; Sincronizar grupo
+            </button>
+          </div>
+        </div>
+
         <!-- Retrato circular grande protagonista -->
         <div class="chat-companion">
           <div class="companion-photo-wrap" id="companionPhotoTrigger" title="Toca para cambiar la foto o vídeo">
@@ -4264,7 +4418,6 @@
               <span class="speaker-bar-label">&#128100; ¿Quién habla?</span>
               <select id="activeSpeakerSelect" aria-label="¿Quién habla con Papá?"></select>
               <button type="button" class="pill-btn" id="btnQuickAddSpeaker" style="padding:4px 9px; font-size:0.74rem;">+ Añadir familiar</button>
-              <button type="button" class="feature-info-btn feature-info-btn-sm" data-feature-info="family-chat" title="Información sobre perfiles familiares y chat compartido" aria-label="Información sobre ¿Quién habla? y Grupo Familiar">&#9432;</button>
             </div>
             <div class="companion-actions">
               <button type="button" class="pill-btn pill-gold" id="btnDadAdvice">&#10024; Un consejo suyo</button>
@@ -4845,6 +4998,41 @@
       </div>
 
       <div class="card">
+        <div class="feature-title-row">
+          <h2>&#128106; Grupo Familiar (Sala compartida en Drive)</h2>
+          <button type="button" class="feature-info-btn" data-feature-info="family-chat" title="Cómo funciona el Grupo Familiar" aria-label="Ayuda sobre Grupo Familiar">&#9432;</button>
+        </div>
+        <p class="subtitle">Personaliza el nombre del grupo y vincula una carpeta compartida de Google Drive para que todos los hermanos veáis los mismos mensajes y el nombre actualizado automáticamente a través de <code>grupo_familiar.json</code>.</p>
+
+        <label for="groupNameSettingsInput">Nombre del Grupo Familiar</label>
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap;">
+          <input type="text" id="groupNameSettingsInput" placeholder="Ej: Grupo Familiar, Los de Papá, Siempre Juntos..." maxlength="60" style="flex:1; min-width:170px; margin-bottom:0;" />
+          <button type="button" class="btn btn-primary" id="btnSaveGroupNameSettings" style="width:auto; padding:10px 14px; font-size:0.84rem;">
+            &#9999;&#65039; Guardar nombre
+          </button>
+        </div>
+
+        <label for="groupFolderIdInput">ID o enlace de la carpeta compartida en Google Drive</label>
+        <input type="text" id="groupFolderIdInput" placeholder="Pega el enlace de Google Drive o el ID de carpeta..." autocomplete="off" />
+        <p class="hint-small">Un hermano crea la carpeta compartida y la comparte en Google Drive con permisos de <strong>Editor</strong>; el resto solo pega aquí el enlace (o importa el archivo <code>.json</code> familiar).</p>
+
+        <div class="btn-group row" style="margin-top:8px;">
+          <button type="button" class="btn btn-secondary" id="btnSaveGroupFolderSettings" style="padding:10px 12px; font-size:0.83rem;">
+            Guardar carpeta
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnCreateSharedGroupFolder" style="padding:10px 12px; font-size:0.83rem;">
+            &#10024; Crear carpeta en Drive
+          </button>
+        </div>
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-secondary" id="btnSyncGroupFromSettings" style="padding:10px 12px; font-size:0.84rem;">
+            &#128260; Sincronizar grupo_familiar.json ahora
+          </button>
+        </div>
+        <div id="familyGroupSettingsStatus" class="status-msg"></div>
+      </div>
+
+      <div class="card">
         <h2>Avatar de Papá en las burbujas del chat</h2>
         <p class="subtitle">Elige cómo quieres ver el avatar circular pequeño que aparece junto a cada mensaje de Papá en la conversación.</p>
 
@@ -5204,11 +5392,11 @@
         <div class="guide-accordion-body">
           <ul>
             <li><strong>Chat Privado:</strong> Es tu conversación íntima con Papá. Todo lo que escribes o grabas se queda guardado únicamente en tu dispositivo y en tu carpeta personal <code>Eternity_Diario</code> de Google Drive.</li>
-            <li><strong>Grupo Familiar / Uso compartido con hermanos:</strong> Cuando queréis compartir avances entre hermanos (nuevas fotos, recuerdos, perfiles, cápsulas del tiempo o una carpeta compartida de Drive), sincronizad con Drive o compartid el perfil familiar actualizado y seleccionad quién habla en cada momento para que Papá reconozca a cada uno por su nombre.</li>
+            <li><strong>Grupo Familiar (sala compartida):</strong> Cambia al botón <strong>Grupo Familiar</strong> arriba en <em>Hablar</em> para entrar en la sala compartida con tus hermanos (respaldada en <code>grupo_familiar.json</code> en vuestra carpeta compartida de Google Drive). Puedes cambiar el nombre del grupo en cualquier momento pulsando el lápiz <strong>&#9999;&#65039;</strong> junto al título del grupo (o desde <em>Ajustes</em>) y se actualizará automáticamente en los teléfonos de todos al sincronizar.</li>
             <li><strong>Botón "&#8617; Responder" estilo WhatsApp:</strong> En cualquier burbuja de Papá puedes tocar <strong>&#8617; Responder</strong>. Aparecerá una barra con la frase citada encima del cuadro de texto; escribe o graba tu nota de voz y Papá sabrá exactamente a qué comentario suyo estás contestando.</li>
           </ul>
           <div class="guide-why-note">
-            <strong>¿Por qué es útil?</strong> Te da total intimidad cuando necesitas desahogarte a solas, mantiene el hilo intacto al responder a mensajes concretos y permite que toda la familia disfrute de los recuerdos en común.
+            <strong>¿Por qué es útil?</strong> Te da total intimidad cuando necesitas desahogarte a solas, una sala viva para compartir con tus hermanos y respuestas con cita para no perder nunca el hilo.
           </div>
         </div>
       </details>
@@ -5286,6 +5474,27 @@
     </div>
   </div>
 
+  <!-- MODAL RENOMBRAR GRUPO FAMILIAR (✏️) -->
+  <div id="renameGroupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="renameGroupModalTitle">
+    <div class="crop-modal" style="max-width:420px;">
+      <div class="crop-modal-header">
+        <h3 id="renameGroupModalTitle">&#9999;&#65039; Cambiar nombre del grupo</h3>
+        <button type="button" class="crop-close-btn" id="btnCloseRenameGroupModal" title="Cerrar">&#10005;</button>
+      </div>
+      <p class="crop-hint">El nuevo nombre se guardará en <code>grupo_familiar.json</code> de Google Drive (y en el archivo <code>.json</code> compartido) para actualizarse automáticamente en los teléfonos de todos.</p>
+      <label for="renameGroupInput">Nombre del grupo</label>
+      <input type="text" id="renameGroupInput" placeholder="Ej: Grupo Familiar, Familia de Papá..." maxlength="60" />
+      <div class="crop-actions" style="margin-top:4px;">
+        <button type="button" class="btn btn-secondary" id="btnCancelRenameGroup" style="padding:10px 12px; font-size:0.86rem;">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" id="btnConfirmRenameGroup" style="padding:10px 12px; font-size:0.86rem;">
+          Guardar nombre
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239aa6bc'%3E%3Cpath d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/%3E%3C/svg%3E";
     const STORAGE_KEY = 'eternity_app_data_v3';
@@ -5346,6 +5555,14 @@
       security: {
         pinEnabled: false,
         pinCode: ''
+      },
+      familyGroup: {
+        mode: 'private',
+        name: 'Grupo Familiar',
+        nameUpdatedAt: null,
+        folderId: '',
+        entries: [],
+        lastSyncedAt: null
       },
       entries: []
     };
@@ -5634,6 +5851,16 @@
               pinEnabled: Boolean(parsed.security?.pinEnabled && /^\d{4}$/.test(parsed.security?.pinCode || '')),
               pinCode: /^\d{4}$/.test(parsed.security?.pinCode || '') ? parsed.security.pinCode : ''
             },
+            familyGroup: {
+              mode: parsed.familyGroup?.mode === 'group' ? 'group' : 'private',
+              name: typeof parsed.familyGroup?.name === 'string' && parsed.familyGroup.name.trim()
+                ? parsed.familyGroup.name.trim().slice(0, 60)
+                : 'Grupo Familiar',
+              nameUpdatedAt: parsed.familyGroup?.nameUpdatedAt || null,
+              folderId: extractDriveFolderId(parsed.familyGroup?.folderId || ''),
+              entries: Array.isArray(parsed.familyGroup?.entries) ? parsed.familyGroup.entries : [],
+              lastSyncedAt: parsed.familyGroup?.lastSyncedAt || null
+            },
             entries: Array.isArray(parsed.entries) ? parsed.entries : []
           };
         }
@@ -5663,15 +5890,18 @@
     function saveState() {
       try {
         const toSave = JSON.parse(JSON.stringify(state));
-        toSave.entries = toSave.entries.map(entry => {
+        const stripHeavyEntryFields = (entry) => {
           if (entry.driveAudioId && entry.audioBase64) delete entry.audioBase64;
           if (entry.drivePhotoId && entry.photoDataUrl) delete entry.photoDataUrl;
           if (entry.driveUserAudioId && entry.userAudioBase64) delete entry.userAudioBase64;
-          // Nunca guardamos el vídeo crudo base64 en localStorage (se queda en memoria/Drive; persistimos la miniatura)
           if (entry.videoBase64) delete entry.videoBase64;
           if (entry.replyText && entry.videoFrames) delete entry.videoFrames;
           return entry;
-        });
+        };
+        toSave.entries = toSave.entries.map(stripHeavyEntryFields);
+        if (toSave.familyGroup && Array.isArray(toSave.familyGroup.entries)) {
+          toSave.familyGroup.entries = toSave.familyGroup.entries.map(stripHeavyEntryFields);
+        }
         if (toSave.essence && Array.isArray(toSave.essence.realVoiceSamples)) {
           toSave.essence.realVoiceSamples = toSave.essence.realVoiceSamples.map(s => {
             const copy = { ...s };
@@ -6024,7 +6254,7 @@
       if (!chatComposerCardEl || !chatComposerCardEl.classList.contains('is-expanded')) return;
       if (isRecordingVoice) return;
       if (chatComposerCardEl.contains(e.target)) return;
-      if (e.target.closest('nav.bottom-nav') || e.target.closest('.feature-info-btn') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal') || e.target.closest('#fullAppGuideModal') || e.target.closest('#featureInfoModal') || e.target.closest('#speakerProfileModal') || e.target.closest('#capsuleOpenModal') || e.target.closest('#photoAlbumModal')) return;
+      if (e.target.closest('nav.bottom-nav') || e.target.closest('.feature-info-btn') || e.target.closest('.group-rename-btn') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal') || e.target.closest('#fullAppGuideModal') || e.target.closest('#featureInfoModal') || e.target.closest('#renameGroupModal') || e.target.closest('#speakerProfileModal') || e.target.closest('#capsuleOpenModal') || e.target.closest('#photoAlbumModal')) return;
       collapseMobileComposer();
     });
 
@@ -6094,9 +6324,317 @@
       renderChatAvatarSettingsUI();
       renderRealVoiceLibraryUI();
       renderSpeakerProfilesUI();
+      renderFamilyGroupUI();
       renderTimeCapsulesUI();
       checkReadyTimeCapsulesBanner();
     }
+
+    // --- GRUPO FAMILIAR (SALA COMPARTIDA EN DRIVE + NOMBRE EDITABLE ✏️) ---
+    const FAMILY_GROUP_FILE_NAME = 'grupo_familiar.json';
+
+    function extractDriveFolderId(rawInput) {
+      const val = String(rawInput || '').trim();
+      if (!val) return '';
+      const folderMatch = val.match(/\/folders\/([a-zA-Z0-9_-]{10,})/);
+      if (folderMatch) return folderMatch[1];
+      const idParamMatch = val.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+      if (idParamMatch) return idParamMatch[1];
+      if (/^[a-zA-Z0-9_-]{10,}$/.test(val)) return val;
+      return '';
+    }
+
+    function ensureFamilyGroupState() {
+      if (!state.familyGroup || typeof state.familyGroup !== 'object') {
+        state.familyGroup = {
+          mode: 'private',
+          name: 'Grupo Familiar',
+          nameUpdatedAt: null,
+          folderId: '',
+          entries: [],
+          lastSyncedAt: null
+        };
+      }
+      if (!Array.isArray(state.familyGroup.entries)) state.familyGroup.entries = [];
+      if (typeof state.familyGroup.name !== 'string' || !state.familyGroup.name.trim()) {
+        state.familyGroup.name = 'Grupo Familiar';
+      }
+      if (state.familyGroup.mode !== 'group') state.familyGroup.mode = 'private';
+      return state.familyGroup;
+    }
+
+    function isGroupChatMode() {
+      return ensureFamilyGroupState().mode === 'group';
+    }
+
+    function getGroupDisplayName() {
+      return ensureFamilyGroupState().name.trim() || 'Grupo Familiar';
+    }
+
+    function getActiveEntriesArray() {
+      const fg = ensureFamilyGroupState();
+      return fg.mode === 'group' ? fg.entries : state.entries;
+    }
+
+    function getActiveUploadFolderId() {
+      const fg = ensureFamilyGroupState();
+      if (fg.mode === 'group' && fg.folderId) return fg.folderId;
+      return driveFolderId;
+    }
+
+    function findEntryWithRoom(entryId) {
+      const idStr = String(entryId);
+      const fg = ensureFamilyGroupState();
+      if (fg.mode === 'group') {
+        const gFound = fg.entries.find(e => String(e.id) === idStr);
+        if (gFound) return { entry: gFound, room: 'group' };
+        const pFound = state.entries.find(e => String(e.id) === idStr);
+        if (pFound) return { entry: pFound, room: 'private' };
+      } else {
+        const pFound = state.entries.find(e => String(e.id) === idStr);
+        if (pFound) return { entry: pFound, room: 'private' };
+        const gFound = fg.entries.find(e => String(e.id) === idStr);
+        if (gFound) return { entry: gFound, room: 'group' };
+      }
+      return { entry: null, room: fg.mode };
+    }
+
+    function getCurrentAuthorLabel() {
+      const spk = getActiveSpeakerProfile();
+      if (spk) {
+        return spk.relation ? `${spk.name} (${spk.relation})` : spk.name;
+      }
+      const fallback = (state.essence.userName || '').trim();
+      return fallback || 'Familiar';
+    }
+
+    function renderFamilyGroupUI() {
+      const fg = ensureFamilyGroupState();
+      const groupName = getGroupDisplayName();
+      const inGroup = fg.mode === 'group';
+      const dadLabel = state.essence.dadName || 'Papá';
+
+      const btnPriv = document.getElementById('btnRoomPrivate');
+      const btnGrp = document.getElementById('btnRoomGroup');
+      const tabNameEl = document.getElementById('tabGroupRoomName');
+      const bannerEl = document.getElementById('groupRoomBanner');
+      const titleDispEl = document.getElementById('groupChatTitleDisplay');
+      const syncMetaEl = document.getElementById('groupRoomSyncMeta');
+      const settingsNameInp = document.getElementById('groupNameSettingsInput');
+      const settingsFolderInp = document.getElementById('groupFolderIdInput');
+      const writeTitleEl = document.getElementById('writeTitle');
+
+      if (btnPriv) {
+        btnPriv.classList.toggle('active', !inGroup);
+        btnPriv.setAttribute('aria-selected', String(!inGroup));
+      }
+      if (btnGrp) {
+        btnGrp.classList.toggle('active', inGroup);
+        btnGrp.setAttribute('aria-selected', String(inGroup));
+      }
+      if (tabNameEl) tabNameEl.textContent = groupName;
+      if (bannerEl) bannerEl.classList.toggle('active', inGroup);
+      if (titleDispEl) titleDispEl.textContent = groupName;
+      if (writeTitleEl) {
+        writeTitleEl.textContent = inGroup ? `${groupName} · con ${dadLabel}` : `Hablando con ${dadLabel}`;
+      }
+      if (syncMetaEl) {
+        if (fg.folderId) {
+          const syncedStr = fg.lastSyncedAt
+            ? `Última sync: ${new Date(fg.lastSyncedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`
+            : 'Carpeta compartida vinculada';
+          syncMetaEl.textContent = `${syncedStr} · Archivo grupo_familiar.json`;
+        } else if (driveToken && driveFolderId) {
+          syncMetaEl.textContent = 'Respaldado en tu Drive · Vincula una carpeta compartida en Ajustes para chatear con tus hermanos';
+        } else {
+          syncMetaEl.textContent = 'Conecta Google Drive y vincula la carpeta compartida en Ajustes para sincronizar con tus hermanos';
+        }
+      }
+      if (settingsNameInp && document.activeElement !== settingsNameInp) {
+        settingsNameInp.value = groupName;
+      }
+      if (settingsFolderInp && document.activeElement !== settingsFolderInp) {
+        settingsFolderInp.value = fg.folderId || '';
+      }
+    }
+
+    function setChatRoomMode(mode) {
+      const fg = ensureFamilyGroupState();
+      const nextMode = mode === 'group' ? 'group' : 'private';
+      if (fg.mode === nextMode) return;
+      fg.mode = nextMode;
+      clearPendingReplyTo();
+      saveState();
+      renderFamilyGroupUI();
+      renderEntries({ scrollToBottom: true, smooth: false });
+      if (nextMode === 'group' && driveToken && (fg.folderId || driveFolderId)) {
+        syncFamilyGroupDrive({ silent: true }).catch(() => {});
+      }
+    }
+
+    async function updateFamilyGroupName(rawName, statusTargetId = 'diarioStatus') {
+      const cleanName = String(rawName || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (!cleanName) {
+        showStatus(statusTargetId, 'Escribe un nombre válido para el grupo.', 'error');
+        return false;
+      }
+      const fg = ensureFamilyGroupState();
+      fg.name = cleanName;
+      fg.nameUpdatedAt = new Date().toISOString();
+      saveState();
+      renderFamilyGroupUI();
+
+      if (driveToken && (fg.folderId || driveFolderId)) {
+        try {
+          await saveFamilyGroupToDrive();
+          showStatus(statusTargetId, `Nombre del grupo actualizado a "${cleanName}" y guardado en grupo_familiar.json.`, 'success');
+        } catch (err) {
+          showStatus(statusTargetId, `Nombre cambiado en local a "${cleanName}", pero no se pudo subir a Drive: ${err.message}`, 'error');
+        }
+      } else {
+        showStatus(statusTargetId, `Nombre del grupo guardado como "${cleanName}". Se sincronizará en grupo_familiar.json al conectar Drive.`, 'success');
+      }
+      return true;
+    }
+
+    const renameGroupModalEl = document.getElementById('renameGroupModal');
+    const renameGroupInputEl = document.getElementById('renameGroupInput');
+    function openRenameGroupModal() {
+      if (!renameGroupModalEl || !renameGroupInputEl) return;
+      renameGroupInputEl.value = getGroupDisplayName();
+      renameGroupModalEl.classList.add('open');
+      setTimeout(() => {
+        renameGroupInputEl.focus();
+        renameGroupInputEl.select();
+      }, 40);
+    }
+    function closeRenameGroupModal() {
+      if (renameGroupModalEl) renameGroupModalEl.classList.remove('open');
+    }
+
+    document.getElementById('btnRoomPrivate').addEventListener('click', () => setChatRoomMode('private'));
+    document.getElementById('btnRoomGroup').addEventListener('click', () => setChatRoomMode('group'));
+    document.getElementById('btnEditGroupNameChat').addEventListener('click', openRenameGroupModal);
+    document.getElementById('btnCloseRenameGroupModal').addEventListener('click', closeRenameGroupModal);
+    document.getElementById('btnCancelRenameGroup').addEventListener('click', closeRenameGroupModal);
+    if (renameGroupModalEl) {
+      renameGroupModalEl.addEventListener('click', (e) => {
+        if (e.target === renameGroupModalEl) closeRenameGroupModal();
+      });
+    }
+    document.getElementById('btnConfirmRenameGroup').addEventListener('click', async () => {
+      const ok = await updateFamilyGroupName(renameGroupInputEl.value, 'diarioStatus');
+      if (ok) closeRenameGroupModal();
+    });
+    if (renameGroupInputEl) {
+      renameGroupInputEl.addEventListener('keydown', async (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const ok = await updateFamilyGroupName(renameGroupInputEl.value, 'diarioStatus');
+          if (ok) closeRenameGroupModal();
+        }
+      });
+    }
+
+    document.getElementById('btnSaveGroupNameSettings').addEventListener('click', async () => {
+      const val = document.getElementById('groupNameSettingsInput').value;
+      await updateFamilyGroupName(val, 'familyGroupSettingsStatus');
+    });
+
+    document.getElementById('btnSaveGroupFolderSettings').addEventListener('click', async () => {
+      const raw = document.getElementById('groupFolderIdInput').value.trim();
+      const fg = ensureFamilyGroupState();
+      if (!raw) {
+        fg.folderId = '';
+        saveState();
+        renderFamilyGroupUI();
+        showStatus('familyGroupSettingsStatus', 'Carpeta compartida desvinculada.', 'info');
+        return;
+      }
+      const parsedId = extractDriveFolderId(raw);
+      if (!parsedId) {
+        showStatus('familyGroupSettingsStatus', 'No se reconoce ese enlace o ID de carpeta de Google Drive.', 'error');
+        return;
+      }
+      fg.folderId = parsedId;
+      saveState();
+      renderFamilyGroupUI();
+      if (driveToken) {
+        showStatus('familyGroupSettingsStatus', 'Carpeta vinculada. Sincronizando grupo_familiar.json...', 'info', false);
+        try {
+          await syncFamilyGroupDrive({ silent: false, statusTargetId: 'familyGroupSettingsStatus' });
+        } catch (err) {
+          showStatus('familyGroupSettingsStatus', 'Carpeta guardada, pero error al sincronizar: ' + err.message, 'error');
+        }
+      } else {
+        showStatus('familyGroupSettingsStatus', 'Carpeta compartida guardada. Conecta Google Drive arriba para sincronizar.', 'success');
+      }
+    });
+
+    document.getElementById('btnCreateSharedGroupFolder').addEventListener('click', async () => {
+      if (!driveToken) {
+        showStatus('familyGroupSettingsStatus', 'Conecta primero Google Drive arriba para crear la carpeta compartida.', 'error');
+        return;
+      }
+      const btn = document.getElementById('btnCreateSharedGroupFolder');
+      btn.disabled = true;
+      try {
+        const fg = ensureFamilyGroupState();
+        const folderName = `Eternity_${getGroupDisplayName().replace(/[^\w\sáéíóúÁÉÍÓÚñÑ-]/g, '').trim() || 'Grupo_Familiar'}`;
+        showStatus('familyGroupSettingsStatus', `Creando carpeta "${folderName}" en Google Drive...`, 'info', false);
+        const createRes = await driveFetch('https://www.googleapis.com/drive/v3/files?fields=id,name', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: folderName,
+            mimeType: 'application/vnd.google-apps.folder'
+          })
+        });
+        const folder = await createRes.json();
+        if (!folder.id) throw new Error('No se obtuvo el ID de la carpeta.');
+        fg.folderId = folder.id;
+        saveState();
+        renderFamilyGroupUI();
+        await saveFamilyGroupToDrive();
+        const shareUrl = `https://drive.google.com/drive/folders/${folder.id}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).catch(() => {});
+        }
+        showStatus(
+          'familyGroupSettingsStatus',
+          `Carpeta creada y vinculada (enlace copiado): compártela en Google Drive con tus hermanos con permiso de Editor y pásales el archivo .json familiar.`,
+          'success',
+          false
+        );
+      } catch (err) {
+        showStatus('familyGroupSettingsStatus', 'No se pudo crear la carpeta compartida: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnSyncGroupNow').addEventListener('click', async () => {
+      if (!driveToken) {
+        showStatus('diarioStatus', 'Conecta Google Drive arriba para sincronizar el Grupo Familiar.', 'error');
+        return;
+      }
+      try {
+        await syncFamilyGroupDrive({ silent: false, statusTargetId: 'diarioStatus' });
+      } catch (err) {
+        showStatus('diarioStatus', 'Error al sincronizar el grupo: ' + err.message, 'error');
+      }
+    });
+
+    document.getElementById('btnSyncGroupFromSettings').addEventListener('click', async () => {
+      if (!driveToken) {
+        showStatus('familyGroupSettingsStatus', 'Conecta primero Google Drive arriba para sincronizar.', 'error');
+        return;
+      }
+      try {
+        await syncFamilyGroupDrive({ silent: false, statusTargetId: 'familyGroupSettingsStatus' });
+      } catch (err) {
+        showStatus('familyGroupSettingsStatus', 'Error al sincronizar grupo_familiar.json: ' + err.message, 'error');
+      }
+    });
 
     // --- SELECTOR "¿QUIÉN HABLA CON PAPÁ?" (PERFILES INDIVIDUALES POR FAMILIAR) ---
     function normalizeSpeakerProfile(raw) {
@@ -6725,7 +7263,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
     // --- FUNCIÓN "↩ RESPONDER" ESTILO WHATSAPP ---
     function setPendingReplyTo(entryId) {
-      const entry = state.entries.find(e => String(e.id) === String(entryId));
+      const { entry } = findEntryWithRoom(entryId);
       if (!entry || !entry.replyText) return;
       const dadLabel = state.essence.dadName || 'Papá';
       const cleanExcerpt = String(entry.replyText).replace(/\s+/g, ' ').trim();
@@ -6864,9 +7402,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         tip: 'Por qué conviene hacerlo: hace que sus respuestas suenen mucho más naturales y fieles a cómo hablaba de verdad, evitando frases repetitivas.'
       },
       'family-chat': {
-        title: '&#128106; ¿Quién habla? · Chat Privado y Familia',
-        body: '<p>Elige aquí qué familiar está hablando ahora con Papá (o añade uno nuevo con <strong>+ Añadir familiar</strong>) para que se dirija a cada persona por su nombre, mote y recuerdos propios.</p><ul><li><strong>Chat Privado:</strong> Tus conversaciones se guardan de forma personal en tu dispositivo y en tu Google Drive.</li><li><strong>En familia / Grupo Familiar:</strong> Podéis compartir la esencia, perfiles, álbum y cápsulas mediante Google Drive o el archivo <code>.json</code> familiar, y usar <strong>&#8617; Responder</strong> en cualquier mensaje de Papá para contestarle manteniendo el hilo.</li></ul>',
-        tip: 'Consejo: si varios familiares usáis el mismo teléfono o compartís recuerdos, acordaos de cambiar este selector antes de enviar.'
+        title: '&#128106; Chat Privado y Grupo Familiar',
+        body: '<p>Con el conmutador superior puedes alternar al instante entre tu <strong>Chat Privado</strong> y el <strong>Grupo Familiar</strong> compartido con tus hermanos:</p><ul><li><strong>Chat Privado:</strong> Tus mensajes se guardan solo en tu dispositivo y en tu carpeta personal <code>Eternity_Diario</code>.</li><li><strong>Grupo Familiar:</strong> Sala compartida respaldada en <code>grupo_familiar.json</code> en Google Drive. Pulsa el lápiz <strong>&#9999;&#65039;</strong> junto al título del grupo (o en <em>Ajustes</em>) para personalizar el nombre y que se actualice automáticamente en los teléfonos de todos.</li><li><strong>¿Quién habla? y &#8617; Responder:</strong> Elige tu nombre antes de enviar y toca <em>&#8617; Responder</em> en cualquier burbuja de Papá para contestarle sin perder el hilo.</li></ul>',
+        tip: 'Consejo: vincula la carpeta compartida de Drive en Ajustes → Grupo Familiar y usa "Compartir con hermanos (.json)" para pasársela ya configurada.'
       },
       'walkie': {
         title: '&#127897;&#65039; Modo Walkie-Talkie',
@@ -6928,6 +7466,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       if (e.key !== 'Escape') return;
       if (featureInfoModalEl && featureInfoModalEl.classList.contains('open')) {
         closeFeatureInfoModal();
+      } else if (renameGroupModalEl && renameGroupModalEl.classList.contains('open')) {
+        closeRenameGroupModal();
       } else if (fullAppGuideModalEl && fullAppGuideModalEl.classList.contains('open')) {
         closeFullAppGuide();
       }
@@ -7908,11 +8448,17 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         driveAudioId: null
       };
 
+      const inGroupNow = isGroupChatMode();
+      const targetFolderId = getActiveUploadFolderId();
+      if (inGroupNow) {
+        entry.authorName = getCurrentAuthorLabel();
+      }
+
       try {
-        if (driveToken && driveFolderId) {
+        if (driveToken && targetFolderId) {
           const uMime = cleanAudioMimeType(entry.userAudioMime || 'audio/webm');
           const uExt = getAudioExtension(uMime);
-          const uAudioId = await uploadFileToDrive(`mi_voz_${entry.id}.${uExt}`, uMime, entry.userAudioBase64, true).catch(() => null);
+          const uAudioId = await uploadFileToDrive(`mi_voz_${entry.id}.${uExt}`, uMime, entry.userAudioBase64, true, targetFolderId).catch(() => null);
           if (uAudioId) entry.driveUserAudioId = uAudioId;
         }
 
@@ -7928,19 +8474,27 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           } catch (vErr) {
             audioErrorMsg = vErr.message;
           }
-          if (driveToken && driveFolderId && entry.audioBase64) {
-            const audioId = await uploadFileToDrive(`voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true).catch(() => null);
+          if (driveToken && targetFolderId && entry.audioBase64) {
+            const audioId = await uploadFileToDrive(`voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true, targetFolderId).catch(() => null);
             if (audioId) entry.driveAudioId = audioId;
           }
         }
 
-        state.entries.unshift(entry);
+        if (inGroupNow) {
+          ensureFamilyGroupState().entries.unshift(entry);
+        } else {
+          state.entries.unshift(entry);
+        }
         saveState();
-        if (driveToken && driveFolderId) {
+        if (inGroupNow) {
+          if (driveToken && (ensureFamilyGroupState().folderId || driveFolderId)) {
+            saveFamilyGroupToDrive().catch(() => {});
+          }
+        } else if (driveToken && driveFolderId) {
           backupJournalJsonToDrive().catch(() => {});
         }
         renderEntries({ scrollToBottom: true });
-        maybeScheduleLongTermMemoryUpdate();
+        if (!inGroupNow) maybeScheduleLongTermMemoryUpdate();
 
         if (entry.audioBase64) {
           setWalkieUiState('speaking');
@@ -9200,7 +9754,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     const memorizeTextInputEl = document.getElementById('memorizeTextInput');
 
     function openMemorizeModalForEntry(entryId, side = 'user') {
-      const entry = state.entries.find(e => String(e.id) === String(entryId));
+      const { entry } = findEntryWithRoom(entryId);
       let prefill = '';
       if (entry) {
         if (side === 'dad') {
@@ -10284,6 +10838,12 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         memoryMeta: state.memoryMeta || {},
         celebratedDates: state.celebratedDates || {},
         notificationsEnabled: Boolean(state.notificationsEnabled),
+        familyGroup: {
+          name: getGroupDisplayName(),
+          nameUpdatedAt: ensureFamilyGroupState().nameUpdatedAt || null,
+          folderId: ensureFamilyGroupState().folderId || '',
+          entries: ensureFamilyGroupState().entries || []
+        },
         entries: state.entries || []
       };
 
@@ -10383,6 +10943,24 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           if (typeof data.longTermMemory === 'string') state.longTermMemory = data.longTermMemory;
           if (data.memoryMeta) state.memoryMeta = { ...state.memoryMeta, ...data.memoryMeta };
           if (data.celebratedDates) state.celebratedDates = { ...state.celebratedDates, ...data.celebratedDates };
+          if (data.familyGroup && typeof data.familyGroup === 'object') {
+            const fg = ensureFamilyGroupState();
+            const incName = typeof data.familyGroup.name === 'string' ? data.familyGroup.name.trim().slice(0, 60) : '';
+            const incTs = data.familyGroup.nameUpdatedAt ? Date.parse(data.familyGroup.nameUpdatedAt) : 0;
+            const locTs = fg.nameUpdatedAt ? Date.parse(fg.nameUpdatedAt) : 0;
+            if (incName && (!fg.nameUpdatedAt || incTs >= locTs)) {
+              fg.name = incName;
+              fg.nameUpdatedAt = data.familyGroup.nameUpdatedAt || new Date().toISOString();
+            }
+            const incFolder = extractDriveFolderId(data.familyGroup.folderId || '');
+            if (incFolder) fg.folderId = incFolder;
+            if (Array.isArray(data.familyGroup.entries)) {
+              const gById = new Map();
+              for (const item of fg.entries) if (item && item.id) gById.set(String(item.id), item);
+              for (const item of data.familyGroup.entries) if (item && item.id) gById.set(String(item.id), item);
+              fg.entries = Array.from(gById.values()).sort((a, b) => Number(b.id) - Number(a.id));
+            }
+          }
           if (Array.isArray(data.entries)) {
             const byId = new Map();
             for (const item of state.entries) if (item && item.id) byId.set(String(item.id), item);
@@ -10589,6 +11167,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           fishVoiceId: document.getElementById('fishVoiceId').value.trim() || state.settings.fishVoiceId || '',
           googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID
         },
+        familyGroup: {
+          name: getGroupDisplayName(),
+          nameUpdatedAt: ensureFamilyGroupState().nameUpdatedAt || null,
+          folderId: ensureFamilyGroupState().folderId || ''
+        },
         ultima_noticia_timestamp: state.ultima_noticia_timestamp || null
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -10682,6 +11265,18 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               googleClientId: (data.settings.googleClientId || '').trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID
             };
           }
+          if (data.familyGroup && typeof data.familyGroup === 'object') {
+            const fg = ensureFamilyGroupState();
+            const incName = typeof data.familyGroup.name === 'string' ? data.familyGroup.name.trim().slice(0, 60) : '';
+            const incTs = data.familyGroup.nameUpdatedAt ? Date.parse(data.familyGroup.nameUpdatedAt) : 0;
+            const locTs = fg.nameUpdatedAt ? Date.parse(fg.nameUpdatedAt) : 0;
+            if (incName && (!fg.nameUpdatedAt || incTs >= locTs)) {
+              fg.name = incName;
+              fg.nameUpdatedAt = data.familyGroup.nameUpdatedAt || new Date().toISOString();
+            }
+            const incFolder = extractDriveFolderId(data.familyGroup.folderId || '');
+            if (incFolder) fg.folderId = incFolder;
+          }
           const importedNewsTs = normalizeTimestamp(data.ultima_noticia_timestamp ?? data.essence?.ultima_noticia_timestamp);
           if (importedNewsTs !== null) state.ultima_noticia_timestamp = importedNewsTs;
           saveState();
@@ -10692,6 +11287,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           renderEntries();
           if (driveToken && driveFolderId) {
             backupJournalJsonToDrive().catch(() => {});
+          }
+          if (driveToken && (ensureFamilyGroupState().folderId || driveFolderId)) {
+            syncFamilyGroupDrive({ silent: true }).catch(() => {});
           }
           const needsGeminiHint = !state.settings.geminiKey
             ? ' Ahora pega tu clave gratuita de Gemini arriba, pon tu mote en Su Esencia y conecta tu Google Drive.'
@@ -11302,9 +11900,10 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       return driveFolderId;
     }
 
-    async function uploadFileToDrive(filename, mimeType, blobOrBase64, isBase64 = false) {
-      if (!driveToken || !driveFolderId) return null;
-      const metadata = { name: filename, parents: [driveFolderId] };
+    async function uploadFileToDrive(filename, mimeType, blobOrBase64, isBase64 = false, customFolderId = null) {
+      const targetParent = customFolderId || driveFolderId;
+      if (!driveToken || !targetParent) return null;
+      const metadata = { name: filename, parents: [targetParent] };
       const form = new FormData();
       form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
 
@@ -11318,7 +11917,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         form.append('file', blobOrBase64);
       }
 
-      const res = await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+      const res = await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id', {
         method: 'POST',
         body: form
       });
@@ -11744,7 +12343,149 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       if (changedCount || (data.files && data.files.length === 0 && (state.entries.length > 0 || state.longTermMemory || state.essence.specialDates.length > 0 || state.essence.familyMembers.length > 0 || state.essence.realVoiceSamples.length > 0 || state.essence.speakerProfiles.length > 0 || state.essence.timeCapsules.length > 0 || state.essence.gallery.length > 0 || state.essence.livedAnecdotes.length > 0 || state.essence.learnedNotes.length > 0 || state.essence.newsSources.length > 0 || essenceChangedForRemote))) {
         await backupJournalJsonToDrive();
       }
+      await syncFamilyGroupDrive({ silent: true }).catch(() => {});
       renderEntries();
+    }
+
+    // --- SINCRONIZACIÓN DE GRUPO FAMILIAR (grupo_familiar.json EN GOOGLE DRIVE) ---
+    async function saveFamilyGroupToDrive() {
+      const fg = ensureFamilyGroupState();
+      const targetFolder = fg.folderId || driveFolderId;
+      if (!driveToken || !targetFolder) return null;
+
+      const cleanGroupEntries = (fg.entries || []).map(e => {
+        const copy = { ...e };
+        if (copy.driveAudioId) delete copy.audioBase64;
+        if (copy.drivePhotoId) delete copy.photoDataUrl;
+        if (copy.driveUserAudioId) delete copy.userAudioBase64;
+        if (copy.videoBase64) delete copy.videoBase64;
+        if (copy.replyText && copy.videoFrames) delete copy.videoFrames;
+        return copy;
+      });
+
+      const payload = {
+        app: 'Eternity',
+        version: 1,
+        groupName: getGroupDisplayName(),
+        groupNameUpdatedAt: fg.nameUpdatedAt || new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        entries: cleanGroupEntries
+      };
+      const jsonBlob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+
+      const q = encodeURIComponent(`'${targetFolder}' in parents and name='${FAMILY_GROUP_FILE_NAME}' and trashed=false`);
+      const res = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=files(id)`);
+      const data = await res.json();
+
+      if (data.files && data.files.length > 0) {
+        const fileId = data.files[0].id;
+        await driveFetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(fileId)}?uploadType=media&supportsAllDrives=true`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: jsonBlob
+        });
+      } else {
+        await uploadFileToDrive(FAMILY_GROUP_FILE_NAME, 'application/json', jsonBlob, false, targetFolder);
+      }
+
+      fg.lastSyncedAt = new Date().toISOString();
+      saveState();
+      renderFamilyGroupUI();
+      return true;
+    }
+
+    async function syncFamilyGroupDrive(options = {}) {
+      const { silent = true, statusTargetId = 'diarioStatus' } = options || {};
+      const fg = ensureFamilyGroupState();
+      const targetFolder = fg.folderId || driveFolderId;
+      if (!driveToken || !targetFolder) return false;
+
+      // 1. Subir adjuntos locales del grupo que aún no tengan ID en Drive
+      let uploadedPending = false;
+      for (const entry of fg.entries) {
+        if (entry.photoDataUrl && !entry.drivePhotoId) {
+          const pid = await uploadFileToDrive(`grupo_foto_${entry.id}.jpg`, 'image/jpeg', entry.photoDataUrl, true, targetFolder).catch(() => null);
+          if (pid) { entry.drivePhotoId = pid; uploadedPending = true; }
+        }
+        if (entry.userAudioBase64 && !entry.driveUserAudioId) {
+          const uMime = cleanAudioMimeType(entry.userAudioMime || 'audio/webm');
+          const uExt = getAudioExtension(uMime);
+          const uaid = await uploadFileToDrive(`grupo_mi_voz_${entry.id}.${uExt}`, uMime, entry.userAudioBase64, true, targetFolder).catch(() => null);
+          if (uaid) { entry.driveUserAudioId = uaid; uploadedPending = true; }
+        }
+        if (entry.audioBase64 && !entry.driveAudioId) {
+          const aid = await uploadFileToDrive(`grupo_voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true, targetFolder).catch(() => null);
+          if (aid) { entry.driveAudioId = aid; uploadedPending = true; }
+        }
+      }
+
+      // 2. Leer grupo_familiar.json remoto
+      const q = encodeURIComponent(`'${targetFolder}' in parents and name='${FAMILY_GROUP_FILE_NAME}' and trashed=false`);
+      const res = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=files(id)`);
+      const data = await res.json();
+
+      let remoteEntries = [];
+      let remoteName = '';
+      let remoteNameUpdatedAt = null;
+      let fileExistsRemote = false;
+
+      if (data.files && data.files.length > 0) {
+        fileExistsRemote = true;
+        const fileId = data.files[0].id;
+        const fileRes = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&supportsAllDrives=true`);
+        const parsed = await fileRes.json().catch(() => null);
+        if (parsed && typeof parsed === 'object') {
+          if (typeof parsed.groupName === 'string' && parsed.groupName.trim()) {
+            remoteName = parsed.groupName.trim().slice(0, 60);
+          }
+          remoteNameUpdatedAt = parsed.groupNameUpdatedAt || parsed.updatedAt || null;
+          if (Array.isArray(parsed.entries)) remoteEntries = parsed.entries;
+        }
+      }
+
+      // 3. Sincronizar nombre personalizado del grupo (gana el cambio más reciente para actualizar todos los teléfonos)
+      let nameChangedForRemote = false;
+      const localNameTs = fg.nameUpdatedAt ? Date.parse(fg.nameUpdatedAt) : 0;
+      const remoteNameTs = remoteNameUpdatedAt ? Date.parse(remoteNameUpdatedAt) : 0;
+      if (remoteName) {
+        if (!fg.nameUpdatedAt || remoteNameTs > localNameTs) {
+          fg.name = remoteName;
+          fg.nameUpdatedAt = remoteNameUpdatedAt || new Date().toISOString();
+        } else if (fg.name !== remoteName) {
+          nameChangedForRemote = true;
+        }
+      } else if (fg.name && (fg.name !== 'Grupo Familiar' || fg.nameUpdatedAt)) {
+        nameChangedForRemote = true;
+      }
+
+      // 4. Fusionar mensajes del grupo por ID
+      const byId = new Map();
+      for (const re of remoteEntries) {
+        if (re && re.id) byId.set(String(re.id), re);
+      }
+      for (const le of fg.entries) {
+        if (!le || !le.id) continue;
+        const key = String(le.id);
+        const existing = byId.get(key);
+        byId.set(key, existing ? { ...existing, ...le } : le);
+      }
+      const mergedEntries = Array.from(byId.values()).sort((a, b) => Number(b.id) - Number(a.id));
+      const entriesChangedForRemote = mergedEntries.length !== remoteEntries.length;
+      fg.entries = mergedEntries;
+      fg.lastSyncedAt = new Date().toISOString();
+      saveState();
+      renderFamilyGroupUI();
+
+      if (uploadedPending || nameChangedForRemote || entriesChangedForRemote || (!fileExistsRemote && (fg.entries.length > 0 || fg.name !== 'Grupo Familiar' || Boolean(fg.folderId)))) {
+        await saveFamilyGroupToDrive();
+      }
+      if (isGroupChatMode()) {
+        renderEntries();
+      }
+      if (!silent) {
+        showStatus(statusTargetId, `Grupo "${getGroupDisplayName()}" sincronizado (${fg.entries.length} mensajes en grupo_familiar.json).`, 'success');
+      }
+      return true;
     }
 
     async function backupJournalJsonToDrive() {
@@ -11984,6 +12725,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     function formatHistoricalUserEntry(entry) {
       const chunks = [];
       if (entry.date) chunks.push(`[${entry.date}]`);
+      if (entry.authorName) chunks.push(`[${entry.authorName}]`);
       if (entry.specialOccasion) chunks.push(`(Día especial: ${entry.specialOccasion})`);
       if (entry.replyTo && entry.replyTo.text) {
         chunks.push(`(Respondiendo a lo que dijiste: "${entry.replyTo.text.slice(0, 120)}")`);
@@ -11996,7 +12738,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     }
 
     function buildGeminiContentsWithHistory(currentUserParts, excludeEntryId = null) {
-      let pool = state.entries;
+      let pool = getActiveEntriesArray();
       if (excludeEntryId !== null) {
         const idx = pool.findIndex(e => String(e.id) === String(excludeEntryId));
         pool = idx >= 0 ? pool.slice(idx + 1) : pool.filter(e => String(e.id) !== String(excludeEntryId));
@@ -12121,9 +12863,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         ? `\nGUÍA PRINCIPAL DE ESTILO Y NATURALIDAD — "PERFIL DE HABLA REAL" (aprendido al escuchar sus notas de voz reales — sigue su entonación, ritmo, vocabulario cotidiano y forma real de hablar, SIN repetir jamás muletillas ni frases idénticas en mensajes consecutivos):\n${realSpeechProfileText}\n`
         : '';
 
+      const groupContextSection = isGroupChatMode()
+        ? `\nSALA ACTUAL: Estás conversando en el grupo familiar llamado "${getGroupDisplayName()}" donde participan varios miembros de la familia (el mensaje actual te lo envía ${getCurrentAuthorLabel()}). Respóndele con naturalidad dirigiéndote a quien escribe y teniendo en cuenta la charla compartida del grupo.\n`
+        : '';
+
       const systemPrompt = `Eres ${dadName || 'Papá'}, un padre cariñoso que conversa con naturalidad, cercanía y calidez cotidiana con ${activeSpeaker ? `${activeSpeaker.name}${activeSpeaker.relation ? ` (${activeSpeaker.relation})` : ''}` : `su hijo/a ${userName || ''}`}.
 Responde SIEMPRE en primera persona, con tu habla natural de cada día y de forma CONCISA: entre 2 y 4 frases cortas (como una nota de voz espontánea de WhatsApp, sin listas, sin asteriscos ni formalismos).
-${activeSpeakerSection}${realSpeechSection}
+${groupContextSection}${activeSpeakerSection}${realSpeechSection}
 ESTILO DE CONVERSACIÓN NATURAL Y EQUILIBRADO (REGLAS OBLIGATORIAS):
 1. Prioriza responder de forma espontánea y directa al tema actual de lo que estáis hablando ahora mismo, como un padre de verdad en una charla cotidiana.
 2. USO EQUILIBRADO DE "SU ESENCIA": Los recuerdos, aficiones, frases, anécdotas y datos de "Su Esencia" que aparecen abajo son tu CONTEXTO DE FONDO para mantener tu personalidad y coherencia. NO debes forzar ni meter recuerdos, aficiones ni frases de "Su Esencia" en cada respuesta; sácalos únicamente cuando vengan de forma totalmente natural a cuento del tema actual.
@@ -12423,10 +13169,14 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       const currentReplyTo = pendingReplyTo ? { ...pendingReplyTo } : null;
       const hasGemini = Boolean(state.settings.geminiKey);
 
+      const inGroupNow = isGroupChatMode();
+      const targetFolderId = getActiveUploadFolderId();
+
       const entry = {
         id: Date.now().toString(),
         timestamp: Date.now(),
         date: new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }),
+        authorName: inGroupNow ? getCurrentAuthorLabel() : null,
         favorite: false,
         replyTo: currentReplyTo,
         userText: text,
@@ -12464,23 +13214,23 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           });
         }
 
-        if (entry.photoDataUrl && driveToken && driveFolderId) {
-          showStatus('diarioStatus', 'Subiendo foto a Eternity_Diario en Google Drive...', 'info', false);
-          const photoId = await uploadFileToDrive(`foto_${entry.id}.jpg`, 'image/jpeg', entry.photoDataUrl, true);
+        if (entry.photoDataUrl && driveToken && targetFolderId) {
+          showStatus('diarioStatus', `Subiendo foto a ${inGroupNow ? getGroupDisplayName() : DRIVE_FOLDER_NAME} en Google Drive...`, 'info', false);
+          const photoId = await uploadFileToDrive(`${inGroupNow ? 'grupo_' : ''}foto_${entry.id}.jpg`, 'image/jpeg', entry.photoDataUrl, true, targetFolderId);
           if (photoId) entry.drivePhotoId = photoId;
         }
 
-        if (currentVideo && currentVideo.file && driveToken && driveFolderId) {
-          showStatus('diarioStatus', 'Subiendo vídeo a Eternity_Diario en Google Drive...', 'info', false);
-          const videoId = await uploadFileToDrive(`video_${entry.id}.${currentVideo.ext}`, currentVideo.mimeType, currentVideo.file, false);
+        if (currentVideo && currentVideo.file && driveToken && targetFolderId) {
+          showStatus('diarioStatus', `Subiendo vídeo a ${inGroupNow ? getGroupDisplayName() : DRIVE_FOLDER_NAME} en Google Drive...`, 'info', false);
+          const videoId = await uploadFileToDrive(`${inGroupNow ? 'grupo_' : ''}video_${entry.id}.${currentVideo.ext}`, currentVideo.mimeType, currentVideo.file, false, targetFolderId);
           if (videoId) entry.driveVideoId = videoId;
         }
 
-        if (entry.userAudioBase64 && driveToken && driveFolderId) {
+        if (entry.userAudioBase64 && driveToken && targetFolderId) {
           showStatus('diarioStatus', 'Guardando tu nota de voz en Google Drive...', 'info', false);
           const uMime = cleanAudioMimeType(entry.userAudioMime || 'audio/webm');
           const uExt = getAudioExtension(uMime);
-          const uAudioId = await uploadFileToDrive(`mi_voz_${entry.id}.${uExt}`, uMime, entry.userAudioBase64, true);
+          const uAudioId = await uploadFileToDrive(`${inGroupNow ? 'grupo_' : ''}mi_voz_${entry.id}.${uExt}`, uMime, entry.userAudioBase64, true, targetFolderId);
           if (uAudioId) entry.driveUserAudioId = uAudioId;
         }
 
@@ -12510,34 +13260,45 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           try {
             entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
           } catch (voiceErr) {
-            state.entries.unshift(entry);
+            if (inGroupNow) ensureFamilyGroupState().entries.unshift(entry);
+            else state.entries.unshift(entry);
             saveState();
-            if (driveToken && driveFolderId) {
+            if (inGroupNow && driveToken && targetFolderId) {
+              await saveFamilyGroupToDrive().catch(() => {});
+            } else if (!inGroupNow && driveToken && driveFolderId) {
               await backupJournalJsonToDrive().catch(() => {});
             }
             resetComposer(Boolean(currentVideo));
             renderEntries({ scrollToBottom: true });
-            maybeScheduleLongTermMemoryUpdate();
+            if (!inGroupNow) maybeScheduleLongTermMemoryUpdate();
             showStatus('diarioStatus', 'Respuesta guardada en texto, pero falló el audio: ' + voiceErr.message, 'error');
             return;
           }
 
-          if (driveToken && driveFolderId && entry.audioBase64) {
+          if (driveToken && targetFolderId && entry.audioBase64) {
             showStatus('diarioStatus', 'Guardando su nota de voz MP3 en Google Drive...', 'info', false);
-            const audioId = await uploadFileToDrive(`voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true);
+            const audioId = await uploadFileToDrive(`${inGroupNow ? 'grupo_' : ''}voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true, targetFolderId);
             if (audioId) entry.driveAudioId = audioId;
           }
         }
 
-        state.entries.unshift(entry);
+        if (inGroupNow) {
+          ensureFamilyGroupState().entries.unshift(entry);
+        } else {
+          state.entries.unshift(entry);
+        }
         saveState();
-        if (driveToken && driveFolderId) {
+        if (inGroupNow) {
+          if (driveToken && targetFolderId) {
+            await saveFamilyGroupToDrive().catch(() => {});
+          }
+        } else if (driveToken && driveFolderId) {
           await backupJournalJsonToDrive();
         }
 
         resetComposer(Boolean(currentVideo));
         renderEntries({ scrollToBottom: true });
-        maybeScheduleLongTermMemoryUpdate();
+        if (!inGroupNow) maybeScheduleLongTermMemoryUpdate();
 
         if (effectiveWithVoice && entry.audioBase64) {
           showStatus('diarioStatus', 'Nota de voz lista y guardada.', 'success');
@@ -12569,7 +13330,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
     // --- GENERAR VOZ BAJO DEMANDA PARA UNA ENTRADA EXISTENTE ---
     async function generateVoiceForEntry(entryId, triggerBtn) {
-      const entry = state.entries.find(e => String(e.id) === String(entryId));
+      const { entry, room } = findEntryWithRoom(entryId);
       if (!entry) return;
       if (triggerBtn) {
         triggerBtn.disabled = true;
@@ -12614,14 +13375,17 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         showStatus('diarioStatus', 'Grabando su nota de voz MP3...', 'info', false);
         entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
 
-        if (driveToken && driveFolderId && entry.audioBase64) {
-          showStatus('diarioStatus', 'Guardando audio MP3 en tu Google Drive...', 'info', false);
-          const audioId = await uploadFileToDrive(`voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true);
+        const targetFolder = room === 'group' ? (ensureFamilyGroupState().folderId || driveFolderId) : driveFolderId;
+        if (driveToken && targetFolder && entry.audioBase64) {
+          showStatus('diarioStatus', 'Guardando audio MP3 en Google Drive...', 'info', false);
+          const audioId = await uploadFileToDrive(`${room === 'group' ? 'grupo_' : ''}voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true, targetFolder);
           if (audioId) entry.driveAudioId = audioId;
         }
 
         saveState();
-        if (driveToken && driveFolderId) {
+        if (room === 'group') {
+          if (driveToken && targetFolder) await saveFamilyGroupToDrive().catch(() => {});
+        } else if (driveToken && driveFolderId) {
           await backupJournalJsonToDrive();
         }
         renderEntries();
@@ -12640,30 +13404,45 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
     // --- MARCAR / DESMARCAR FAVORITOS (?) ---
     async function toggleFavoriteEntry(entryId) {
-      const entry = state.entries.find(e => String(e.id) === String(entryId));
+      const { entry, room } = findEntryWithRoom(entryId);
       if (!entry) return;
       entry.favorite = !entry.favorite;
       saveState();
       renderEntries();
-      if (driveToken && driveFolderId) {
+      if (room === 'group') {
+        if (driveToken && (ensureFamilyGroupState().folderId || driveFolderId)) {
+          saveFamilyGroupToDrive().catch(() => {});
+        }
+      } else if (driveToken && driveFolderId) {
         backupJournalJsonToDrive().catch(() => {});
       }
     }
 
     // --- ELIMINAR ENTRADA ---
     async function deleteEntry(entryId) {
-      if (!confirm('¿Seguro que deseas borrar esta entrada de tu diario?')) return;
-      state.entries = state.entries.filter(e => String(e.id) !== String(entryId));
+      const { entry, room } = findEntryWithRoom(entryId);
+      if (!entry) return;
+      if (!confirm(room === 'group' ? `¿Seguro que deseas borrar este mensaje de "${getGroupDisplayName()}"?` : '¿Seguro que deseas borrar esta entrada de tu diario?')) return;
+      if (room === 'group') {
+        const fg = ensureFamilyGroupState();
+        fg.entries = fg.entries.filter(e => String(e.id) !== String(entryId));
+      } else {
+        state.entries = state.entries.filter(e => String(e.id) !== String(entryId));
+      }
       saveState();
       renderEntries();
-      if (driveToken && driveFolderId) {
+      if (room === 'group') {
+        if (driveToken && (ensureFamilyGroupState().folderId || driveFolderId)) {
+          await saveFamilyGroupToDrive().catch(() => {});
+        }
+      } else if (driveToken && driveFolderId) {
         try {
           await backupJournalJsonToDrive();
         } catch (err) {
           console.warn('Error actualizando diario en Drive tras borrar:', err);
         }
       }
-      showStatus('diarioStatus', 'Entrada eliminada del diario.', 'info');
+      showStatus('diarioStatus', room === 'group' ? 'Mensaje eliminado del grupo.' : 'Entrada eliminada del diario.', 'info');
     }
 
     // --- UTILIDADES DE FECHA, REPRODUCTOR DE VOZ WHATSAPP, CHAT Y BIBLIOTECA ---
@@ -13088,9 +13867,13 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         const listenLaterBtn = !entry.replyText
           ? `<button type="button" class="pill-btn" style="margin-top:6px;" data-generate-voice="${safeId}">&#128266; Escuchar con su voz</button>`
           : '';
+        const authorBadgeHtml = entry.authorName
+          ? `<div class="bubble-author-badge">&#128100; ${escapeHtml(entry.authorName)}</div>`
+          : '';
         html += `
           <div class="chat-row from-user" data-entry-id="${safeId}">
             <div class="bubble bubble-user ${isFav ? 'is-fav-bubble' : ''}">
+              ${authorBadgeHtml}
               ${quotedRefHtml}
               ${photoHtml}
               ${videoHtml}
@@ -13169,9 +13952,19 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       const container = document.getElementById('entriesContainer');
       const dadLabel = escapeHtml(state.essence.dadName || 'Papá');
       const avatarSrc = state.essence.avatarBase64 || DEFAULT_AVATAR;
+      const inGroup = isGroupChatMode();
+      const activeList = getActiveEntriesArray();
 
-      if (!state.entries.length) {
-        container.innerHTML = `
+      if (!activeList.length) {
+        container.innerHTML = inGroup
+          ? `
+          <div class="card empty-diary">
+            Bienvenido a <strong>${escapeHtml(getGroupDisplayName())}</strong>.<br/>
+            Aquí aparecerá la conversación compartida con tus hermanos y <strong>${dadLabel}</strong>.<br/>
+            Elige quién habla arriba y envía el primer mensaje, o pulsa <em>Sincronizar grupo</em> si tus hermanos ya escribieron.
+          </div>
+        `
+          : `
           <div class="card empty-diary">
             Aquí aparecerá vuestra conversación continua con sus notas de voz, fotos y vídeos.<br/>
             Escribe o graba abajo tu primer mensaje para <strong>${dadLabel}</strong>.
@@ -13181,8 +13974,8 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       }
 
       // Orden cronológico de arriba (más antiguo) hacia abajo (más reciente)
-      const chronological = state.entries.slice().reverse();
-      const latestDadEntry = state.entries.find(e => Boolean(e && e.replyText));
+      const chronological = activeList.slice().reverse();
+      const latestDadEntry = activeList.find(e => Boolean(e && e.replyText));
       const latestDadEntryId = latestDadEntry ? String(latestDadEntry.id) : '';
       let lastDayKey = '';
       const chunks = [];
@@ -13361,7 +14154,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
     }
 
     async function downloadOrShareEntryMp3(entryId, triggerBtn) {
-      const entry = state.entries.find(e => String(e.id) === String(entryId));
+      const { entry, room } = findEntryWithRoom(entryId);
       if (!entry || !entry.replyText) return;
 
       const origHtml = triggerBtn ? triggerBtn.innerHTML : '';
@@ -13405,12 +14198,15 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
           cleanBase64 = entry.audioBase64.includes(',') ? entry.audioBase64.split(',')[1] : entry.audioBase64;
 
-          if (driveToken && driveFolderId && entry.audioBase64) {
-            const audioId = await uploadFileToDrive(`voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true).catch(() => null);
+          const targetFolder = room === 'group' ? (ensureFamilyGroupState().folderId || driveFolderId) : driveFolderId;
+          if (driveToken && targetFolder && entry.audioBase64) {
+            const audioId = await uploadFileToDrive(`${room === 'group' ? 'grupo_' : ''}voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true, targetFolder).catch(() => null);
             if (audioId) entry.driveAudioId = audioId;
           }
           saveState();
-          if (driveToken && driveFolderId) {
+          if (room === 'group') {
+            if (driveToken && targetFolder) saveFamilyGroupToDrive().catch(() => {});
+          } else if (driveToken && driveFolderId) {
             backupJournalJsonToDrive().catch(() => {});
           }
           renderEntries();
