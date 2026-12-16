@@ -11084,12 +11084,11 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         if (entry.audioBase64) {
           const audioSrc = `data:audio/mpeg;base64,${entry.audioBase64}`;
           dadAudioHtml = buildWaVoicePlayerHtml(audioSrc, 'Nota de voz');
-          mp3DownloadBtn = `<a class="bubble-action-link" href="${audioSrc}" download="voz_${safeId}.mp3" title="Descargar MP3">&#8595; MP3</a>`;
+          mp3DownloadBtn = `<button type="button" class="bubble-action-link" data-download-mp3="${safeId}" title="Guardar o compartir nota de voz MP3">&#8595; MP3</button>`;
         } else if (entry.driveAudioId) {
           const cachedAudio = driveBlobCache.get(entry.driveAudioId);
           if (cachedAudio) {
             dadAudioHtml = buildWaVoicePlayerHtml(cachedAudio, 'Nota de voz');
-            mp3DownloadBtn = `<a class="bubble-action-link" href="${cachedAudio}" download="voz_${safeId}.mp3" title="Descargar MP3">&#8595; MP3</a>`;
           } else {
             dadAudioHtml = `
               <div class="drive-media-placeholder" data-drive-audio-id="${escapeHtml(entry.driveAudioId)}" data-entry-ref="${safeId}">
@@ -11098,12 +11097,14 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
               </div>
             `;
           }
+          mp3DownloadBtn = `<button type="button" class="bubble-action-link" data-download-mp3="${safeId}" title="Guardar o compartir nota de voz MP3">&#8595; MP3</button>`;
         } else {
           dadAudioHtml = `
             <button type="button" class="pill-btn pill-gold" data-generate-voice="${safeId}">
               &#128266; Escuchar con su voz
             </button>
           `;
+          mp3DownloadBtn = `<button type="button" class="bubble-action-link" data-download-mp3="${safeId}" data-generate-first="1" title="Generar nota de voz y guardar/compartir MP3">&#128266; Generar y descargar MP3</button>`;
         }
 
         html += `
@@ -11304,7 +11305,212 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       }
     }
 
+    // --- DESCARGA Y COMPARTIDO REAL DE MP3 (CAPACITOR ANDROID FILESYSTEM + SHARE / WEB SHARE / DESCARGA PC) ---
+    function buildEntryMp3FileName(entry) {
+      const ts = Number(entry?.timestamp) || Number(entry?.id) || Date.now();
+      const dt = new Date(ts);
+      const validDt = Number.isNaN(dt.getTime()) ? new Date() : dt;
+      const y = validDt.getFullYear();
+      const m = String(validDt.getMonth() + 1).padStart(2, '0');
+      const d = String(validDt.getDate()).padStart(2, '0');
+      const hh = String(validDt.getHours()).padStart(2, '0');
+      const mm = String(validDt.getMinutes()).padStart(2, '0');
+      return `Papa_${y}-${m}-${d}_${hh}-${mm}.mp3`;
+    }
+
+    function base64ToUint8Array(base64Str) {
+      const clean = String(base64Str || '').includes(',') ? String(base64Str).split(',')[1] : String(base64Str || '');
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    async function downloadOrShareEntryMp3(entryId, triggerBtn) {
+      const entry = state.entries.find(e => String(e.id) === String(entryId));
+      if (!entry || !entry.replyText) return;
+
+      const origHtml = triggerBtn ? triggerBtn.innerHTML : '';
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = 'Preparando MP3...';
+      }
+
+      try {
+        let cleanBase64 = '';
+        const needsGenerate = !entry.audioBase64 && !entry.driveAudioId;
+
+        if (entry.audioBase64) {
+          cleanBase64 = entry.audioBase64.includes(',') ? entry.audioBase64.split(',')[1] : entry.audioBase64;
+        } else if (entry.driveAudioId) {
+          const cachedObjUrl = driveBlobCache.get(entry.driveAudioId);
+          if (cachedObjUrl) {
+            const resp = await fetch(cachedObjUrl);
+            const buf = await resp.arrayBuffer();
+            cleanBase64 = arrayBufferToBase64(buf);
+          } else if (driveToken) {
+            showStatus('diarioStatus', 'Descargando nota de voz desde Google Drive...', 'info', false);
+            const resp = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(entry.driveAudioId)}?alt=media`);
+            const buf = await resp.arrayBuffer();
+            cleanBase64 = arrayBufferToBase64(buf);
+            const blobUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+            driveBlobCache.set(entry.driveAudioId, blobUrl);
+          } else {
+            showStatus('diarioStatus', 'Conecta tu Google Drive arriba para descargar esta nota de voz MP3.', 'error');
+            return;
+          }
+        } else {
+          // Mensaje antiguo sin audio todavía: generamos el MP3 primero con Fish Audio
+          if (!state.settings.fishKey || !state.settings.fishVoiceId) {
+            showStatus('diarioStatus', 'Configura tu API Key de Fish Audio y el Reference ID de su voz en Ajustes para generar el MP3.', 'error');
+            return;
+          }
+          setPresenceState('recording');
+          if (triggerBtn) triggerBtn.textContent = 'Generando voz...';
+          showStatus('diarioStatus', 'Generando su nota de voz MP3 para descargarla...', 'info', false);
+          entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
+          cleanBase64 = entry.audioBase64.includes(',') ? entry.audioBase64.split(',')[1] : entry.audioBase64;
+
+          if (driveToken && driveFolderId && entry.audioBase64) {
+            const audioId = await uploadFileToDrive(`voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true).catch(() => null);
+            if (audioId) entry.driveAudioId = audioId;
+          }
+          saveState();
+          if (driveToken && driveFolderId) {
+            backupJournalJsonToDrive().catch(() => {});
+          }
+          renderEntries();
+        }
+
+        if (!cleanBase64) {
+          throw new Error('No se pudo obtener el contenido del audio MP3.');
+        }
+
+        const fileName = buildEntryMp3FileName(entry);
+        const bytes = base64ToUint8Array(cleanBase64);
+        const mp3Blob = new Blob([bytes], { type: 'audio/mpeg' });
+        const mp3File = typeof File !== 'undefined'
+          ? new File([mp3Blob], fileName, { type: 'audio/mpeg' })
+          : null;
+
+        // 1. Modo nativo Android (Capacitor): @capacitor/filesystem + @capacitor/share
+        if (isCapacitorNative()) {
+          const fsPlugin = window.Capacitor?.Plugins?.Filesystem;
+          const sharePlugin = window.Capacitor?.Plugins?.Share;
+
+          if (fsPlugin) {
+            let savedInDocs = false;
+            try {
+              await fsPlugin.writeFile({
+                path: `Eternity/${fileName}`,
+                data: cleanBase64,
+                directory: 'DOCUMENTS',
+                recursive: true
+              });
+              savedInDocs = true;
+            } catch (_) {
+              savedInDocs = false;
+            }
+
+            let shareUri = null;
+            try {
+              const cacheWrite = await fsPlugin.writeFile({
+                path: fileName,
+                data: cleanBase64,
+                directory: 'CACHE'
+              });
+              shareUri = cacheWrite?.uri || null;
+              if (!shareUri && typeof fsPlugin.getUri === 'function') {
+                const uriRes = await fsPlugin.getUri({ path: fileName, directory: 'CACHE' });
+                shareUri = uriRes?.uri || null;
+              }
+            } catch (_) {}
+
+            if (sharePlugin && shareUri) {
+              try {
+                await sharePlugin.share({
+                  title: 'Nota de voz de Papá',
+                  text: `Nota de voz de Papá (${fileName})`,
+                  files: [shareUri],
+                  dialogTitle: 'Guardar o compartir MP3'
+                });
+                showStatus(
+                  'diarioStatus',
+                  savedInDocs
+                    ? `Audio guardado como ${fileName} en Documentos/Eternity y listo para compartir.`
+                    : `Audio compartido como ${fileName}.`,
+                  'success'
+                );
+                return;
+              } catch (shareErr) {
+                const msgLower = String(shareErr?.message || shareErr || '').toLowerCase();
+                if (savedInDocs) {
+                  showStatus('diarioStatus', `Audio guardado como ${fileName} en Documentos/Eternity.`, 'success');
+                  return;
+                }
+                if (msgLower.includes('cancel')) {
+                  showStatus('diarioStatus', 'Compartido cancelado.', 'info');
+                  return;
+                }
+              }
+            } else if (savedInDocs) {
+              showStatus('diarioStatus', `Audio guardado como ${fileName} en Documentos/Eternity.`, 'success');
+              return;
+            }
+          }
+        }
+
+        // 2. Navegador móvil (PWA Android / iOS): Web Share API con archivos si está disponible
+        const isMobileBrowser = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        if (isMobileBrowser && mp3File && navigator.share && (!navigator.canShare || navigator.canShare({ files: [mp3File] }))) {
+          try {
+            await navigator.share({
+              files: [mp3File],
+              title: 'Nota de voz de Papá'
+            });
+            showStatus('diarioStatus', `Audio listo: ${fileName}`, 'success');
+            return;
+          } catch (webShareErr) {
+            if (String(webShareErr?.name || '') === 'AbortError') return;
+          }
+        }
+
+        // 3. Navegador de escritorio (PC) o respaldo universal: descarga directa tradicional .mp3
+        const downloadUrl = URL.createObjectURL(mp3Blob);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = fileName;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 4000);
+        showStatus(
+          'diarioStatus',
+          needsGenerate
+            ? `Voz generada y audio guardado como ${fileName}`
+            : `Audio guardado como ${fileName}`,
+          'success'
+        );
+      } catch (err) {
+        showStatus('diarioStatus', 'No se pudo guardar el MP3: ' + (err.message || err), 'error');
+      } finally {
+        setPresenceState('idle');
+        if (triggerBtn && document.body.contains(triggerBtn)) {
+          triggerBtn.disabled = false;
+          triggerBtn.innerHTML = origHtml;
+        }
+      }
+    }
+
     function handleEntryActionClick(e) {
+      const mp3Btn = e.target.closest('[data-download-mp3]');
+      if (mp3Btn) {
+        downloadOrShareEntryMp3(mp3Btn.dataset.downloadMp3, mp3Btn);
+        return;
+      }
       const replyBtn = e.target.closest('[data-reply-to-entry]');
       if (replyBtn) {
         setPendingReplyTo(replyBtn.dataset.replyToEntry);
