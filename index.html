@@ -4477,6 +4477,167 @@
       color: var(--text-muted);
       line-height: 1.32;
     }
+
+    /* --- MENÚ RÁPIDO DESPLEGABLE (BOTTOM SHEET DE OPCIONES DEL CHAT) --- */
+    .composer-quick-menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+      transition: transform 0.14s, background-color 0.16s, color 0.16s;
+    }
+
+    .composer-quick-menu-btn:hover,
+    .composer-quick-menu-btn:active {
+      background: var(--accent);
+      color: #1a1308;
+      transform: scale(0.96);
+    }
+
+    .quick-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(6, 10, 22, 0.58);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 8px;
+    }
+
+    .quick-sheet-backdrop.open {
+      display: flex;
+    }
+
+    .quick-sheet-panel {
+      width: 100%;
+      max-width: 520px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-bottom: none;
+      border-radius: 24px 24px 0 0;
+      padding: 10px 15px calc(18px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -16px 46px rgba(0, 0, 0, 0.45);
+      animation: composerSlideUp 0.18s ease;
+    }
+
+    .quick-sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 10px;
+    }
+
+    .quick-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .quick-sheet-head h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .quick-sheet-section {
+      margin-bottom: 12px;
+    }
+
+    .quick-sheet-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .quick-sheet-speaker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .quick-sheet-speaker-row select {
+      flex: 1;
+      min-width: 0;
+      margin-bottom: 0;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+    }
+
+    .quick-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .quick-sheet-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: border-color 0.16s, background-color 0.16s, transform 0.12s;
+    }
+
+    .quick-sheet-action:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .quick-sheet-action:active {
+      transform: scale(0.98);
+    }
+
+    .quick-sheet-action.is-gold {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .quick-sheet-action.is-active {
+      background: var(--accent);
+      color: #1a1308;
+      border-color: var(--accent);
+    }
+
+    .quick-sheet-action.full-span {
+      grid-column: 1 / -1;
+    }
   </style>
 </head>
 <body>
@@ -4679,6 +4840,9 @@
       <div id="chatComposerCard" class="card chat-composer-card">
         <!-- Barra compacta móvil (por defecto colapsada encima del menú inferior) -->
         <div id="composerCollapsedBar" class="composer-collapsed-bar">
+          <button type="button" id="btnOpenQuickSheetMobile" class="composer-quick-menu-btn" title="Opciones rápidas del chat" aria-label="Opciones rápidas del chat">
+            &#9889;
+          </button>
           <button type="button" id="btnExpandComposer" class="composer-expand-trigger">
             &#128172; Escribir o hablarle a Papá...
           </button>
@@ -4721,6 +4885,9 @@
               + Añadir foto o vídeo
             </button>
             <button type="button" class="help-info-btn" data-help-toggle="helpPhotoQuota" title="Información sobre consumo al enviar fotos" aria-label="Aviso de consumo de fotos">&#9432;</button>
+            <button type="button" class="pill-btn pill-gold" id="btnOpenQuickSheetDesktop" style="padding:7px 11px; font-size:0.79rem;" title="Abrir menú rápido de opciones del chat">
+              &#9889; Opciones
+            </button>
             <input type="file" id="entryPhotoInput" accept="image/*,video/*" style="display:none" />
           </div>
           <div class="photo-quota-hint">&#9432; Aviso: enviar fotos consume más cuota diaria de IA que el texto.</div>
@@ -5712,6 +5879,7 @@
           <ul>
             <li><strong>Botón único de Grabar / Detener:</strong> En el chat normal, toca una vez el botón de micrófono para empezar a hablarle (se ilumina en rojo/dorado con el contador). Vuelve a tocar el <strong>mismo botón</strong> para detener y escuchar tu nota antes de enviarla (también funciona manteniendo pulsado más de 1 segundo y soltando).</li>
             <li><strong>Modo Walkie-Talkie (&#127897;&#65039; Modo Walkie):</strong> Está justo debajo del retrato de Papá. Al pulsarlo, oculta el teclado y despliega un gran botón circular para hablar manos libres: <em>un toque para hablar &rarr; otro toque para enviar &rarr; Papá responde y suena su voz sola al instante</em>. Todo queda guardado en el chat normal. Pulsa <strong>&#10005; Volver al chat escrito</strong> cuando quieras cerrarlo.</li>
+            <li><strong>Menú rápido desde abajo (&#9889; Opciones):</strong> Cuando estés leyendo los últimos mensajes, pulsa el botón <strong>&#9889;</strong> en la barra inferior del chat para abrir al instante el panel de opciones rápidas (<em>Modo Walkie</em>, <em>Un consejo suyo</em>, <em>Comentar noticia</em>, <em>Solo texto</em>, <em>Mirar fotos juntos</em>, <em>¿Quién habla?</em> y <em>Chat Privado / Grupo Familiar</em>) sin tener que subir hasta arriba.</li>
             <li><strong>Guardar audios en el móvil ("&#8595; MP3"):</strong> En cada respuesta suya con voz verás el botón <strong>&#8595; MP3</strong> (o <strong>&#128266; Generar y descargar MP3</strong> si era solo texto). En Android abre el menú nativo para guardarlo en tu teléfono o compartirlo por WhatsApp al momento.</li>
           </ul>
           <div class="guide-why-note">
@@ -5798,6 +5966,59 @@
         <button type="button" class="btn btn-primary" id="btnConfirmRenameGroup" style="padding:10px 12px; font-size:0.86rem;">
           Guardar nombre
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET: MENÚ RÁPIDO DE OPCIONES DEL CHAT (DESDE LA BARRA INFERIOR) -->
+  <div id="chatQuickSheetBackdrop" class="quick-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="chatQuickSheetTitle">
+    <div class="quick-sheet-panel">
+      <div class="quick-sheet-handle" aria-hidden="true"></div>
+      <div class="quick-sheet-head">
+        <h3 id="chatQuickSheetTitle">&#9889; Opciones rápidas del chat</h3>
+        <button type="button" class="crop-close-btn" id="btnCloseQuickSheet" title="Cerrar opciones rápidas" aria-label="Cerrar">&#10005;</button>
+      </div>
+
+      <div class="quick-sheet-section">
+        <span class="quick-sheet-label">Sala de conversación</span>
+        <div class="chat-room-switcher" style="width:100%;">
+          <button type="button" class="room-tab-btn active" id="sheetRoomPrivate">
+            &#128274; <span>Chat Privado</span>
+          </button>
+          <button type="button" class="room-tab-btn" id="sheetRoomGroup">
+            &#128106; <span id="sheetGroupRoomName">Grupo Familiar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quick-sheet-section">
+        <span class="quick-sheet-label">¿Quién habla con Papá?</span>
+        <div class="quick-sheet-speaker-row">
+          <span id="sheetSpeakerAvatar" class="speaker-mini-avatar-wrap" title="Avatar del familiar activo"></span>
+          <select id="sheetSpeakerSelect" aria-label="Cambiar familiar activo desde el menú rápido"></select>
+          <button type="button" class="pill-btn" id="sheetBtnAddSpeaker" style="padding:5px 9px; font-size:0.75rem; flex-shrink:0;">+ Añadir</button>
+        </div>
+      </div>
+
+      <div class="quick-sheet-section" style="margin-bottom:0;">
+        <span class="quick-sheet-label">Acciones rápidas</span>
+        <div class="quick-sheet-grid">
+          <button type="button" class="quick-sheet-action is-gold" id="sheetBtnWalkie">
+            &#127897;&#65039; Modo Walkie
+          </button>
+          <button type="button" class="quick-sheet-action" id="sheetBtnTextOnly">
+            &#128263; Solo texto: OFF
+          </button>
+          <button type="button" class="quick-sheet-action is-gold" id="sheetBtnAdvice">
+            &#10024; Un consejo suyo
+          </button>
+          <button type="button" class="quick-sheet-action is-gold" id="sheetBtnNews">
+            &#128240; Comentar noticia
+          </button>
+          <button type="button" class="quick-sheet-action full-span" id="sheetBtnAlbum">
+            &#128444; Mirar fotos juntos
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -6677,7 +6898,7 @@
       if (!chatComposerCardEl || !chatComposerCardEl.classList.contains('is-expanded')) return;
       if (isRecordingVoice) return;
       if (chatComposerCardEl.contains(e.target)) return;
-      if (e.target.closest('nav.bottom-nav') || e.target.closest('.feature-info-btn') || e.target.closest('.group-rename-btn') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal') || e.target.closest('#fullAppGuideModal') || e.target.closest('#featureInfoModal') || e.target.closest('#renameGroupModal') || e.target.closest('#speakerProfileModal') || e.target.closest('#capsuleOpenModal') || e.target.closest('#photoAlbumModal')) return;
+      if (e.target.closest('nav.bottom-nav') || e.target.closest('.feature-info-btn') || e.target.closest('.group-rename-btn') || e.target.closest('.composer-quick-menu-btn') || e.target.closest('#chatQuickSheetBackdrop') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal') || e.target.closest('#fullAppGuideModal') || e.target.closest('#featureInfoModal') || e.target.closest('#renameGroupModal') || e.target.closest('#speakerProfileModal') || e.target.closest('#capsuleOpenModal') || e.target.closest('#photoAlbumModal')) return;
       collapseMobileComposer();
     });
 
@@ -8700,11 +8921,142 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       if (e.key !== 'Escape') return;
       if (featureInfoModalEl && featureInfoModalEl.classList.contains('open')) {
         closeFeatureInfoModal();
+      } else if (chatQuickSheetEl && chatQuickSheetEl.classList.contains('open')) {
+        closeChatQuickSheet();
       } else if (renameGroupModalEl && renameGroupModalEl.classList.contains('open')) {
         closeRenameGroupModal();
       } else if (fullAppGuideModalEl && fullAppGuideModalEl.classList.contains('open')) {
         closeFullAppGuide();
       }
+    });
+
+    // --- BOTTOM SHEET: MENÚ RÁPIDO DE OPCIONES DEL CHAT (SIN SUBIR HASTA ARRIBA) ---
+    const chatQuickSheetEl = document.getElementById('chatQuickSheetBackdrop');
+
+    function syncQuickOptionsSheetUI() {
+      const fg = ensureFamilyGroupState();
+      const inGroup = fg.mode === 'group';
+      const groupName = getGroupDisplayName();
+
+      const btnPriv = document.getElementById('sheetRoomPrivate');
+      const btnGrp = document.getElementById('sheetRoomGroup');
+      const grpNameEl = document.getElementById('sheetGroupRoomName');
+      if (btnPriv) btnPriv.classList.toggle('active', !inGroup);
+      if (btnGrp) btnGrp.classList.toggle('active', inGroup);
+      if (grpNameEl) grpNameEl.textContent = groupName;
+
+      // Sincronizar selector "¿Quién habla?" y su miniatura circular
+      const selChat = document.getElementById('activeSpeakerSelect');
+      const selSheet = document.getElementById('sheetSpeakerSelect');
+      const avSheet = document.getElementById('sheetSpeakerAvatar');
+      if (selChat && selSheet) {
+        selSheet.innerHTML = selChat.innerHTML;
+        selSheet.value = selChat.value;
+      }
+      if (avSheet) {
+        const profiles = Array.isArray(state.essence.speakerProfiles) ? state.essence.speakerProfiles : [];
+        const activeId = state.essence.activeSpeakerId || '';
+        const validActiveId = profiles.some(p => String(p.id) === String(activeId)) ? activeId : '';
+        const target = getSpeakerAvatarTarget(validActiveId || 'primary');
+        const color = getParticipantColor(target.label);
+        avSheet.innerHTML = buildSpeakerThumbInnerHtml(target.key, target.media, target.label);
+        avSheet.style.borderColor = color;
+        avSheet.style.color = color;
+      }
+
+      // Sincronizar estado de Modo Walkie, Solo texto y contador del álbum
+      const walkieBtn = document.getElementById('sheetBtnWalkie');
+      if (walkieBtn) {
+        const walkieOn = Boolean(document.getElementById('walkiePanel')?.classList.contains('open'));
+        walkieBtn.classList.toggle('is-active', walkieOn);
+        walkieBtn.innerHTML = walkieOn ? '&#127897;&#65039; Modo Walkie: ON' : '&#127897;&#65039; Modo Walkie';
+      }
+
+      const textOnlyBtn = document.getElementById('sheetBtnTextOnly');
+      if (textOnlyBtn) {
+        const textOnly = Boolean(state.settings.textOnlyMode);
+        textOnlyBtn.classList.toggle('is-active', textOnly);
+        textOnlyBtn.innerHTML = textOnly ? '&#128263; Solo texto: ON' : '&#128263; Solo texto: OFF';
+      }
+
+      const albumBtn = document.getElementById('sheetBtnAlbum');
+      if (albumBtn) {
+        const count = (state.essence.gallery || []).length;
+        albumBtn.innerHTML = count > 0
+          ? `&#128444; Mirar fotos juntos (${count})`
+          : '&#128444; Mirar fotos juntos';
+      }
+    }
+
+    function openChatQuickSheet() {
+      if (!chatQuickSheetEl) return;
+      syncQuickOptionsSheetUI();
+      chatQuickSheetEl.classList.add('open');
+    }
+
+    function closeChatQuickSheet() {
+      if (!chatQuickSheetEl) return;
+      chatQuickSheetEl.classList.remove('open');
+    }
+
+    const btnOpenQuickMobile = document.getElementById('btnOpenQuickSheetMobile');
+    if (btnOpenQuickMobile) {
+      btnOpenQuickMobile.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (chatQuickSheetEl && chatQuickSheetEl.classList.contains('open')) closeChatQuickSheet();
+        else openChatQuickSheet();
+      });
+    }
+    const btnOpenQuickDesktop = document.getElementById('btnOpenQuickSheetDesktop');
+    if (btnOpenQuickDesktop) {
+      btnOpenQuickDesktop.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (chatQuickSheetEl && chatQuickSheetEl.classList.contains('open')) closeChatQuickSheet();
+        else openChatQuickSheet();
+      });
+    }
+    document.getElementById('btnCloseQuickSheet').addEventListener('click', closeChatQuickSheet);
+    if (chatQuickSheetEl) {
+      chatQuickSheetEl.addEventListener('click', (e) => {
+        if (e.target === chatQuickSheetEl) closeChatQuickSheet();
+      });
+    }
+
+    document.getElementById('sheetRoomPrivate').addEventListener('click', () => {
+      setChatRoomMode('private');
+      closeChatQuickSheet();
+    });
+    document.getElementById('sheetRoomGroup').addEventListener('click', () => {
+      setChatRoomMode('group');
+      closeChatQuickSheet();
+    });
+    document.getElementById('sheetSpeakerSelect').addEventListener('change', (e) => {
+      setActiveSpeaker(e.target.value, 'diarioStatus');
+      closeChatQuickSheet();
+    });
+    document.getElementById('sheetBtnAddSpeaker').addEventListener('click', () => {
+      closeChatQuickSheet();
+      openSpeakerModal();
+    });
+    document.getElementById('sheetBtnWalkie').addEventListener('click', () => {
+      closeChatQuickSheet();
+      document.getElementById('btnToggleWalkieMode').click();
+    });
+    document.getElementById('sheetBtnTextOnly').addEventListener('click', () => {
+      closeChatQuickSheet();
+      document.getElementById('btnToggleTextOnlyTop').click();
+    });
+    document.getElementById('sheetBtnAdvice').addEventListener('click', () => {
+      closeChatQuickSheet();
+      document.getElementById('btnDadAdvice').click();
+    });
+    document.getElementById('sheetBtnNews').addEventListener('click', () => {
+      closeChatQuickSheet();
+      document.getElementById('btnCommentNews').click();
+    });
+    document.getElementById('sheetBtnAlbum').addEventListener('click', () => {
+      closeChatQuickSheet();
+      openPhotoAlbumModal();
     });
 
     function updateMemoryUI() {
