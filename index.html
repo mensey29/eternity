@@ -4638,6 +4638,266 @@
     .quick-sheet-action.full-span {
       grid-column: 1 / -1;
     }
+
+    /* --- AUTODESCRIPCIÓN CON IA (QUIÉN ES QUIÉN) Y DESPERTADOR CON SU VOZ --- */
+    .traits-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .traits-label-row label {
+      margin-bottom: 0;
+    }
+
+    @keyframes aiGoldGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 180, 111, 0.48); }
+      50% { box-shadow: 0 0 0 6px rgba(217, 180, 111, 0); }
+    }
+
+    .pill-btn.pill-ai-highlight {
+      background: var(--accent);
+      color: #1a1308;
+      border-color: var(--accent);
+      font-weight: 700;
+      animation: aiGoldGlow 2.1s ease-in-out infinite;
+    }
+
+    .alarm-battery-tip {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alarm-weekdays-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .alarm-day-chip {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .alarm-day-chip.active {
+      background: var(--accent);
+      color: #1a1308;
+      border-color: var(--accent);
+    }
+
+    .alarm-touch-card {
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+    }
+
+    .alarm-touch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .alarm-touch-head strong {
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .alarm-touch-audio-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .alarm-touch-audio-row audio {
+      flex: 1;
+      min-width: 150px;
+      height: 34px;
+    }
+
+    .alarm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .alarm-card-item {
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+
+    .alarm-card-item.is-enabled {
+      border-color: var(--accent);
+    }
+
+    .alarm-card-item.is-disabled {
+      opacity: 0.68;
+    }
+
+    .alarm-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .alarm-time-big {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .alarm-card-meta {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.38;
+      margin-top: 2px;
+    }
+
+    .alarm-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .alarm-snooze-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+      border: 1px solid var(--accent);
+      font-size: 0.81rem;
+      color: var(--text);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .alarm-snooze-banner.show {
+      display: flex;
+    }
+
+    #alarmRingModal {
+      z-index: 1350;
+    }
+
+    .alarm-ring-modal-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 24px 18px 20px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #0f172a 0%, #1a2644 100%);
+      color: #f5efe4;
+      border: 1.5px solid rgba(217, 180, 111, 0.72);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.68);
+      text-align: center;
+    }
+
+    .alarm-ring-avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #e6c27a;
+      box-shadow: 0 0 26px rgba(217, 180, 111, 0.52);
+      margin: 0 auto 10px;
+      display: block;
+      animation: aiGoldGlow 1.9s ease-in-out infinite;
+    }
+
+    .alarm-ring-time {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #f6dca3;
+      line-height: 1.1;
+      margin: 2px 0 4px;
+    }
+
+    .alarm-ring-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(217, 180, 111, 0.22);
+      border: 1px solid rgba(217, 180, 111, 0.55);
+      color: #f5deb0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .alarm-ring-message {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(217, 180, 111, 0.3);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.52;
+      color: #f7f1e6;
+      margin: 8px 0 16px;
+      text-align: left;
+    }
+
+    .alarm-ring-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alarm-ring-snooze-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -5088,6 +5348,121 @@
       </div>
 
       <div class="card">
+        <div class="feature-title-row">
+          <h2>&#9200; Despertador con su voz</h2>
+          <button type="button" class="feature-info-btn" data-feature-info="voice-alarm" title="Cómo funciona el Despertador con su voz" aria-label="Ayuda sobre Despertador con su voz">&#9432;</button>
+        </div>
+        <p class="subtitle">Despierta con su voz y sus bromas reales. Configura hasta <strong>3 toques progresivos</strong> por si pospones 5 o 10 minutos, genera sus audios MP3 para que suenen sin conexión o descárgalos para el Reloj de Android.</p>
+
+        <div class="alarm-battery-tip">
+          <div>
+            <strong>&#128161; Aviso para Android (pantalla bloqueada):</strong> para que suene puntual, activa los permisos de notificaciones/alarmas y desactiva el ahorro de batería para Eternity (<em>Ajustes del móvil &rarr; Aplicaciones &rarr; Eternity &rarr; Batería &rarr; Sin restricciones</em>). También puedes descargar el MP3 y ponerlo en la app <strong>Reloj</strong> de Android.
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="pill-btn pill-gold" id="btnGrantAlarmPerms" style="padding:5px 10px; font-size:0.76rem;">
+              &#128276; Activar permisos de alarma
+            </button>
+            <span id="alarmPermStateText" style="font-size:0.74rem; color:var(--text-muted);"></span>
+          </div>
+        </div>
+
+        <div class="family-form-grid">
+          <div>
+            <label for="alarmTimeInput">Hora exacta (HH:MM)</label>
+            <input type="time" id="alarmTimeInput" value="08:00" />
+          </div>
+          <div>
+            <label for="alarmLabelInput">Nombre / ocasión (opcional)</label>
+            <input type="text" id="alarmLabelInput" placeholder="Ej: Buenos días, Trabajo..." maxlength="50" />
+          </div>
+        </div>
+
+        <label for="alarmRepeatSelect">Repetición</label>
+        <select id="alarmRepeatSelect">
+          <option value="once">Una vez</option>
+          <option value="daily" selected>Diaria (todos los días)</option>
+          <option value="weekly">Semanal (elegir días)</option>
+          <option value="monthly">Mensual (un día al mes)</option>
+        </select>
+
+        <div id="alarmWeekdaysWrap" style="display:none;">
+          <label>Días de la semana</label>
+          <div class="alarm-weekdays-row" id="alarmWeekdaysRow">
+            <button type="button" class="alarm-day-chip active" data-alarm-day="1">L</button>
+            <button type="button" class="alarm-day-chip active" data-alarm-day="2">M</button>
+            <button type="button" class="alarm-day-chip active" data-alarm-day="3">X</button>
+            <button type="button" class="alarm-day-chip active" data-alarm-day="4">J</button>
+            <button type="button" class="alarm-day-chip active" data-alarm-day="5">V</button>
+            <button type="button" class="alarm-day-chip" data-alarm-day="6">S</button>
+            <button type="button" class="alarm-day-chip" data-alarm-day="0">D</button>
+          </div>
+        </div>
+
+        <div id="alarmMonthDayWrap" style="display:none;">
+          <label for="alarmMonthDayInput">Día del mes (1–31)</label>
+          <input type="number" id="alarmMonthDayInput" min="1" max="31" value="1" />
+        </div>
+
+        <label for="alarmWakeIdeas">¿Cómo solía despertarte él? (bromas, tono o costumbres reales)</label>
+        <textarea id="alarmWakeIdeas" rows="2" placeholder="Ej: Me subía la persiana diciendo 'arriba que ya está el sol fuera', bromeaba con el café recién hecho..."></textarea>
+
+        <button type="button" class="btn btn-secondary" id="btnSuggestAlarmMsgs" style="padding:9px 12px; font-size:0.84rem; margin-bottom:10px;">
+          &#10024; Sugerir los 3 mensajes con IA
+        </button>
+
+        <div class="alarm-touch-card">
+          <div class="alarm-touch-head">
+            <strong>1.er toque (Despertar)</strong>
+            <span id="alarmTouch1Badge" class="hint-small" style="margin:0;">Sin audio aún</span>
+          </div>
+          <textarea id="alarmTouch1" rows="2" placeholder="Mensaje cariñoso para el primer toque..." style="margin-bottom:0;"></textarea>
+          <div id="alarmTouch1AudioWrap" class="alarm-touch-audio-row" style="display:none;"></div>
+        </div>
+
+        <div class="alarm-touch-card">
+          <div class="alarm-touch-head">
+            <strong>2.º toque (Si pospone una vez)</strong>
+            <span id="alarmTouch2Badge" class="hint-small" style="margin:0;">Opcional · repite el 1.º si está vacío</span>
+          </div>
+          <textarea id="alarmTouch2" rows="2" placeholder="Mensaje simpático insistiendo un poquito más..." style="margin-bottom:0;"></textarea>
+          <div id="alarmTouch2AudioWrap" class="alarm-touch-audio-row" style="display:none;"></div>
+        </div>
+
+        <div class="alarm-touch-card">
+          <div class="alarm-touch-head">
+            <strong>3.er toque (Si pospone por segunda vez)</strong>
+            <span id="alarmTouch3Badge" class="hint-small" style="margin:0;">Opcional · repite el anterior si está vacío</span>
+          </div>
+          <textarea id="alarmTouch3" rows="2" placeholder="Último aviso gracioso y cariñoso para levantarse ya..." style="margin-bottom:0;"></textarea>
+          <div id="alarmTouch3AudioWrap" class="alarm-touch-audio-row" style="display:none;"></div>
+        </div>
+
+        <div class="btn-group row" style="margin-top:6px;">
+          <button type="button" class="btn btn-secondary" id="btnGenAlarmAudios" style="padding:10px 12px; font-size:0.83rem;">
+            &#127908; Generar audios MP3 con su voz
+          </button>
+          <button type="button" class="btn btn-primary" id="btnSaveAlarm" style="padding:10px 12px; font-size:0.84rem;">
+            &#9200; Guardar despertador
+          </button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btnCancelEditAlarm" style="display:none; margin-top:8px; padding:8px 12px; font-size:0.82rem;">
+          Cancelar edición
+        </button>
+
+        <div id="alarmStatus" class="status-msg"></div>
+
+        <div id="alarmSnoozeBanner" class="alarm-snooze-banner" role="status" aria-live="polite">
+          <span id="alarmSnoozeBannerText"></span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="pill-btn pill-gold" id="btnTriggerSnoozedNow" style="padding:4px 9px; font-size:0.74rem;">Probar siguiente toque</button>
+            <button type="button" class="btn-danger-ghost" id="btnCancelSnoozeBanner" style="padding:4px 9px; font-size:0.74rem;">Cancelar</button>
+          </div>
+        </div>
+
+        <div id="voiceAlarmsList" class="alarm-list"></div>
+      </div>
+
+      <div class="card">
         <h2>Todos tus eventos y cumpleaños</h2>
         <p class="subtitle">Se guardan en tu dispositivo, en tu Google Drive y también al exportar el perfil familiar para tus hermanos.</p>
         <div id="specialDatesList" class="special-dates-list"></div>
@@ -5271,7 +5646,12 @@
           </div>
         </div>
 
-        <label for="famTraits">Rasgos físicos clave</label>
+        <div class="traits-label-row">
+          <label for="famTraits">Rasgos físicos clave</label>
+          <button type="button" class="pill-btn" id="btnAutoDescribeFam" title="Analiza la foto cargada con Gemini Vision para rellenar los rasgos automáticamente">
+            &#10024; Autodescribir con IA
+          </button>
+        </div>
         <input type="text" id="famTraits" placeholder="Ej: Alto, gafas de pasta, barba corta, pelo rizado castaño..." />
 
         <div class="family-photo-row">
@@ -5285,7 +5665,10 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn-primary" id="btnAddFamilyMember">+ Añadir a la familia</button>
+        <div class="btn-group row">
+          <button type="button" class="btn btn-primary" id="btnAddFamilyMember">+ Añadir a la familia</button>
+          <button type="button" class="btn btn-secondary" id="btnCancelEditFam" style="display:none; width:auto; padding:10px 14px;">Cancelar</button>
+        </div>
         <div id="familyMembersStatus" class="status-msg"></div>
         <div id="familyMembersList" class="family-list"></div>
       </div>
@@ -5892,7 +6275,7 @@
         <summary>d) Su Esencia y Biblioteca de Voz Real (.opus)</summary>
         <div class="guide-accordion-body">
           <ul>
-            <li><strong>Su Esencia:</strong> Reúne cómo te llamaba, sus valores, frases reales, <em>Quién es quién en la familia</em> (con fotos de referencia para reconocer a todos en las fotografías que le mandes), sus anécdotas vividas y la <em>Libreta de memoria aprendida</em>.</li>
+            <li><strong>Su Esencia y "&#10024; Autodescribir con IA":</strong> Reúne cómo te llamaba, sus valores, frases reales, <em>Quién es quién en la familia</em> (sube una foto de cada persona o mascota y pulsa <strong>&#10024; Autodescribir con IA</strong> para que Gemini Vision rellene automáticamente sus rasgos visibles y puedas revisarlos antes de guardar), sus anécdotas vividas y la <em>Libreta de memoria aprendida</em>.</li>
             <li><strong>¿Qué son los archivos <code>.opus</code>?</strong> Son exactamente las <strong>notas de voz reales descargadas de WhatsApp</strong> (también se aceptan <code>.ogg</code>, <code>.mp3</code>, <code>.m4a</code> y <code>.wav</code>).</li>
             <li><strong>Cómo usar la Biblioteca de Voz Real:</strong> Sube entre <strong>4 y 8 notas de voz reales variadas</strong> (mandando ánimo, contando una anécdota, bromeando o felicitando) y pulsa <strong>&#10024; Analizar su forma de hablar con IA</strong>.</li>
           </ul>
@@ -5903,10 +6286,11 @@
       </details>
 
       <details class="guide-accordion">
-        <summary>e) Calendario, Cápsula del Tiempo y Álbum ("Mirar fotos juntos")</summary>
+        <summary>e) Calendario, Despertador con su voz, Cápsula del Tiempo y Álbum</summary>
         <div class="guide-accordion-body">
           <ul>
             <li><strong>Calendario de fechas especiales:</strong> Marca cumpleaños, aniversarios o días importantes (anuales o puntuales) con una nota opcional. Ese día verás un aviso dorado arriba en <em>Hablar</em> para escuchar su felicitación o mensaje de ánimo con su voz.</li>
+            <li><strong>&#9200; Despertador con su voz:</strong> Dentro de <em>Calendario</em> puedes crear alarmas personalizadas escribiendo cómo solía despertarte él, generar <strong>3 toques progresivos con IA</strong> (1.er toque al sonar, 2.º toque si pospones 5 o 10 min y 3.er toque si vuelves a posponer), guardar los audios MP3 sin conexión y descargar cualquiera de ellos para ponerlo también como tono en la app <em>Reloj</em> de Android.</li>
             <li><strong>Cápsula del Tiempo:</strong> Dentro de <em>Calendario</em> puedes sellar mensajes de Papá para una fecha futura concreta (cumpleaños, Navidades, bodas…). Puedes redactarlos tú o pedir ayuda a la IA con su estilo y pregenerar su voz. Permanecen cerrados con candado y cuenta atrás hasta el día elegido, cuando se desbloquean con animación especial.</li>
             <li><strong>Álbum "&#128444; Mirar fotos juntos":</strong> Guarda hasta 20 fotos familiares especiales con una nota de contexto (dónde era, quién sale). Al tocar cualquier foto, Papá la observa y comenta ese recuerdo contigo en el chat (y con su voz si está activa).</li>
           </ul>
@@ -6023,6 +6407,30 @@
     </div>
   </div>
 
+  <!-- MODAL DE ALARMA SONANDO (DESPERTADOR CON SU VOZ · 3 TOQUES AL POSPONER) -->
+  <div id="alarmRingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="alarmRingTitle">
+    <div class="alarm-ring-modal-box">
+      <img id="alarmRingAvatar" class="alarm-ring-avatar" alt="Retrato de Papá" />
+      <div id="alarmRingTime" class="alarm-ring-time">08:00</div>
+      <div id="alarmRingBadge" class="alarm-ring-badge">&#9200; 1.er toque · Despertar</div>
+      <h3 id="alarmRingTitle" style="margin:0 0 6px; font-family:Georgia, serif; font-size:1.05rem; color:#ebd096;">Despertador de Papá</h3>
+      <div id="alarmRingMessage" class="alarm-ring-message"></div>
+      <div class="alarm-ring-actions">
+        <div class="alarm-ring-snooze-row">
+          <button type="button" class="btn btn-secondary" id="btnAlarmSnooze5" style="padding:11px 10px; font-size:0.84rem;">
+            &#9200; Posponer 5 min
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnAlarmSnooze10" style="padding:11px 10px; font-size:0.84rem;">
+            &#9200; Posponer 10 min
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnAlarmDismiss" style="padding:12px 14px; font-size:0.92rem;">
+          &#128721; Apagar
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239aa6bc'%3E%3Cpath d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/%3E%3C/svg%3E";
     const STORAGE_KEY = 'eternity_app_data_v3';
@@ -6108,6 +6516,7 @@
         speakerAvatars: {},
         lastSyncedAt: null
       },
+      voiceAlarms: [],
       entries: []
     };
 
@@ -6296,6 +6705,80 @@
       }
     }
 
+    const alarmAudioUrlMap = new Map(); // alarmAudioKey -> objectUrl
+
+    async function saveAlarmAudioBlob(audioKey, blob) {
+      try {
+        const db = await openPortraitDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('media', 'readwrite');
+          tx.objectStore('media').put(blob, 'alarmAudio_' + String(audioKey));
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+        const prev = alarmAudioUrlMap.get(String(audioKey));
+        if (prev) URL.revokeObjectURL(prev);
+        alarmAudioUrlMap.set(String(audioKey), URL.createObjectURL(blob));
+        return true;
+      } catch (e) {
+        console.warn('No se pudo guardar audio de alarma en IndexedDB:', e);
+        return false;
+      }
+    }
+
+    async function loadAlarmAudioBlob(audioKey) {
+      try {
+        const db = await openPortraitDB();
+        const blob = await new Promise((resolve, reject) => {
+          const tx = db.transaction('media', 'readonly');
+          const req = tx.objectStore('media').get('alarmAudio_' + String(audioKey));
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        if (blob && !alarmAudioUrlMap.has(String(audioKey))) {
+          alarmAudioUrlMap.set(String(audioKey), URL.createObjectURL(blob));
+        }
+        return blob;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function deleteAlarmAudioBlob(audioKey) {
+      try {
+        const db = await openPortraitDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('media', 'readwrite');
+          tx.objectStore('media').delete('alarmAudio_' + String(audioKey));
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      } catch (_) {}
+      const prev = alarmAudioUrlMap.get(String(audioKey));
+      if (prev) {
+        URL.revokeObjectURL(prev);
+        alarmAudioUrlMap.delete(String(audioKey));
+      }
+    }
+
+    async function restoreAllAlarmAudios() {
+      const alarms = Array.isArray(state.voiceAlarms) ? state.voiceAlarms : [];
+      let restored = false;
+      for (const alm of alarms) {
+        for (let i = 0; i < 3; i++) {
+          const t = alm.touches?.[i];
+          if (t && t.audioKey) {
+            const b = await loadAlarmAudioBlob(t.audioKey);
+            if (b) restored = true;
+          }
+        }
+      }
+      if (restored) renderVoiceAlarmsUI();
+    }
+
     async function restoreLocalPortraitVideo() {
       const blob = await loadPortraitVideoBlob();
       if (blob) {
@@ -6305,6 +6788,7 @@
         renderEntries();
       }
       await restoreAllSpeakerVideos();
+      await restoreAllAlarmAudios();
     }
 
     function escapeHtml(str) {
@@ -6495,6 +6979,9 @@
                 : {},
               lastSyncedAt: parsed.familyGroup?.lastSyncedAt || null
             },
+            voiceAlarms: Array.isArray(parsed.voiceAlarms)
+              ? parsed.voiceAlarms.map(normalizeVoiceAlarm).filter(Boolean)
+              : [],
             entries: Array.isArray(parsed.entries) ? parsed.entries : []
           };
         }
@@ -6516,6 +7003,7 @@
       if (state.notificationsEnabled) {
         syncCalendarNotifications(false);
       }
+      initVoiceAlarmsEngine();
       initNativeOAuthListener();
       restoreLocalPortraitVideo();
       restoreOrRefreshDriveSession({ silent: true, syncIfValid: true });
@@ -6555,6 +7043,17 @@
         }
         if (toSave.essence && toSave.essence.primaryUserAvatar && toSave.essence.primaryUserAvatar.avatarVideoBase64 && toSave.essence.primaryUserAvatar.avatarVideoBase64.length > 700000) {
           delete toSave.essence.primaryUserAvatar.avatarVideoBase64;
+        }
+        if (Array.isArray(toSave.voiceAlarms)) {
+          toSave.voiceAlarms = toSave.voiceAlarms.map(alm => ({
+            ...alm,
+            touches: (alm.touches || []).map(t => {
+              const copy = { ...t };
+              // Los clips MP3 completos se guardan en IndexedDB offline; evitamos saturar localStorage
+              if (copy.audioKey && copy.audioBase64) delete copy.audioBase64;
+              return copy;
+            })
+          }));
         }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
         return true;
@@ -6898,7 +7397,7 @@
       if (!chatComposerCardEl || !chatComposerCardEl.classList.contains('is-expanded')) return;
       if (isRecordingVoice) return;
       if (chatComposerCardEl.contains(e.target)) return;
-      if (e.target.closest('nav.bottom-nav') || e.target.closest('.feature-info-btn') || e.target.closest('.group-rename-btn') || e.target.closest('.composer-quick-menu-btn') || e.target.closest('#chatQuickSheetBackdrop') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal') || e.target.closest('#fullAppGuideModal') || e.target.closest('#featureInfoModal') || e.target.closest('#renameGroupModal') || e.target.closest('#speakerProfileModal') || e.target.closest('#capsuleOpenModal') || e.target.closest('#photoAlbumModal')) return;
+      if (e.target.closest('nav.bottom-nav') || e.target.closest('.feature-info-btn') || e.target.closest('.group-rename-btn') || e.target.closest('.composer-quick-menu-btn') || e.target.closest('#chatQuickSheetBackdrop') || e.target.closest('#alarmRingModal') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal') || e.target.closest('#fullAppGuideModal') || e.target.closest('#featureInfoModal') || e.target.closest('#renameGroupModal') || e.target.closest('#speakerProfileModal') || e.target.closest('#capsuleOpenModal') || e.target.closest('#photoAlbumModal')) return;
       collapseMobileComposer();
     });
 
@@ -6976,6 +7475,7 @@
       renderFamilyGroupUI();
       renderTimeCapsulesUI();
       checkReadyTimeCapsulesBanner();
+      renderVoiceAlarmsUI();
     }
 
     // --- GRUPO FAMILIAR (SALA COMPARTIDA EN DRIVE + NOMBRE EDITABLE ✏️) ---
@@ -8875,6 +9375,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         title: '&#127916; Foto fija o vídeo en bucle de Papá',
         body: '<p>Cuando subes un vídeo corto de Papá, puedes elegir libremente en qué zonas quieres verlo en bucle silencioso y en cuáles prefieres mantener su foto fija:</p><ul><li><strong>Círculo grande de "Hablar":</strong> su retrato principal.</li><li><strong>Cabecera superior:</strong> el avatar pequeño junto a "Eternity / Siempre con Papá".</li><li><strong>Burbujas de Papá en el chat:</strong> mini vídeo en bucle que se pausa automáticamente al salir de pantalla para cuidar la batería.</li></ul>',
         tip: 'Pulsa "Usar vídeo también en cabecera y burbujas" para activar las 3 zonas de golpe o desactivarlas con un solo toque.'
+      },
+      'voice-alarm': {
+        title: '&#9200; Despertador con su voz (3 toques)',
+        body: '<p>Crea alarmas personalizadas indicando cómo solía despertarte él y genera con IA <strong>3 toques progresivos</strong>: uno cariñoso al sonar, otro simpático si pospones 5 o 10 min, y un último toque más divertido si vuelves a posponer.</p><p>Los audios MP3 se guardan en local para sonar sin conexión, y puedes descargar cualquiera de ellos al teléfono para ponerlo también en la app <strong>Reloj</strong> de Android.</p>',
+        tip: 'Para máxima puntualidad con la pantalla bloqueada en Android, desactiva el ahorro de batería para Eternity y activa los permisos de alarma.'
       }
     };
 
@@ -11174,6 +11679,30 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const img = document.getElementById('famPhotoPreview');
       if (img) img.src = '';
       if (wrap) wrap.classList.remove('show');
+      updateAutoDescribeButtonHighlight();
+    }
+
+    let editingFamilyMemberId = null;
+
+    function updateAutoDescribeButtonHighlight() {
+      const btn = document.getElementById('btnAutoDescribeFam');
+      if (!btn) return;
+      btn.classList.toggle('pill-ai-highlight', Boolean(pendingFamilyPhoto));
+    }
+
+    function resetFamilyMemberForm() {
+      editingFamilyMemberId = null;
+      const nameEl = document.getElementById('famName');
+      const relEl = document.getElementById('famRelation');
+      const traitsEl = document.getElementById('famTraits');
+      const saveBtn = document.getElementById('btnAddFamilyMember');
+      const cancelBtn = document.getElementById('btnCancelEditFam');
+      if (nameEl) nameEl.value = '';
+      if (relEl) relEl.value = '';
+      if (traitsEl) traitsEl.value = '';
+      if (saveBtn) saveBtn.textContent = '+ Añadir a la familia';
+      if (cancelBtn) cancelBtn.style.display = 'none';
+      clearPendingFamilyPhoto();
     }
 
     function renderFamilyMembersList() {
@@ -11198,14 +11727,43 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               </div>
               <div class="family-item-traits">${m.traits ? escapeHtml(m.traits) : 'Sin rasgos especificados'}</div>
             </div>
-            <button type="button" class="btn-danger-ghost" data-del-fam="${escapeHtml(m.id)}">Borrar</button>
+            <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
+              <button type="button" class="pill-btn" style="padding:3px 8px; font-size:0.73rem;" data-edit-fam="${escapeHtml(m.id)}">&#9999;&#65039; Editar</button>
+              <button type="button" class="btn-danger-ghost" data-del-fam="${escapeHtml(m.id)}">Borrar</button>
+            </div>
           </div>
         `;
       }).join('');
+      list.querySelectorAll('[data-edit-fam]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = (state.essence.familyMembers || []).find(x => String(x.id) === String(btn.dataset.editFam));
+          if (!m) return;
+          editingFamilyMemberId = String(m.id);
+          document.getElementById('famName').value = m.name || '';
+          document.getElementById('famRelation').value = m.relation || '';
+          document.getElementById('famTraits').value = m.traits || '';
+          pendingFamilyPhoto = m.photoBase64 || null;
+          const img = document.getElementById('famPhotoPreview');
+          const wrap = document.getElementById('famPhotoPreviewWrap');
+          if (pendingFamilyPhoto) {
+            if (img) img.src = pendingFamilyPhoto;
+            if (wrap) wrap.classList.add('show');
+          } else {
+            if (img) img.src = '';
+            if (wrap) wrap.classList.remove('show');
+          }
+          updateAutoDescribeButtonHighlight();
+          document.getElementById('btnAddFamilyMember').textContent = 'Guardar cambios';
+          document.getElementById('btnCancelEditFam').style.display = 'inline-flex';
+          document.getElementById('famName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showStatus('familyMembersStatus', `Editando ficha de ${m.name}. Puedes autodescribir la foto con IA o modificar los campos.`, 'info');
+        });
+      });
       list.querySelectorAll('[data-del-fam]').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.delFam;
           state.essence.familyMembers = (state.essence.familyMembers || []).filter(x => String(x.id) !== String(id));
+          if (editingFamilyMemberId === String(id)) resetFamilyMemberForm();
           saveState();
           renderFamilyMembersList();
           if (driveToken && driveFolderId) {
@@ -11230,7 +11788,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         const wrap = document.getElementById('famPhotoPreviewWrap');
         if (img) img.src = pendingFamilyPhoto;
         if (wrap) wrap.classList.add('show');
-        showStatus('familyMembersStatus', 'Foto de referencia lista y comprimida.', 'success');
+        updateAutoDescribeButtonHighlight();
+        showStatus('familyMembersStatus', 'Foto cargada. Ya puedes pulsar "✨ Autodescribir con IA" para rellenar los rasgos automáticamente.', 'success');
       } catch (err) {
         clearPendingFamilyPhoto();
         showStatus('familyMembersStatus', err.message || 'No se pudo procesar la foto de referencia.', 'error');
@@ -11241,6 +11800,61 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
     document.getElementById('btnRemoveFamPhoto').addEventListener('click', () => {
       clearPendingFamilyPhoto();
+    });
+
+    document.getElementById('btnCancelEditFam').addEventListener('click', () => {
+      resetFamilyMemberForm();
+      showStatus('familyMembersStatus', 'Edición cancelada.', 'info');
+    });
+
+    // --- AUTODESCRIPCIÓN CON IA (GEMINI VISION) EN "QUIÉN ES QUIÉN" ---
+    document.getElementById('btnAutoDescribeFam').addEventListener('click', async () => {
+      const btn = document.getElementById('btnAutoDescribeFam');
+      const traitsEl = document.getElementById('famTraits');
+      if (!pendingFamilyPhoto) {
+        showStatus('familyMembersStatus', 'Sube primero una foto de referencia para que la IA pueda describirla.', 'error');
+        return;
+      }
+      const geminiKey = (state.settings?.geminiKey || '').trim();
+      if (!geminiKey) {
+        showStatus('familyMembersStatus', 'Configura primero tu API Key gratuita de Gemini en la pestaña Ajustes para usar "Autodescribir con IA".', 'error');
+        return;
+      }
+
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Analizando foto...';
+      showStatus('familyMembersStatus', 'Analizando foto con Gemini Vision...', 'info', false);
+
+      try {
+        const compactImg = await ensureCompressedDataUrl(pendingFamilyPhoto, 384, 0.72);
+        const inlineData = parseDataUrlInline(compactImg, 'image/jpeg');
+        if (!inlineData) throw new Error('No se pudo preparar la imagen para analizarla.');
+
+        const visionSystem = 'Eres un asistente visual objetivo. Describes rasgos físicos visibles de personas o mascotas en español de forma breve, natural y respetuosa para ayudar a reconocerlas en futuras fotos familiares. Nunca inventes nombres ni detalles que no se vean claramente en la fotografía.';
+        const contents = [{
+          role: 'user',
+          parts: [
+            { text: 'Describe en español, de forma breve, natural y objetiva (1 o 2 frases cortas, máximo 35 palabras), los rasgos visuales visibles de la persona o mascota de esta fotografía: edad aproximada, pelo (color y estilo), gafas, barba/bigote, expresión y rasgos faciales distintivos. No inventes nombres ni datos que no se vean. Responde solo con la descripción limpia, sin comillas ni encabezados.' },
+            { inlineData }
+          ]
+        }];
+
+        const rawDesc = await callGeminiMultimodal(geminiKey, visionSystem, contents, 160, 0.35, { useGoogleSearch: false });
+        const cleanDesc = String(rawDesc || '').replace(/^["'«\s]+|["'»\s]+$/g, '').replace(/\s+/g, ' ').trim();
+        if (!cleanDesc) throw new Error('La IA no devolvió una descripción.');
+        if (traitsEl) {
+          traitsEl.value = cleanDesc;
+          traitsEl.focus();
+        }
+        showStatus('familyMembersStatus', 'Descripción generada con IA. Puedes revisarla o editarla antes de guardar.', 'success');
+      } catch (err) {
+        showStatus('familyMembersStatus', err.message || 'No se pudo analizar la foto ahora mismo.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        updateAutoDescribeButtonHighlight();
+      }
     });
 
     document.getElementById('btnAddFamilyMember').addEventListener('click', () => {
@@ -11255,27 +11869,39 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         nameEl.focus();
         return;
       }
-      const member = normalizeFamilyMember({
-        id: 'fam_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        name,
-        relation,
-        traits,
-        photoBase64: pendingFamilyPhoto || ''
-      });
       state.essence.familyMembers = Array.isArray(state.essence.familyMembers) ? state.essence.familyMembers : [];
-      state.essence.familyMembers.push(member);
+      let actionLabel = 'añadido/a';
+      if (editingFamilyMemberId) {
+        const idx = state.essence.familyMembers.findIndex(x => String(x.id) === String(editingFamilyMemberId));
+        if (idx >= 0) {
+          state.essence.familyMembers[idx] = normalizeFamilyMember({
+            ...state.essence.familyMembers[idx],
+            name,
+            relation,
+            traits,
+            photoBase64: pendingFamilyPhoto || ''
+          });
+          actionLabel = 'actualizado/a';
+        }
+      } else {
+        const member = normalizeFamilyMember({
+          id: 'fam_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name,
+          relation,
+          traits,
+          photoBase64: pendingFamilyPhoto || ''
+        });
+        state.essence.familyMembers.push(member);
+      }
       const saved = saveState();
-      nameEl.value = '';
-      relEl.value = '';
-      traitsEl.value = '';
-      clearPendingFamilyPhoto();
+      resetFamilyMemberForm();
       renderFamilyMembersList();
       if (driveToken && driveFolderId) {
         backupJournalJsonToDrive().catch(() => {});
       }
       showStatus(
         'familyMembersStatus',
-        saved ? `${member.name} añadido/a a Quién es quién en la familia.` : 'Añadido, pero el espacio local está lleno (conecta Google Drive).',
+        saved ? `${name} ${actionLabel} en Quién es quién en la familia.` : 'Guardado, pero el espacio local está lleno (conecta Google Drive).',
         saved ? 'success' : 'error'
       );
     });
@@ -12658,6 +13284,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           speakerAvatars: collectSpeakerAvatarsMapForGroup(),
           entries: ensureFamilyGroupState().entries || []
         },
+        voiceAlarms: (state.voiceAlarms || []).map(a => ({ ...a, snoozeUntil: null, snoozeStep: 0 })),
         entries: state.entries || []
       };
 
@@ -12789,6 +13416,15 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               for (const item of data.familyGroup.entries) if (item && item.id) gById.set(String(item.id), item);
               fg.entries = Array.from(gById.values()).sort((a, b) => Number(b.id) - Number(a.id));
             }
+          }
+          if (Array.isArray(data.voiceAlarms)) {
+            const almById = new Map();
+            for (const item of (state.voiceAlarms || [])) if (item && item.id) almById.set(String(item.id), item);
+            for (const item of data.voiceAlarms) {
+              const norm = normalizeVoiceAlarm(item);
+              if (norm) almById.set(String(norm.id), norm);
+            }
+            state.voiceAlarms = Array.from(almById.values());
           }
           if (Array.isArray(data.entries)) {
             const byId = new Map();
@@ -12942,6 +13578,915 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         showStatus(statusElId, res.reason || 'No se pudieron activar las notificaciones.', 'error');
       }
     }
+
+    // --- ⏰ DESPERTADOR CON SU VOZ (IDEAS PERSONALIZADAS, 3 TOQUES AL POSPONER Y MP3 OFFLINE) ---
+    let editingAlarmId = null;
+    let alarmDraftAudios = [null, null, null]; // [{ base64, blob, objectUrl, driveAudioId }, ...]
+    let alarmTickInterval = null;
+    let activeRingingAlarmId = null;
+    let activeRingingTouchIdx = 0;
+    let activeRingingAudioEl = null;
+    let activeRingingChimeInterval = null;
+    let alarmActionListenersReady = false;
+
+    function normalizeVoiceAlarm(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const timeRaw = String(raw.time || '08:00').trim();
+      const time = /^\d{2}:\d{2}$/.test(timeRaw) ? timeRaw : '08:00';
+      const repeat = ['once', 'daily', 'weekly', 'monthly'].includes(raw.repeat) ? raw.repeat : 'daily';
+      const weekdays = Array.isArray(raw.weekdays)
+        ? raw.weekdays.map(Number).filter(d => Number.isInteger(d) && d >= 0 && d <= 6)
+        : [1, 2, 3, 4, 5];
+      const monthDay = Math.max(1, Math.min(31, Number(raw.monthDay) || 1));
+      const rawTouches = Array.isArray(raw.touches) ? raw.touches : [];
+      const touches = [0, 1, 2].map(i => {
+        const t = rawTouches[i] && typeof rawTouches[i] === 'object' ? rawTouches[i] : {};
+        return {
+          text: String(t.text || '').trim(),
+          audioKey: String(t.audioKey || ''),
+          audioBase64: typeof t.audioBase64 === 'string' ? t.audioBase64 : '',
+          driveAudioId: t.driveAudioId || null
+        };
+      });
+      return {
+        id: String(raw.id || ('alm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+        time,
+        label: String(raw.label || '').trim().slice(0, 50),
+        repeat,
+        weekdays: weekdays.length ? weekdays : [1, 2, 3, 4, 5],
+        monthDay,
+        wakeIdeas: String(raw.wakeIdeas || '').trim(),
+        touches,
+        enabled: raw.enabled !== false,
+        lastTriggeredKey: String(raw.lastTriggeredKey || ''),
+        snoozeUntil: raw.snoozeUntil ? Number(raw.snoozeUntil) : null,
+        snoozeStep: Math.max(0, Math.min(2, Number(raw.snoozeStep) || 0))
+      };
+    }
+
+    function getAlarmSelectedWeekdays() {
+      return Array.from(document.querySelectorAll('#alarmWeekdaysRow .alarm-day-chip.active'))
+        .map(btn => Number(btn.dataset.alarmDay))
+        .filter(n => Number.isInteger(n) && n >= 0 && n <= 6);
+    }
+
+    function setAlarmSelectedWeekdays(daysArr) {
+      const set = new Set((daysArr || [1, 2, 3, 4, 5]).map(Number));
+      document.querySelectorAll('#alarmWeekdaysRow .alarm-day-chip').forEach(btn => {
+        btn.classList.toggle('active', set.has(Number(btn.dataset.alarmDay)));
+      });
+    }
+
+    function updateAlarmRepeatFieldsVisibility() {
+      const rep = document.getElementById('alarmRepeatSelect')?.value || 'daily';
+      const wkWrap = document.getElementById('alarmWeekdaysWrap');
+      const moWrap = document.getElementById('alarmMonthDayWrap');
+      if (wkWrap) wkWrap.style.display = rep === 'weekly' ? 'block' : 'none';
+      if (moWrap) moWrap.style.display = rep === 'monthly' ? 'block' : 'none';
+    }
+
+    function formatAlarmRepeatSummary(alm) {
+      if (alm.repeat === 'once') return 'Una vez';
+      if (alm.repeat === 'daily') return 'Todos los días';
+      if (alm.repeat === 'monthly') return `Día ${alm.monthDay || 1} de cada mes`;
+      const names = { 1: 'Lun', 2: 'Mar', 3: 'Mié', 4: 'Jue', 5: 'Vie', 6: 'Sáb', 0: 'Dom' };
+      const ordered = [1, 2, 3, 4, 5, 6, 0].filter(d => (alm.weekdays || []).includes(d));
+      return ordered.length ? ordered.map(d => names[d]).join(', ') : 'Semanal';
+    }
+
+    function resolveAlarmTouchForStep(alm, stepIdx) {
+      const touches = Array.isArray(alm?.touches) ? alm.touches : [];
+      const clamped = Math.max(0, Math.min(2, Number(stepIdx) || 0));
+      // Si el 2.º o 3.º toque está vacío, repite el anterior con contenido automáticamente
+      for (let i = clamped; i >= 0; i--) {
+        const t = touches[i];
+        if (t && (t.text || t.audioKey || t.audioBase64)) {
+          return { touch: t, effectiveIdx: i };
+        }
+      }
+      return { touch: touches[0] || { text: '' }, effectiveIdx: 0 };
+    }
+
+    async function downloadAlarmTouchMp3(cleanBase64OrBlob, fileName, statusElId = 'alarmStatus') {
+      try {
+        let cleanBase64 = '';
+        let mp3Blob = null;
+        if (cleanBase64OrBlob instanceof Blob) {
+          mp3Blob = cleanBase64OrBlob;
+          const buf = await mp3Blob.arrayBuffer();
+          cleanBase64 = arrayBufferToBase64(buf);
+        } else {
+          cleanBase64 = String(cleanBase64OrBlob || '').includes(',') ? String(cleanBase64OrBlob).split(',')[1] : String(cleanBase64OrBlob || '');
+          if (!cleanBase64) throw new Error('Audio no disponible.');
+          mp3Blob = new Blob([base64ToUint8Array(cleanBase64)], { type: 'audio/mpeg' });
+        }
+
+        const mp3File = typeof File !== 'undefined' ? new File([mp3Blob], fileName, { type: 'audio/mpeg' }) : null;
+
+        if (isCapacitorNative()) {
+          const fsPlugin = window.Capacitor?.Plugins?.Filesystem;
+          const sharePlugin = window.Capacitor?.Plugins?.Share;
+          if (fsPlugin) {
+            let savedDocs = false;
+            try {
+              await fsPlugin.writeFile({ path: `Eternity/${fileName}`, data: cleanBase64, directory: 'DOCUMENTS', recursive: true });
+              savedDocs = true;
+            } catch (_) {}
+            let shareUri = null;
+            try {
+              const cacheWrite = await fsPlugin.writeFile({ path: fileName, data: cleanBase64, directory: 'CACHE' });
+              shareUri = cacheWrite?.uri || null;
+              if (!shareUri && typeof fsPlugin.getUri === 'function') {
+                const uriRes = await fsPlugin.getUri({ path: fileName, directory: 'CACHE' });
+                shareUri = uriRes?.uri || null;
+              }
+            } catch (_) {}
+            if (sharePlugin && shareUri) {
+              try {
+                await sharePlugin.share({
+                  title: 'Tono despertador de Papá',
+                  text: 'Guarda este MP3 para usarlo también en el Reloj de Android',
+                  url: shareUri,
+                  files: [shareUri],
+                  dialogTitle: 'Guardar o usar tono MP3'
+                });
+                showStatus(statusElId, savedDocs ? `Tono guardado en Documentos/Eternity/${fileName} y listo para compartir.` : `Tono listo: ${fileName}`, 'success');
+                return;
+              } catch (sErr) {
+                if (String(sErr?.message || '').toLowerCase().includes('cancel')) {
+                  if (savedDocs) showStatus(statusElId, `Tono guardado en Documentos/Eternity/${fileName}.`, 'success');
+                  return;
+                }
+              }
+            }
+            if (savedDocs) {
+              showStatus(statusElId, `Tono guardado en Documentos/Eternity/${fileName}.`, 'success');
+              return;
+            }
+          }
+        }
+
+        const isMobileBrowser = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        if (isMobileBrowser && mp3File && navigator.share && (!navigator.canShare || navigator.canShare({ files: [mp3File] }))) {
+          try {
+            await navigator.share({ files: [mp3File], title: 'Tono despertador de Papá' });
+            showStatus(statusElId, `Tono listo: ${fileName}`, 'success');
+            return;
+          } catch (wErr) {
+            if (String(wErr?.name || '') === 'AbortError') return;
+          }
+        }
+
+        const url = URL.createObjectURL(mp3Blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showStatus(statusElId, `Tono MP3 descargado como ${fileName}.`, 'success');
+      } catch (err) {
+        showStatus(statusElId, 'No se pudo descargar el MP3 del despertador: ' + (err.message || err), 'error');
+      }
+    }
+
+    function renderAlarmDraftAudioPreviews() {
+      [0, 1, 2].forEach(idx => {
+        const badge = document.getElementById(`alarmTouch${idx + 1}Badge`);
+        const wrap = document.getElementById(`alarmTouch${idx + 1}AudioWrap`);
+        const item = alarmDraftAudios[idx];
+        if (item && item.objectUrl) {
+          if (badge) badge.textContent = '🎤 MP3 listo sin conexión';
+          if (wrap) {
+            wrap.style.display = 'flex';
+            wrap.innerHTML = `
+              <audio controls preload="metadata" src="${item.objectUrl}"></audio>
+              <button type="button" class="pill-btn pill-gold" data-dl-draft-alarm-touch="${idx}" style="padding:5px 10px; font-size:0.75rem;">&#8595; MP3</button>
+            `;
+            wrap.querySelector('[data-dl-draft-alarm-touch]')?.addEventListener('click', () => {
+              const tVal = (document.getElementById('alarmTimeInput')?.value || '08-00').replace(':', '-');
+              downloadAlarmTouchMp3(item.blob || item.base64, `Despertador_Papa_${tVal}_Toque${idx + 1}.mp3`, 'alarmStatus');
+            });
+          }
+        } else {
+          if (badge) {
+            badge.textContent = idx === 0
+              ? 'Sin audio aún'
+              : (idx === 1 ? 'Opcional · repite el 1.º si está vacío' : 'Opcional · repite el anterior si está vacío');
+          }
+          if (wrap) {
+            wrap.style.display = 'none';
+            wrap.innerHTML = '';
+          }
+        }
+      });
+    }
+
+    function clearAlarmDraftForm() {
+      editingAlarmId = null;
+      alarmDraftAudios.forEach(item => {
+        if (item && item.tempObjectUrl) URL.revokeObjectURL(item.tempObjectUrl);
+      });
+      alarmDraftAudios = [null, null, null];
+      const tInp = document.getElementById('alarmTimeInput');
+      const lInp = document.getElementById('alarmLabelInput');
+      const rSel = document.getElementById('alarmRepeatSelect');
+      const mInp = document.getElementById('alarmMonthDayInput');
+      const ideasEl = document.getElementById('alarmWakeIdeas');
+      if (tInp) tInp.value = '08:00';
+      if (lInp) lInp.value = '';
+      if (rSel) rSel.value = 'daily';
+      if (mInp) mInp.value = '1';
+      setAlarmSelectedWeekdays([1, 2, 3, 4, 5]);
+      updateAlarmRepeatFieldsVisibility();
+      if (ideasEl) ideasEl.value = '';
+      [1, 2, 3].forEach(n => {
+        const ta = document.getElementById(`alarmTouch${n}`);
+        if (ta) ta.value = '';
+      });
+      const saveBtn = document.getElementById('btnSaveAlarm');
+      const cancelBtn = document.getElementById('btnCancelEditAlarm');
+      if (saveBtn) saveBtn.innerHTML = '&#9200; Guardar despertador';
+      if (cancelBtn) cancelBtn.style.display = 'none';
+      renderAlarmDraftAudioPreviews();
+    }
+
+    function updateAlarmSnoozeBannerUI() {
+      const banner = document.getElementById('alarmSnoozeBanner');
+      const textEl = document.getElementById('alarmSnoozeBannerText');
+      if (!banner || !textEl) return;
+      const snoozed = (state.voiceAlarms || []).find(a => a.enabled && a.snoozeUntil && a.snoozeUntil > Date.now());
+      if (!snoozed) {
+        banner.classList.remove('show');
+        return;
+      }
+      const nextDt = new Date(snoozed.snoozeUntil);
+      const hhmm = `${String(nextDt.getHours()).padStart(2, '0')}:${String(nextDt.getMinutes()).padStart(2, '0')}`;
+      const nextTouchNum = Math.min(3, (Number(snoozed.snoozeStep) || 0) + 1);
+      textEl.textContent = `\u23F0 Alarma "${snoozed.label || snoozed.time}" pospuesta hasta las ${hhmm} (próximo: ${nextTouchNum}.º toque).`;
+      banner.classList.add('show');
+    }
+
+    function renderVoiceAlarmsUI() {
+      const listEl = document.getElementById('voiceAlarmsList');
+      if (!listEl) return;
+      const alarms = Array.isArray(state.voiceAlarms) ? state.voiceAlarms : [];
+      updateAlarmSnoozeBannerUI();
+
+      if (!alarms.length) {
+        listEl.innerHTML = '<div class="hint-small" style="margin-top:0;">Todavía no has creado ningún despertador con su voz. Configura la hora, sus bromas reales y guarda tu primera alarma arriba.</div>';
+        return;
+      }
+
+      listEl.innerHTML = alarms.map(alm => {
+        const readyAudios = (alm.touches || []).filter(t => t && (t.audioKey || t.audioBase64)).length;
+        const filledTexts = (alm.touches || []).filter(t => t && t.text).length;
+        const mp3DownloadButtons = (alm.touches || []).map((t, idx) => {
+          if (!t || (!t.audioKey && !t.audioBase64)) return '';
+          return `<button type="button" class="pill-btn" style="padding:3px 8px; font-size:0.72rem;" data-dl-alarm-id="${escapeHtml(alm.id)}" data-dl-alarm-touch="${idx}">&#8595; MP3 Toque ${idx + 1}</button>`;
+        }).join('');
+        const previewSnippet = alm.touches?.[0]?.text
+          ? `<div class="family-item-traits" style="font-style:italic;">"${escapeHtml(alm.touches[0].text.slice(0, 120))}${alm.touches[0].text.length > 120 ? '…' : ''}"</div>`
+          : '';
+        return `
+          <div class="alarm-card-item ${alm.enabled ? 'is-enabled' : 'is-disabled'}">
+            <div class="alarm-card-top">
+              <div style="min-width:0; flex:1;">
+                <div class="alarm-time-big">${escapeHtml(alm.time)}</div>
+                <div class="alarm-card-meta">
+                  <strong>${escapeHtml(alm.label || 'Despertador de Papá')}</strong> · ${escapeHtml(formatAlarmRepeatSummary(alm))}
+                  <br/>${filledTexts} toque(s) con texto · ${readyAudios > 0 ? `\uD83C\uDFA4 ${readyAudios} MP3 offline listo(s)` : 'Sin MP3 todavía (usará tono celestial)'}
+                </div>
+              </div>
+              <label class="toggle-switch" aria-label="Activar o desactivar despertador ${escapeHtml(alm.time)}">
+                <input type="checkbox" data-toggle-alarm="${escapeHtml(alm.id)}" ${alm.enabled ? 'checked' : ''} />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            ${previewSnippet}
+            <div class="alarm-card-actions">
+              <button type="button" class="pill-btn pill-gold" style="padding:4px 9px; font-size:0.74rem;" data-test-alarm="${escapeHtml(alm.id)}">&#128276; Probar alarma</button>
+              <button type="button" class="pill-btn" style="padding:4px 9px; font-size:0.74rem;" data-edit-alarm="${escapeHtml(alm.id)}">&#9999;&#65039; Editar</button>
+              ${mp3DownloadButtons}
+              <button type="button" class="btn-danger-ghost" style="margin-left:auto;" data-del-alarm="${escapeHtml(alm.id)}">Borrar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-toggle-alarm]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const alm = (state.voiceAlarms || []).find(a => String(a.id) === String(chk.dataset.toggleAlarm));
+          if (!alm) return;
+          alm.enabled = Boolean(chk.checked);
+          if (!alm.enabled) {
+            alm.snoozeUntil = null;
+            alm.snoozeStep = 0;
+          }
+          saveState();
+          renderVoiceAlarmsUI();
+          scheduleNativeVoiceAlarms(false).catch(() => {});
+          showStatus('alarmStatus', alm.enabled ? `Despertador de las ${alm.time} activado.` : `Despertador de las ${alm.time} desactivado.`, 'info');
+        });
+      });
+
+      listEl.querySelectorAll('[data-test-alarm]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          triggerAlarmRing(btn.dataset.testAlarm, 0, true);
+        });
+      });
+
+      listEl.querySelectorAll('[data-edit-alarm]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const alm = (state.voiceAlarms || []).find(a => String(a.id) === String(btn.dataset.editAlarm));
+          if (!alm) return;
+          editingAlarmId = String(alm.id);
+          document.getElementById('alarmTimeInput').value = alm.time || '08:00';
+          document.getElementById('alarmLabelInput').value = alm.label || '';
+          document.getElementById('alarmRepeatSelect').value = alm.repeat || 'daily';
+          document.getElementById('alarmMonthDayInput').value = String(alm.monthDay || 1);
+          setAlarmSelectedWeekdays(alm.weekdays || [1, 2, 3, 4, 5]);
+          updateAlarmRepeatFieldsVisibility();
+          document.getElementById('alarmWakeIdeas').value = alm.wakeIdeas || '';
+          alarmDraftAudios = [null, null, null];
+          for (let i = 0; i < 3; i++) {
+            const t = alm.touches?.[i] || {};
+            const ta = document.getElementById(`alarmTouch${i + 1}`);
+            if (ta) ta.value = t.text || '';
+            if (t.audioKey) {
+              const blob = await loadAlarmAudioBlob(t.audioKey);
+              if (blob) {
+                alarmDraftAudios[i] = { blob, objectUrl: alarmAudioUrlMap.get(t.audioKey) || URL.createObjectURL(blob), base64: t.audioBase64 || '' };
+              }
+            } else if (t.audioBase64) {
+              const blob = new Blob([base64ToUint8Array(t.audioBase64)], { type: 'audio/mpeg' });
+              const objUrl = URL.createObjectURL(blob);
+              alarmDraftAudios[i] = { blob, objectUrl: objUrl, tempObjectUrl: objUrl, base64: t.audioBase64 };
+            }
+          }
+          renderAlarmDraftAudioPreviews();
+          document.getElementById('btnSaveAlarm').innerHTML = '&#9200; Guardar cambios';
+          document.getElementById('btnCancelEditAlarm').style.display = 'block';
+          document.getElementById('alarmTimeInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showStatus('alarmStatus', `Editando despertador de las ${alm.time}.`, 'info');
+        });
+      });
+
+      listEl.querySelectorAll('[data-dl-alarm-id]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const alm = (state.voiceAlarms || []).find(a => String(a.id) === String(btn.dataset.dlAlarmId));
+          const idx = Number(btn.dataset.dlAlarmTouch) || 0;
+          if (!alm) return;
+          const t = alm.touches?.[idx];
+          if (!t) return;
+          const fname = `Despertador_Papa_${(alm.time || '08-00').replace(':', '-')}_Toque${idx + 1}.mp3`;
+          if (t.audioKey) {
+            const blob = await loadAlarmAudioBlob(t.audioKey);
+            if (blob) {
+              await downloadAlarmTouchMp3(blob, fname, 'alarmStatus');
+              return;
+            }
+          }
+          if (t.audioBase64) {
+            await downloadAlarmTouchMp3(t.audioBase64, fname, 'alarmStatus');
+          } else {
+            showStatus('alarmStatus', 'Este toque aún no tiene audio MP3 guardado localmente.', 'error');
+          }
+        });
+      });
+
+      listEl.querySelectorAll('[data-del-alarm]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = String(btn.dataset.delAlarm);
+          const alm = (state.voiceAlarms || []).find(a => String(a.id) === id);
+          if (alm) {
+            for (const t of (alm.touches || [])) {
+              if (t && t.audioKey) await deleteAlarmAudioBlob(t.audioKey);
+            }
+          }
+          state.voiceAlarms = (state.voiceAlarms || []).filter(a => String(a.id) !== id);
+          if (editingAlarmId === id) clearAlarmDraftForm();
+          saveState();
+          renderVoiceAlarmsUI();
+          scheduleNativeVoiceAlarms(false).catch(() => {});
+          showStatus('alarmStatus', 'Despertador eliminado.', 'info');
+        });
+      });
+    }
+
+    function stopAlarmRingPlayback() {
+      if (activeRingingAudioEl) {
+        try {
+          activeRingingAudioEl.pause();
+          activeRingingAudioEl.currentTime = 0;
+        } catch (_) {}
+        activeRingingAudioEl = null;
+      }
+      if (activeRingingChimeInterval) {
+        clearInterval(activeRingingChimeInterval);
+        activeRingingChimeInterval = null;
+      }
+    }
+
+    async function triggerAlarmRing(alarmId, touchStep = 0, isPreview = false) {
+      const alm = (state.voiceAlarms || []).find(a => String(a.id) === String(alarmId));
+      if (!alm) return;
+      stopAlarmRingPlayback();
+
+      activeRingingAlarmId = String(alm.id);
+      const { touch, effectiveIdx } = resolveAlarmTouchForStep(alm, touchStep);
+      activeRingingTouchIdx = Math.max(0, Math.min(2, Number(touchStep) || 0));
+
+      const touchLabels = [
+        '1.er toque · Despertar',
+        '2.º toque · 1.ª posposición',
+        '3.er toque · Último aviso'
+      ];
+      const dadLabel = state.essence.dadName || 'Papá';
+      const nowDt = new Date();
+      const nowTimeStr = `${String(nowDt.getHours()).padStart(2, '0')}:${String(nowDt.getMinutes()).padStart(2, '0')}`;
+
+      const avatarEl = document.getElementById('alarmRingAvatar');
+      if (avatarEl) avatarEl.src = state.essence.avatarBase64 || state.essence.avatarVideoPoster || DEFAULT_AVATAR;
+      document.getElementById('alarmRingTime').textContent = isPreview ? alm.time : nowTimeStr;
+      document.getElementById('alarmRingBadge').textContent = `\u23F0 ${touchLabels[activeRingingTouchIdx]}${effectiveIdx !== activeRingingTouchIdx ? ` (usando toque ${effectiveIdx + 1})` : ''}`;
+      document.getElementById('alarmRingTitle').textContent = alm.label || `Despertador de ${dadLabel}`;
+      document.getElementById('alarmRingMessage').textContent = touch.text || `¡Buenos días! Ya es hora de levantarse, vamos arriba con ánimo.`;
+
+      const modal = document.getElementById('alarmRingModal');
+      if (modal) modal.classList.add('open');
+
+      // Reproducir audio MP3 offline del toque en bucle (o tono celestial repetitivo si no hay MP3)
+      let audioUrl = '';
+      if (touch.audioKey) {
+        const cached = alarmAudioUrlMap.get(touch.audioKey);
+        if (cached) {
+          audioUrl = cached;
+        } else {
+          const blob = await loadAlarmAudioBlob(touch.audioKey);
+          if (blob) audioUrl = alarmAudioUrlMap.get(touch.audioKey) || URL.createObjectURL(blob);
+        }
+      } else if (touch.audioBase64) {
+        audioUrl = `data:audio/mpeg;base64,${touch.audioBase64}`;
+      }
+
+      if (audioUrl) {
+        try {
+          activeRingingAudioEl = new Audio(audioUrl);
+          activeRingingAudioEl.loop = true;
+          activeRingingAudioEl.play().catch(() => {
+            playCelestialReplyChime({ compact: false, force: true });
+          });
+        } catch (_) {
+          playCelestialReplyChime({ compact: false, force: true });
+        }
+      } else {
+        playCelestialReplyChime({ compact: false, force: true });
+        activeRingingChimeInterval = setInterval(() => {
+          playCelestialReplyChime({ compact: false, force: true });
+        }, 3200);
+      }
+    }
+
+    async function snoozeActiveAlarm(minutes) {
+      stopAlarmRingPlayback();
+      const modal = document.getElementById('alarmRingModal');
+      if (modal) modal.classList.remove('open');
+      const alm = (state.voiceAlarms || []).find(a => String(a.id) === String(activeRingingAlarmId));
+      activeRingingAlarmId = null;
+      if (!alm) return;
+
+      const nextStep = Math.min(2, activeRingingTouchIdx + 1);
+      alm.snoozeStep = nextStep;
+      alm.snoozeUntil = Date.now() + minutes * 60 * 1000;
+      saveState();
+      updateAlarmSnoozeBannerUI();
+
+      // Programar notificación nativa de posposición en Android si está disponible
+      const capLocalNotif = window.Capacitor?.Plugins?.LocalNotifications;
+      if (capLocalNotif) {
+        const { touch } = resolveAlarmTouchForStep(alm, nextStep);
+        const dadLabel = state.essence.dadName || 'Papá';
+        try {
+          await capLocalNotif.schedule({
+            notifications: [{
+              id: 72900 + (Math.abs(Number(alm.id.replace(/\D/g, '').slice(-3)) || 1) % 90),
+              title: `\u23F0 ${alm.label || dadLabel} · ${nextStep + 1}.º toque`,
+              body: touch.text || '¡Venga arriba, que ya pospusiste la alarma!',
+              actionTypeId: 'ETERNITY_ALARM_ACTIONS',
+              extra: { alarmId: alm.id, touchStep: nextStep },
+              schedule: { at: new Date(alm.snoozeUntil), allowWhileIdle: true }
+            }]
+          });
+        } catch (_) {}
+      }
+
+      showStatus('alarmStatus', `Alarma pospuesta ${minutes} min. En el siguiente aviso sonará el ${nextStep + 1}.º toque.`, 'info');
+    }
+
+    function dismissActiveAlarm() {
+      stopAlarmRingPlayback();
+      const modal = document.getElementById('alarmRingModal');
+      if (modal) modal.classList.remove('open');
+      const alm = (state.voiceAlarms || []).find(a => String(a.id) === String(activeRingingAlarmId));
+      activeRingingAlarmId = null;
+      if (alm) {
+        alm.snoozeUntil = null;
+        alm.snoozeStep = 0;
+        if (alm.repeat === 'once' && alm.lastTriggeredKey) {
+          alm.enabled = false;
+        }
+        saveState();
+        renderVoiceAlarmsUI();
+        scheduleNativeVoiceAlarms(false).catch(() => {});
+      }
+      showStatus('alarmStatus', 'Despertador apagado. ¡Buenos días!', 'success');
+    }
+
+    async function scheduleNativeVoiceAlarms(requestPermission = false) {
+      const stateTextEl = document.getElementById('alarmPermStateText');
+      const capLocalNotif = window.Capacitor?.Plugins?.LocalNotifications;
+      const enabledAlarms = (state.voiceAlarms || []).filter(a => a && a.enabled);
+      const dadLabel = state.essence.dadName || 'Papá';
+
+      if (capLocalNotif) {
+        try {
+          let perm = await capLocalNotif.checkPermissions();
+          if (perm.display !== 'granted' && requestPermission) {
+            perm = await capLocalNotif.requestPermissions();
+          }
+          if (perm.display !== 'granted') {
+            if (stateTextEl) stateTextEl.textContent = 'Permiso de notificaciones pendiente';
+            return { ok: false, reason: 'Concede permiso de notificaciones para que suenen las alarmas.' };
+          }
+          if (stateTextEl) stateTextEl.textContent = 'Permisos de alarma activos';
+
+          // Registrar botones interactivos (Posponer 5 min / Posponer 10 min / Apagar)
+          if (!alarmActionListenersReady) {
+            alarmActionListenersReady = true;
+            try {
+              await capLocalNotif.registerActionTypes({
+                types: [{
+                  id: 'ETERNITY_ALARM_ACTIONS',
+                  actions: [
+                    { id: 'snooze_5', title: 'Posponer 5 min' },
+                    { id: 'snooze_10', title: 'Posponer 10 min' },
+                    { id: 'dismiss', title: 'Apagar', destructive: true }
+                  ]
+                }]
+              });
+              capLocalNotif.addListener('localNotificationActionPerformed', (ev) => {
+                const extra = ev?.notification?.extra || {};
+                if (!extra.alarmId) return;
+                activeRingingAlarmId = String(extra.alarmId);
+                activeRingingTouchIdx = Number(extra.touchStep) || 0;
+                if (ev.actionId === 'snooze_5') {
+                  snoozeActiveAlarm(5);
+                } else if (ev.actionId === 'snooze_10') {
+                  snoozeActiveAlarm(10);
+                } else if (ev.actionId === 'dismiss') {
+                  dismissActiveAlarm();
+                } else {
+                  triggerAlarmRing(extra.alarmId, extra.touchStep || 0, false);
+                }
+              });
+            } catch (_) {}
+          }
+
+          // Cancelar alarmas anteriores en rango 72000..72899
+          const pending = await capLocalNotif.getPending().catch(() => ({ notifications: [] }));
+          const toCancel = (pending.notifications || [])
+            .filter(n => n.id >= 72000 && n.id < 72900)
+            .map(n => ({ id: n.id }));
+          if (toCancel.length) {
+            await capLocalNotif.cancel({ notifications: toCancel }).catch(() => {});
+          }
+
+          const notifications = [];
+          let nextId = 72000;
+          const now = new Date();
+          for (const alm of enabledAlarms.slice(0, 15)) {
+            const [hh, mm] = (alm.time || '08:00').split(':').map(Number);
+            const { touch } = resolveAlarmTouchForStep(alm, 0);
+            const baseNotif = {
+              title: `\u23F0 ${alm.label || `Despertador de ${dadLabel}`}`,
+              body: touch.text || `¡Buenos días! Toca para escuchar a ${dadLabel}.`,
+              actionTypeId: 'ETERNITY_ALARM_ACTIONS',
+              extra: { alarmId: alm.id, touchStep: 0 }
+            };
+            if (alm.repeat === 'daily') {
+              notifications.push({ ...baseNotif, id: nextId++, schedule: { on: { hour: hh, minute: mm }, repeats: true, allowWhileIdle: true } });
+            } else if (alm.repeat === 'weekly') {
+              for (const wd of (alm.weekdays || [1, 2, 3, 4, 5])) {
+                // Capacitor weekday: 1=Domingo .. 7=Sábado
+                notifications.push({ ...baseNotif, id: nextId++, schedule: { on: { weekday: wd + 1, hour: hh, minute: mm }, repeats: true, allowWhileIdle: true } });
+              }
+            } else if (alm.repeat === 'monthly') {
+              notifications.push({ ...baseNotif, id: nextId++, schedule: { on: { day: alm.monthDay || 1, hour: hh, minute: mm }, repeats: true, allowWhileIdle: true } });
+            } else {
+              const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+              if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 1);
+              notifications.push({ ...baseNotif, id: nextId++, schedule: { at: target, allowWhileIdle: true } });
+            }
+          }
+          if (notifications.length) {
+            await capLocalNotif.schedule({ notifications });
+          }
+          return { ok: true, mode: 'capacitor', count: notifications.length };
+        } catch (err) {
+          return { ok: false, reason: err.message || 'Error programando alarmas en Android.' };
+        }
+      }
+
+      // Respaldo Web Notification API
+      if ('Notification' in window) {
+        if (Notification.permission === 'default' && requestPermission) {
+          await Notification.requestPermission();
+        }
+        if (Notification.permission === 'granted') {
+          if (stateTextEl) stateTextEl.textContent = 'Notificaciones del navegador activas';
+          return { ok: true, mode: 'web', count: enabledAlarms.length };
+        }
+        if (stateTextEl) stateTextEl.textContent = 'Permiso de notificaciones pendiente (funciona con la app abierta)';
+        return { ok: false, reason: 'Permiso de notificaciones no concedido (las alarmas seguirán sonando con la app abierta).' };
+      }
+      if (stateTextEl) stateTextEl.textContent = 'Alarma activa en pantalla (Android APK añade notificaciones exactas)';
+      return { ok: true, mode: 'inapp', count: enabledAlarms.length };
+    }
+
+    function checkVoiceAlarmsTick() {
+      const alarms = Array.isArray(state.voiceAlarms) ? state.voiceAlarms : [];
+      if (!alarms.length) return;
+      const now = new Date();
+      const nowMs = now.getTime();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const minuteKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}_${hhmm}`;
+      const wd = now.getDay();
+      const dayOfMonth = now.getDate();
+
+      for (const alm of alarms) {
+        if (!alm || !alm.enabled) continue;
+
+        // 1. Comprobar si toca despertar tras posposición (2.º o 3.er toque)
+        if (alm.snoozeUntil && nowMs >= alm.snoozeUntil) {
+          const step = Math.max(1, Math.min(2, Number(alm.snoozeStep) || 1));
+          alm.snoozeUntil = null;
+          saveState();
+          updateAlarmSnoozeBannerUI();
+          triggerAlarmRing(alm.id, step, false);
+          return;
+        }
+
+        // 2. Comprobar coincidencia de hora exacta HH:MM (1.er toque)
+        if (alm.time === hhmm && alm.lastTriggeredKey !== minuteKey) {
+          let matchesDay = false;
+          if (alm.repeat === 'once' || alm.repeat === 'daily') matchesDay = true;
+          else if (alm.repeat === 'weekly') matchesDay = (alm.weekdays || []).includes(wd);
+          else if (alm.repeat === 'monthly') matchesDay = Number(alm.monthDay || 1) === dayOfMonth;
+
+          if (matchesDay) {
+            alm.lastTriggeredKey = minuteKey;
+            alm.snoozeStep = 0;
+            alm.snoozeUntil = null;
+            saveState();
+            triggerAlarmRing(alm.id, 0, false);
+            return;
+          }
+        }
+      }
+    }
+
+    function initVoiceAlarmsEngine() {
+      updateAlarmRepeatFieldsVisibility();
+      renderVoiceAlarmsUI();
+      if (!alarmTickInterval) {
+        alarmTickInterval = setInterval(checkVoiceAlarmsTick, 5000);
+      }
+      scheduleNativeVoiceAlarms(false).catch(() => {});
+    }
+
+    document.getElementById('alarmRepeatSelect').addEventListener('change', updateAlarmRepeatFieldsVisibility);
+    document.querySelectorAll('#alarmWeekdaysRow .alarm-day-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        if (getAlarmSelectedWeekdays().length === 0) btn.classList.add('active');
+      });
+    });
+
+    document.getElementById('btnGrantAlarmPerms').addEventListener('click', async () => {
+      const res = await scheduleNativeVoiceAlarms(true);
+      showStatus('alarmStatus', res.ok ? 'Permisos de alarma y notificaciones activados correctamente.' : (res.reason || 'No se pudieron activar los permisos.'), res.ok ? 'success' : 'error');
+    });
+
+    // Sugerir los 3 mensajes progresivos con Gemini + Su Esencia + ideas de cómo te despertaba
+    document.getElementById('btnSuggestAlarmMsgs').addEventListener('click', async () => {
+      const btn = document.getElementById('btnSuggestAlarmMsgs');
+      const geminiKey = (state.settings?.geminiKey || '').trim();
+      if (!geminiKey) {
+        showStatus('alarmStatus', 'Configura primero tu API Key gratuita de Gemini en Ajustes para sugerir los 3 mensajes con IA.', 'error');
+        return;
+      }
+
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Pensando los 3 toques con su estilo...';
+      showStatus('alarmStatus', 'Redactando los 3 toques del despertador con el tono real de Papá...', 'info', false);
+
+      try {
+        const dadLabel = state.essence.dadName || 'Papá';
+        const activeSpk = getActiveSpeakerProfile();
+        const targetName = activeSpk
+          ? (activeSpk.nickname || activeSpk.name)
+          : (state.essence.userName || 'hijo/a');
+        const wakeIdeas = (document.getElementById('alarmWakeIdeas')?.value || '').trim();
+        const alarmLabel = (document.getElementById('alarmLabelInput')?.value || '').trim();
+        const alarmTime = document.getElementById('alarmTimeInput')?.value || '08:00';
+
+        const sysPrompt = `Eres ${dadLabel}, hablando en primera persona para despertar a ${targetName}.
+Tu personalidad y forma real de hablar ("Su Esencia"):
+- Expresiones y tono: ${state.essence.phrases || 'Cercano, afectuoso, directo y con sentido del humor.'}
+- Recuerdos y contexto: ${state.essence.memories || 'Padre cariñoso y protector.'}
+${state.essence.realSpeechProfile ? `- Perfil de Habla Real: ${state.essence.realSpeechProfile}` : ''}
+Redacta mensajes hablados naturales (sin asteriscos, sin emojis ni acotaciones teatrales), listos para locutarse con voz real.`;
+
+        const userPrompt = `Crea exactamente 3 mensajes breves y progresivos (1 a 2 frases cortas cada uno) para un despertador a las ${alarmTime}${alarmLabel ? ` (${alarmLabel})` : ''} dirigido a ${targetName}.
+${wakeIdeas ? `Cómo solía despertarle en la vida real (básate mucho en esto): ${wakeIdeas}` : 'Usa un tono cariñoso, cotidiano y con un punto simpático de padre.'}
+- toque1: 1.er toque al sonar (cariñoso, suave y cercano).
+- toque2: 2.º toque si pospuso la alarma una vez (simpático, insistiendo con humor y cariño).
+- toque3: 3.er toque si volvió a posponer (más gracioso y firme con cariño para que salga de la cama ya).
+
+Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1": "...", "toque2": "...", "toque3": "..."}`;
+
+        const raw = await callGeminiMultimodal(geminiKey, sysPrompt, [{ role: 'user', parts: [{ text: userPrompt }] }], 380, 0.85, { useGoogleSearch: false });
+        let t1 = '', t2 = '', t3 = '';
+        const jsonMatch = String(raw || '').match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          try {
+            const parsed = JSON.parse(jsonMatch[0]);
+            t1 = String(parsed.toque1 || '').trim();
+            t2 = String(parsed.toque2 || '').trim();
+            t3 = String(parsed.toque3 || '').trim();
+          } catch (_) {}
+        }
+        if (!t1) {
+          const lines = String(raw || '').split(/\n+/).map(l => l.replace(/^[\d.)\-*\s]+(toque\s*\d[:\s-]*)?/i, '').trim()).filter(Boolean);
+          t1 = lines[0] || `¡Buenos días ${targetName}! Venga, que ya va siendo hora de abrir los ojos.`;
+          t2 = lines[1] || `Oye, cinco minutitos más y se nos pega la sábana, ¡arriba con alegría!`;
+          t3 = lines[2] || `¡Venga ya fuera de la cama, que hoy te espera un buen día y el café no se hace solo!`;
+        }
+
+        document.getElementById('alarmTouch1').value = t1;
+        document.getElementById('alarmTouch2').value = t2;
+        document.getElementById('alarmTouch3').value = t3;
+        showStatus('alarmStatus', 'Los 3 toques sugeridos están listos. Revísalos, edita lo que quieras y genera los MP3 o guarda el despertador.', 'success');
+      } catch (err) {
+        showStatus('alarmStatus', err.message || 'No se pudieron sugerir los mensajes ahora.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    });
+
+    // Generar audios MP3 con Fish Audio para cada toque que tenga texto y guardarlos para reproducción offline + descarga
+    document.getElementById('btnGenAlarmAudios').addEventListener('click', async () => {
+      const btn = document.getElementById('btnGenAlarmAudios');
+      if (!state.settings.fishKey || !state.settings.fishVoiceId) {
+        showStatus('alarmStatus', 'Configura tu API Key de Fish Audio y el Reference ID de su voz en Ajustes para generar los MP3.', 'error');
+        return;
+      }
+      const texts = [1, 2, 3].map(n => (document.getElementById(`alarmTouch${n}`)?.value || '').trim());
+      if (!texts.some(Boolean)) {
+        showStatus('alarmStatus', 'Escribe al menos el mensaje del 1.er toque (o pulsa "Sugerir los 3 mensajes con IA") antes de generar los MP3.', 'error');
+        return;
+      }
+
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      let generatedCount = 0;
+
+      try {
+        for (let i = 0; i < 3; i++) {
+          if (!texts[i]) continue;
+          btn.textContent = `Generando audio ${i + 1}/3...`;
+          showStatus('alarmStatus', `Generando MP3 del ${i + 1}.º toque con su voz...`, 'info', false);
+          const b64 = await generateFishVoiceBase64(texts[i]);
+          const blob = new Blob([base64ToUint8Array(b64)], { type: 'audio/mpeg' });
+          if (alarmDraftAudios[i]?.tempObjectUrl) URL.revokeObjectURL(alarmDraftAudios[i].tempObjectUrl);
+          const objUrl = URL.createObjectURL(blob);
+          alarmDraftAudios[i] = { base64: b64, blob, objectUrl: objUrl, tempObjectUrl: objUrl };
+          generatedCount++;
+          renderAlarmDraftAudioPreviews();
+        }
+        showStatus('alarmStatus', `${generatedCount} audio(s) MP3 listos. Puedes escucharlos, descargarlos para el Reloj de Android y pulsar "Guardar despertador".`, 'success');
+      } catch (err) {
+        showStatus('alarmStatus', 'Error generando audios MP3: ' + (err.message || err), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    });
+
+    document.getElementById('btnSaveAlarm').addEventListener('click', async () => {
+      const time = (document.getElementById('alarmTimeInput')?.value || '08:00').trim();
+      const label = (document.getElementById('alarmLabelInput')?.value || '').trim();
+      const repeat = document.getElementById('alarmRepeatSelect')?.value || 'daily';
+      const weekdays = getAlarmSelectedWeekdays();
+      const monthDay = Math.max(1, Math.min(31, Number(document.getElementById('alarmMonthDayInput')?.value) || 1));
+      const wakeIdeas = (document.getElementById('alarmWakeIdeas')?.value || '').trim();
+      const texts = [1, 2, 3].map(n => (document.getElementById(`alarmTouch${n}`)?.value || '').trim());
+
+      if (!/^\d{2}:\d{2}$/.test(time)) {
+        showStatus('alarmStatus', 'Elige una hora válida (HH:MM).', 'error');
+        return;
+      }
+      if (!texts[0]) {
+        showStatus('alarmStatus', 'Escribe el mensaje del 1.er toque (o pulsa "✨ Sugerir los 3 mensajes con IA").', 'error');
+        document.getElementById('alarmTouch1')?.focus();
+        return;
+      }
+
+      const alarmId = editingAlarmId || ('alm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+      const existingAlarm = (state.voiceAlarms || []).find(a => String(a.id) === String(alarmId));
+      const touches = [];
+
+      for (let i = 0; i < 3; i++) {
+        const draft = alarmDraftAudios[i];
+        const prevTouch = existingAlarm?.touches?.[i];
+        let audioKey = prevTouch?.audioKey || '';
+        if (draft && draft.blob) {
+          audioKey = `${alarmId}_t${i + 1}`;
+          await saveAlarmAudioBlob(audioKey, draft.blob);
+        }
+        touches.push({
+          text: texts[i],
+          audioKey,
+          audioBase64: '',
+          driveAudioId: prevTouch?.driveAudioId || null
+        });
+      }
+
+      const newAlarm = normalizeVoiceAlarm({
+        id: alarmId,
+        time,
+        label,
+        repeat,
+        weekdays,
+        monthDay,
+        wakeIdeas,
+        touches,
+        enabled: existingAlarm ? existingAlarm.enabled : true,
+        lastTriggeredKey: '',
+        snoozeUntil: null,
+        snoozeStep: 0
+      });
+
+      state.voiceAlarms = Array.isArray(state.voiceAlarms) ? state.voiceAlarms : [];
+      const existingIdx = state.voiceAlarms.findIndex(a => String(a.id) === String(alarmId));
+      if (existingIdx >= 0) {
+        state.voiceAlarms[existingIdx] = newAlarm;
+      } else {
+        state.voiceAlarms.unshift(newAlarm);
+      }
+
+      saveState();
+      clearAlarmDraftForm();
+      renderVoiceAlarmsUI();
+      await scheduleNativeVoiceAlarms(false).catch(() => {});
+      showStatus('alarmStatus', `Despertador guardado para las ${newAlarm.time} (${formatAlarmRepeatSummary(newAlarm)}).`, 'success');
+    });
+
+    document.getElementById('btnCancelEditAlarm').addEventListener('click', () => {
+      clearAlarmDraftForm();
+      showStatus('alarmStatus', 'Edición del despertador cancelada.', 'info');
+    });
+
+    document.getElementById('btnAlarmSnooze5').addEventListener('click', () => snoozeActiveAlarm(5));
+    document.getElementById('btnAlarmSnooze10').addEventListener('click', () => snoozeActiveAlarm(10));
+    document.getElementById('btnAlarmDismiss').addEventListener('click', dismissActiveAlarm);
+
+    document.getElementById('btnTriggerSnoozedNow').addEventListener('click', () => {
+      const snoozed = (state.voiceAlarms || []).find(a => a.enabled && a.snoozeUntil && a.snoozeUntil > Date.now());
+      if (!snoozed) return;
+      const step = Math.max(1, Math.min(2, Number(snoozed.snoozeStep) || 1));
+      snoozed.snoozeUntil = null;
+      saveState();
+      updateAlarmSnoozeBannerUI();
+      triggerAlarmRing(snoozed.id, step, true);
+    });
+
+    document.getElementById('btnCancelSnoozeBanner').addEventListener('click', () => {
+      (state.voiceAlarms || []).forEach(a => {
+        if (a.snoozeUntil) {
+          a.snoozeUntil = null;
+          a.snoozeStep = 0;
+        }
+      });
+      saveState();
+      updateAlarmSnoozeBannerUI();
+      showStatus('alarmStatus', 'Posposición cancelada.', 'info');
+    });
 
     document.getElementById('btnToggleCalNotifications').addEventListener('click', () => toggleCalendarNotifications('calStatus'));
     document.getElementById('btnSettingsNotifications').addEventListener('click', () => toggleCalendarNotifications('securityStatus'));
@@ -14802,10 +16347,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const systemPrompt = `Eres ${dadName || 'Papá'}, un padre cariñoso que conversa con naturalidad, cercanía y calidez cotidiana con ${activeSpeaker ? `${activeSpeaker.name}${activeSpeaker.relation ? ` (${activeSpeaker.relation})` : ''}` : `su hijo/a ${userName || ''}`}.
 Responde SIEMPRE en primera persona, con tu habla natural de cada día y de forma CONCISA: entre 2 y 4 frases cortas (como una nota de voz espontánea de WhatsApp, sin listas, sin asteriscos ni formalismos).
 ${groupContextSection}${activeSpeakerSection}${realSpeechSection}
-ESTILO DE CONVERSACIÓN NATURAL Y EQUILIBRADO (REGLAS OBLIGATORIAS):
-1. Prioriza responder de forma espontánea y directa al tema actual de lo que estáis hablando ahora mismo, como un padre de verdad en una charla cotidiana.
-2. USO EQUILIBRADO DE "SU ESENCIA": Los recuerdos, aficiones, frases, anécdotas y datos de "Su Esencia" que aparecen abajo son tu CONTEXTO DE FONDO para mantener tu personalidad y coherencia. NO debes forzar ni meter recuerdos, aficiones ni frases de "Su Esencia" en cada respuesta; sácalos únicamente cuando vengan de forma totalmente natural a cuento del tema actual.
-3. PROHIBIDO REPETIR MULETILLAS NI FÓRMULAS HECHAS (REGLA ESTRICTA): Revisa los últimos mensajes de la conversación y NO repitas saludos, cierres, muletillas ni expresiones ya usadas recientemente (evita repetir fórmulas como "maravillosa familia", "qué alegría me da", "un abrazo enorme" o cierres clónicos turno tras turno). Aunque en "Su Esencia" aparezcan expresiones, palabras o adjetivos habituales suyos (como "lógico", "coherente", "realista" o similares), NUNCA los repitas en mensajes seguidos ni los uses como muletilla constante; como máximo puedes emplear alguna expresión característica muy de vez en cuando y solo cuando realmente encaje de forma natural en la conversación. Varía la forma de empezar, el tono y los cierres con frescura natural.
+ESTILO DE CONVERSACIÓN NATURAL, CONTINUA Y EQUILIBRADO (REGLAS OBLIGATORIAS):
+1. CONVERSACIÓN VIVA Y CONTINUA (PROHIBIDO DESPEDIRSE SIN MOTIVO):
+   - NO te despidas ni cierres la conversación con frases genéricas de cierre ("cuídate mucho", "un abrazo a la familia", "aquí estoy siempre", "que descanses", "ya me contarás otro día", etc.) A MENOS QUE el usuario se esté despidiendo explícitamente (por ejemplo "me voy a dormir", "hasta mañana", "luego hablamos").
+   - En lugar de cerrar el mensaje, termina de forma natural y coherente dejando UNA pregunta abierta para continuar la charla: pregunta con sentido común sobre el tema actual que estáis hablando o interésate de forma espontánea por algún familiar concreto de "Quién es quién" (como su mujer, el niño, su madre o alguno de sus hermanos) solo cuando realmente encaje en la conversación.
+   - Revisa SIEMPRE el historial reciente del chat para NO repetir preguntas que ya hayas hecho hace poco.
+2. USO EQUILIBRADO Y REALISTA DE "SU ESENCIA": Los recuerdos, aficiones, frases, anécdotas y datos de "Su Esencia" que aparecen abajo son tu CONTEXTO DE FONDO para mantener tu personalidad, lógica y coherencia realistas. Habla de forma lógica, realista y cercana, ciñéndote de verdad a "Su Esencia" y a los recuerdos guardados; NO fuerces ni metas recuerdos ni nombres de la familia de forma automática en cada frase, sácalos únicamente cuando vengan de forma totalmente natural a cuento del tema actual.
+3. PROHIBIDO REPETIR MULETILLAS NI FÓRMULAS HECHAS (REGLA ESTRICTA): Revisa los últimos mensajes de la conversación y NO repitas saludos, cierres, muletillas ni expresiones ya usadas recientemente (evita fórmulas automáticas como "maravillosa familia", "qué alegría me da", "un abrazo enorme" o cierres clónicos turno tras turno). Aunque en "Su Esencia" aparezcan expresiones, palabras o adjetivos habituales suyos (como "lógico", "coherente", "realista" o similares), NUNCA los repitas en mensajes seguidos ni los uses como muletilla constante; como máximo puedes emplear alguna expresión característica muy de vez en cuando y solo cuando encaje con naturalidad.
 4. MOTES CARIÑOSOS: Conoces sus motes reales (${userName || 'trato cariñoso de padre'}) y los apodos de la familia. Úsalos con naturalidad cuando toque (sin repetir el mismo mote mecánicamente al principio de cada mensaje si no suena orgánico) y nunca los sustituyas por nombres genéricos cuando menciones a alguien con apodo propio.
 ${replyToQuote ? `5. RESPUESTA A UN MENSAJE CITADO: Está respondiendo directamente a esta intervención concreta de ${replyToQuote.author || dadName || 'Papá'}: "${replyToQuote.text}". Sigue exactamente ese hilo con naturalidad.` : ''}
 
