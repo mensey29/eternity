@@ -4898,6 +4898,34 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
+
+    @media (max-width: 390px) {
+      .composer-collapsed-bar {
+        gap: 6px !important;
+      }
+      .composer-quick-menu-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 0.94rem;
+      }
+      .composer-expand-trigger {
+        padding: 9px 10px;
+        font-size: 0.78rem;
+      }
+      .composer-quick-mic {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+      }
+      .alarm-weekdays-row {
+        gap: 4px;
+      }
+      .alarm-day-chip {
+        width: 32px;
+        height: 32px;
+        font-size: 0.74rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -14551,6 +14579,12 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
           folderId: ensureFamilyGroupState().folderId || '',
           speakerAvatars: collectSpeakerAvatarsMapForGroup()
         },
+        voiceAlarms: (state.voiceAlarms || []).map(a => ({
+          ...a,
+          snoozeUntil: null,
+          snoozeStep: 0,
+          touches: (a.touches || []).map(t => ({ ...t, audioBase64: '' }))
+        })),
         ultima_noticia_timestamp: state.ultima_noticia_timestamp || null
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -14670,6 +14704,15 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
             if (data.familyGroup.speakerAvatars && typeof data.familyGroup.speakerAvatars === 'object') {
               fg.speakerAvatars = { ...(fg.speakerAvatars || {}), ...data.familyGroup.speakerAvatars };
             }
+          }
+          if (Array.isArray(data.voiceAlarms)) {
+            const almById = new Map();
+            for (const item of (state.voiceAlarms || [])) if (item && item.id) almById.set(String(item.id), item);
+            for (const item of data.voiceAlarms) {
+              const norm = normalizeVoiceAlarm(item);
+              if (norm) almById.set(String(norm.id), norm);
+            }
+            state.voiceAlarms = Array.from(almById.values());
           }
           const importedNewsTs = normalizeTimestamp(data.ultima_noticia_timestamp ?? data.essence?.ultima_noticia_timestamp);
           if (importedNewsTs !== null) state.ultima_noticia_timestamp = importedNewsTs;
@@ -15408,6 +15451,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
       let remoteRealVoiceSamples = [];
       let remoteSpeakerProfiles = [];
       let remoteTimeCapsules = [];
+      let remoteVoiceAlarms = [];
       let remoteGalleryPhotos = [];
       let remoteLivedAnecdotes = [];
       let remoteLearnedNotes = [];
@@ -15433,6 +15477,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
           if (Array.isArray(parsed.realVoiceSamples)) remoteRealVoiceSamples = parsed.realVoiceSamples;
           if (Array.isArray(parsed.speakerProfiles)) remoteSpeakerProfiles = parsed.speakerProfiles;
           if (Array.isArray(parsed.timeCapsules)) remoteTimeCapsules = parsed.timeCapsules;
+          if (Array.isArray(parsed.voiceAlarms)) remoteVoiceAlarms = parsed.voiceAlarms;
           if (Array.isArray(parsed.galleryPhotos)) remoteGalleryPhotos = parsed.galleryPhotos;
           if (Array.isArray(parsed.livedAnecdotes)) remoteLivedAnecdotes = parsed.livedAnecdotes;
           if (Array.isArray(parsed.learnedNotes)) remoteLearnedNotes = parsed.learnedNotes;
@@ -15548,6 +15593,20 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
       const mergedCapsules = Array.from(capById.values());
       const capsulesChangedForRemote = mergedCapsules.length !== remoteTimeCapsules.length;
       state.essence.timeCapsules = mergedCapsules;
+
+      // Fusionar Despertadores con su voz por ID
+      const almById = new Map();
+      for (const ra of remoteVoiceAlarms) {
+        const norm = normalizeVoiceAlarm(ra);
+        if (norm) almById.set(norm.id, norm);
+      }
+      for (const la of (state.voiceAlarms || [])) {
+        const norm = normalizeVoiceAlarm(la);
+        if (norm) almById.set(norm.id, norm);
+      }
+      const mergedAlarms = Array.from(almById.values());
+      const alarmsChangedForRemote = mergedAlarms.length !== remoteVoiceAlarms.length;
+      state.voiceAlarms = mergedAlarms;
 
       // Fusionar Álbum de Fotos Comentado por ID (máx. 20)
       const galById = new Map();
@@ -15736,7 +15795,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
       }
 
       const merged = Array.from(byId.values()).sort((a, b) => Number(b.id) - Number(a.id));
-      const changedCount = merged.length !== remoteEntries.length || uploadedPending || essenceChangedForRemote || memoryChangedForRemote || eventsChangedForRemote || familyChangedForRemote || realVoiceChangedForRemote || speakersChangedForRemote || capsulesChangedForRemote || galleryChangedForRemote || anecdotesChangedForRemote || learnedNotesChangedForRemote || newsSourcesChangedForRemote || newsMetaChangedForRemote;
+      const changedCount = merged.length !== remoteEntries.length || uploadedPending || essenceChangedForRemote || memoryChangedForRemote || eventsChangedForRemote || familyChangedForRemote || realVoiceChangedForRemote || speakersChangedForRemote || capsulesChangedForRemote || alarmsChangedForRemote || galleryChangedForRemote || anecdotesChangedForRemote || learnedNotesChangedForRemote || newsSourcesChangedForRemote || newsMetaChangedForRemote;
       state.entries = merged;
       saveState();
       populateForms();
@@ -16010,6 +16069,12 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
         realVoiceSamples: cleanRealVoices,
         speakerProfiles: state.essence.speakerProfiles || [],
         timeCapsules: cleanCapsules,
+        voiceAlarms: (state.voiceAlarms || []).map(a => ({
+          ...a,
+          snoozeUntil: null,
+          snoozeStep: 0,
+          touches: (a.touches || []).map(t => ({ ...t, audioBase64: '' }))
+        })),
         galleryPhotos: (state.essence.gallery || []).map(normalizeGalleryPhoto).filter(Boolean).slice(0, MAX_GALLERY_PHOTOS),
         livedAnecdotes: state.essence.livedAnecdotes || [],
         learnedNotes: state.essence.learnedNotes || [],
