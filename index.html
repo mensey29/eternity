@@ -4926,6 +4926,163 @@
         font-size: 0.74rem;
       }
     }
+
+    /* --- PANTALLA DE INTRODUCCIÓN / BIENVENIDA ("BIENVENIDO A ETERNITY") --- */
+    .welcome-intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background-color: var(--bg-top);
+      background-image:
+        radial-gradient(ellipse 85% 48% at 50% 18%, var(--bg-glow) 0%, transparent 72%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 16px;
+      opacity: 1;
+      transition: opacity 0.38s ease, transform 0.38s ease;
+    }
+
+    .welcome-intro-overlay.open {
+      display: flex;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .welcome-intro-overlay.is-closing {
+      opacity: 0;
+      transform: scale(1.015);
+      pointer-events: none;
+    }
+
+    .welcome-intro-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 28px 22px 22px;
+      border-radius: 26px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--accent);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28), 0 0 38px var(--aura-outer);
+      text-align: center;
+      color: var(--text);
+    }
+
+    .welcome-intro-emblem {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 26px var(--aura-inner);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    .welcome-intro-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .welcome-intro-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .welcome-intro-subtitle {
+      margin: 5px 0 14px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .welcome-intro-divider {
+      width: 56px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto 16px;
+    }
+
+    .welcome-intro-text {
+      margin: 0 0 22px;
+      font-size: 0.93rem;
+      line-height: 1.68;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .welcome-intro-btn {
+      width: 100%;
+      max-width: 240px;
+      margin: 0 auto 14px;
+      padding: 13px 20px;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .welcome-intro-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .welcome-intro-check input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 390px) {
+      .welcome-intro-card {
+        padding: 22px 16px 18px;
+        border-radius: 22px;
+      }
+      .welcome-intro-emblem {
+        width: 64px;
+        height: 64px;
+        font-size: 1.7rem;
+        margin-bottom: 10px;
+      }
+      .welcome-intro-title {
+        font-size: 1.75rem;
+      }
+      .welcome-intro-text {
+        font-size: 0.87rem;
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -5782,6 +5939,9 @@
           <button type="button" class="btn btn-secondary" id="btnOpenUserManual" style="padding:10px 14px; font-size:0.86rem;">
             &#128216; Guía rápida de claves API y cuota
           </button>
+          <button type="button" class="btn btn-secondary" id="btnOpenWelcomeIntro" style="padding:9px 14px; font-size:0.84rem;">
+            &#10024; Ver pantalla de bienvenida
+          </button>
         </div>
       </div>
 
@@ -6459,6 +6619,28 @@
     </div>
   </div>
 
+  <!-- PANTALLA DE INTRODUCCIÓN / BIENVENIDA ("BIENVENIDO A ETERNITY") -->
+  <div id="welcomeIntroOverlay" class="welcome-intro-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeIntroTitle">
+    <div class="welcome-intro-card">
+      <div id="welcomeIntroEmblem" class="welcome-intro-emblem" aria-hidden="true">&#10024;</div>
+      <h2 id="welcomeIntroTitle" class="welcome-intro-title">Eternity</h2>
+      <p id="welcomeIntroSubtitle" class="welcome-intro-subtitle">Siempre con Papá</p>
+      <div class="welcome-intro-divider" aria-hidden="true"></div>
+      <p class="welcome-intro-text">
+        Eternity es un rincón privado y familiar creado para guardar la esencia, los recuerdos y la voz de Papá. No busca sustituirlo, sino mantener viva su cercanía cada día: puedes escribirle o mandarle notas de voz y escucharlo responder con su personalidad, guardar fotos y datos de todos en Quién es quién, y usar el calendario o el despertador para empezar la mañana con sus buenos días. Todo funciona de forma íntima y privada solo para nosotros.
+      </p>
+      <div>
+        <button type="button" class="btn btn-primary welcome-intro-btn" id="btnEnterWelcomeIntro">
+          Entrar
+        </button>
+      </div>
+      <label class="welcome-intro-check" for="chkHideWelcomeIntro">
+        <input type="checkbox" id="chkHideWelcomeIntro" />
+        <span>No volver a mostrar al iniciar</span>
+      </label>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239aa6bc'%3E%3Cpath d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/%3E%3C/svg%3E";
     const STORAGE_KEY = 'eternity_app_data_v3';
@@ -7028,6 +7210,7 @@
       if (state.security.pinEnabled && state.security.pinCode) {
         openPinLockScreen();
       }
+      initWelcomeIntroOnStartup();
       if (state.notificationsEnabled) {
         syncCalendarNotifications(false);
       }
@@ -7425,7 +7608,7 @@
       if (!chatComposerCardEl || !chatComposerCardEl.classList.contains('is-expanded')) return;
       if (isRecordingVoice) return;
       if (chatComposerCardEl.contains(e.target)) return;
-      if (e.target.closest('nav.bottom-nav') || e.target.closest('.feature-info-btn') || e.target.closest('.group-rename-btn') || e.target.closest('.composer-quick-menu-btn') || e.target.closest('#chatQuickSheetBackdrop') || e.target.closest('#alarmRingModal') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal') || e.target.closest('#fullAppGuideModal') || e.target.closest('#featureInfoModal') || e.target.closest('#renameGroupModal') || e.target.closest('#speakerProfileModal') || e.target.closest('#capsuleOpenModal') || e.target.closest('#photoAlbumModal')) return;
+      if (e.target.closest('nav.bottom-nav') || e.target.closest('.feature-info-btn') || e.target.closest('.group-rename-btn') || e.target.closest('.composer-quick-menu-btn') || e.target.closest('#chatQuickSheetBackdrop') || e.target.closest('#alarmRingModal') || e.target.closest('#welcomeIntroOverlay') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal') || e.target.closest('#fullAppGuideModal') || e.target.closest('#featureInfoModal') || e.target.closest('#renameGroupModal') || e.target.closest('#speakerProfileModal') || e.target.closest('#capsuleOpenModal') || e.target.closest('#photoAlbumModal')) return;
       collapseMobileComposer();
     });
 
@@ -9331,6 +9514,68 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     });
 
     // --- MANUAL DE INSTRUCCIONES Y GUÍA RÁPIDA ---
+    const WELCOME_INTRO_HIDE_KEY = 'eternity_hide_welcome_intro_v1';
+    const welcomeIntroOverlayEl = document.getElementById('welcomeIntroOverlay');
+    const chkHideWelcomeIntroEl = document.getElementById('chkHideWelcomeIntro');
+
+    function isWelcomeIntroHiddenPref() {
+      try {
+        return localStorage.getItem(WELCOME_INTRO_HIDE_KEY) === '1';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function setWelcomeIntroHiddenPref(hide) {
+      try {
+        if (hide) localStorage.setItem(WELCOME_INTRO_HIDE_KEY, '1');
+        else localStorage.removeItem(WELCOME_INTRO_HIDE_KEY);
+      } catch (_) {}
+    }
+
+    function openWelcomeIntro() {
+      if (!welcomeIntroOverlayEl) return;
+      const emblemEl = document.getElementById('welcomeIntroEmblem');
+      const subEl = document.getElementById('welcomeIntroSubtitle');
+      const dadLabel = state.essence.dadName || 'Papá';
+      if (subEl) subEl.textContent = `Siempre con ${dadLabel}`;
+      if (emblemEl) {
+        const photo = state.essence.avatarBase64 || state.essence.avatarVideoPoster || '';
+        emblemEl.innerHTML = photo
+          ? `<img src="${photo}" alt="${escapeHtml(dadLabel)}" />`
+          : '&#10024;';
+      }
+      if (chkHideWelcomeIntroEl) {
+        chkHideWelcomeIntroEl.checked = isWelcomeIntroHiddenPref();
+      }
+      welcomeIntroOverlayEl.classList.remove('is-closing');
+      welcomeIntroOverlayEl.classList.add('open');
+    }
+
+    function closeWelcomeIntro() {
+      if (!welcomeIntroOverlayEl || !welcomeIntroOverlayEl.classList.contains('open')) return;
+      if (chkHideWelcomeIntroEl) {
+        setWelcomeIntroHiddenPref(Boolean(chkHideWelcomeIntroEl.checked));
+      }
+      welcomeIntroOverlayEl.classList.add('is-closing');
+      setTimeout(() => {
+        welcomeIntroOverlayEl.classList.remove('open', 'is-closing');
+      }, 390);
+    }
+
+    function initWelcomeIntroOnStartup() {
+      if (!isWelcomeIntroHiddenPref()) {
+        openWelcomeIntro();
+      }
+    }
+
+    document.getElementById('btnEnterWelcomeIntro').addEventListener('click', closeWelcomeIntro);
+    if (chkHideWelcomeIntroEl) {
+      chkHideWelcomeIntroEl.addEventListener('change', (e) => {
+        setWelcomeIntroHiddenPref(Boolean(e.target.checked));
+      });
+    }
+    document.getElementById('btnOpenWelcomeIntro').addEventListener('click', openWelcomeIntro);
     const manualModalEl = document.getElementById('manualModal');
     function openUserManual() {
       if (manualModalEl) manualModalEl.classList.add('open');
