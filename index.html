@@ -5149,6 +5149,384 @@
       padding: 6px 8px 14px;
       letter-spacing: 0.02em;
     }
+
+    /* --- V3.1 COMPLETO: BARRA FIJA SALAS + BADGES + IDENTIDAD + REACCIONES + ESCRIBIENDO + ÁLBUM COMPARTIDO --- */
+    .sticky-room-bar {
+      position: sticky;
+      top: 58px;
+      z-index: 26;
+      background: var(--surface-nav);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    .sticky-room-bar .chat-room-switcher-row {
+      margin-bottom: 0;
+    }
+
+    .unread-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(192, 57, 43, 0.4);
+      flex-shrink: 0;
+    }
+
+    .unread-badge.show {
+      display: inline-flex;
+    }
+
+    .quick-btn-badge-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .unread-badge-floating {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 17px;
+      height: 17px;
+      font-size: 0.63rem;
+      padding: 0 4px;
+      pointer-events: none;
+    }
+
+    .milestones-reminder-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(217, 180, 111, 0.16), rgba(182, 137, 66, 0.08));
+      border: 1px solid var(--border-strong);
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.38;
+    }
+
+    .milestones-reminder-pill.show {
+      display: flex;
+    }
+
+    .group-typing-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      margin: 0 4px 8px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .group-typing-bar.show {
+      display: inline-flex;
+    }
+
+    .typing-dots-anim {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .typing-dots-anim span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: typingPulse 1.2s infinite ease-in-out;
+    }
+
+    .typing-dots-anim span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots-anim span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingPulse {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Reacciones estilo WhatsApp */
+    .bubble-reactions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+      align-items: center;
+    }
+
+    .reaction-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .reaction-chip:hover {
+      transform: scale(1.06);
+      border-color: var(--accent);
+    }
+
+    .reaction-chip.is-mine {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .reaction-picker-popover {
+      position: fixed;
+      z-index: 1280;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 22px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      max-width: calc(100vw - 24px);
+    }
+
+    .reaction-picker-popover.open {
+      display: flex;
+    }
+
+    .reaction-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+
+    .reaction-picker-extra {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .reaction-picker-extra.show {
+      display: flex;
+    }
+
+    .reaction-emoji-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .reaction-emoji-btn:hover {
+      background: var(--accent-soft);
+      transform: scale(1.18);
+    }
+
+    .reaction-emoji-btn.plus-btn {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      border: 1px dashed var(--border-strong);
+    }
+
+    /* Modal Identidad Fija del Dispositivo */
+    #deviceIdentityModal {
+      z-index: 185;
+    }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+      max-height: 44vh;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .identity-option-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      text-align: center;
+      color: var(--text);
+      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .identity-option-card:hover,
+    .identity-option-card.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .identity-option-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      background: var(--surface-solid);
+      color: var(--accent);
+      overflow: hidden;
+    }
+
+    .identity-option-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .identity-option-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .identity-option-rel {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .device-identity-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px 3px 4px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Álbum compartido de fotos del chat */
+    .shared-album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .shared-album-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .shared-album-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .shared-album-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shared-album-meta {
+      padding: 7px 8px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .shared-album-meta strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.77rem;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .photo-lightbox-box {
+      max-width: 92vw;
+      max-height: 88vh;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .photo-lightbox-box img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .ask-dad-group-btn {
+      background: linear-gradient(135deg, rgba(217, 180, 111, 0.24), rgba(182, 137, 66, 0.14));
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .sticky-room-bar {
+        top: 54px;
+        padding: 5px 6px;
+        border-radius: 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -5227,6 +5605,26 @@
 
     <!-- VISTA 1: HABLAR / DIARIO -->
     <section id="view-diario" class="view active">
+      <!-- Barra fija (sticky) estilo WhatsApp: Chat Privado vs. Grupo Familiar con contadores de mensajes sin leer -->
+      <div class="sticky-room-bar" id="stickyRoomBar">
+        <div class="chat-room-switcher-row">
+          <div class="chat-room-switcher" role="tablist" aria-label="Modo de conversación">
+            <button type="button" class="room-tab-btn active" id="btnRoomPrivate" role="tab" aria-selected="true">
+              &#128274; <span>Chat Privado</span>
+              <span id="badgeUnreadPrivate" class="unread-badge" aria-label="Mensajes sin leer en Chat Privado">0</span>
+            </button>
+            <button type="button" class="room-tab-btn" id="btnRoomGroup" role="tab" aria-selected="false">
+              &#128106; <span id="tabGroupRoomName">Grupo Familiar</span>
+              <span id="badgeUnreadGroup" class="unread-badge" aria-label="Mensajes sin leer en Grupo Familiar">0</span>
+            </button>
+          </div>
+          <button type="button" class="feature-info-btn" data-feature-info="family-chat" title="Información sobre Chat Privado y Grupo Familiar" aria-label="Ayuda sobre Grupo Familiar">&#9432;</button>
+        </div>
+      </div>
+
+      <!-- Recordatorio discreto de Hitos de Papá / fechas especiales próximas -->
+      <div id="upcomingMilestonesBanner" class="milestones-reminder-pill" role="status" aria-live="polite"></div>
+
       <!-- Banner celestial destacado cuando hoy hay un evento o fecha especial -->
       <div id="specialDateBanner" class="special-banner" role="region" aria-label="Evento especial de hoy">
         <div class="special-banner-top">
@@ -5256,19 +5654,6 @@
       </div>
 
       <div class="card chat-hero-card">
-        <!-- Conmutador Chat Privado vs. Grupo Familiar -->
-        <div class="chat-room-switcher-row">
-          <div class="chat-room-switcher" role="tablist" aria-label="Modo de conversación">
-            <button type="button" class="room-tab-btn active" id="btnRoomPrivate" role="tab" aria-selected="true">
-              &#128274; <span>Chat Privado</span>
-            </button>
-            <button type="button" class="room-tab-btn" id="btnRoomGroup" role="tab" aria-selected="false">
-              &#128106; <span id="tabGroupRoomName">Grupo Familiar</span>
-            </button>
-          </div>
-          <button type="button" class="feature-info-btn" data-feature-info="family-chat" title="Información sobre Chat Privado y Grupo Familiar" aria-label="Ayuda sobre Grupo Familiar">&#9432;</button>
-        </div>
-
         <!-- Cabecera editable del Grupo Familiar (visible solo en modo Grupo) -->
         <div id="groupRoomBanner" class="group-room-banner" role="region" aria-label="Sala del Grupo Familiar">
           <div class="group-room-title-wrap">
@@ -5296,16 +5681,9 @@
           <div class="companion-info">
             <h2 id="writeTitle">Hablando con Papá</h2>
             <p class="companion-presence" id="companionPresence">Aquí contigo, te escucho...</p>
-            <div class="speaker-bar">
-              <span id="activeSpeakerAvatarChat" class="speaker-mini-avatar-wrap" title="Avatar del familiar activo"></span>
-              <span class="speaker-bar-label">¿Quién habla?</span>
-              <select id="activeSpeakerSelect" aria-label="¿Quién habla con Papá?"></select>
-              <button type="button" class="pill-btn" id="btnQuickAddSpeaker" style="padding:4px 9px; font-size:0.74rem;">+ Añadir familiar</button>
-              <div class="speaker-quick-media-row">
-                <button type="button" class="pill-btn" id="btnActiveSpeakerPhoto" style="padding:3px 8px; font-size:0.72rem;" title="Subir foto circular de perfil para el familiar activo">&#128247; Foto</button>
-                <button type="button" class="pill-btn" id="btnActiveSpeakerVideo" style="padding:3px 8px; font-size:0.72rem;" title="Subir vídeo corto en bucle para el familiar activo">&#127916; Vídeo corto</button>
-                <button type="button" class="btn-danger-ghost" id="btnActiveSpeakerRemoveMedia" style="display:none; padding:2px 8px; font-size:0.71rem;" title="Quitar foto o vídeo de este perfil">Quitar</button>
-              </div>
+            <div class="device-identity-chip" id="chatDeviceIdentityChip" title="Identidad fija vinculada a este dispositivo (puedes cambiarla en Ajustes)">
+              <span id="activeSpeakerAvatarChat" class="speaker-mini-avatar-wrap" style="width:20px; height:20px; font-size:0.65rem;"></span>
+              <span id="chatDeviceIdentityLabel">Perfil vinculado</span>
             </div>
             <div class="companion-actions">
               <button type="button" class="pill-btn pill-gold" id="btnDadAdvice">&#10024; Un consejo suyo</button>
@@ -5329,6 +5707,10 @@
 
       <!-- Hilo cronológico continuo estilo WhatsApp -->
       <div id="entriesContainer" class="chat-thread"></div>
+      <div id="groupTypingIndicator" class="group-typing-bar" role="status" aria-live="polite">
+        <span class="typing-dots-anim" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="groupTypingText">Escribiendo...</span>
+      </div>
       <div id="diarioStatus" class="status-msg" style="margin-bottom:10px;"></div>
       <div id="chatBottomAnchor"></div>
 
@@ -5336,9 +5718,12 @@
       <div id="chatComposerCard" class="card chat-composer-card">
         <!-- Barra compacta móvil (por defecto colapsada encima del menú inferior) -->
         <div id="composerCollapsedBar" class="composer-collapsed-bar">
-          <button type="button" id="btnOpenQuickSheetMobile" class="composer-quick-menu-btn" title="Opciones rápidas del chat" aria-label="Opciones rápidas del chat">
-            &#9889;
-          </button>
+          <span class="quick-btn-badge-wrap">
+            <button type="button" id="btnOpenQuickSheetMobile" class="composer-quick-menu-btn" title="Opciones rápidas del chat" aria-label="Opciones rápidas del chat">
+              &#9889;
+            </button>
+            <span id="badgeUnreadLightningMobile" class="unread-badge unread-badge-floating" aria-label="Total mensajes sin leer">0</span>
+          </span>
           <button type="button" id="btnExpandComposer" class="composer-expand-trigger">
             &#128172; Escribir o hablarle a Papá...
           </button>
@@ -5378,12 +5763,15 @@
               <span id="micBtnLabel">Mantener o pulsar para hablarle</span>
             </button>
             <button type="button" class="btn btn-secondary" id="btnAttachEntryPhoto" style="width:auto; padding:9px 13px; font-size:0.83rem;">
-              + Añadir foto o vídeo
+              &#128206; Foto / cámara
             </button>
             <button type="button" class="help-info-btn" data-help-toggle="helpPhotoQuota" title="Información sobre consumo al enviar fotos" aria-label="Aviso de consumo de fotos">&#9432;</button>
-            <button type="button" class="pill-btn pill-gold" id="btnOpenQuickSheetDesktop" style="padding:7px 11px; font-size:0.79rem;" title="Abrir menú rápido de opciones del chat">
-              &#9889; Opciones
-            </button>
+            <span class="quick-btn-badge-wrap">
+              <button type="button" class="pill-btn pill-gold" id="btnOpenQuickSheetDesktop" style="padding:7px 11px; font-size:0.79rem;" title="Abrir menú rápido de opciones del chat">
+                &#9889; Opciones
+              </button>
+              <span id="badgeUnreadLightningDesktop" class="unread-badge unread-badge-floating" aria-label="Total mensajes sin leer">0</span>
+            </span>
             <input type="file" id="entryPhotoInput" accept="image/*,video/*" style="display:none" />
           </div>
           <div class="photo-quota-hint">&#9432; Aviso: enviar fotos consume más cuota diaria de IA que el texto.</div>
@@ -5420,6 +5808,9 @@
             </button>
             <button type="button" class="btn btn-primary" id="btnSaveAndReply">
               Enviar y escuchar su voz
+            </button>
+            <button type="button" class="btn btn-primary" id="btnAskDadGroup" style="display:none;" title="Envía este mensaje al Grupo Familiar invitando explícitamente a Papá a responder">
+              &#10024; Preguntar a Papá
             </button>
           </div>
         </div>
@@ -5467,7 +5858,8 @@
 
         <div class="library-filters" role="group" aria-label="Filtros rápidos">
           <button type="button" class="filter-pill active" data-lib-filter="all">Todos</button>
-          <button type="button" class="filter-pill" data-lib-filter="favorites">&#11088; Favoritos</button>
+          <button type="button" class="filter-pill" data-lib-filter="favorites">&#11088; Destacados</button>
+          <button type="button" class="filter-pill" data-lib-filter="album">&#128247; Álbum compartido</button>
           <button type="button" class="filter-pill" data-lib-filter="voice">&#127908; Con nota de voz</button>
           <button type="button" class="filter-pill" data-lib-filter="media">&#128444; Con fotos/vídeos</button>
         </div>
@@ -5549,18 +5941,34 @@
           <h2>&#9203; Cápsula del Tiempo (Baúl de Mensajes Programados)</h2>
           <button type="button" class="feature-info-btn" data-feature-info="time-capsule" title="Cómo funciona la Cápsula del Tiempo" aria-label="Ayuda sobre Cápsula del Tiempo">&#9432;</button>
         </div>
-        <p class="subtitle">Guarda mensajes de Papá sellados hasta una fecha futura concreta (cumpleaños, Navidades, aniversarios). Permanecen cerrados con candado y cuenta atrás hasta el día señalado.</p>
+        <p class="subtitle">Programa mensajes de Papá con <strong>fecha y hora exacta (hora local de Canarias)</strong> para el <strong>Grupo Familiar</strong> o en privado para un familiar concreto de <em>Quién es quién</em>.</p>
+
+        <div id="calendarMilestonesSummary" class="milestones-reminder-pill" style="margin-bottom:12px;"></div>
+
+        <label for="capDestination">Destino del mensaje</label>
+        <select id="capDestination">
+          <option value="group">&#128106; Mensaje común (Grupo Familiar — Navidad, Año Nuevo, aniversarios...)</option>
+          <option value="private">&#128274; Mensaje individual (Chat privado — cumpleaños, santos...)</option>
+        </select>
+
+        <div id="capRecipientPickerWrap" style="display:none;">
+          <label for="capRecipientSelect">Destinatario (de "Quién es quién")</label>
+          <select id="capRecipientSelect"></select>
+        </div>
 
         <div class="family-form-grid">
-          <div>
-            <label for="capRecipient">Destinatario</label>
-            <input type="text" id="capRecipient" placeholder="Ej: Juan, Gema, Toda la familia..." />
-          </div>
           <div>
             <label for="capOpenDate">Fecha de apertura</label>
             <input type="date" id="capOpenDate" />
           </div>
+          <div>
+            <label for="capOpenTime">Hora exacta (Canarias, 09:00 por defecto)</label>
+            <input type="time" id="capOpenTime" value="09:00" />
+          </div>
         </div>
+
+        <label for="capRecipient">Nombre visible del destinatario</label>
+        <input type="text" id="capRecipient" placeholder="Ej: Toda la familia, Juan, Gema..." value="Toda la familia" />
 
         <label for="capTitle">Título de la ocasión</label>
         <input type="text" id="capTitle" placeholder="Ej: Tu próximo cumpleaños, Nochebuena 2027, Aniversario..." />
@@ -6049,14 +6457,26 @@
 
       <div class="card">
         <div class="feature-title-row">
-          <h2>¿Quién habla con Papá? (Perfiles familiares)</h2>
-          <button type="button" class="feature-info-btn" data-feature-info="speaker-avatars" title="Consejo sobre fotos y vídeos de perfil familiares" aria-label="Ayuda sobre avatares de perfiles familiares">&#9432;</button>
+          <h2>Identidad fija de este dispositivo</h2>
+          <button type="button" class="feature-info-btn" data-feature-info="speaker-avatars" title="Consejo sobre identidad y avatares familiares" aria-label="Ayuda sobre identidad de este dispositivo">&#9432;</button>
         </div>
-        <p class="subtitle">Crea un perfil para cada hermano o familiar (Juan, Gema, Antonio...) para que Papá sepa siempre quién le habla en ese momento, su trato particular y sus recuerdos propios.</p>
+        <p class="subtitle">Este móvil queda vinculado automáticamente a tu perfil de <em>Quién es quién</em> para etiquetar tus mensajes en el Grupo Familiar y que Papá sepa siempre con quién habla (sin tener que seleccionarlo en cada mensaje).</p>
 
-        <label for="activeSpeakerSelectSettings">Familiar activo actualmente</label>
+        <div class="firestore-status-box" style="justify-content:space-between; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+            <span id="activeSpeakerAvatarSettings" class="speaker-mini-avatar-wrap" title="Tu avatar vinculado"></span>
+            <div style="min-width:0;">
+              <strong id="deviceIdentitySettingsName" style="display:block; font-size:0.88rem;">Sin vincular</strong>
+              <span id="deviceIdentitySettingsMeta" style="font-size:0.75rem; color:var(--text-muted);">Elige quién usa este móvil</span>
+            </div>
+          </div>
+          <button type="button" class="pill-btn pill-gold" id="btnChangeDeviceIdentity" style="font-size:0.78rem; padding:6px 11px;">
+            &#128260; Cambiar identidad
+          </button>
+        </div>
+
+        <label for="activeSpeakerSelectSettings">O selecciona otro perfil registrado</label>
         <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
-          <span id="activeSpeakerAvatarSettings" class="speaker-mini-avatar-wrap" title="Avatar del familiar activo"></span>
           <select id="activeSpeakerSelectSettings" style="flex:1; margin-bottom:0;"></select>
           <button type="button" class="btn btn-secondary" id="btnAddSpeakerFromSettings" style="width:auto; padding:10px 13px; font-size:0.84rem;">
             + Añadir familiar
@@ -6183,7 +6603,7 @@
           <button type="button" class="btn btn-secondary" id="btnDisablePin" style="display:none;">Desactivar PIN</button>
         </div>
 
-        <div style="padding-top:12px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <div style="padding-top:12px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
           <div style="font-size:0.84rem;">
             <strong>Avisos del Calendario (09:30):</strong>
             <span id="notifStatusText" style="color:var(--text-muted);">Desactivados</span>
@@ -6191,16 +6611,31 @@
           <button type="button" class="pill-btn" id="btnSettingsNotifications">&#128276; Activar avisos</button>
         </div>
 
+        <div style="padding-top:12px; border-top:1px solid var(--border);">
+          <label for="deviceDndModeSelect">&#128277; Notificaciones diferenciadas y Modo No molestar (este móvil)</label>
+          <select id="deviceDndModeSelect">
+            <option value="all_group">&#128276; Todo el grupo + Chat privado (sonidos diferenciados)</option>
+            <option value="mentions_only">&#128172; Solo menciones en el grupo + Chat privado</option>
+            <option value="private_only">&#128274; Únicamente Chat privado (silenciar grupo)</option>
+            <option value="mute_all">&#128263; No molestar (silenciar todos los avisos)</option>
+          </select>
+          <p class="hint-small" style="margin-top:0;">Esta preferencia se guarda solo en tu dispositivo sin afectar a tus hermanos. Distingue automáticamente entre avisos del Grupo Familiar y del Chat Privado.</p>
+        </div>
+
         <div id="securityStatus" class="status-msg"></div>
       </div>
 
       <div class="card">
-        <h2>Copia de seguridad completa</h2>
-        <p class="subtitle">Descarga un respaldo personal con <strong>todas tus claves</strong> (incluida tu API Key de Gemini), conversaciones, audios en caché/enlaces de Drive, favoritos, calendario, memoria eterna, fotos y Su Esencia.</p>
-        <div class="btn-group row">
+        <h2>Copia de seguridad y exportación de recuerdos</h2>
+        <p class="subtitle">Descarga un respaldo técnico en <code>.json</code> o exporta tu conversación y mensajes destacados (&#11088;) como documento de texto legible para leerlos o guardarlos para siempre.</p>
+        <div class="btn-group row" style="margin-bottom:8px;">
           <button type="button" class="btn btn-primary" id="btnExportFullBackup">Copia completa (.json)</button>
-          <button type="button" class="btn btn-secondary" id="btnImportFullBackup">Restaurar copia completa (.json)</button>
+          <button type="button" class="btn btn-secondary" id="btnImportFullBackup">Restaurar copia (.json)</button>
           <input type="file" id="importBackupInput" accept=".json,application/json" style="display:none" />
+        </div>
+        <div class="btn-group row">
+          <button type="button" class="btn btn-secondary" id="btnExportChatTxt" style="padding:10px 12px; font-size:0.83rem;">&#128196; Exportar charla (.txt)</button>
+          <button type="button" class="btn btn-secondary" id="btnExportFavoritesTxt" style="padding:10px 12px; font-size:0.83rem;">&#11088; Exportar destacados (.txt)</button>
         </div>
         <div id="backupStatus" class="status-msg"></div>
       </div>
@@ -6465,44 +6900,45 @@
       </p>
 
       <details class="guide-accordion" open>
-        <summary>a) Primeros pasos y conexión</summary>
+        <summary>a) Primeros pasos, identidad fija y barra de salas</summary>
         <div class="guide-accordion-body">
           <ul>
             <li><strong>Cargar el archivo familiar (<code>.json</code>):</strong> Si un hermano te ha pasado el archivo de familia, entra en <em>Ajustes &rarr; Importar perfil (.json)</em> y selecciónalo. Así recibirás al instante su foto/vídeo, <em>Su Esencia</em>, las fichas de la familia, el álbum y las cápsulas.</li>
-            <li><strong>Conectar Google Drive:</strong> Pulsa <strong>Conectar Drive</strong> en la cabecera para vincular tu cuenta de Google. Eternity creará la carpeta <code>Eternity_Diario</code> y guardará ahí automáticamente tus charlas, fotos y notas de voz para que nunca pierdas nada al cambiar de móvil o actualizar la app.</li>
-            <li><strong>Elegir tu nombre en "¿Quién habla con Papá?":</strong> Arriba en <em>Hablar</em> (o en <em>Ajustes</em>) elige tu perfil o pulsa <strong>+ Añadir familiar</strong> para indicar tu nombre, parentesco, cómo te llamaba y alguna anécdota vuestra.</li>
+            <li><strong>Identidad fija por dispositivo:</strong> Al abrir Eternity por primera vez eliges quién eres desde <em>Quién es quién</em> (por ejemplo <em>Soy Juan</em> o <em>Soy Gema</em>) y tu móvil queda vinculado de forma fija, etiquetando automáticamente todos tus mensajes y tu foto de perfil (puedes cambiarla en cualquier momento desde <em>Ajustes &rarr; Identidad fija de este dispositivo</em>).</li>
+            <li><strong>Barra fija con contador de mensajes nuevos:</strong> Arriba en <em>Hablar</em> tienes siempre visible la barra fija de <strong>Chat Privado</strong> y <strong>Grupo Familiar</strong> con burbujitas rojas de mensajes sin leer (también visibles sobre el botón rápido <strong>&#9889;</strong>).</li>
+            <li><strong>Conectar Google Drive (Chat Privado):</strong> Pulsa <strong>Conectar Drive</strong> en la cabecera para respaldar tu diario privado en tu carpeta personal <code>Eternity_Diario</code>.</li>
           </ul>
           <div class="guide-why-note">
-            <strong>¿Por qué conviene hacerlo al principio?</strong> Porque Papá sabrá exactamente quién está al otro lado en cada momento y te hablará con tu trato personal. <em>(Para configurar tu clave gratuita de Gemini o dudas sobre claves API, usa la "Guía rápida de claves API y cuota" justo debajo).</em>
+            <strong>¿Por qué conviene hacerlo al principio?</strong> Porque Papá sabrá siempre con quién habla sin tener que elegir tu nombre en cada mensaje. <em>(Para tu clave gratuita de Gemini, consulta la "Guía rápida de claves API y cuota" justo debajo).</em>
           </div>
         </div>
       </details>
 
       <details class="guide-accordion">
-        <summary>b) Chat Privado vs. Grupo Familiar y cómo usar "&#8617; Responder"</summary>
+        <summary>b) Grupo Familiar en tiempo real, ahorro de créditos, reacciones y citas</summary>
         <div class="guide-accordion-body">
           <ul>
-            <li><strong>Chat Privado:</strong> Es tu conversación íntima con Papá. Todo lo que escribes o grabas se queda guardado únicamente en tu dispositivo y en tu carpeta personal <code>Eternity_Diario</code> de Google Drive.</li>
-            <li><strong>Grupo Familiar (tiempo real en la nube con Firestore):</strong> Cambia al botón <strong>Grupo Familiar</strong> arriba en <em>Hablar</em> para entrar en la sala compartida con tus hermanos. Los mensajes, fotos comprimidas, notas de voz validadas y el nombre del grupo (editable con el lápiz <strong>&#9999;&#65039;</strong>) se sincronizan al instante en todos los dispositivos mediante <strong>Cloud Firestore</strong>, con caché local automática si pierdes cobertura momentáneamente.</li>
-            <li><strong>Botón "&#8617; Responder" estilo WhatsApp:</strong> En cualquier burbuja de Papá puedes tocar <strong>&#8617; Responder</strong>. Aparecerá una barra con la frase citada encima del cuadro de texto; escribe o graba tu nota de voz y Papá sabrá exactamente a qué comentario suyo estás contestando.</li>
+            <li><strong>Grupo Familiar en tiempo real (Cloud Firestore):</strong> Todos los mensajes, fotos comprimidas, notas de voz validadas, el indicador <em>"está escribiendo..."</em> y el nombre del grupo (editable con <strong>&#9999;&#65039;</strong>) se sincronizan al instante entre todos los dispositivos mediante <strong>Cloud Firestore</strong> (Plan Spark), con caché local automática si pierdes conexión.</li>
+            <li><strong>Ahorro de créditos de IA y candado de audio:</strong> En el Grupo Familiar, Papá <strong>no gasta créditos respondiendo a cada charla entre hermanos</strong>; solo interviene cuando lo mencionáis (<em>Papá</em>, <em>Papi</em>, <em>@Papá</em>), citáis un mensaje suyo o pulsáis <strong>&#10024; Preguntar a Papá</strong> (las fotos entre hermanos tampoco se envían a Gemini). Además, la voz de Fish Audio es siempre bajo demanda y usa un <strong>candado compartido en tiempo real</strong>: cuando el primer hermano pulsa escuchar, los demás ven <em>"Generando audio..."</em> y luego todos escuchan el mismo audio sin gastar créditos duplicados.</li>
+            <li><strong>Reacciones (&#128522;) y citar ("&#8617; Responder"):</strong> Mantén pulsada cualquier burbuja (o toca el icono <strong>&#128522;</strong>) para reaccionar con emoticonos (&#10084;&#65039;, &#128077;, &#128514;, &#129401;, &#128591;, +) sincronizados en tiempo real. Usa <strong>&#8617; Responder</strong> para citar cualquier mensaje de Papá o de un hermano.</li>
           </ul>
           <div class="guide-why-note">
-            <strong>¿Por qué es útil?</strong> Te da total intimidad cuando necesitas desahogarte a solas, una sala viva para compartir con tus hermanos y respuestas con cita para no perder nunca el hilo.
+            <strong>¿Por qué es tan útil?</strong> Podéis chatear y mandar fotos entre hermanos sin gastar cuota, invitar a Papá cuando queráis y compartir sus audios sin duplicar consumo.
           </div>
         </div>
       </details>
 
       <details class="guide-accordion">
-        <summary>c) Hablar, Modo Walkie-Talkie y descargar MP3</summary>
+        <summary>c) Hablar, notas de voz validadas (45s), Modo Walkie y descargar MP3</summary>
         <div class="guide-accordion-body">
           <ul>
-            <li><strong>Botón único de Grabar / Detener y notas de voz validadas:</strong> En el chat normal, toca una vez el botón de micrófono para empezar a hablarle (se ilumina con contador hasta un límite seguro de <strong>45 segundos</strong>). Vuelve a tocar el <strong>mismo botón</strong> para detener; la app valida automáticamente que el audio sea completo (sin notas vacías ni corruptas) y lo comprime para enviarse al instante a la IA y a Cloud Firestore. Las fotos adjuntas también se comprimen automáticamente (máx. 1024px) para guardarse ligeras y rápidas.</li>
-            <li><strong>Modo Walkie-Talkie (&#127897;&#65039; Modo Walkie):</strong> Está justo debajo del retrato de Papá. Al pulsarlo, oculta el teclado y despliega un gran botón circular para hablar manos libres: <em>un toque para hablar &rarr; otro toque para enviar &rarr; Papá responde y suena su voz sola al instante</em>. Todo queda guardado en el chat normal. Pulsa <strong>&#10005; Volver al chat escrito</strong> cuando quieras cerrarlo.</li>
-            <li><strong>Menú rápido desde abajo (&#9889; Opciones):</strong> Cuando estés leyendo los últimos mensajes, pulsa el botón <strong>&#9889;</strong> en la barra inferior del chat para abrir al instante el panel de opciones rápidas (<em>Modo Walkie</em>, <em>Un consejo suyo</em>, <em>Comentar noticia</em>, <em>Solo texto</em>, <em>Mirar fotos juntos</em>, <em>¿Quién habla?</em> y <em>Chat Privado / Grupo Familiar</em>) sin tener que subir hasta arriba.</li>
-            <li><strong>Guardar audios en el móvil ("&#8595; MP3"):</strong> En cada respuesta suya con voz verás el botón <strong>&#8595; MP3</strong> (o <strong>&#128266; Generar y descargar MP3</strong> si era solo texto). En Android abre el menú nativo para guardarlo en tu teléfono o compartirlo por WhatsApp al momento.</li>
+            <li><strong>Botón único de Grabar / Detener y notas de voz validadas:</strong> Toca una vez el micrófono para empezar a grabar (con contador en pantalla hasta un límite seguro de <strong>45 segundos</strong>) y vuelve a tocar el mismo botón para detener. La app espera a cerrar el audio y valida automáticamente que no esté vacío ni corrupto antes de enviarlo, y comprime las fotos con canvas (máx. <strong>1024px</strong>) para que todo viaje ligero y rápido.</li>
+            <li><strong>Modo Walkie-Talkie (&#127897;&#65039; Modo Walkie):</strong> Despliega un gran botón circular para hablar manos libres con Papá y escuchar su respuesta al instante.</li>
+            <li><strong>Menú rápido desde abajo (&#9889; Opciones):</strong> Abre desde la barra inferior el panel de accesos rápidos (<em>Modo Walkie</em>, <em>Un consejo suyo</em>, <em>Comentar noticia</em>, <em>Solo texto</em>, <em>Mirar fotos juntos</em> y el cambio de sala con contadores).</li>
+            <li><strong>Guardar audios en el móvil ("&#8595; MP3"):</strong> Descarga o comparte cualquier nota de voz de Papá por WhatsApp al momento.</li>
           </ul>
           <div class="guide-why-note">
-            <strong>¿Por qué merece la pena?</strong> El Modo Walkie hace que charlar con él sea natural y sin pantallas complicadas, y descargar el MP3 te permite conservar para siempre los mensajes más emotivos.
+            <strong>¿Por qué merece la pena?</strong> Evita errores de audios vacíos, mantiene el chat ágil en el plan gratuito y te permite conservar los MP3 más emotivos.
           </div>
         </div>
       </details>
@@ -6522,31 +6958,30 @@
       </details>
 
       <details class="guide-accordion">
-        <summary>e) Calendario, Despertador con su voz, Cápsula del Tiempo y Álbum</summary>
+        <summary>e) Calendario, Hitos de Papá, Despertador, Cápsula del Tiempo y Álbum</summary>
         <div class="guide-accordion-body">
           <ul>
-            <li><strong>Calendario de fechas especiales:</strong> Marca cumpleaños, aniversarios o días importantes (anuales o puntuales) con una nota opcional. Ese día verás un aviso dorado arriba en <em>Hablar</em> para escuchar su felicitación o mensaje de ánimo con su voz.</li>
-            <li><strong>&#9200; Despertador con su voz:</strong> Dentro de <em>Calendario</em> puedes crear alarmas personalizadas escribiendo cómo solía despertarte él, generar <strong>3 toques progresivos con IA</strong> (1.er toque al sonar, 2.º toque si pospones 5 o 10 min y 3.er toque si vuelves a posponer), guardar los audios MP3 sin conexión y descargar cualquiera de ellos para ponerlo también como tono en la app <em>Reloj</em> de Android.</li>
-            <li><strong>Cápsula del Tiempo:</strong> Dentro de <em>Calendario</em> puedes sellar mensajes de Papá para una fecha futura concreta (cumpleaños, Navidades, bodas…). Puedes redactarlos tú o pedir ayuda a la IA con su estilo y pregenerar su voz. Permanecen cerrados con candado y cuenta atrás hasta el día elegido, cuando se desbloquean con animación especial.</li>
-            <li><strong>Álbum "&#128444; Mirar fotos juntos":</strong> Guarda hasta 20 fotos familiares especiales con una nota de contexto (dónde era, quién sale). Al tocar cualquier foto, Papá la observa y comenta ese recuerdo contigo en el chat (y con su voz si está activa).</li>
+            <li><strong>Calendario y Hitos de Papá:</strong> Marca cumpleaños, aniversarios o fechas importantes. Verás un recordatorio discreto con los hitos próximos de los siguientes 14 días y Papá los tendrá presentes de forma natural en sus charlas.</li>
+            <li><strong>&#9200; Despertador con su voz:</strong> Crea alarmas personalizadas con <strong>3 toques progresivos con IA</strong> (al sonar, al posponer 5/10 min y al volver a posponer), guarda sus MP3 sin conexión o descárgalos para el <em>Reloj</em> de Android.</li>
+            <li><strong>Cápsula del Tiempo (fecha + hora de Canarias + destino):</strong> Sella mensajes de Papá eligiendo <strong>fecha y hora exacta (hora local de Canarias, 09:00 por defecto)</strong> y si va dirigido al <strong>Grupo Familiar</strong> (Navidad, Año Nuevo, aniversarios) o en <strong>privado</strong> a una persona concreta de <em>Quién es quién</em>.</li>
+            <li><strong>&#128247; Álbum compartido y &#11088; Destacados (en Recuerdos):</strong> En la pestaña <em>Recuerdos</em> tienes buscador, filtro <strong>&#11088; Destacados</strong> (marca cualquier mensaje con estrella) y la vista <strong>&#128247; Álbum compartido</strong> donde se agrupan automáticamente todas las fotos enviadas en ambos chats.</li>
           </ul>
           <div class="guide-why-note">
-            <strong>¿Por qué encanta a toda la familia?</strong> Porque convierte cumpleaños, fiestas y tardes de nostalgia en momentos vivos y compartidos con él.
+            <strong>¿Por qué encanta a toda la familia?</strong> Porque reúne cumpleaños, fotos compartidas y mensajes destacados en un álbum vivo y fácil de consultar.
           </div>
         </div>
       </details>
 
       <details class="guide-accordion">
-        <summary>f) Avatares del chat, sonido celestial y compartir cambios</summary>
+        <summary>f) Notificaciones diferenciadas, No molestar, avatares y copias (.json / .txt)</summary>
         <div class="guide-accordion-body">
           <ul>
-            <li><strong>Avatar y vídeo en bucle de Papá:</strong> En <em>Su Esencia &rarr; Su Retrato</em> puedes activar o desactivar de forma independiente dónde se ve su <strong>vídeo corto en bucle silencioso</strong> (en el círculo grande de <em>Hablar</em>, en la cabecera superior de <em>Eternity</em> y/o en sus burbujas del chat, con pausa automática fuera de pantalla para cuidar la batería), o elegir una imagen específica distinta desde <em>Ajustes</em>.</li>
-            <li><strong>Tu propia foto o vídeo corto de perfil (cada familiar):</strong> Desde el selector <strong>¿Quién habla?</strong> (tanto en <em>Hablar</em> como en <em>Ajustes</em>), cada familiar puede pulsar <strong>&#128247; Foto</strong> o <strong>&#127916; Vídeo corto</strong> (en bucle silencioso) para que su avatar circular aparezca junto a sus mensajes tanto en el <em>Chat Privado</em> como en el <em>Grupo Familiar</em>.</li>
-            <li><strong>&#10024; Sonido celestial al recibir respuesta:</strong> En <em>Ajustes &rarr; Sonido al recibir respuesta de Papá</em> puedes activar, probar, regular el volumen o silenciar el aviso suave (<em>Arpa celestial</em>, <em>Campanilla etérea</em> o <em>Silencio</em>).</li>
-            <li><strong>Compartir mejoras con la familia:</strong> Cada vez que alguien añada fotos al álbum, nuevos recuerdos, perfiles familiares, cápsulas del tiempo o audios analizados, puede pulsar <strong>Compartir con hermanos (.json)</strong> en <em>Ajustes</em> y enviar el archivo por WhatsApp. Así todos reciben las novedades sin compartir la clave personal de Gemini.</li>
+            <li><strong>Notificaciones diferenciadas y Modo No molestar:</strong> En <em>Ajustes &rarr; Privacidad y Avisos</em> cada móvil elige por separado si quiere avisos de <em>todo el grupo + privado</em>, <em>solo menciones</em>, <em>solo chat privado</em> o <em>No molestar</em>, con sonidos distintos para el grupo y el chat privado.</li>
+            <li><strong>Avatares y vídeo en bucle:</strong> Configura el vídeo corto en bucle de Papá en <em>Su Esencia &rarr; Su Retrato</em> y la foto/vídeo circular de tu perfil en <em>Ajustes &rarr; Identidad fija de este dispositivo</em>.</li>
+            <li><strong>Exportar recuerdos a texto (<code>.txt</code>) y compartir (<code>.json</code>):</strong> En <em>Ajustes</em> puedes descargar tu conversación o solo tus mensajes destacados (&#11088;) en un documento de texto legible (<code>.txt</code>), además de usar <strong>Compartir con hermanos (.json)</strong> o <strong>Copia completa (.json)</strong>.</li>
           </ul>
           <div class="guide-why-note">
-            <strong>Consejo práctico:</strong> Si quieres guardar una copia íntegra solo para ti (incluyendo tus claves y conversaciones completas), usa el botón <em>Descargar copia de seguridad completa (.json)</em>.
+            <strong>Consejo práctico:</strong> Exporta periódicamente tus mensajes destacados en <code>.txt</code> o haz una copia completa en <code>.json</code> para conservar un recuerdo eterno fuera del teléfono.
           </div>
         </div>
       </details>
@@ -6604,19 +7039,12 @@
         <div class="chat-room-switcher" style="width:100%;">
           <button type="button" class="room-tab-btn active" id="sheetRoomPrivate">
             &#128274; <span>Chat Privado</span>
+            <span id="sheetBadgeUnreadPrivate" class="unread-badge">0</span>
           </button>
           <button type="button" class="room-tab-btn" id="sheetRoomGroup">
             &#128106; <span id="sheetGroupRoomName">Grupo Familiar</span>
+            <span id="sheetBadgeUnreadGroup" class="unread-badge">0</span>
           </button>
-        </div>
-      </div>
-
-      <div class="quick-sheet-section">
-        <span class="quick-sheet-label">¿Quién habla con Papá?</span>
-        <div class="quick-sheet-speaker-row">
-          <span id="sheetSpeakerAvatar" class="speaker-mini-avatar-wrap" title="Avatar del familiar activo"></span>
-          <select id="sheetSpeakerSelect" aria-label="Cambiar familiar activo desde el menú rápido"></select>
-          <button type="button" class="pill-btn" id="sheetBtnAddSpeaker" style="padding:5px 9px; font-size:0.75rem; flex-shrink:0;">+ Añadir</button>
         </div>
       </div>
 
@@ -6667,6 +7095,56 @@
     </div>
   </div>
 
+  <!-- BARRA RÁPIDA DE REACCIONES CON EMOTICONOS ESTILO WHATSAPP -->
+  <div id="reactionPickerPopover" class="reaction-picker-popover" role="dialog" aria-label="Reaccionar al mensaje">
+    <div class="reaction-picker-row">
+      <button type="button" class="reaction-emoji-btn" data-pick-emoji="&#10084;&#65039;" title="Me encanta">&#10084;&#65039;</button>
+      <button type="button" class="reaction-emoji-btn" data-pick-emoji="&#128077;" title="Me gusta">&#128077;</button>
+      <button type="button" class="reaction-emoji-btn" data-pick-emoji="&#128514;" title="Risa">&#128514;</button>
+      <button type="button" class="reaction-emoji-btn" data-pick-emoji="&#129401;" title="Emocionado">&#129401;</button>
+      <button type="button" class="reaction-emoji-btn" data-pick-emoji="&#128591;" title="Gracias">&#128591;</button>
+      <button type="button" class="reaction-emoji-btn plus-btn" id="btnReactionMoreToggle" title="Más emoticonos">+</button>
+    </div>
+    <div id="reactionPickerExtra" class="reaction-picker-extra">
+      <button type="button" class="reaction-emoji-btn" data-pick-emoji="&#129303;" title="Abrazo">&#129303;</button>
+      <button type="button" class="reaction-emoji-btn" data-pick-emoji="&#128536;" title="Beso">&#128536;</button>
+      <button type="button" class="reaction-emoji-btn" data-pick-emoji="&#127881;" title="Celebración">&#127881;</button>
+      <button type="button" class="reaction-emoji-btn" data-pick-emoji="&#128079;" title="Aplauso">&#128079;</button>
+      <button type="button" class="reaction-emoji-btn" data-pick-emoji="&#10024;" title="Brillo">&#10024;</button>
+      <button type="button" class="reaction-emoji-btn" data-pick-emoji="&#128293;" title="Genial">&#128293;</button>
+    </div>
+  </div>
+
+  <!-- MODAL LIGHTBOX PARA VER FOTOS DEL ÁLBUM COMPARTIDO -->
+  <div id="sharedPhotoLightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Foto del álbum compartido">
+    <div class="photo-lightbox-box">
+      <img id="sharedLightboxImg" alt="Foto compartida" />
+      <div id="sharedLightboxCaption" style="font-size:0.84rem; color:var(--text-muted); text-align:center;"></div>
+      <button type="button" class="btn btn-secondary" id="btnCloseSharedLightbox" style="width:auto; padding:8px 18px; font-size:0.84rem;">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE IDENTIDAD FIJA POR DISPOSITIVO (PRIMERA VEZ O DESDE AJUSTES) -->
+  <div id="deviceIdentityModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deviceIdentityModalTitle">
+    <div class="crop-modal" style="max-width:460px;">
+      <div class="crop-modal-header">
+        <h3 id="deviceIdentityModalTitle">&#128100; ¿Quién usa este dispositivo?</h3>
+        <button type="button" class="crop-close-btn" id="btnCloseDeviceIdentityModal" title="Cerrar">&#10005;</button>
+      </div>
+      <p class="crop-hint" style="margin-bottom:6px;">
+        Elige tu perfil de <strong>Quién es quién</strong> para vincular este móvil de forma fija. Así tus mensajes en el Grupo Familiar llevarán siempre tu nombre y foto, y Papá sabrá quién le escribe (puedes cambiarlo después en <em>Ajustes</em>).
+      </p>
+      <div id="deviceIdentityGrid" class="identity-grid"></div>
+      <div style="border-top:1px solid var(--border); padding-top:10px; margin-top:4px;">
+        <label for="deviceIdentityCustomName" style="font-size:0.8rem;">¿No apareces todavía en la lista? Escribe tu nombre:</label>
+        <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
+          <input type="text" id="deviceIdentityCustomName" placeholder="Ej: Juan, Gema, Antonio..." maxlength="40" style="flex:1; margin-bottom:0;" />
+          <button type="button" class="btn btn-primary" id="btnConfirmCustomIdentity" style="width:auto; padding:9px 14px; font-size:0.83rem;">Soy yo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PANTALLA DE INTRODUCCIÓN / BIENVENIDA ("BIENVENIDO A ETERNITY") -->
   <div id="welcomeIntroOverlay" class="welcome-intro-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeIntroTitle">
     <div class="welcome-intro-card">
@@ -6711,7 +7189,12 @@
     const FIRESTORE_MESSAGES_COLLECTION = 'messages';
     const FIRESTORE_META_COLLECTION = 'group_meta';
     const FIRESTORE_META_DOC_ID = 'family_room';
+    const FIRESTORE_TYPING_DOC_ID = 'typing_state';
     const MAX_FIRESTORE_DOC_BYTES = 900 * 1024; // ~900 KB (margen seguro bajo límite de 1 MB de Firestore)
+    const DEVICE_IDENTITY_STORAGE_KEY = 'eternity_device_identity_v1';
+    const UNREAD_META_STORAGE_KEY = 'eternity_unread_meta_v1';
+    const NOTIF_DND_STORAGE_KEY = 'eternity_notif_dnd_mode_v1';
+    const AUDIO_LOCK_TTL_MS = 90000; // 90s de protección ante caídas de red durante generación de audio
 
     let state = {
       theme: 'live',
@@ -7269,6 +7752,9 @@
       renderCalendarAll();
       renderEntries();
       checkSpecialDateBanner();
+      renderUpcomingMilestonesReminder();
+      setDeviceDndMode(getDeviceDndMode());
+      updateUnreadBadgesUI();
       updateSecurityAndNotifUI();
       if (state.security.pinEnabled && state.security.pinCode) {
         openPinLockScreen();
@@ -7636,7 +8122,7 @@
     function updateScrollBottomButton() {
       const btn = document.getElementById('btnScrollBottom');
       if (!btn) return;
-      if (activeNavTab !== 'diario' || !state.entries.length) {
+      if (activeNavTab !== 'diario' || !getActiveEntriesArray().length) {
         btn.classList.remove('show');
         return;
       }
@@ -7711,6 +8197,7 @@
         v.classList.toggle('active', v.id === 'view-' + target);
       });
       if (target === 'diario') {
+        markRoomAsRead(isGroupChatMode() ? 'group' : 'private');
         scrollChatToBottom(false);
         ensureFirestoreFamilySubscriptions();
         observeChatMiniVideos();
@@ -7787,10 +8274,188 @@
     let firestoreInitAttempted = false;
     let firestoreUnsubMessages = null;
     let firestoreUnsubMeta = null;
+    let firestoreUnsubTyping = null;
     let firestoreFirstMessagesSnapshot = true;
     let firestoreConnStatus = 'connecting'; // 'connecting' | 'live' | 'cache' | 'offline' | 'error'
     let firestoreLastErrorMsg = '';
     let isFlushingFirestorePending = false;
+    let typingLastWriteMs = 0;
+    let typingIdleClearTimer = null;
+    let typingIsActiveLocal = false;
+    let latestRemoteTypingData = {};
+    let typingDisplayRefreshTimer = null;
+
+    // --- NOTIFICACIONES DIFERENCIADAS Y MODO NO MOLESTAR POR DISPOSITIVO ---
+    function getDeviceDndMode() {
+      try {
+        const val = localStorage.getItem(NOTIF_DND_STORAGE_KEY) || 'all_group';
+        if (['all_group', 'mentions_only', 'private_only', 'mute_all'].includes(val)) return val;
+      } catch (_) {}
+      return 'all_group';
+    }
+
+    function setDeviceDndMode(mode) {
+      const clean = ['all_group', 'mentions_only', 'private_only', 'mute_all'].includes(mode) ? mode : 'all_group';
+      try { localStorage.setItem(NOTIF_DND_STORAGE_KEY, clean); } catch (_) {}
+      const sel = document.getElementById('deviceDndModeSelect');
+      if (sel && sel.value !== clean) sel.value = clean;
+      return clean;
+    }
+
+    function playDifferentiatedRoomChime(room = 'private') {
+      const dnd = getDeviceDndMode();
+      if (dnd === 'mute_all') return;
+      if (room === 'group' && dnd === 'private_only') return;
+      if (room === 'group') {
+        // Campanilla suave de dos notas cristalinas para distinguir el Grupo Familiar
+        try {
+          if (normalizeCelestialSoundType(state.settings.celestialSoundType) === 'silent') return;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const vol = (normalizeCelestialSoundVolume(state.settings.celestialSoundVolume) / 100) * 0.22;
+          const now = ctx.currentTime + 0.02;
+          [880, 1174.66].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.12);
+            gain.gain.linearRampToValueAtTime(vol, now + idx * 0.12 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 0.55);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 0.6);
+          });
+          setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1200);
+        } catch (_) {}
+      } else {
+        playCelestialReplyChime({ compact: false });
+      }
+    }
+
+    async function notifyIncomingMessage({ room = 'group', title = '', body = '', isMention = false, playSound = true } = {}) {
+      const dnd = getDeviceDndMode();
+      if (dnd === 'mute_all') return;
+      if (room === 'group') {
+        if (dnd === 'private_only') return;
+        if (dnd === 'mentions_only' && !isMention) return;
+      }
+
+      if (playSound) {
+        playDifferentiatedRoomChime(room);
+      }
+
+      const notifTitle = title || (room === 'group'
+        ? `\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67\u200D\uD83D\uDC66 ${getGroupDisplayName()}`
+        : `\uD83D\uDD12 Chat privado con ${state.essence.dadName || 'Papá'}`);
+      const notifBody = String(body || 'Tienes un mensaje nuevo.').slice(0, 160);
+
+      // Mostrar notificación del sistema si la app está en segundo plano o en otra pestaña/sala
+      const shouldShowSystemNotif = document.hidden || activeNavTab !== 'diario' || (room === 'group' && !isGroupChatMode()) || (room === 'private' && isGroupChatMode());
+      if (!shouldShowSystemNotif) return;
+
+      const capLocalNotif = window.Capacitor?.Plugins?.LocalNotifications;
+      if (capLocalNotif) {
+        try {
+          const perm = await capLocalNotif.checkPermissions();
+          if (perm.display === 'granted') {
+            await capLocalNotif.schedule({
+              notifications: [{
+                id: 80000 + Math.floor(Math.random() * 9000),
+                title: notifTitle,
+                body: notifBody,
+                schedule: { at: new Date(Date.now() + 250) }
+              }]
+            });
+          }
+        } catch (_) {}
+        return;
+      }
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(notifTitle, { body: notifBody, icon: './1000611148.png' });
+        } catch (_) {}
+      }
+    }
+
+    // --- CONTADORES DE MENSAJES SIN LEER (BADGES EN PESTAÑAS Y BOTÓN RAYO ⚡) ---
+    function loadUnreadMeta() {
+      try {
+        const raw = localStorage.getItem(UNREAD_META_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            privateLastReadTs: Number(parsed.privateLastReadTs) || 0,
+            groupLastReadTs: Number(parsed.groupLastReadTs) || 0,
+            unreadPrivate: Math.max(0, Number(parsed.unreadPrivate) || 0),
+            unreadGroup: Math.max(0, Number(parsed.unreadGroup) || 0)
+          };
+        }
+      } catch (_) {}
+      const now = Date.now();
+      return { privateLastReadTs: now, groupLastReadTs: now, unreadPrivate: 0, unreadGroup: 0 };
+    }
+
+    let unreadMeta = loadUnreadMeta();
+
+    function saveUnreadMeta() {
+      try { localStorage.setItem(UNREAD_META_STORAGE_KEY, JSON.stringify(unreadMeta)); } catch (_) {}
+    }
+
+    function updateUnreadBadgesUI() {
+      const pCount = Math.max(0, Number(unreadMeta.unreadPrivate) || 0);
+      const gCount = Math.max(0, Number(unreadMeta.unreadGroup) || 0);
+      const total = pCount + gCount;
+
+      const applyBadge = (id, count) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = count > 99 ? '99+' : String(count);
+        el.classList.toggle('show', count > 0);
+      };
+
+      applyBadge('badgeUnreadPrivate', pCount);
+      applyBadge('badgeUnreadGroup', gCount);
+      applyBadge('sheetBadgeUnreadPrivate', pCount);
+      applyBadge('sheetBadgeUnreadGroup', gCount);
+      applyBadge('badgeUnreadLightningMobile', total);
+      applyBadge('badgeUnreadLightningDesktop', total);
+    }
+
+    function markRoomAsRead(room) {
+      const now = Date.now();
+      if (room === 'group') {
+        unreadMeta.unreadGroup = 0;
+        unreadMeta.groupLastReadTs = now;
+      } else {
+        unreadMeta.unreadPrivate = 0;
+        unreadMeta.privateLastReadTs = now;
+      }
+      saveUnreadMeta();
+      updateUnreadBadgesUI();
+    }
+
+    function addUnreadCount(room, delta = 1) {
+      if (delta <= 0) return;
+      if (room === 'group') {
+        if (activeNavTab === 'diario' && isGroupChatMode() && !document.hidden) {
+          markRoomAsRead('group');
+          return;
+        }
+        unreadMeta.unreadGroup = (unreadMeta.unreadGroup || 0) + delta;
+      } else {
+        if (activeNavTab === 'diario' && !isGroupChatMode() && !document.hidden) {
+          markRoomAsRead('private');
+          return;
+        }
+        unreadMeta.unreadPrivate = (unreadMeta.unreadPrivate || 0) + delta;
+      }
+      saveUnreadMeta();
+      updateUnreadBadgesUI();
+    }
 
     function getParticipantColor(authorName) {
       const clean = String(authorName || 'Familiar').trim().toLowerCase();
@@ -7899,6 +8564,12 @@
           userAudioDuration: entry.userAudioDuration || null,
           replyText: entry.replyText || null,
           audioDataUrl: includeDadAudio ? (audioDataUrl || null) : null,
+          audioStatus: entry.audioStatus || (audioDataUrl ? 'ready' : 'idle'),
+          audioLockBy: entry.audioLockBy || null,
+          audioLockTs: entry.audioLockTs || null,
+          reactions: entry.reactions && typeof entry.reactions === 'object' ? entry.reactions : {},
+          dadReactions: entry.dadReactions && typeof entry.dadReactions === 'object' ? entry.dadReactions : {},
+          authorPhoto: entry.authorPhoto || null,
           drivePhotoId: entry.drivePhotoId || null,
           driveVideoId: entry.driveVideoId || null,
           driveUserAudioId: entry.driveUserAudioId || null,
@@ -7990,6 +8661,12 @@
         driveUserAudioId: data.driveUserAudioId || null,
         replyText: data.replyText || null,
         audioBase64: rawDadAudio ? stripDataUrlPrefix(rawDadAudio) : null,
+        audioStatus: data.audioStatus || (rawDadAudio ? 'ready' : 'idle'),
+        audioLockBy: data.audioLockBy || null,
+        audioLockTs: Number(data.audioLockTs) || null,
+        reactions: data.reactions && typeof data.reactions === 'object' ? data.reactions : {},
+        dadReactions: data.dadReactions && typeof data.dadReactions === 'object' ? data.dadReactions : {},
+        authorPhoto: data.authorPhoto || null,
         driveAudioId: data.driveAudioId || null,
         firestoreSynced: !docSnap.metadata?.hasPendingWrites,
         pendingFirestoreSync: Boolean(docSnap.metadata?.hasPendingWrites)
@@ -8100,6 +8777,95 @@
         try { firestoreUnsubMeta(); } catch (_) {}
         firestoreUnsubMeta = null;
       }
+      if (typeof firestoreUnsubTyping === 'function') {
+        try { firestoreUnsubTyping(); } catch (_) {}
+        firestoreUnsubTyping = null;
+      }
+    }
+
+    function renderGroupTypingIndicatorUI() {
+      const bar = document.getElementById('groupTypingIndicator');
+      const txtEl = document.getElementById('groupTypingText');
+      if (!bar || !txtEl) return;
+      if (!isGroupChatMode()) {
+        bar.classList.remove('show');
+        return;
+      }
+      const now = Date.now();
+      const myName = getCurrentAuthorLabel().trim().toLowerCase();
+      const parts = [];
+      if (latestRemoteTypingData.dadTyping && (now - Number(latestRemoteTypingData.dadTypingTs || 0)) < 25000) {
+        parts.push(`${state.essence.dadName || 'Papá'} está escribiendo...`);
+      }
+      const usersMap = latestRemoteTypingData.users && typeof latestRemoteTypingData.users === 'object'
+        ? latestRemoteTypingData.users
+        : {};
+      const activeTypers = [];
+      for (const [k, info] of Object.entries(usersMap)) {
+        if (!info || !info.name) continue;
+        if (String(info.name).trim().toLowerCase() === myName) continue;
+        if ((now - Number(info.ts || 0)) < 11000) {
+          activeTypers.push(info.name);
+        }
+      }
+      if (activeTypers.length === 1) {
+        parts.push(`${activeTypers[0]} está escribiendo...`);
+      } else if (activeTypers.length > 1) {
+        parts.push(`${activeTypers.slice(0, 2).join(' y ')} están escribiendo...`);
+      }
+
+      if (parts.length) {
+        txtEl.textContent = parts.join(' · ');
+        bar.classList.add('show');
+      } else {
+        bar.classList.remove('show');
+      }
+    }
+
+    function getTypingUserKey() {
+      return getCurrentAuthorLabel().toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 32) || 'familiar';
+    }
+
+    function setFirestoreTypingStatus(options = {}) {
+      if (!firestoreDb || !navigator.onLine) return;
+      const { userTyping = null, dadTyping = null, force = false } = options;
+      const now = Date.now();
+      if (userTyping === true && !force && (now - typingLastWriteMs) < 4000) return;
+
+      const payload = {};
+      if (userTyping !== null) {
+        const key = getTypingUserKey();
+        if (userTyping) {
+          typingLastWriteMs = now;
+          typingIsActiveLocal = true;
+          payload[`users.${key}`] = { name: getDeviceShortName(), ts: now };
+        } else {
+          if (!typingIsActiveLocal && !force) return;
+          typingIsActiveLocal = false;
+          payload[`users.${key}`] = firebase.firestore.FieldValue.delete();
+        }
+      }
+      if (dadTyping !== null) {
+        payload.dadTyping = Boolean(dadTyping);
+        payload.dadTypingTs = dadTyping ? now : 0;
+      }
+      if (!Object.keys(payload).length) return;
+
+      const docRef = firestoreDb.collection(FIRESTORE_META_COLLECTION).doc(FIRESTORE_TYPING_DOC_ID);
+      docRef.update(payload).catch(() => {
+        // Si el documento typing_state aún no existe, lo creamos con merge
+        const nested = {};
+        if (userTyping === true) {
+          nested.users = { [getTypingUserKey()]: { name: getDeviceShortName(), ts: now } };
+        }
+        if (dadTyping !== null) {
+          nested.dadTyping = Boolean(dadTyping);
+          nested.dadTypingTs = dadTyping ? now : 0;
+        }
+        if (Object.keys(nested).length) {
+          docRef.set(nested, { merge: true }).catch(() => {});
+        }
+      });
     }
 
     function ensureFirestoreFamilySubscriptions() {
@@ -8111,6 +8877,7 @@
           .orderBy('createdAt', 'asc')
           .onSnapshot({ includeMetadataChanges: true }, (snapshot) => {
             const fg = ensureFamilyGroupState();
+            const prevEntryIds = new Set(fg.entries.filter(e => e && e.id).map(e => String(e.id)));
             const prevDadReplyIds = new Set(fg.entries.filter(e => e && e.replyText).map(e => String(e.id)));
             const prevLocalById = new Map(fg.entries.filter(e => e && e.id).map(e => [String(e.id), e]));
 
@@ -8138,8 +8905,8 @@
             remoteChrono.sort((a, b) => (Number(a.timestamp) || 0) - (Number(b.timestamp) || 0));
             const nextNewestFirst = remoteChrono.slice().reverse();
 
-            const prevKey = fg.entries.map(e => `${e.id}:${e.replyText ? 1 : 0}:${e.audioBase64 ? 1 : 0}:${e.favorite ? 1 : 0}:${e.firestoreSynced ? 1 : 0}`).join('|');
-            const nextKey = nextNewestFirst.map(e => `${e.id}:${e.replyText ? 1 : 0}:${e.audioBase64 ? 1 : 0}:${e.favorite ? 1 : 0}:${e.firestoreSynced ? 1 : 0}`).join('|');
+            const prevKey = fg.entries.map(e => `${e.id}:${e.replyText ? 1 : 0}:${e.audioBase64 ? 1 : 0}:${e.audioStatus || ''}:${e.favorite ? 1 : 0}:${e.firestoreSynced ? 1 : 0}:${JSON.stringify(e.reactions || {})}:${JSON.stringify(e.dadReactions || {})}`).join('|');
+            const nextKey = nextNewestFirst.map(e => `${e.id}:${e.replyText ? 1 : 0}:${e.audioBase64 ? 1 : 0}:${e.audioStatus || ''}:${e.favorite ? 1 : 0}:${e.firestoreSynced ? 1 : 0}:${JSON.stringify(e.reactions || {})}:${JSON.stringify(e.dadReactions || {})}`).join('|');
 
             fg.entries = nextNewestFirst;
             firestoreConnStatus = snapshot.metadata.fromCache ? (navigator.onLine ? 'cache' : 'offline') : 'live';
@@ -8148,8 +8915,44 @@
               fg.lastSyncedAt = new Date().toISOString();
             }
 
-            const hasNewRemoteDadReply = !firestoreFirstMessagesSnapshot
-              && nextNewestFirst.some(e => e && e.replyText && !prevDadReplyIds.has(String(e.id)));
+            const myNameLower = getCurrentAuthorLabel().trim().toLowerCase();
+            const myShortLower = getDeviceShortName().trim().toLowerCase();
+            const newlyArrivedEntries = !firestoreFirstMessagesSnapshot
+              ? nextNewestFirst.filter(e => e && e.id && !prevEntryIds.has(String(e.id)) && String(e.authorName || '').trim().toLowerCase() !== myNameLower)
+              : [];
+            const newlyArrivedDadReplies = !firestoreFirstMessagesSnapshot
+              ? nextNewestFirst.filter(e => e && e.replyText && !prevDadReplyIds.has(String(e.id)))
+              : [];
+            const hasNewRemoteDadReply = newlyArrivedDadReplies.length > 0;
+
+            if (firestoreFirstMessagesSnapshot && !snapshot.metadata.fromCache) {
+              // Contar mensajes nuevos llegados mientras la app estuvo cerrada (posteriores a groupLastReadTs)
+              const unseenSinceClose = nextNewestFirst.filter(e =>
+                e && Number(e.timestamp || 0) > (unreadMeta.groupLastReadTs || 0) &&
+                String(e.authorName || '').trim().toLowerCase() !== myNameLower
+              ).length;
+              if (unseenSinceClose > 0 && !(activeNavTab === 'diario' && isGroupChatMode())) {
+                addUnreadCount('group', unseenSinceClose);
+              }
+            } else if (!firestoreFirstMessagesSnapshot && (newlyArrivedEntries.length > 0 || newlyArrivedDadReplies.length > 0)) {
+              const delta = Math.max(newlyArrivedEntries.length, newlyArrivedDadReplies.length);
+              addUnreadCount('group', delta);
+              const latestMsg = newlyArrivedDadReplies[0] || newlyArrivedEntries[0];
+              const msgBody = latestMsg.replyText || latestMsg.userText || (latestMsg.photoDataUrl ? 'Envió una foto' : 'Envió una nota de voz');
+              const isMention = Boolean(
+                hasNewRemoteDadReply ||
+                (myShortLower && msgBody.toLowerCase().includes(myShortLower))
+              );
+              const anyPlaying = Array.from(document.querySelectorAll('#entriesContainer audio')).some(a => !a.paused && !a.ended);
+              notifyIncomingMessage({
+                room: 'group',
+                title: `\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67\u200D\uD83D\uDC66 ${getGroupDisplayName()}`,
+                body: hasNewRemoteDadReply ? `${state.essence.dadName || 'Papá'}: ${msgBody}` : `${latestMsg.authorName || 'Familiar'}: ${msgBody}`,
+                isMention,
+                playSound: !anyPlaying
+              });
+            }
+
             firestoreFirstMessagesSnapshot = false;
 
             saveState();
@@ -8157,10 +8960,9 @@
 
             const anyPlayingAudio = Array.from(document.querySelectorAll('#entriesContainer audio')).some(a => !a.paused && !a.ended);
             if (isGroupChatMode() && prevKey !== nextKey && !anyPlayingAudio) {
-              renderEntries({ scrollToBottom: hasNewRemoteDadReply });
-            }
-            if (isGroupChatMode() && hasNewRemoteDadReply && !anyPlayingAudio) {
-              playCelestialReplyChime({ compact: false });
+              renderEntries({ scrollToBottom: hasNewRemoteDadReply || newlyArrivedEntries.length > 0 });
+            } else if (activeNavTab === 'recuerdos' && prevKey !== nextKey) {
+              renderLibrary();
             }
           }, (err) => {
             firestoreConnStatus = navigator.onLine ? 'error' : 'offline';
@@ -8168,6 +8970,19 @@
             console.warn('Firestore messages onSnapshot error (usando caché local):', err);
             updateFirestoreStatusUI();
           });
+      }
+
+      if (!firestoreUnsubTyping) {
+        firestoreUnsubTyping = firestoreDb
+          .collection(FIRESTORE_META_COLLECTION)
+          .doc(FIRESTORE_TYPING_DOC_ID)
+          .onSnapshot((docSnap) => {
+            latestRemoteTypingData = docSnap.exists ? (docSnap.data() || {}) : {};
+            renderGroupTypingIndicatorUI();
+          }, () => {});
+        if (!typingDisplayRefreshTimer) {
+          typingDisplayRefreshTimer = setInterval(renderGroupTypingIndicatorUI, 3500);
+        }
       }
 
       if (!firestoreUnsubMeta) {
@@ -8386,6 +9201,10 @@
       const titleDispEl = document.getElementById('groupChatTitleDisplay');
       const settingsNameInp = document.getElementById('groupNameSettingsInput');
       const writeTitleEl = document.getElementById('writeTitle');
+      const btnSaveOnlyEl = document.getElementById('btnSaveOnly');
+      const btnSaveAndReplyEl = document.getElementById('btnSaveAndReply');
+      const btnAskDadGroupEl = document.getElementById('btnAskDadGroup');
+      const letterInpEl = document.getElementById('letterInput');
 
       if (btnPriv) {
         btnPriv.classList.toggle('active', !inGroup);
@@ -8404,15 +9223,38 @@
       if (settingsNameInp && document.activeElement !== settingsNameInp) {
         settingsNameInp.value = groupName;
       }
+      // En Grupo Familiar: ahorro de créditos (envío normal al grupo sin IA + botón discreto "✨ Preguntar a Papá", voz siempre bajo demanda)
+      if (btnSaveOnlyEl && !btnSaveOnlyEl.disabled) {
+        btnSaveOnlyEl.textContent = inGroup ? 'Enviar al grupo' : 'Enviar escrito';
+      }
+      if (btnSaveAndReplyEl) {
+        btnSaveAndReplyEl.style.display = inGroup ? 'none' : '';
+      }
+      if (btnAskDadGroupEl) {
+        btnAskDadGroupEl.style.display = inGroup ? '' : 'none';
+        btnAskDadGroupEl.innerHTML = `&#10024; Preguntar a ${escapeHtml(dadLabel)}`;
+      }
+      if (letterInpEl && !pendingEntryPhoto && !pendingEntryVideo) {
+        letterInpEl.placeholder = inGroup
+          ? `Escribe al grupo (menciona a "${dadLabel}" o pulsa Preguntar a ${dadLabel} si quieres que intervenga)...`
+          : 'Cuéntale lo que quieras por escrito o grábale una nota de voz...';
+      }
       updateFirestoreStatusUI();
+      updateUnreadBadgesUI();
+      renderGroupTypingIndicatorUI();
     }
 
     function setChatRoomMode(mode) {
       const fg = ensureFamilyGroupState();
       const nextMode = mode === 'group' ? 'group' : 'private';
-      if (fg.mode === nextMode) return;
+      if (fg.mode === nextMode) {
+        markRoomAsRead(nextMode);
+        return;
+      }
+      if (fg.mode === 'group') setFirestoreTypingStatus({ userTyping: false });
       fg.mode = nextMode;
       clearPendingReplyTo();
+      markRoomAsRead(nextMode);
       saveState();
       renderFamilyGroupUI();
       renderEntries({ scrollToBottom: true, smooth: false });
@@ -8719,11 +9561,18 @@
         if (byName) {
           return { key: String(byName.id), media: normalizeSpeakerMediaObj(byName), label: authorLabel };
         }
-        // 3. Buscar en el mapa compartido speakerAvatars de grupo_familiar.json
+        // 3. Buscar en el mapa compartido speakerAvatars o foto incrustada en el propio documento Firestore
         const groupMap = fg.speakerAvatars || {};
         const fromGroup = (spkId && groupMap[spkId]) || groupMap['name:' + rawAuthor] || groupMap['name:' + baseName];
         if (fromGroup) {
           return { key: spkId || ('name:' + baseName), media: normalizeSpeakerMediaObj(fromGroup), label: authorLabel };
+        }
+        if (entry.authorPhoto && typeof entry.authorPhoto === 'string' && entry.authorPhoto.startsWith('data:image/')) {
+          return {
+            key: spkId || ('name:' + baseName),
+            media: normalizeSpeakerMediaObj({ avatarMode: 'photo', avatarPhoto: entry.authorPhoto }),
+            label: authorLabel
+          };
         }
       }
 
@@ -8871,26 +9720,227 @@
       }
     });
 
-    document.getElementById('btnActiveSpeakerPhoto').addEventListener('click', () => {
+    // --- IDENTIDAD FIJA POR DISPOSITIVO (VINCULADA A "QUIÉN ES QUIÉN" / PERFILES FAMILIARES) ---
+    function loadDeviceIdentity() {
+      try {
+        const raw = localStorage.getItem(DEVICE_IDENTITY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.name) return parsed;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function saveDeviceIdentity(identityObj) {
+      try {
+        if (!identityObj) localStorage.removeItem(DEVICE_IDENTITY_STORAGE_KEY);
+        else localStorage.setItem(DEVICE_IDENTITY_STORAGE_KEY, JSON.stringify(identityObj));
+      } catch (_) {}
+    }
+
+    function getDeviceShortName() {
+      const idObj = loadDeviceIdentity();
+      if (idObj && idObj.name) return String(idObj.name).trim();
+      const spk = getActiveSpeakerProfile();
+      if (spk && spk.name) return spk.name.trim();
+      return (state.essence.userName || '').trim() || 'Familiar';
+    }
+
+    function getDeviceIdentityAvatarPhoto() {
       const activeKey = state.essence.activeSpeakerId || 'primary';
-      triggerSpeakerPhotoPicker(activeKey, 'diarioStatus');
-    });
-    document.getElementById('btnActiveSpeakerVideo').addEventListener('click', () => {
-      const activeKey = state.essence.activeSpeakerId || 'primary';
-      triggerSpeakerVideoPicker(activeKey, 'diarioStatus');
-    });
-    document.getElementById('btnActiveSpeakerRemoveMedia').addEventListener('click', () => {
-      const activeKey = state.essence.activeSpeakerId || 'primary';
-      removeSpeakerAvatarMedia(activeKey, 'diarioStatus');
+      const target = getSpeakerAvatarTarget(activeKey);
+      if (target && target.media && target.media.avatarPhoto) return target.media.avatarPhoto;
+      const idObj = loadDeviceIdentity();
+      if (idObj && idObj.photoBase64) return idObj.photoBase64;
+      return '';
+    }
+
+    function collectIdentityCandidateProfiles() {
+      const candidates = [];
+      const seenNames = new Set();
+
+      // 1. Perfiles de "Quién es quién en la familia"
+      for (const fm of (state.essence.familyMembers || [])) {
+        if (!fm || !fm.name) continue;
+        const normName = fm.name.trim().toLowerCase();
+        if (seenNames.has(normName)) continue;
+        seenNames.add(normName);
+        candidates.push({
+          sourceType: 'family',
+          sourceId: String(fm.id || ('fm_' + normName)),
+          name: fm.name.trim(),
+          relation: (fm.relation || '').trim(),
+          nickname: '',
+          notes: (fm.traits || '').trim(),
+          photoBase64: fm.photoBase64 || ''
+        });
+      }
+
+      // 2. Perfiles familiares (speakerProfiles)
+      for (const sp of (state.essence.speakerProfiles || [])) {
+        if (!sp || !sp.name) continue;
+        const normName = sp.name.trim().toLowerCase();
+        if (seenNames.has(normName)) {
+          const existing = candidates.find(c => c.name.toLowerCase() === normName);
+          if (existing) {
+            existing.speakerId = String(sp.id);
+            if (!existing.photoBase64 && sp.avatarPhoto) existing.photoBase64 = sp.avatarPhoto;
+            if (!existing.nickname && sp.nickname) existing.nickname = sp.nickname;
+            if (!existing.relation && sp.relation) existing.relation = sp.relation;
+          }
+          continue;
+        }
+        seenNames.add(normName);
+        candidates.push({
+          sourceType: 'speaker',
+          sourceId: String(sp.id),
+          speakerId: String(sp.id),
+          name: sp.name.trim(),
+          relation: (sp.relation || '').trim(),
+          nickname: (sp.nickname || '').trim(),
+          notes: (sp.notes || '').trim(),
+          photoBase64: sp.avatarPhoto || ''
+        });
+      }
+
+      // 3. Perfil principal si ya tiene nombre en Su Esencia
+      const primaryName = (state.essence.userName || '').trim();
+      if (primaryName && !seenNames.has(primaryName.toLowerCase())) {
+        candidates.unshift({
+          sourceType: 'primary',
+          sourceId: 'primary',
+          speakerId: '',
+          name: primaryName,
+          relation: 'Perfil principal',
+          nickname: primaryName,
+          notes: '',
+          photoBase64: state.essence.primaryUserAvatar?.avatarPhoto || ''
+        });
+      }
+      return candidates;
+    }
+
+    function bindDeviceIdentityFromCandidate(cand, statusElId = 'diarioStatus') {
+      if (!cand || !cand.name) return;
+      const cleanName = cand.name.trim();
+      let speakerId = cand.speakerId || '';
+
+      if (cand.sourceType !== 'primary') {
+        state.essence.speakerProfiles = Array.isArray(state.essence.speakerProfiles) ? state.essence.speakerProfiles : [];
+        let existingSpk = state.essence.speakerProfiles.find(s =>
+          (speakerId && String(s.id) === String(speakerId)) ||
+          s.name.trim().toLowerCase() === cleanName.toLowerCase()
+        );
+        if (!existingSpk) {
+          existingSpk = normalizeSpeakerProfile({
+            id: 'spk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            name: cleanName,
+            relation: cand.relation || '',
+            nickname: cand.nickname || '',
+            notes: cand.notes || '',
+            avatarPhoto: cand.photoBase64 || '',
+            avatarMode: cand.photoBase64 ? 'photo' : 'none'
+          });
+          state.essence.speakerProfiles.push(existingSpk);
+        } else if (cand.photoBase64 && !existingSpk.avatarPhoto) {
+          existingSpk.avatarPhoto = cand.photoBase64;
+          if (existingSpk.avatarMode === 'none') existingSpk.avatarMode = 'photo';
+        }
+        speakerId = existingSpk.id;
+      }
+
+      state.essence.activeSpeakerId = speakerId;
+      saveDeviceIdentity({
+        locked: true,
+        sourceType: cand.sourceType || 'custom',
+        speakerId,
+        name: cleanName,
+        relation: cand.relation || '',
+        photoBase64: cand.photoBase64 || ''
+      });
+      saveState();
+      renderSpeakerProfilesUI();
+      saveGroupMetaToFirestore().catch(() => {});
+      closeDeviceIdentityModal();
+      showStatus(statusElId, `Este dispositivo quedó vinculado como "${cleanName}".`, 'success');
+    }
+
+    const deviceIdentityModalEl = document.getElementById('deviceIdentityModal');
+    function openDeviceIdentityModal() {
+      if (!deviceIdentityModalEl) return;
+      const grid = document.getElementById('deviceIdentityGrid');
+      const currentId = loadDeviceIdentity();
+      const candidates = collectIdentityCandidateProfiles();
+
+      if (grid) {
+        if (!candidates.length) {
+          grid.innerHTML = '<div class="hint-small" style="grid-column:1/-1; text-align:center; padding:8px;">Aún no hay familiares en "Quién es quién". Escribe tu nombre abajo o importa el archivo .json familiar en Ajustes.</div>';
+        } else {
+          grid.innerHTML = candidates.map((c, idx) => {
+            const isSel = currentId && currentId.name && currentId.name.toLowerCase() === c.name.toLowerCase();
+            const avatarInner = c.photoBase64
+              ? `<img src="${c.photoBase64}" alt="${escapeHtml(c.name)}" />`
+              : escapeHtml(getSpeakerInitial(c.name));
+            return `
+              <button type="button" class="identity-option-card ${isSel ? 'is-selected' : ''}" data-pick-identity-idx="${idx}">
+                <span class="identity-option-avatar">${avatarInner}</span>
+                <span class="identity-option-name">Soy ${escapeHtml(c.name)}</span>
+                ${c.relation ? `<span class="identity-option-rel">${escapeHtml(c.relation)}</span>` : ''}
+              </button>
+            `;
+          }).join('');
+          grid.querySelectorAll('[data-pick-identity-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const cand = candidates[Number(btn.dataset.pickIdentityIdx)];
+              if (cand) bindDeviceIdentityFromCandidate(cand, activeNavTab === 'ajustes' ? 'speakerStatus' : 'diarioStatus');
+            });
+          });
+        }
+      }
+      const customInp = document.getElementById('deviceIdentityCustomName');
+      if (customInp) customInp.value = '';
+      deviceIdentityModalEl.classList.add('open');
+    }
+
+    function closeDeviceIdentityModal() {
+      if (deviceIdentityModalEl) deviceIdentityModalEl.classList.remove('open');
+    }
+
+    function maybePromptDeviceIdentityOnFirstRun() {
+      if (loadDeviceIdentity()) return;
+      // Solo abrimos automáticamente si hay perfiles cargados (de Quién es quién / speakerProfiles) para no interrumpir una instalación totalmente vacía antes de importar .json
+      const candidates = collectIdentityCandidateProfiles();
+      if (candidates.length > 0 && !(welcomeIntroOverlayEl && welcomeIntroOverlayEl.classList.contains('open'))) {
+        openDeviceIdentityModal();
+      }
+    }
+
+    document.getElementById('btnChangeDeviceIdentity')?.addEventListener('click', openDeviceIdentityModal);
+    document.getElementById('btnCloseDeviceIdentityModal')?.addEventListener('click', closeDeviceIdentityModal);
+    if (deviceIdentityModalEl) {
+      deviceIdentityModalEl.addEventListener('click', (e) => {
+        if (e.target === deviceIdentityModalEl) closeDeviceIdentityModal();
+      });
+    }
+    document.getElementById('btnConfirmCustomIdentity')?.addEventListener('click', () => {
+      const inp = document.getElementById('deviceIdentityCustomName');
+      const name = (inp ? inp.value : '').trim();
+      if (!name) {
+        if (inp) inp.focus();
+        return;
+      }
+      bindDeviceIdentityFromCandidate({ sourceType: 'custom', name, relation: 'Familiar' }, activeNavTab === 'ajustes' ? 'speakerStatus' : 'diarioStatus');
     });
 
     function renderSpeakerProfilesUI() {
-      const selChat = document.getElementById('activeSpeakerSelect');
       const selSettings = document.getElementById('activeSpeakerSelectSettings');
       const listEl = document.getElementById('speakerProfilesList');
       const avatarChatEl = document.getElementById('activeSpeakerAvatarChat');
+      const chatIdentityLabelEl = document.getElementById('chatDeviceIdentityLabel');
       const avatarSettingsEl = document.getElementById('activeSpeakerAvatarSettings');
-      const removeQuickBtn = document.getElementById('btnActiveSpeakerRemoveMedia');
+      const settingsNameEl = document.getElementById('deviceIdentitySettingsName');
+      const settingsMetaEl = document.getElementById('deviceIdentitySettingsMeta');
       const profiles = Array.isArray(state.essence.speakerProfiles) ? state.essence.speakerProfiles : [];
       const activeId = state.essence.activeSpeakerId || '';
       const validActiveId = profiles.some(p => String(p.id) === String(activeId)) ? activeId : '';
@@ -8905,32 +9955,39 @@
           return `<option value="${escapeHtml(p.id)}">${escapeHtml(tag)}</option>`;
         }).join('');
 
-      if (selChat) {
-        selChat.innerHTML = optionsHtml;
-        selChat.value = validActiveId;
-      }
       if (selSettings) {
         selSettings.innerHTML = optionsHtml;
         selSettings.value = validActiveId;
       }
 
-      // Actualizar miniatura circular del familiar activo en Hablar y en Ajustes
+      // Actualizar insignia de identidad fija en Hablar y en Ajustes
       const activeTarget = getSpeakerAvatarTarget(validActiveId || 'primary');
-      const activeColor = getParticipantColor(activeTarget.label);
-      const activeThumbHtml = buildSpeakerThumbInnerHtml(activeTarget.key, activeTarget.media, activeTarget.label);
+      const savedDevId = loadDeviceIdentity();
+      const displayName = savedDevId?.name || activeTarget.label;
+      const activeColor = getParticipantColor(displayName);
+      const activeThumbHtml = buildSpeakerThumbInnerHtml(activeTarget.key, activeTarget.media, displayName);
       if (avatarChatEl) {
         avatarChatEl.innerHTML = activeThumbHtml;
         avatarChatEl.style.borderColor = activeColor;
         avatarChatEl.style.color = activeColor;
+      }
+      if (chatIdentityLabelEl) {
+        chatIdentityLabelEl.textContent = savedDevId?.name
+          ? `Conectado como ${savedDevId.name}`
+          : displayName;
       }
       if (avatarSettingsEl) {
         avatarSettingsEl.innerHTML = activeThumbHtml;
         avatarSettingsEl.style.borderColor = activeColor;
         avatarSettingsEl.style.color = activeColor;
       }
-      if (removeQuickBtn) {
-        const hasMedia = normalizeSpeakerMediaObj(activeTarget.media).avatarMode !== 'none';
-        removeQuickBtn.style.display = hasMedia ? 'inline-flex' : 'none';
+      if (settingsNameEl) {
+        settingsNameEl.textContent = displayName;
+      }
+      if (settingsMetaEl) {
+        settingsMetaEl.textContent = savedDevId?.locked
+          ? 'Identidad fija vinculada a este dispositivo'
+          : 'Pulsa "Cambiar identidad" para fijar tu perfil de Quién es quién';
       }
 
       if (listEl) {
@@ -9026,21 +10083,26 @@
       hydrateDriveMediaInDom();
     }
 
-    function setActiveSpeaker(speakerId, statusElId = 'diarioStatus') {
+    function setActiveSpeaker(speakerId, statusElId = 'speakerStatus') {
       state.essence.activeSpeakerId = String(speakerId || '');
+      const spk = getActiveSpeakerProfile();
+      saveDeviceIdentity({
+        locked: true,
+        sourceType: spk ? 'speaker' : 'primary',
+        speakerId: state.essence.activeSpeakerId,
+        name: spk ? spk.name : (state.essence.userName || 'Perfil principal'),
+        relation: spk ? (spk.relation || '') : '',
+        photoBase64: spk ? (spk.avatarPhoto || '') : (state.essence.primaryUserAvatar?.avatarPhoto || '')
+      });
       saveState();
       renderSpeakerProfilesUI();
-      const spk = getActiveSpeakerProfile();
       const msg = spk
-        ? `Ahora habla ${spk.name}${spk.relation ? ` (${spk.relation})` : ''} con ${state.essence.dadName || 'Papá'}.`
-        : `Usando el perfil principal para hablar con ${state.essence.dadName || 'Papá'}.`;
+        ? `Identidad de este móvil fijada en ${spk.name}${spk.relation ? ` (${spk.relation})` : ''}.`
+        : `Identidad de este móvil fijada en el perfil principal.`;
       showStatus(statusElId, msg, 'success');
     }
 
-    document.getElementById('activeSpeakerSelect').addEventListener('change', (e) => {
-      setActiveSpeaker(e.target.value, 'diarioStatus');
-    });
-    document.getElementById('activeSpeakerSelectSettings').addEventListener('change', (e) => {
+    document.getElementById('activeSpeakerSelectSettings')?.addEventListener('change', (e) => {
       setActiveSpeaker(e.target.value, 'speakerStatus');
     });
 
@@ -9057,8 +10119,7 @@
       if (speakerModalEl) speakerModalEl.classList.remove('open');
     }
 
-    document.getElementById('btnQuickAddSpeaker').addEventListener('click', openSpeakerModal);
-    document.getElementById('btnAddSpeakerFromSettings').addEventListener('click', openSpeakerModal);
+    document.getElementById('btnAddSpeakerFromSettings')?.addEventListener('click', openSpeakerModal);
     document.getElementById('btnCloseSpeakerModal').addEventListener('click', closeSpeakerModal);
     document.getElementById('btnCancelSpeakerModal').addEventListener('click', closeSpeakerModal);
     if (speakerModalEl) {
@@ -9926,12 +10987,15 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       welcomeIntroOverlayEl.classList.add('is-closing');
       setTimeout(() => {
         welcomeIntroOverlayEl.classList.remove('open', 'is-closing');
+        maybePromptDeviceIdentityOnFirstRun();
       }, 390);
     }
 
     function initWelcomeIntroOnStartup() {
       if (!isWelcomeIntroHiddenPref()) {
         openWelcomeIntro();
+      } else {
+        setTimeout(() => maybePromptDeviceIdentityOnFirstRun(), 300);
       }
     }
 
@@ -10088,25 +11152,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       if (btnPriv) btnPriv.classList.toggle('active', !inGroup);
       if (btnGrp) btnGrp.classList.toggle('active', inGroup);
       if (grpNameEl) grpNameEl.textContent = groupName;
-
-      // Sincronizar selector "¿Quién habla?" y su miniatura circular
-      const selChat = document.getElementById('activeSpeakerSelect');
-      const selSheet = document.getElementById('sheetSpeakerSelect');
-      const avSheet = document.getElementById('sheetSpeakerAvatar');
-      if (selChat && selSheet) {
-        selSheet.innerHTML = selChat.innerHTML;
-        selSheet.value = selChat.value;
-      }
-      if (avSheet) {
-        const profiles = Array.isArray(state.essence.speakerProfiles) ? state.essence.speakerProfiles : [];
-        const activeId = state.essence.activeSpeakerId || '';
-        const validActiveId = profiles.some(p => String(p.id) === String(activeId)) ? activeId : '';
-        const target = getSpeakerAvatarTarget(validActiveId || 'primary');
-        const color = getParticipantColor(target.label);
-        avSheet.innerHTML = buildSpeakerThumbInnerHtml(target.key, target.media, target.label);
-        avSheet.style.borderColor = color;
-        avSheet.style.color = color;
-      }
+      updateUnreadBadgesUI();
 
       // Sincronizar estado de Modo Walkie, Solo texto y contador del álbum
       const walkieBtn = document.getElementById('sheetBtnWalkie');
@@ -10173,14 +11219,6 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     document.getElementById('sheetRoomGroup').addEventListener('click', () => {
       setChatRoomMode('group');
       closeChatQuickSheet();
-    });
-    document.getElementById('sheetSpeakerSelect').addEventListener('change', (e) => {
-      setActiveSpeaker(e.target.value, 'diarioStatus');
-      closeChatQuickSheet();
-    });
-    document.getElementById('sheetBtnAddSpeaker').addEventListener('click', () => {
-      closeChatQuickSheet();
-      openSpeakerModal();
     });
     document.getElementById('sheetBtnWalkie').addEventListener('click', () => {
       closeChatQuickSheet();
@@ -13347,8 +14385,37 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       }, 60);
     }
 
-    // --- CÁPSULA DEL TIEMPO (BAÚL DE MENSAJES PROGRAMADOS) ---
+    // --- CÁPSULA DEL TIEMPO COMPLETA (FECHA + HORA CANARIAS + DESTINO GRUPO/PRIVADO) Y HITOS DE PAPÁ ---
     let currentOpenedCapsuleId = null;
+
+    function getCanaryNowParts() {
+      const now = new Date();
+      try {
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Atlantic/Canary',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        });
+        const parts = Object.fromEntries(fmt.formatToParts(now).map(p => [p.type, p.value]));
+        const hh = parts.hour === '24' ? '00' : parts.hour;
+        const isoDate = `${parts.year}-${parts.month}-${parts.day}`;
+        const timeHHMM = `${hh}:${parts.minute}`;
+        return { isoDate, timeHHMM, stamp: `${isoDate}T${timeHHMM}` };
+      } catch (_) {
+        const isoDate = getTodayDateParts().iso;
+        const timeHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        return { isoDate, timeHHMM, stamp: `${isoDate}T${timeHHMM}` };
+      }
+    }
+
+    function normalizeOpenTime(raw) {
+      const str = String(raw || '').trim();
+      return /^([01]\d|2[0-3]):[0-5]\d$/.test(str) ? str : '09:00';
+    }
 
     function normalizeTimeCapsule(raw) {
       if (!raw || typeof raw !== 'object') return null;
@@ -13356,10 +14423,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const title = String(raw.title || '').trim();
       const message = String(raw.message || '').trim();
       if (!openDate || (!title && !message)) return null;
+      const destination = raw.destination === 'private' ? 'private' : 'group';
       return {
         id: String(raw.id || ('cap_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
-        recipient: String(raw.recipient || 'Toda la familia').trim(),
+        destination,
+        recipient: String(raw.recipient || (destination === 'group' ? 'Toda la familia' : 'Familiar')).trim(),
         openDate,
+        openTime: normalizeOpenTime(raw.openTime),
         title: title || 'Mensaje programado',
         message,
         audioBase64: typeof raw.audioBase64 === 'string' && raw.audioBase64.length > 20 ? raw.audioBase64 : '',
@@ -13369,6 +14439,103 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         createdAt: raw.createdAt || new Date().toISOString()
       };
     }
+
+    function isCapsuleUnlockedNow(cap) {
+      if (!cap || !cap.openDate) return false;
+      const canary = getCanaryNowParts();
+      const capStamp = `${cap.openDate}T${normalizeOpenTime(cap.openTime)}`;
+      return capStamp <= canary.stamp;
+    }
+
+    function getUpcomingSpecialDates(daysWindow = 14) {
+      const events = (state.essence.specialDates || []).map(normalizeEvent).filter(e => e && e.label);
+      if (!events.length) return [];
+      const today = new Date();
+      const startToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const upcoming = [];
+      for (const ev of events) {
+        let target = null;
+        if (ev.recurring !== false) {
+          target = new Date(today.getFullYear(), ev.month - 1, ev.day);
+          if (target.getTime() < startToday.getTime()) {
+            target = new Date(today.getFullYear() + 1, ev.month - 1, ev.day);
+          }
+        } else if (ev.year) {
+          target = new Date(ev.year, ev.month - 1, ev.day);
+        }
+        if (!target) continue;
+        const diffDays = Math.round((target.getTime() - startToday.getTime()) / (24 * 60 * 60 * 1000));
+        if (diffDays >= 0 && diffDays <= daysWindow) {
+          upcoming.push({
+            label: ev.label,
+            note: ev.note || '',
+            daysAway: diffDays,
+            dateChip: `${String(ev.day).padStart(2, '0')}/${String(ev.month).padStart(2, '0')}`
+          });
+        }
+      }
+      return upcoming.sort((a, b) => a.daysAway - b.daysAway);
+    }
+
+    function renderUpcomingMilestonesReminder() {
+      const items = getUpcomingSpecialDates(14);
+      const chatPill = document.getElementById('upcomingMilestonesBanner');
+      const calPill = document.getElementById('calendarMilestonesSummary');
+      if (!items.length) {
+        if (chatPill) chatPill.classList.remove('show');
+        if (calPill) calPill.classList.remove('show');
+        return;
+      }
+      const summary = items.slice(0, 3).map(m => {
+        const when = m.daysAway === 0 ? 'HOY' : (m.daysAway === 1 ? 'mañana' : `en ${m.daysAway} días`);
+        return `<strong>${escapeHtml(m.label)}</strong> (${escapeHtml(m.dateChip)} · ${when})`;
+      }).join(' · ');
+      const html = `<span aria-hidden="true">&#10024;</span><span><strong>Hitos de Papá próximos:</strong> ${summary}</span>`;
+      if (chatPill) {
+        chatPill.innerHTML = html;
+        chatPill.classList.add('show');
+      }
+      if (calPill) {
+        calPill.innerHTML = html;
+        calPill.classList.add('show');
+      }
+    }
+
+    function populateCapsuleRecipientPicker() {
+      const sel = document.getElementById('capRecipientSelect');
+      if (!sel) return;
+      const candidates = collectIdentityCandidateProfiles();
+      const opts = candidates.map(c => {
+        const label = c.relation ? `${c.name} (${c.relation})` : c.name;
+        return `<option value="${escapeHtml(c.name)}">${escapeHtml(label)}</option>`;
+      });
+      if (!opts.length) {
+        opts.push('<option value="">Añade familiares en "Quién es quién" o escribe abajo</option>');
+      }
+      sel.innerHTML = opts.join('');
+    }
+
+    function syncCapsuleDestinationUI() {
+      const destSel = document.getElementById('capDestination');
+      const wrap = document.getElementById('capRecipientPickerWrap');
+      const recSel = document.getElementById('capRecipientSelect');
+      const recInp = document.getElementById('capRecipient');
+      if (!destSel) return;
+      const isPrivate = destSel.value === 'private';
+      if (wrap) wrap.style.display = isPrivate ? 'block' : 'none';
+      if (isPrivate) {
+        populateCapsuleRecipientPicker();
+        if (recSel && recSel.value && recInp) recInp.value = recSel.value;
+      } else if (recInp && (!recInp.value.trim() || recInp.value.trim() === (recSel?.value || ''))) {
+        recInp.value = 'Toda la familia';
+      }
+    }
+
+    document.getElementById('capDestination')?.addEventListener('change', syncCapsuleDestinationUI);
+    document.getElementById('capRecipientSelect')?.addEventListener('change', (e) => {
+      const recInp = document.getElementById('capRecipient');
+      if (recInp && e.target.value) recInp.value = e.target.value;
+    });
 
     function formatIsoToSpanishDate(iso) {
       const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -13390,54 +14557,57 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const titleEl = document.getElementById('capsuleBannerTitle');
       const subEl = document.getElementById('capsuleBannerSub');
       if (!banner) return;
-      const todayIso = getTodayDateParts().iso;
-      const readyUnopened = (state.essence.timeCapsules || []).filter(c => c.openDate <= todayIso && !c.opened);
+      const readyUnopened = (state.essence.timeCapsules || []).filter(c => isCapsuleUnlockedNow(c) && !c.opened);
       if (!readyUnopened.length) {
         banner.classList.remove('show');
         return;
       }
       const first = readyUnopened[0];
+      const destTag = first.destination === 'group' ? 'Grupo Familiar' : 'Chat privado';
       if (titleEl) {
         titleEl.textContent = readyUnopened.length === 1
           ? `¡Cápsula lista: "${first.title}"!`
           : `¡Tienes ${readyUnopened.length} Cápsulas del Tiempo listas!`;
       }
       if (subEl) {
-        subEl.textContent = `Para ${first.recipient} · Fecha de apertura: ${formatIsoToSpanishDate(first.openDate)}`;
+        subEl.textContent = `${destTag} · Para ${first.recipient} · ${formatIsoToSpanishDate(first.openDate)} a las ${normalizeOpenTime(first.openTime)} (Canarias)`;
       }
       banner.dataset.readyCapsuleId = first.id;
       banner.classList.add('show');
     }
 
     function renderTimeCapsulesUI() {
+      populateCapsuleRecipientPicker();
+      renderUpcomingMilestonesReminder();
       const listEl = document.getElementById('timeCapsulesList');
       if (!listEl) return;
       const capsules = (Array.isArray(state.essence.timeCapsules) ? state.essence.timeCapsules : [])
         .slice()
-        .sort((a, b) => String(a.openDate).localeCompare(String(b.openDate)));
+        .sort((a, b) => `${a.openDate}T${a.openTime || '09:00'}`.localeCompare(`${b.openDate}T${b.openTime || '09:00'}`));
 
       if (!capsules.length) {
-        listEl.innerHTML = '<div class="hint-small" style="margin-top:0;">Todavía no hay cápsulas selladas. Programa un mensaje de Papá para un cumpleaños, Navidad o fecha futura especial.</div>';
+        listEl.innerHTML = '<div class="hint-small" style="margin-top:0;">Todavía no hay cápsulas selladas. Programa un mensaje de Papá con fecha y hora de Canarias para el Grupo Familiar o para alguien en privado.</div>';
         return;
       }
 
-      const todayIso = getTodayDateParts().iso;
       listEl.innerHTML = capsules.map(c => {
-        const isUnlocked = c.openDate <= todayIso;
+        const isUnlocked = isCapsuleUnlockedNow(c);
         const daysLeft = daysUntilIsoDate(c.openDate);
         const dateEs = formatIsoToSpanishDate(c.openDate);
+        const timeStr = normalizeOpenTime(c.openTime);
+        const destLabel = c.destination === 'group' ? '\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67\u200D\uD83D\uDC66 Grupo Familiar' : '\uD83D\uDD12 Chat privado';
         const hasAudio = Boolean(c.audioBase64 || c.driveAudioId);
 
         let statusBadge = '';
         let actionBtn = '';
         if (!isUnlocked) {
-          const daysTxt = daysLeft === 1 ? 'falta 1 día' : `faltan ${daysLeft} días`;
-          statusBadge = `<span class="capsule-countdown">&#128274; Se abre el ${escapeHtml(dateEs)} · ${daysTxt}</span>`;
+          const daysTxt = daysLeft <= 0 ? `hoy a las ${timeStr} (Canarias)` : (daysLeft === 1 ? `falta 1 día (${timeStr})` : `faltan ${daysLeft} días (${timeStr})`);
+          statusBadge = `<span class="capsule-countdown">&#128274; Se abre el ${escapeHtml(dateEs)} · ${escapeHtml(daysTxt)}</span>`;
         } else if (!c.opened) {
-          statusBadge = `<span class="capsule-countdown">&#10024; ¡Lista para abrir! (${escapeHtml(dateEs)})</span>`;
+          statusBadge = `<span class="capsule-countdown">&#10024; ¡Lista para abrir! (${escapeHtml(dateEs)} ${escapeHtml(timeStr)})</span>`;
           actionBtn = `<button type="button" class="btn btn-primary" style="padding:8px 12px; font-size:0.83rem;" data-open-capsule="${escapeHtml(c.id)}">&#127873; Abrir cápsula ahora</button>`;
         } else {
-          statusBadge = `<span class="capsule-countdown">&#128214; Abierta (${escapeHtml(dateEs)})</span>`;
+          statusBadge = `<span class="capsule-countdown">&#128214; Abierta (${escapeHtml(dateEs)} ${escapeHtml(timeStr)})</span>`;
           actionBtn = `<button type="button" class="btn btn-secondary" style="padding:8px 12px; font-size:0.83rem;" data-open-capsule="${escapeHtml(c.id)}">Volver a leer / escuchar</button>`;
         }
 
@@ -13446,12 +14616,12 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
             <div class="capsule-head">
               <div>
                 <div class="capsule-title">${isUnlocked ? '&#127873;' : '&#128274;'} ${escapeHtml(c.title)}</div>
-                <div class="hint-small" style="margin:2px 0 0;">Para: <strong>${escapeHtml(c.recipient)}</strong>${hasAudio ? ' · &#127908; Con voz' : ''}</div>
+                <div class="hint-small" style="margin:2px 0 0;">${destLabel} · Para: <strong>${escapeHtml(c.recipient)}</strong>${hasAudio ? ' · &#127908; Con voz' : ''}</div>
               </div>
               <button type="button" class="btn-danger-ghost" data-del-capsule="${escapeHtml(c.id)}">Borrar</button>
             </div>
             ${statusBadge}
-            ${!isUnlocked ? '<div class="hint-small" style="margin:0;">Mensaje sellado hasta la fecha de apertura.</div>' : ''}
+            ${!isUnlocked ? '<div class="hint-small" style="margin:0;">Mensaje sellado hasta la fecha y hora de Canarias programadas.</div>' : ''}
             ${actionBtn}
           </div>
         `;
@@ -13477,9 +14647,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     async function openTimeCapsuleModal(capsuleId) {
       const cap = (state.essence.timeCapsules || []).find(c => String(c.id) === String(capsuleId));
       if (!cap) return;
-      const todayIso = getTodayDateParts().iso;
-      if (cap.openDate > todayIso) {
-        showStatus('capsuleStatus', `Esta cápsula está sellada hasta el ${formatIsoToSpanishDate(cap.openDate)}.`, 'info');
+      if (!isCapsuleUnlockedNow(cap)) {
+        showStatus('capsuleStatus', `Esta cápsula está sellada hasta el ${formatIsoToSpanishDate(cap.openDate)} a las ${normalizeOpenTime(cap.openTime)} (hora de Canarias).`, 'info');
         return;
       }
 
@@ -13494,7 +14663,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       }
 
       const dadLabel = state.essence.dadName || 'Papá';
-      document.getElementById('capsuleModalBadge').textContent = `Cápsula del Tiempo · ${formatIsoToSpanishDate(cap.openDate)}`;
+      const destLabel = cap.destination === 'group' ? 'Grupo Familiar' : 'Chat privado';
+      document.getElementById('capsuleModalBadge').textContent = `Cápsula · ${formatIsoToSpanishDate(cap.openDate)} ${normalizeOpenTime(cap.openTime)} · ${destLabel}`;
       document.getElementById('capsuleModalTitle').textContent = cap.title;
       document.getElementById('capsuleModalMeta').textContent = `De ${dadLabel} para ${cap.recipient}`;
       document.getElementById('capsuleModalLetter').textContent = cap.message;
@@ -13562,15 +14732,18 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       if (id) openTimeCapsuleModal(id);
     });
 
-    document.getElementById('btnCapsuleSaveToChat').addEventListener('click', () => {
+    document.getElementById('btnCapsuleSaveToChat').addEventListener('click', async () => {
       const cap = (state.essence.timeCapsules || []).find(c => String(c.id) === String(currentOpenedCapsuleId));
       if (!cap) return;
+      const isGroupTarget = cap.destination === 'group';
       const entry = {
         id: Date.now().toString(),
         timestamp: Date.now(),
         date: new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }),
         specialOccasion: `Cápsula del Tiempo: ${cap.title} (${cap.recipient})`,
         favorite: true,
+        reactions: {},
+        dadReactions: {},
         replyTo: null,
         userText: '',
         photoDataUrl: null,
@@ -13586,15 +14759,24 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         driveUserAudioId: null,
         replyText: cap.message,
         audioBase64: cap.audioBase64 || null,
+        audioStatus: cap.audioBase64 ? 'ready' : 'idle',
         driveAudioId: cap.driveAudioId || null
       };
-      state.entries.unshift(entry);
-      saveState();
-      if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+      if (isGroupTarget) {
+        ensureFamilyGroupState().entries.unshift(entry);
+        saveState();
+        await saveGroupEntryToFirestore(entry, { isNew: true, strictUserAudioLimit: false }).catch(() => {});
+        setChatRoomMode('group');
+      } else {
+        state.entries.unshift(entry);
+        saveState();
+        if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
+        setChatRoomMode('private');
+      }
       closeTimeCapsuleModal();
       switchTab('diario');
       renderEntries({ scrollToBottom: true });
-      showStatus('diarioStatus', `Cápsula "${cap.title}" guardada en tu conversación como favorita.`, 'success');
+      showStatus('diarioStatus', `Cápsula "${cap.title}" guardada en ${isGroupTarget ? getGroupDisplayName() : 'tu Chat Privado'} como destacada.`, 'success');
     });
 
     document.getElementById('btnGenerateCapsuleAI').addEventListener('click', async () => {
@@ -13623,8 +14805,10 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     });
 
     document.getElementById('btnSaveTimeCapsule').addEventListener('click', async () => {
-      const recipient = document.getElementById('capRecipient').value.trim() || 'Toda la familia';
+      const destination = document.getElementById('capDestination')?.value === 'private' ? 'private' : 'group';
+      const recipient = document.getElementById('capRecipient').value.trim() || (destination === 'group' ? 'Toda la familia' : 'Familiar');
       const openDate = document.getElementById('capOpenDate').value.trim();
+      const openTime = normalizeOpenTime(document.getElementById('capOpenTime')?.value || '09:00');
       const title = document.getElementById('capTitle').value.trim();
       const message = document.getElementById('capMessage').value.trim();
       const pregenAudio = Boolean(document.getElementById('capPregenAudioChk')?.checked);
@@ -13659,8 +14843,10 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
         const cap = normalizeTimeCapsule({
           id: capId,
+          destination,
           recipient,
           openDate,
+          openTime,
           title,
           message,
           audioBase64,
@@ -13672,15 +14858,15 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         state.essence.timeCapsules = Array.isArray(state.essence.timeCapsules) ? state.essence.timeCapsules : [];
         state.essence.timeCapsules.push(cap);
         saveState();
-        document.getElementById('capRecipient').value = '';
         document.getElementById('capTitle').value = '';
         document.getElementById('capMessage').value = '';
+        if (document.getElementById('capOpenTime')) document.getElementById('capOpenTime').value = '09:00';
         if (document.getElementById('capPregenAudioChk')) document.getElementById('capPregenAudioChk').checked = false;
 
         renderTimeCapsulesUI();
         checkReadyTimeCapsulesBanner();
         if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
-        showStatus('capsuleStatus', `Cápsula "${cap.title}" sellada hasta el ${formatIsoToSpanishDate(cap.openDate)}.`, 'success');
+        showStatus('capsuleStatus', `Cápsula "${cap.title}" sellada para el ${formatIsoToSpanishDate(cap.openDate)} a las ${cap.openTime} (Canarias).`, 'success');
       } catch (err) {
         showStatus('capsuleStatus', err.message || 'No se pudo sellar la cápsula.', 'error');
       } finally {
@@ -16819,11 +18005,11 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
         pool = idx >= 0 ? pool.slice(idx + 1) : pool.filter(e => String(e.id) !== String(excludeEntryId));
       }
 
-      // Últimos 10 intercambios en orden cronológico (solo texto, nunca reenviamos imágenes antiguas del historial)
-      const recent10 = pool.slice(0, 10).reverse();
+      // Últimos 12 intercambios relevantes en orden cronológico (entre 10-15 mensajes, solo texto, nunca reenviamos imágenes antiguas)
+      const recent12 = pool.slice(0, 12).reverse();
       const contents = [];
 
-      for (const item of recent10) {
+      for (const item of recent12) {
         const userSummary = formatHistoricalUserEntry(item);
         const lastTurn = contents[contents.length - 1];
         if (lastTurn && lastTurn.role === 'user') {
@@ -16938,13 +18124,19 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
         ? `\nGUÍA PRINCIPAL DE ESTILO Y NATURALIDAD — "PERFIL DE HABLA REAL" (aprendido al escuchar sus notas de voz reales — sigue su entonación, ritmo, vocabulario cotidiano y forma real de hablar, SIN repetir jamás muletillas ni frases idénticas en mensajes consecutivos):\n${realSpeechProfileText}\n`
         : '';
 
+      const upcomingMilestones = getUpcomingSpecialDates(14);
+      const upcomingMilestonesSection = upcomingMilestones.length > 0
+        ? `\nPRÓXIMOS HITOS DE PAPÁ (fechas importantes en los próximos 14 días — tenlos presentes de forma natural si viene a cuento):\n` +
+          upcomingMilestones.map(m => `- ${m.daysAway === 0 ? 'HOY' : (m.daysAway === 1 ? 'MAÑANA' : `En ${m.daysAway} días`)} (${m.dateChip}): ${m.label}${m.note ? ` — ${m.note}` : ''}`).join('\n')
+        : '';
+
       const groupContextSection = isGroupChatMode()
-        ? `\nSALA ACTUAL: Estás conversando en el grupo familiar llamado "${getGroupDisplayName()}" donde participan varios miembros de la familia (el mensaje actual te lo envía ${getCurrentAuthorLabel()}). Respóndele con naturalidad dirigiéndote a quien escribe y teniendo en cuenta la charla compartida del grupo.\n`
+        ? `\nSALA ACTUAL: Estás conversando en el grupo familiar llamado "${getGroupDisplayName()}" donde participan varios miembros de la familia (el mensaje actual te lo envía ${getCurrentAuthorLabel()}). En el grupo responde de forma especialmente BREVE, natural y cercana (1 a 3 frases cortas), dirigiéndote a quien te habló y teniendo en cuenta la charla compartida del grupo.\n`
         : '';
 
       const systemPrompt = `Eres ${dadName || 'Papá'}, un padre cariñoso que conversa con naturalidad, cercanía y calidez cotidiana con ${activeSpeaker ? `${activeSpeaker.name}${activeSpeaker.relation ? ` (${activeSpeaker.relation})` : ''}` : `su hijo/a ${userName || ''}`}.
-Responde SIEMPRE en primera persona, con tu habla natural de cada día y de forma CONCISA: entre 2 y 4 frases cortas (como una nota de voz espontánea de WhatsApp, sin listas, sin asteriscos ni formalismos).
-${groupContextSection}${activeSpeakerSection}${realSpeechSection}
+Responde SIEMPRE en primera persona, con tu habla natural de cada día y de forma CONCISA: ${isGroupChatMode() ? 'entre 1 y 3 frases cortas (especialmente breve y natural en el grupo)' : 'entre 2 y 4 frases cortas'} (como una nota de voz espontánea de WhatsApp, sin listas, sin asteriscos ni formalismos).
+${groupContextSection}${activeSpeakerSection}${realSpeechSection}${upcomingMilestonesSection}
 ESTILO DE CONVERSACIÓN NATURAL, FLUIDA Y EQUILIBRADA (REGLAS OBLIGATORIAS):
 1. REGLA PRIORITARIA Y ESTRICTA DE DESPEDIDA (MÁXIMA PRIORIDAD SOBRE TODO LO DEMÁS):
    - Detecta cualquier despedida natural o cierre cotidiano del usuario (no solo "adiós"), incluyendo expresiones como "bueno papi buenas noches", "bueno papá te dejo", "luego hablamos", "me voy", "voy a dormir", "hasta mañana", "hasta luego", "nos vemos", "un beso, papá", "te quiero" en tono de cierre, "adiós" o cualquier frase equivalente con la que indique que se retira o deja la charla por ahora.
@@ -17218,8 +18410,24 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       return arrayBufferToBase64(arrayBuffer);
     }
 
+    // --- REGLA DE INTERVENCIÓN DE PAPÁ EN GRUPO FAMILIAR (AHORRO DE CRÉDITOS DE IA) ---
+    function isMessageAddressedToDad(text, replyTo, forceAskDad = false) {
+      if (forceAskDad) return true;
+      const dadName = (state.essence.dadName || 'Papá').trim();
+      const dadLower = dadName.toLowerCase();
+      if (replyTo && (replyTo.side === 'dad' || (replyTo.author && replyTo.author.trim().toLowerCase() === dadLower))) {
+        return true;
+      }
+      const raw = String(text || '').trim();
+      if (!raw) return false;
+      const escapedDad = dadName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const mentionRegex = new RegExp(`(@?\\b(?:pap[aá]|papi|${escapedDad})\\b)`, 'i');
+      return mentionRegex.test(raw);
+    }
+
     // --- GUARDAR ENTRADA Y ESCUCHAR SU VOZ ---
-    async function handleNewEntry(withVoice) {
+    async function handleNewEntry(withVoice, options = {}) {
+      const askDadExplicit = Boolean(options && options.askDad);
       if (isRecordingVoice) {
         showStatus('diarioStatus', 'Detén primero la grabación de voz antes de enviarla.', 'info');
         return;
@@ -17232,18 +18440,38 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         return;
       }
 
+      const inGroupNow = isGroupChatMode();
+      // En Grupo Familiar: el audio de Fish Audio es SIEMPRE bajo demanda (nunca se genera automáticamente en todos los móviles)
+      const effectiveWithVoice = inGroupNow ? false : (Boolean(withVoice) && !state.settings.textOnlyMode);
+      const shouldAskDad = inGroupNow
+        ? isMessageAddressedToDad(text, pendingReplyTo, askDadExplicit)
+        : (effectiveWithVoice || Boolean(state.settings.geminiKey));
+
+      if ((effectiveWithVoice || (inGroupNow && askDadExplicit)) && !state.settings.geminiKey) {
+        showStatus('diarioStatus', 'Falta la API Key de Gemini en Ajustes para que Papá responda.', 'error');
+        return;
+      }
+      if (effectiveWithVoice && (!state.settings.fishKey || !state.settings.fishVoiceId)) {
+        showStatus('diarioStatus', 'Configura tu API Key de Fish Audio y Reference ID en Ajustes, o pulsa "Enviar escrito".', 'error');
+        return;
+      }
+
       const btnOnly = document.getElementById('btnSaveOnly');
       const btnVoice = document.getElementById('btnSaveAndReply');
+      const btnAskDad = document.getElementById('btnAskDadGroup');
       const btnDirect = document.getElementById('btnSendVoiceDirect');
       const origOnlyText = btnOnly.textContent;
       const origVoiceText = btnVoice.textContent;
+      const origAskHtml = btnAskDad ? btnAskDad.innerHTML : '';
       btnOnly.disabled = true;
       btnVoice.disabled = true;
+      if (btnAskDad) btnAskDad.disabled = true;
       if (btnDirect) btnDirect.disabled = true;
-      const effectiveWithVoice = Boolean(withVoice) && !state.settings.textOnlyMode;
-      if (effectiveWithVoice) btnVoice.textContent = 'Escuchando...';
+      if (inGroupNow && askDadExplicit && btnAskDad) btnAskDad.textContent = 'Preguntando...';
+      else if (effectiveWithVoice) btnVoice.textContent = 'Escuchando...';
       else btnOnly.textContent = 'Enviando...';
       collapseMobileComposer();
+      if (inGroupNow) setFirestoreTypingStatus({ userTyping: false, force: true });
 
       const currentUserAudio = pendingUserAudio ? { ...pendingUserAudio } : null;
       const currentVideo = pendingEntryVideo ? { ...pendingEntryVideo } : null;
@@ -17255,6 +18483,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           showStatus('diarioStatus', 'La nota de voz está vacía o es demasiado corta. Grábala de nuevo antes de enviar.', 'error');
           btnOnly.disabled = false;
           btnVoice.disabled = false;
+          if (btnAskDad) { btnAskDad.disabled = false; btnAskDad.innerHTML = origAskHtml; }
           if (btnDirect) btnDirect.disabled = false;
           btnOnly.textContent = origOnlyText;
           btnVoice.textContent = origVoiceText;
@@ -17266,6 +18495,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           showStatus('diarioStatus', `La nota de voz supera el límite seguro de ~900 KB. Graba un audio más corto (máx. ${MAX_VOICE_DURATION_SEC} s).`, 'error');
           btnOnly.disabled = false;
           btnVoice.disabled = false;
+          if (btnAskDad) { btnAskDad.disabled = false; btnAskDad.innerHTML = origAskHtml; }
           if (btnDirect) btnDirect.disabled = false;
           btnOnly.textContent = origOnlyText;
           btnVoice.textContent = origVoiceText;
@@ -17274,7 +18504,6 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         }
       }
 
-      const inGroupNow = isGroupChatMode();
       const targetFolderId = getActiveUploadFolderId();
 
       const entry = {
@@ -17283,7 +18512,10 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         date: new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }),
         speakerId: state.essence.activeSpeakerId || 'primary',
         authorName: inGroupNow ? getCurrentAuthorLabel() : null,
+        authorPhoto: getDeviceIdentityAvatarPhoto() || null,
         favorite: false,
+        reactions: {},
+        dadReactions: {},
         replyTo: currentReplyTo,
         userText: text,
         photoDataUrl: pendingEntryPhoto,
@@ -17299,6 +18531,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         driveUserAudioId: null,
         replyText: null,
         audioBase64: null,
+        audioStatus: 'idle',
         driveAudioId: null
       };
 
@@ -17345,10 +18578,10 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           if (uAudioId) entry.driveUserAudioId = uAudioId;
         }
 
-        // Modo ahorro de voz ("Enviar escrito"): responde con Gemini en texto sin gastar Fish Audio.
-        // Si no hay clave de Gemini configurada aún y pulsó "Enviar escrito", guarda igualmente en el diario.
-        if (effectiveWithVoice || hasGemini) {
+        // En Grupo Familiar: Papá SOLO interviene (y gasta tokens/fotos de Gemini) si lo mencionan, responden a un mensaje suyo o pulsan "Preguntar a Papá"
+        if (shouldAskDad && (effectiveWithVoice || hasGemini)) {
           setPresenceState('writing');
+          if (inGroupNow) setFirestoreTypingStatus({ dadTyping: true });
           let waitMsg = 'Escribiendo su respuesta con cariño...';
           if (currentVideo) waitMsg = 'Mirando tu vídeo y escribiendo su respuesta...';
           else if (entry.photoDataUrl) waitMsg = 'Mirando tu foto y escribiendo su respuesta...';
@@ -17362,7 +18595,11 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
             videoMimeType: currentVideo ? currentVideo.mimeType : null,
             videoFrames: currentVideo ? currentVideo.frames : null
           };
-          entry.replyText = await generateDadReply(text, visualPayload, currentUserAudio, null, { allowSpontaneousNews: true, replyTo: currentReplyTo });
+          try {
+            entry.replyText = await generateDadReply(text, visualPayload, currentUserAudio, null, { allowSpontaneousNews: !inGroupNow, replyTo: currentReplyTo });
+          } finally {
+            if (inGroupNow) setFirestoreTypingStatus({ dadTyping: false });
+          }
         }
 
         if (effectiveWithVoice) {
@@ -17417,32 +18654,135 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           await playCelestialReplyChime({ compact: true });
           playEntryAudioNow(entry.id, 'Nota de voz lista. Pulsa play para escucharla.');
         } else if (entry.replyText) {
-          playCelestialReplyChime({ compact: false });
-          const savedVoiceNote = state.settings.textOnlyMode
-            ? 'Respuesta escrita lista (Modo solo texto activo · ahorrando voz).'
-            : 'Respuesta escrita lista (modo ahorro de voz). Puedes pulsar "Escuchar con su voz" cuando quieras.';
+          playDifferentiatedRoomChime(inGroupNow ? 'group' : 'private');
+          const savedVoiceNote = inGroupNow
+            ? 'Respuesta de Papá en el grupo (voz bajo demanda con candado compartido para ahorrar créditos).'
+            : (state.settings.textOnlyMode
+              ? 'Respuesta escrita lista (Modo solo texto activo · ahorrando voz).'
+              : 'Respuesta escrita lista (modo ahorro de voz). Puedes pulsar "Escuchar con su voz" cuando quieras.');
           showStatus('diarioStatus', savedVoiceNote, 'success');
         } else {
-          showStatus('diarioStatus', 'Mensaje guardado en tu diario.', 'success');
+          showStatus(
+            'diarioStatus',
+            inGroupNow
+              ? 'Enviado al Grupo Familiar (0 créditos de IA gastados · pulsa "Preguntar a Papá" si quieres que responda).'
+              : 'Mensaje guardado en tu diario.',
+            'success'
+          );
         }
       } catch (err) {
         if (currentVideo) localVideoCache.delete(String(entry.id));
         showStatus('diarioStatus', err.message || 'Ocurrió un error al procesar tu mensaje.', 'error');
       } finally {
         setPresenceState('idle');
+        if (inGroupNow) setFirestoreTypingStatus({ dadTyping: false });
         btnOnly.disabled = false;
         btnVoice.disabled = false;
+        if (btnAskDad) {
+          btnAskDad.disabled = false;
+          btnAskDad.innerHTML = origAskHtml;
+        }
         if (btnDirect) btnDirect.disabled = false;
         btnOnly.textContent = origOnlyText;
         btnVoice.textContent = origVoiceText;
+        renderFamilyGroupUI();
         updateTextOnlyModeUI();
       }
     }
 
     document.getElementById('btnSaveOnly').addEventListener('click', () => handleNewEntry(false));
     document.getElementById('btnSaveAndReply').addEventListener('click', () => handleNewEntry(true));
+    document.getElementById('btnAskDadGroup')?.addEventListener('click', () => handleNewEntry(false, { askDad: true }));
 
-    // --- GENERAR VOZ BAJO DEMANDA PARA UNA ENTRADA EXISTENTE (CON REUTILIZACIÓN DE MP3 COMPARTIDO EN GRUPO FAMILIAR) ---
+    // Invitar a Papá bajo demanda sobre un mensaje existente entre hermanos en el Grupo Familiar
+    async function askDadAboutGroupEntry(entryId, triggerBtn) {
+      const { entry, room } = findEntryWithRoom(entryId);
+      if (!entry || entry.replyText) return;
+      if (!state.settings.geminiKey) {
+        showStatus('diarioStatus', 'Configura tu API Key de Gemini en Ajustes para preguntar a Papá.', 'error');
+        return;
+      }
+      const origHtml = triggerBtn ? triggerBtn.innerHTML : '';
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = 'Preguntando a Papá...';
+      }
+      try {
+        setPresenceState('writing');
+        if (room === 'group') setFirestoreTypingStatus({ dadTyping: true });
+        showStatus('diarioStatus', `${state.essence.dadName || 'Papá'} está leyendo el mensaje...`, 'info', false);
+
+        const existingUserAudio = entry.userAudioBase64
+          ? { base64: entry.userAudioBase64, cleanMimeType: cleanAudioMimeType(entry.userAudioMime || 'audio/webm') }
+          : null;
+        const visualPayload = {
+          photoDataUrl: entry.photoDataUrl || null,
+          videoFrames: entry.videoPosterDataUrl ? [entry.videoPosterDataUrl] : null
+        };
+        entry.replyText = await generateDadReply(entry.userText || '', visualPayload, existingUserAudio, entry.id, { allowSpontaneousNews: false, replyTo: entry.replyTo || null });
+        entry.audioStatus = 'idle';
+        saveState();
+        if (room === 'group') {
+          await saveGroupEntryToFirestore(entry, { isNew: false, strictUserAudioLimit: false }).catch(() => {});
+        } else if (driveToken && driveFolderId) {
+          await backupJournalJsonToDrive().catch(() => {});
+        }
+        renderEntries({ scrollToBottom: true });
+        playDifferentiatedRoomChime(room);
+        showStatus('diarioStatus', `${state.essence.dadName || 'Papá'} ha respondido (pulsa "Escuchar con su voz" si deseas generar el audio).`, 'success');
+      } catch (err) {
+        if (triggerBtn && document.body.contains(triggerBtn)) {
+          triggerBtn.disabled = false;
+          triggerBtn.innerHTML = origHtml;
+        }
+        showStatus('diarioStatus', err.message || 'No se pudo obtener respuesta de Papá.', 'error');
+      } finally {
+        setPresenceState('idle');
+        if (room === 'group') setFirestoreTypingStatus({ dadTyping: false });
+      }
+    }
+
+    // --- CANDADO EN TIEMPO REAL DE AUDIO EN FIRESTORE (runTransaction) PARA EVITAR GASTO DUPLICADO ---
+    async function acquireFirestoreAudioLock(entryId) {
+      if (!firestoreDb) return { outcome: 'acquired' };
+      const docRef = firestoreDb.collection(FIRESTORE_MESSAGES_COLLECTION).doc(String(entryId));
+      return firestoreDb.runTransaction(async (tx) => {
+        const snap = await tx.get(docRef);
+        if (!snap.exists) {
+          return { outcome: 'acquired' };
+        }
+        const data = snap.data() || {};
+        const remoteAudio = data.audioDataUrl || data.audioBase64;
+        if (data.audioStatus === 'ready' && remoteAudio) {
+          return { outcome: 'ready', audioDataUrl: remoteAudio };
+        }
+        const lockAge = Date.now() - (Number(data.audioLockTs) || 0);
+        if (data.audioStatus === 'generating' && lockAge < AUDIO_LOCK_TTL_MS) {
+          return { outcome: 'locked', lockBy: data.audioLockBy || 'otro familiar' };
+        }
+        tx.update(docRef, {
+          audioStatus: 'generating',
+          audioLockBy: getDeviceShortName(),
+          audioLockTs: Date.now(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        return { outcome: 'acquired' };
+      });
+    }
+
+    async function releaseFirestoreAudioLockOnFailure(entryId) {
+      if (!firestoreDb) return;
+      try {
+        await firestoreDb.collection(FIRESTORE_MESSAGES_COLLECTION).doc(String(entryId)).set({
+          audioStatus: 'idle',
+          audioLockBy: null,
+          audioLockTs: null,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      } catch (_) {}
+    }
+
+    // --- GENERAR VOZ BAJO DEMANDA PARA UNA ENTRADA EXISTENTE (CON CANDADO runTransaction EN FIRESTORE) ---
     async function generateVoiceForEntry(entryId, triggerBtn) {
       let { entry, room } = findEntryWithRoom(entryId);
       if (!entry) return;
@@ -17450,27 +18790,33 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         triggerBtn.disabled = true;
         triggerBtn.textContent = 'Comprobando voz...';
       }
+      let acquiredGroupLock = false;
       try {
-        // Ahorro de créditos en Grupo Familiar: comprobamos primero en Firestore si otro hermano ya generó el audio MP3
+        // En Grupo Familiar: transacción atómica en Firestore (caché compartida + candado "generating")
         if (room === 'group' && !entry.audioBase64 && firestoreDb) {
-          try {
-            const snap = await firestoreDb.collection(FIRESTORE_MESSAGES_COLLECTION).doc(String(entryId)).get();
-            if (snap.exists) {
-              const remoteAudio = snap.data()?.audioDataUrl || snap.data()?.audioBase64;
-              if (remoteAudio) {
-                entry.audioBase64 = stripDataUrlPrefix(remoteAudio);
-                saveState();
-                renderEntries();
-                showStatus('diarioStatus', 'Audio ya generado por un familiar · reproduciendo desde Cloud Firestore sin gastar créditos de voz...', 'success');
-                playEntryAudioNow(entry.id, 'Nota de voz compartida lista. Pulsa play para escucharla.');
-                return;
-              }
-            }
-          } catch (_) {}
+          const lockRes = await acquireFirestoreAudioLock(entryId);
+          if (lockRes.outcome === 'ready' && lockRes.audioDataUrl) {
+            entry.audioBase64 = stripDataUrlPrefix(lockRes.audioDataUrl);
+            entry.audioStatus = 'ready';
+            saveState();
+            renderEntries();
+            showStatus('diarioStatus', 'Audio ya generado por un familiar · reproduciendo desde caché compartida sin gastar créditos.', 'success');
+            playEntryAudioNow(entry.id, 'Nota de voz compartida lista. Pulsa play para escucharla.');
+            return;
+          }
+          if (lockRes.outcome === 'locked') {
+            entry.audioStatus = 'generating';
+            renderEntries();
+            showStatus('diarioStatus', `${lockRes.lockBy || 'Otro familiar'} está generando este audio ahora mismo... espera unos segundos.`, 'info');
+            return;
+          }
+          acquiredGroupLock = true;
+          entry.audioStatus = 'generating';
+          renderEntries();
         }
 
         if (triggerBtn) {
-          triggerBtn.textContent = 'Grabando su voz...';
+          triggerBtn.textContent = 'Generando audio...';
         }
         if (!entry.replyText) {
           setPresenceState('writing');
@@ -17509,6 +18855,9 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         setPresenceState('recording');
         showStatus('diarioStatus', 'Grabando su nota de voz MP3...', 'info', false);
         entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
+        entry.audioStatus = 'ready';
+        entry.audioLockBy = null;
+        entry.audioLockTs = null;
 
         if (room !== 'group' && driveToken && driveFolderId && entry.audioBase64) {
           showStatus('diarioStatus', 'Guardando audio MP3 en Google Drive...', 'info', false);
@@ -17518,15 +18867,23 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
         saveState();
         if (room === 'group') {
-          await saveGroupEntryToFirestore(entry, { isNew: false, strictUserAudioLimit: false }).catch(() => {});
+          await saveGroupEntryToFirestore(entry, { isNew: false, strictUserAudioLimit: false });
+          acquiredGroupLock = false;
         } else if (driveToken && driveFolderId) {
           await backupJournalJsonToDrive();
         }
         renderEntries();
-        showStatus('diarioStatus', 'Reproduciendo su nota de voz...', 'success');
+        showStatus('diarioStatus', 'Reproduciendo su nota de voz (compartida con el grupo)...', 'success');
         playEntryAudioNow(entry.id, 'Nota de voz lista. Pulsa play para escucharla.');
       } catch (err) {
-        if (triggerBtn) {
+        if (acquiredGroupLock) {
+          entry.audioStatus = 'idle';
+          entry.audioLockBy = null;
+          entry.audioLockTs = null;
+          await releaseFirestoreAudioLockOnFailure(entryId);
+          renderEntries();
+        }
+        if (triggerBtn && document.body.contains(triggerBtn)) {
           triggerBtn.disabled = false;
           triggerBtn.textContent = '\uD83D\uDD0A Escuchar con su voz';
         }
@@ -17534,6 +18891,134 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       } finally {
         setPresenceState('idle');
       }
+    }
+
+    // --- INDICADOR DE ESCRITURA EN TIEMPO REAL EN GRUPO FAMILIAR (SIN BUCLES NI ESCRITURAS INNECESARIAS) ---
+    const letterInputTypingEl = document.getElementById('letterInput');
+    if (letterInputTypingEl) {
+      letterInputTypingEl.addEventListener('input', () => {
+        if (!isGroupChatMode()) return;
+        const hasText = letterInputTypingEl.value.trim().length > 0;
+        clearTimeout(typingIdleClearTimer);
+        if (hasText) {
+          setFirestoreTypingStatus({ userTyping: true });
+          typingIdleClearTimer = setTimeout(() => {
+            setFirestoreTypingStatus({ userTyping: false });
+          }, 5000);
+        } else {
+          setFirestoreTypingStatus({ userTyping: false });
+        }
+      });
+      letterInputTypingEl.addEventListener('blur', () => {
+        if (isGroupChatMode()) {
+          clearTimeout(typingIdleClearTimer);
+          setFirestoreTypingStatus({ userTyping: false });
+        }
+      });
+    }
+
+    // --- REACCIONES CON EMOTICONOS ESTILO WHATSAPP (TIEMPO REAL EN FIRESTORE + PRIVADO) ---
+    const reactionPickerEl = document.getElementById('reactionPickerPopover');
+    const reactionPickerExtraEl = document.getElementById('reactionPickerExtra');
+    let reactionPickerTarget = null; // { entryId, side: 'user'|'dad' }
+
+    function openReactionPicker(entryId, side, anchorEl) {
+      if (!reactionPickerEl || !anchorEl) return;
+      reactionPickerTarget = { entryId: String(entryId), side: side === 'dad' ? 'dad' : 'user' };
+      if (reactionPickerExtraEl) reactionPickerExtraEl.classList.remove('show');
+      reactionPickerEl.classList.add('open');
+
+      const rect = anchorEl.getBoundingClientRect();
+      const popW = Math.min(280, window.innerWidth - 24);
+      let left = Math.max(12, Math.min(rect.left + rect.width / 2 - popW / 2, window.innerWidth - popW - 12));
+      let top = rect.top - 58;
+      if (top < 66) top = rect.bottom + 8;
+      reactionPickerEl.style.left = `${Math.round(left)}px`;
+      reactionPickerEl.style.top = `${Math.round(top)}px`;
+    }
+
+    function closeReactionPicker() {
+      if (reactionPickerEl) reactionPickerEl.classList.remove('open');
+      if (reactionPickerExtraEl) reactionPickerExtraEl.classList.remove('show');
+      reactionPickerTarget = null;
+    }
+
+    async function toggleEntryReaction(entryId, side, emoji) {
+      const { entry, room } = findEntryWithRoom(entryId);
+      if (!entry || !emoji) return;
+      const field = side === 'dad' ? 'dadReactions' : 'reactions';
+      if (!entry[field] || typeof entry[field] !== 'object') entry[field] = {};
+      const actor = getDeviceShortName();
+      const map = entry[field];
+
+      const currentArr = Array.isArray(map[emoji]) ? map[emoji].slice() : [];
+      const alreadySame = currentArr.includes(actor);
+
+      // En estilo WhatsApp: si ya puso otro emoticono, lo cambia; si toca el mismo, lo quita
+      for (const [k, users] of Object.entries(map)) {
+        if (!Array.isArray(users)) { delete map[k]; continue; }
+        const filtered = users.filter(u => u !== actor);
+        if (filtered.length) map[k] = filtered;
+        else delete map[k];
+      }
+      if (!alreadySame) {
+        map[emoji] = [...(Array.isArray(map[emoji]) ? map[emoji] : []), actor];
+      }
+
+      saveState();
+      renderEntries();
+      if (room === 'group') {
+        if (firestoreDb) {
+          firestoreDb.collection(FIRESTORE_MESSAGES_COLLECTION).doc(String(entry.id)).set({
+            [field]: map,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true }).catch(() => {});
+        }
+      } else if (driveToken && driveFolderId) {
+        backupJournalJsonToDrive().catch(() => {});
+      }
+    }
+
+    if (reactionPickerEl) {
+      reactionPickerEl.addEventListener('click', (e) => {
+        const moreBtn = e.target.closest('#btnReactionMoreToggle');
+        if (moreBtn) {
+          e.stopPropagation();
+          if (reactionPickerExtraEl) reactionPickerExtraEl.classList.toggle('show');
+          return;
+        }
+        const emojiBtn = e.target.closest('[data-pick-emoji]');
+        if (emojiBtn && reactionPickerTarget) {
+          e.stopPropagation();
+          const { entryId, side } = reactionPickerTarget;
+          const emoji = emojiBtn.dataset.pickEmoji;
+          closeReactionPicker();
+          toggleEntryReaction(entryId, side, emoji);
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (reactionPickerEl && reactionPickerEl.classList.contains('open')) {
+        if (!e.target.closest('#reactionPickerPopover') && !e.target.closest('[data-open-react]')) {
+          closeReactionPicker();
+        }
+      }
+    });
+
+    function buildReactionsRowHtml(entry, side) {
+      const field = side === 'dad' ? 'dadReactions' : 'reactions';
+      const map = entry && entry[field] && typeof entry[field] === 'object' ? entry[field] : {};
+      const actor = getDeviceShortName();
+      const chips = Object.entries(map)
+        .filter(([, users]) => Array.isArray(users) && users.length > 0)
+        .map(([emoji, users]) => {
+          const isMine = users.includes(actor);
+          const title = escapeHtml(users.join(', '));
+          return `<button type="button" class="reaction-chip ${isMine ? 'is-mine' : ''}" data-toggle-reaction="${escapeHtml(entry.id)}" data-react-side="${side}" data-react-emoji="${escapeHtml(emoji)}" title="${title}"><span>${escapeHtml(emoji)}</span><span>${users.length}</span></button>`;
+        });
+      if (!chips.length) return '';
+      return `<div class="bubble-reactions-row">${chips.join('')}</div>`;
     }
 
     // --- MARCAR / DESMARCAR FAVORITOS (?) ---
@@ -18026,13 +19511,16 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       const favBtnHtml = `<button type="button" class="fav-btn ${isFav ? 'is-fav' : ''}" data-toggle-favorite="${safeId}" title="${isFav ? 'Quitar de favoritos' : 'Marcar como favorito'}" aria-label="Favorito">${isFav ? '&#11088;' : '&#9734;'}</button>`;
       let html = '';
 
-      // Burbuja derecha: mensaje del usuario
+      // Burbuja derecha: mensaje del usuario / familiar
       if (hasUserContent) {
         const quotedRefHtml = entry.replyTo && entry.replyTo.text
           ? `<div class="bubble-quoted-ref"><div class="bubble-quoted-ref-author">&#8617; ${escapeHtml(entry.replyTo.author || state.essence.dadName || 'Papá')}</div><div class="bubble-quoted-ref-text">${escapeHtml(entry.replyTo.text)}</div></div>`
           : '';
+        const isGroupEntry = Boolean(entry.authorName || entry.firestoreSynced);
         const listenLaterBtn = !entry.replyText
-          ? `<button type="button" class="pill-btn" style="margin-top:6px;" data-generate-voice="${safeId}">&#128266; Escuchar con su voz</button>`
+          ? (isGroupEntry
+            ? `<button type="button" class="pill-btn ask-dad-group-btn" style="margin-top:6px; font-size:0.76rem; padding:4px 10px;" data-ask-dad-entry="${safeId}">&#10024; Preguntar a ${dadLabel}</button>`
+            : `<button type="button" class="pill-btn" style="margin-top:6px;" data-generate-voice="${safeId}">&#128266; Escuchar con su voz</button>`)
           : '';
         const participantColor = entry.authorName
           ? getParticipantColor(entry.authorName)
@@ -18042,8 +19530,9 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           : '';
         const participantBorderStyle = entry.authorName ? ` style="border-left: 3px solid ${participantColor};"` : '';
         const userAvatarHtml = buildUserChatAvatarHtml(entry, participantColor);
+        const userReactionsHtml = buildReactionsRowHtml(entry, 'user');
         html += `
-          <div class="chat-row from-user" data-entry-id="${safeId}">
+          <div class="chat-row from-user" data-entry-id="${safeId}" data-bubble-side="user">
             <div class="bubble bubble-user ${isFav ? 'is-fav-bubble' : ''}"${participantBorderStyle}>
               ${authorBadgeHtml}
               ${quotedRefHtml}
@@ -18052,9 +19541,11 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
               ${userAudioHtml}
               ${safeText ? `<div class="bubble-user-text">${safeText}</div>` : ''}
               ${listenLaterBtn}
+              ${userReactionsHtml}
               <div class="bubble-meta">
                 <span>${timeLabel}</span>
                 <span class="badge-drive ${isSynced ? 'synced' : ''}">${isFirestoreSynced ? 'Nube' : (isSynced ? 'Drive' : 'Local')}</span>
+                <button type="button" class="bubble-action-link" data-open-react="${safeId}" data-react-side="user" title="Reaccionar con emoticono">&#128522;</button>
                 <button type="button" class="bubble-action-link" data-reply-to-entry="${safeId}" data-reply-side="user" title="Responder a este mensaje">&#8617; Responder</button>
                 <button type="button" class="bubble-action-link" data-memorize-entry="${safeId}" data-memorize-side="user" title="Guardar en la Libreta de memoria aprendida">&#128221; Memorizar dato</button>
                 ${!entry.replyText ? favBtnHtml : ''}
@@ -18066,10 +19557,14 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         `;
       }
 
-      // Burbuja izquierda: respuesta de él con avatar y reproductor de voz estilo WhatsApp
+      // Burbuja izquierda: respuesta de él con avatar, candado de audio compartido y reacciones
       if (entry.replyText) {
         let dadAudioHtml = '';
         let mp3DownloadBtn = '';
+        const isLockedGenerating = entry.audioStatus === 'generating'
+          && !entry.audioBase64
+          && (Date.now() - (Number(entry.audioLockTs) || 0)) < AUDIO_LOCK_TTL_MS;
+
         if (entry.audioBase64) {
           const audioSrc = entry.audioBase64.startsWith('data:') ? entry.audioBase64 : `data:audio/mpeg;base64,${entry.audioBase64}`;
           dadAudioHtml = buildWaVoicePlayerHtml(audioSrc, 'Nota de voz');
@@ -18087,6 +19582,13 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
             `;
           }
           mp3DownloadBtn = `<button type="button" class="bubble-action-link" data-download-mp3="${safeId}" title="Guardar o compartir nota de voz MP3">&#8595; MP3</button>`;
+        } else if (isLockedGenerating) {
+          dadAudioHtml = `
+            <button type="button" class="pill-btn" disabled style="opacity:0.78; cursor:wait;">
+              &#9203; Generando audio...
+            </button>
+          `;
+          mp3DownloadBtn = '';
         } else {
           dadAudioHtml = `
             <button type="button" class="pill-btn pill-gold" data-generate-voice="${safeId}">
@@ -18095,20 +19597,23 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
           `;
           mp3DownloadBtn = `<button type="button" class="bubble-action-link" data-download-mp3="${safeId}" data-generate-first="1" title="Generar nota de voz y guardar/compartir MP3">&#128266; Generar y descargar MP3</button>`;
         }
+        const dadReactionsHtml = buildReactionsRowHtml(entry, 'dad');
 
         html += `
-          <div class="chat-row from-dad" data-entry-id="${safeId}">
+          <div class="chat-row from-dad" data-entry-id="${safeId}" data-bubble-side="dad">
             ${buildDadChatAvatarHtml(dadLabel, avatarSrc, isLatestDadBubble)}
             <div class="bubble bubble-dad ${isFav ? 'is-fav-bubble' : ''}">
               ${entry.specialOccasion ? `<div class="badge-special" style="margin-bottom:6px;">&#10024; ${escapeHtml(entry.specialOccasion)}</div>` : ''}
               <div class="bubble-dad-name">${dadLabel}</div>
               <div class="bubble-dad-text">${escapeHtml(entry.replyText)}</div>
               ${dadAudioHtml}
+              ${dadReactionsHtml}
               <div class="bubble-meta">
                 <span>${timeLabel}</span>
                 <div class="bubble-meta-actions">
                   ${favBtnHtml}
-                  <button type="button" class="bubble-action-link" data-reply-to-entry="${safeId}" title="Responder a este mensaje">&#8617; Responder</button>
+                  <button type="button" class="bubble-action-link" data-open-react="${safeId}" data-react-side="dad" title="Reaccionar con emoticono">&#128522;</button>
+                  <button type="button" class="bubble-action-link" data-reply-to-entry="${safeId}" data-reply-side="dad" title="Responder a este mensaje">&#8617; Responder</button>
                   <button type="button" class="bubble-action-link" data-memorize-entry="${safeId}" data-memorize-side="dad" title="Guardar en la Libreta de memoria aprendida">&#128221; Memorizar dato</button>
                   ${mp3DownloadBtn}
                   <button type="button" class="bubble-action-link danger" data-delete-entry="${safeId}">Borrar</button>
@@ -18204,13 +19709,70 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
       const avatarSrc = state.essence.avatarBase64 || DEFAULT_AVATAR;
       const q = librarySearchQuery.trim().toLowerCase();
 
-      const filtered = state.entries.filter(e => entryMatchesLibraryFilters(e, q, libraryActiveFilter));
+      // Unificar recuerdos de Chat Privado y Grupo Familiar para buscador, Destacados y Álbum Compartido
+      const seenIds = new Set();
+      const combinedAll = [];
+      for (const e of [...state.entries, ...(ensureFamilyGroupState().entries || [])]) {
+        if (!e || !e.id) continue;
+        const k = String(e.id);
+        if (seenIds.has(k)) continue;
+        seenIds.add(k);
+        combinedAll.push(e);
+      }
+      combinedAll.sort((a, b) => (Number(b.timestamp) || Number(b.id) || 0) - (Number(a.timestamp) || Number(a.id) || 0));
 
-      if (!state.entries.length) {
+      // Vista especial: Álbum Compartido con todas las fotos enviadas en el chat
+      if (libraryActiveFilter === 'album') {
+        const photoEntries = combinedAll.filter(e => {
+          const src = e.photoDataUrl || (e.drivePhotoId ? driveBlobCache.get(e.drivePhotoId) : '');
+          if (!src) return false;
+          if (!q) return true;
+          return `${e.userText || ''} ${e.authorName || ''} ${e.date || ''}`.toLowerCase().includes(q);
+        });
+        if (metaEl) {
+          metaEl.textContent = `${photoEntries.length} ${photoEntries.length === 1 ? 'foto compartida' : 'fotos compartidas'} en el chat`;
+        }
+        if (!photoEntries.length) {
+          container.innerHTML = `
+            <div class="card empty-diary">
+              &#128247; Aquí se agruparán automáticamente todas las fotos enviadas en el <strong>Chat Privado</strong> y el <strong>Grupo Familiar</strong>.
+            </div>
+          `;
+          return;
+        }
+        container.innerHTML = `
+          <div class="card">
+            <h3 style="margin:0 0 4px; font-family:var(--font-serif); color:var(--accent);">&#128247; Álbum compartido del chat</h3>
+            <p class="subtitle" style="margin-bottom:8px;">Toca cualquier fotografía para verla en grande.</p>
+            <div class="shared-album-grid">
+              ${photoEntries.map(e => {
+                const src = e.photoDataUrl || driveBlobCache.get(e.drivePhotoId) || '';
+                const author = e.authorName || getDeviceShortName();
+                const roomBadge = e.authorName || e.firestoreSynced ? getGroupDisplayName() : 'Chat privado';
+                const caption = e.userText ? e.userText.slice(0, 70) : (e.date || '');
+                return `
+                  <div class="shared-album-card" data-shared-photo-src="${escapeHtml(src)}" data-shared-photo-cap="${escapeHtml(`${author} · ${roomBadge}${e.date ? ` · ${e.date}` : ''}${e.userText ? ` — ${e.userText}` : ''}`)}">
+                    <img src="${src}" alt="Foto compartida" loading="lazy" />
+                    <div class="shared-album-meta">
+                      <strong>${escapeHtml(author)}</strong>
+                      <span>${escapeHtml(roomBadge)} · ${escapeHtml(caption)}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const filtered = combinedAll.filter(e => entryMatchesLibraryFilters(e, q, libraryActiveFilter));
+
+      if (!combinedAll.length) {
         if (metaEl) metaEl.textContent = 'Sin recuerdos guardados todavía';
         container.innerHTML = `
           <div class="card empty-diary">
-            Tu biblioteca de recuerdos se irá organizando automáticamente día a día conforme hables con <strong>${dadLabel}</strong>.
+            Tu biblioteca de recuerdos se irá organizando automáticamente día a día conforme hables con <strong>${dadLabel}</strong> o en el Grupo Familiar.
           </div>
         `;
         return;
@@ -18362,28 +19924,62 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
             return;
           }
         } else {
-          // Mensaje antiguo sin audio todavía: generamos el MP3 primero con Fish Audio
-          if (!state.settings.fishKey || !state.settings.fishVoiceId) {
-            showStatus('diarioStatus', 'Configura tu API Key de Fish Audio y el Reference ID de su voz en Ajustes para generar el MP3.', 'error');
-            return;
+          // Mensaje sin audio todavía: en Grupo Familiar usamos el candado atómico runTransaction en Firestore
+          let acquiredMp3Lock = false;
+          if (room === 'group' && firestoreDb) {
+            const lockRes = await acquireFirestoreAudioLock(entryId);
+            if (lockRes.outcome === 'ready' && lockRes.audioDataUrl) {
+              entry.audioBase64 = stripDataUrlPrefix(lockRes.audioDataUrl);
+              entry.audioStatus = 'ready';
+              cleanBase64 = entry.audioBase64;
+              saveState();
+              renderEntries();
+            } else if (lockRes.outcome === 'locked') {
+              showStatus('diarioStatus', `${lockRes.lockBy || 'Otro familiar'} está generando este audio ahora mismo... inténtalo en unos segundos.`, 'info');
+              return;
+            } else {
+              acquiredMp3Lock = true;
+              entry.audioStatus = 'generating';
+              renderEntries();
+            }
           }
-          setPresenceState('recording');
-          if (triggerBtn) triggerBtn.textContent = 'Generando voz...';
-          showStatus('diarioStatus', 'Generando su nota de voz MP3 para descargarla...', 'info', false);
-          entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
-          cleanBase64 = entry.audioBase64.includes(',') ? entry.audioBase64.split(',')[1] : entry.audioBase64;
 
-          if (room !== 'group' && driveToken && driveFolderId && entry.audioBase64) {
-            const audioId = await uploadFileToDrive(`voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true, driveFolderId).catch(() => null);
-            if (audioId) entry.driveAudioId = audioId;
+          if (!cleanBase64) {
+            if (!state.settings.fishKey || !state.settings.fishVoiceId) {
+              if (acquiredMp3Lock) await releaseFirestoreAudioLockOnFailure(entryId);
+              showStatus('diarioStatus', 'Configura tu API Key de Fish Audio y el Reference ID de su voz en Ajustes para generar el MP3.', 'error');
+              return;
+            }
+            setPresenceState('recording');
+            if (triggerBtn) triggerBtn.textContent = 'Generando voz...';
+            showStatus('diarioStatus', 'Generando su nota de voz MP3 para descargarla...', 'info', false);
+            try {
+              entry.audioBase64 = await generateFishVoiceBase64(entry.replyText);
+              entry.audioStatus = 'ready';
+              entry.audioLockBy = null;
+              entry.audioLockTs = null;
+              cleanBase64 = entry.audioBase64.includes(',') ? entry.audioBase64.split(',')[1] : entry.audioBase64;
+            } catch (genErr) {
+              if (acquiredMp3Lock) {
+                entry.audioStatus = 'idle';
+                await releaseFirestoreAudioLockOnFailure(entryId);
+                renderEntries();
+              }
+              throw genErr;
+            }
+
+            if (room !== 'group' && driveToken && driveFolderId && entry.audioBase64) {
+              const audioId = await uploadFileToDrive(`voz_${entry.id}.mp3`, 'audio/mpeg', entry.audioBase64, true, driveFolderId).catch(() => null);
+              if (audioId) entry.driveAudioId = audioId;
+            }
+            saveState();
+            if (room === 'group') {
+              await saveGroupEntryToFirestore(entry, { isNew: false, strictUserAudioLimit: false }).catch(() => {});
+            } else if (driveToken && driveFolderId) {
+              backupJournalJsonToDrive().catch(() => {});
+            }
+            renderEntries();
           }
-          saveState();
-          if (room === 'group') {
-            saveGroupEntryToFirestore(entry, { isNew: false, strictUserAudioLimit: false }).catch(() => {});
-          } else if (driveToken && driveFolderId) {
-            backupJournalJsonToDrive().catch(() => {});
-          }
-          renderEntries();
         }
 
         if (!cleanBase64) {
@@ -18508,6 +20104,35 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
     }
 
     function handleEntryActionClick(e) {
+      const sharedCard = e.target.closest('[data-shared-photo-src]');
+      if (sharedCard) {
+        const lb = document.getElementById('sharedPhotoLightbox');
+        const img = document.getElementById('sharedLightboxImg');
+        const cap = document.getElementById('sharedLightboxCaption');
+        if (lb && img) {
+          img.src = sharedCard.dataset.sharedPhotoSrc || '';
+          if (cap) cap.textContent = sharedCard.dataset.sharedPhotoCap || '';
+          lb.classList.add('open');
+        }
+        return;
+      }
+      const reactTrigger = e.target.closest('[data-open-react]');
+      if (reactTrigger) {
+        e.stopPropagation();
+        openReactionPicker(reactTrigger.dataset.openReact, reactTrigger.dataset.reactSide || 'user', reactTrigger);
+        return;
+      }
+      const reactChip = e.target.closest('[data-toggle-reaction]');
+      if (reactChip) {
+        e.stopPropagation();
+        toggleEntryReaction(reactChip.dataset.toggleReaction, reactChip.dataset.reactSide || 'user', reactChip.dataset.reactEmoji);
+        return;
+      }
+      const askDadBtn = e.target.closest('[data-ask-dad-entry]');
+      if (askDadBtn) {
+        askDadAboutGroupEntry(askDadBtn.dataset.askDadEntry, askDadBtn);
+        return;
+      }
       const mp3Btn = e.target.closest('[data-download-mp3]');
       if (mp3Btn) {
         downloadOrShareEntryMp3(mp3Btn.dataset.downloadMp3, mp3Btn);
@@ -18545,6 +20170,141 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
     }
 
     document.getElementById('entriesContainer').addEventListener('click', handleEntryActionClick);
+
+    // Mantener pulsada cualquier burbuja (>= 450 ms) abre la barra rápida de reacciones estilo WhatsApp
+    let bubbleLongPressTimer = null;
+    const entriesContainerEl = document.getElementById('entriesContainer');
+    entriesContainerEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a, audio, video, input')) return;
+      const row = e.target.closest('.chat-row[data-entry-id]');
+      if (!row) return;
+      clearTimeout(bubbleLongPressTimer);
+      const bubble = row.querySelector('.bubble') || row;
+      bubbleLongPressTimer = setTimeout(() => {
+        openReactionPicker(row.dataset.entryId, row.dataset.bubbleSide || 'user', bubble);
+      }, 450);
+    });
+    const cancelBubbleLongPress = () => {
+      clearTimeout(bubbleLongPressTimer);
+      bubbleLongPressTimer = null;
+    };
+    entriesContainerEl.addEventListener('pointerup', cancelBubbleLongPress);
+    entriesContainerEl.addEventListener('pointermove', cancelBubbleLongPress);
+    entriesContainerEl.addEventListener('pointercancel', cancelBubbleLongPress);
+
+    // Lightbox del Álbum Compartido
+    const sharedLightboxEl = document.getElementById('sharedPhotoLightbox');
+    document.getElementById('btnCloseSharedLightbox')?.addEventListener('click', () => {
+      if (sharedLightboxEl) sharedLightboxEl.classList.remove('open');
+    });
+    if (sharedLightboxEl) {
+      sharedLightboxEl.addEventListener('click', (e) => {
+        if (e.target === sharedLightboxEl) sharedLightboxEl.classList.remove('open');
+      });
+    }
+
+    // Selector de Notificaciones Diferenciadas y Modo No Molestar por dispositivo
+    document.getElementById('deviceDndModeSelect')?.addEventListener('change', (e) => {
+      const mode = setDeviceDndMode(e.target.value);
+      const labels = {
+        all_group: 'Recibirás avisos diferenciados de todo el grupo y del chat privado.',
+        mentions_only: 'Solo recibirás avisos del grupo cuando te mencionen o responda Papá (más el chat privado).',
+        private_only: 'Grupo familiar silenciado en este móvil; solo avisos del chat privado.',
+        mute_all: 'Modo No molestar activado en este dispositivo.'
+      };
+      showStatus('securityStatus', labels[mode] || 'Preferencia de avisos guardada.', 'success');
+    });
+
+    // --- EXPORTAR CONVERSACIÓN O MENSAJES DESTACADOS A DOCUMENTO DE TEXTO (.TXT) ---
+    async function exportConversationAsTextFile(onlyFavorites = false) {
+      const dadLabel = state.essence.dadName || 'Papá';
+      const groupName = getGroupDisplayName();
+      const privateList = (state.entries || []).map(e => ({ ...e, _roomLabel: 'Chat Privado' }));
+      const groupList = (ensureFamilyGroupState().entries || []).map(e => ({ ...e, _roomLabel: groupName }));
+      let all = [...privateList, ...groupList];
+      if (onlyFavorites) {
+        all = all.filter(e => Boolean(e.favorite));
+      }
+      if (!all.length) {
+        showStatus('backupStatus', onlyFavorites ? 'Todavía no tienes mensajes marcados con estrella (⭐) para exportar.' : 'No hay mensajes guardados para exportar todavía.', 'info');
+        return;
+      }
+      all.sort((a, b) => (Number(a.timestamp) || Number(a.id) || 0) - (Number(b.timestamp) || Number(b.id) || 0));
+
+      const todayIso = getTodayDateParts().iso;
+      const lines = [
+        `================================================================`,
+        onlyFavorites
+          ? `ETERNITY v${APP_VERSION} — MENSAJES DESTACADOS (★ RECUERDOS GUARDADOS)`
+          : `ETERNITY v${APP_VERSION} — COPIA DE CONVERSACIONES CON ${dadLabel.toUpperCase()}`,
+        `Exportado el: ${new Date().toLocaleString('es-ES')}`,
+        `Total de registros: ${all.length}`,
+        `================================================================`,
+        ''
+      ];
+
+      for (const item of all) {
+        const starTag = item.favorite ? ' [★ DESTACADO]' : '';
+        lines.push(`[${item.date || todayIso}] · ${item._roomLabel}${starTag}`);
+        if (item.specialOccasion) lines.push(`  Ocasión: ${item.specialOccasion}`);
+        if (item.userText || item.photoDataUrl || item.userAudioBase64) {
+          const sender = item.authorName || getDeviceShortName();
+          const attach = [];
+          if (item.photoDataUrl || item.drivePhotoId) attach.push('[Foto]');
+          if (item.userAudioBase64 || item.driveUserAudioId) attach.push('[Nota de voz]');
+          lines.push(`  ${sender}: ${item.userText || ''} ${attach.join(' ')}`.trimEnd());
+        }
+        if (item.replyText) {
+          lines.push(`  ${dadLabel}: ${item.replyText}`);
+        }
+        lines.push('');
+      }
+
+      const content = lines.join('\r\n');
+      const fileName = onlyFavorites
+        ? `Eternity_Destacados_${todayIso}.txt`
+        : `Eternity_Conversacion_${todayIso}.txt`;
+
+      try {
+        const isNative = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+        const fsPlugin = window.Capacitor?.Plugins?.Filesystem;
+        const sharePlugin = window.Capacitor?.Plugins?.Share;
+        if (isNative && fsPlugin) {
+          const b64 = arrayBufferToBase64(new TextEncoder().encode(content).buffer);
+          const written = await fsPlugin.writeFile({
+            path: `Eternity/${fileName}`,
+            data: b64,
+            directory: 'DOCUMENTS',
+            recursive: true
+          }).catch(() => fsPlugin.writeFile({ path: fileName, data: b64, directory: 'CACHE' }));
+          if (sharePlugin && written?.uri) {
+            await sharePlugin.share({
+              title: fileName,
+              files: [written.uri],
+              dialogTitle: 'Guardar o compartir documento de recuerdos'
+            }).catch(() => {});
+          }
+          showStatus('backupStatus', `Documento guardado como ${fileName}.`, 'success');
+          return;
+        }
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showStatus('backupStatus', `Documento descargado como ${fileName} (${all.length} registros).`, 'success');
+      } catch (err) {
+        showStatus('backupStatus', 'No se pudo exportar el documento: ' + (err.message || err), 'error');
+      }
+    }
+
+    document.getElementById('btnExportChatTxt')?.addEventListener('click', () => exportConversationAsTextFile(false));
+    document.getElementById('btnExportFavoritesTxt')?.addEventListener('click', () => exportConversationAsTextFile(true));
 
     document.getElementById('libraryContainer').addEventListener('click', (e) => {
       const toggleBtn = e.target.closest('[data-toggle-library-day]');
