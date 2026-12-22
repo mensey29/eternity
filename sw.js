@@ -1,4 +1,4 @@
-const CACHE_NAME = 'eternity-pwa-v1';
+const CACHE_NAME = 'eternity-pwa-v3-1';
 const CORE_ASSETS = [
   './',
   './index.html',
