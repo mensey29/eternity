@@ -7187,6 +7187,7 @@
       appId: "1:398792964551:web:fdfd4e73bb5e700c7ec1e2"
     };
     const FIRESTORE_MESSAGES_COLLECTION = 'messages';
+    const FIRESTORE_MESSAGES_LIMIT = 50; // Máximo 50 mensajes recientes en onSnapshot para ahorrar lecturas Spark
     const FIRESTORE_META_COLLECTION = 'group_meta';
     const FIRESTORE_META_DOC_ID = 'family_room';
     const FIRESTORE_TYPING_DOC_ID = 'typing_state';
@@ -8601,10 +8602,13 @@
         throw new Error('El mensaje con sus archivos adjuntos supera el límite seguro de ~900 KB de Firestore. Prueba con un audio o foto más ligeros.');
       }
 
-      // 3. Si al sumar el MP3 de Papá supera ~900 KB, guardamos el mensaje sin incrustar el MP3 en Firestore (queda local/Drive) para no perder la sincronización
+      // 3. Si al sumar el MP3 de Papá supera ~900 KB, guardamos el mensaje sin incrustar el MP3 en Firestore (queda local) y dejamos audioStatus en 'idle' en la nube
       let dadAudioOmittedForSize = false;
       if (docBytes > MAX_FIRESTORE_DOC_BYTES && audioDataUrl) {
         plainDoc = docWithoutDadAudio;
+        plainDoc.audioStatus = 'idle';
+        plainDoc.audioLockBy = null;
+        plainDoc.audioLockTs = null;
         docBytes = bytesWithoutDadAudio;
         dadAudioOmittedForSize = true;
       }
@@ -8874,7 +8878,8 @@
         firestoreFirstMessagesSnapshot = true;
         firestoreUnsubMessages = firestoreDb
           .collection(FIRESTORE_MESSAGES_COLLECTION)
-          .orderBy('createdAt', 'asc')
+          .orderBy('createdAt', 'desc')
+          .limit(FIRESTORE_MESSAGES_LIMIT)
           .onSnapshot({ includeMetadataChanges: true }, (snapshot) => {
             const fg = ensureFamilyGroupState();
             const prevEntryIds = new Set(fg.entries.filter(e => e && e.id).map(e => String(e.id)));
@@ -13372,6 +13377,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       renderCalendarMonthGrid();
       renderSelectedDayPanel();
       renderSpecialDatesList();
+      if (typeof renderUpcomingMilestonesReminder === 'function') {
+        renderUpcomingMilestonesReminder();
+      }
     }
 
     function checkSpecialDateBanner() {
@@ -18867,7 +18875,10 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
 
         saveState();
         if (room === 'group') {
-          await saveGroupEntryToFirestore(entry, { isNew: false, strictUserAudioLimit: false });
+          const savedOk = await saveGroupEntryToFirestore(entry, { isNew: false, strictUserAudioLimit: false });
+          if (!savedOk) {
+            await releaseFirestoreAudioLockOnFailure(entryId);
+          }
           acquiredGroupLock = false;
         } else if (driveToken && driveFolderId) {
           await backupJournalJsonToDrive();
