@@ -5527,6 +5527,305 @@
         border-radius: 14px;
       }
     }
+
+    /* --- CÁPSULA DEL TIEMPO: SOBRE CELESTIAL EN EL CHAT + TARJETA TEMÁTICA CON FONDO FOTOGRÁFICO --- */
+    .capsule-envelope-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 6px 0 10px;
+    }
+
+    .capsule-envelope-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 20px;
+      padding: 18px 18px 15px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+      color: #f6efe2;
+      background: linear-gradient(145deg, #10172b 0%, #192442 52%, #11182c 100%);
+      border: 1.5px solid rgba(217, 180, 111, 0.68);
+      box-shadow: 0 14px 32px rgba(5, 9, 20, 0.45), 0 0 22px rgba(217, 180, 111, 0.16);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .capsule-envelope-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 224, 155, 0.18), transparent 46%),
+        radial-gradient(circle at 82% 80%, rgba(217, 180, 111, 0.14), transparent 48%);
+      pointer-events: none;
+    }
+
+    .capsule-envelope-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 209, 142, 0.92);
+      box-shadow: 0 18px 36px rgba(5, 9, 20, 0.55), 0 0 28px rgba(217, 180, 111, 0.28);
+    }
+
+    .capsule-envelope-card.theme-navidad {
+      background: linear-gradient(145deg, #101c1a 0%, #1d2d27 48%, #241419 100%);
+      border-color: rgba(235, 198, 122, 0.78);
+    }
+
+    .capsule-envelope-card.theme-cumpleanos {
+      background: linear-gradient(145deg, #1a1230 0%, #2a1c47 52%, #161b34 100%);
+      border-color: rgba(242, 205, 130, 0.8);
+    }
+
+    .capsule-envelope-flap {
+      position: relative;
+      height: 28px;
+      margin: -18px -18px 10px;
+      background: linear-gradient(180deg, rgba(217, 180, 111, 0.22), rgba(217, 180, 111, 0.04));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(217, 180, 111, 0.34);
+      transform-origin: top center;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .capsule-envelope-card.is-opening {
+      transform: scale(1.03);
+      box-shadow: 0 0 38px rgba(240, 205, 132, 0.48);
+    }
+
+    .capsule-envelope-card.is-opening .capsule-envelope-flap {
+      transform: rotateX(155deg) translateY(-4px);
+      opacity: 0.4;
+    }
+
+    .capsule-envelope-seal {
+      width: 48px;
+      height: 48px;
+      margin: -22px auto 8px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      background: radial-gradient(circle at 32% 30%, #f1d497, #b9893d);
+      color: #1c1306;
+      border: 2px solid rgba(255, 244, 214, 0.72);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), 0 0 14px rgba(217, 180, 111, 0.42);
+      position: relative;
+      z-index: 2;
+    }
+
+    .capsule-occasion-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(217, 180, 111, 0.2);
+      color: #f3d79d;
+      border: 1px solid rgba(217, 180, 111, 0.48);
+      margin-bottom: 6px;
+    }
+
+    .capsule-envelope-title {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #fbf4e6;
+      margin: 2px 0 4px;
+      line-height: 1.3;
+    }
+
+    .capsule-envelope-sub {
+      font-size: 0.78rem;
+      color: #cfd8ea;
+      margin: 0 0 10px;
+    }
+
+    .capsule-envelope-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #d7b16a, #b68942);
+      color: #191105;
+      box-shadow: 0 4px 12px rgba(182, 137, 66, 0.35);
+    }
+
+    .capsule-envelope-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(217, 180, 111, 0.22);
+      font-size: 0.72rem;
+      color: #b7c3db;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Tarjeta abierta de Cápsula del Tiempo (modo oscuro celestial + temas + foto de fondo con desenfoque y overlay) */
+    #capsuleOpenModal .capsule-reveal-box {
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      max-height: 90vh;
+      max-width: 500px;
+      width: 100%;
+      padding: 24px 20px 20px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, #0b1122 0%, #141e38 55%, #0d1324 100%);
+      border: 1.5px solid rgba(217, 180, 111, 0.62);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 38px rgba(217, 180, 111, 0.18);
+      color: #f7f1e5;
+      text-align: center;
+      animation: capsuleCardUnfold 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes capsuleCardUnfold {
+      from { opacity: 0; transform: translateY(18px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    #capsuleOpenModal .capsule-reveal-box.theme-navidad {
+      background: linear-gradient(160deg, #0c1916 0%, #192b24 50%, #241318 100%);
+      border-color: rgba(237, 200, 124, 0.78);
+    }
+
+    #capsuleOpenModal .capsule-reveal-box.theme-cumpleanos {
+      background: linear-gradient(160deg, #17102b 0%, #281b45 52%, #121a32 100%);
+      border-color: rgba(244, 206, 130, 0.8);
+    }
+
+    .capsule-reveal-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(8px) scale(1.08);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+      display: none;
+    }
+
+    .capsule-reveal-bg-img.visible {
+      display: block;
+    }
+
+    .capsule-reveal-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 12, 24, 0.72) 0%, rgba(10, 15, 30, 0.84) 55%, rgba(7, 11, 22, 0.93) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .capsule-reveal-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    #capsuleOpenModal .capsule-reveal-letter {
+      background: rgba(12, 18, 34, 0.66);
+      border: 1px solid rgba(217, 180, 111, 0.34);
+      color: #faf4e8;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 16px;
+      line-height: 1.65;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      white-space: pre-wrap;
+      margin: 12px 0 10px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .capsule-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      margin: 8px 0 12px;
+    }
+
+    .capsule-tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(217, 180, 111, 0.42);
+      color: #f4dfb4;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .capsule-tool-pill:hover {
+      background: rgba(217, 180, 111, 0.2);
+      border-color: rgba(242, 209, 142, 0.82);
+    }
+
+    .capsule-edit-box,
+    .capsule-audio-replace-box {
+      display: none;
+      text-align: left;
+      background: rgba(9, 14, 28, 0.82);
+      border: 1px solid rgba(217, 180, 111, 0.42);
+      border-radius: 15px;
+      padding: 12px;
+      margin: 8px 0 12px;
+    }
+
+    .capsule-edit-box.open,
+    .capsule-audio-replace-box.open {
+      display: block;
+    }
+
+    .capsule-edit-box textarea {
+      width: 100%;
+      min-height: 110px;
+      background: rgba(18, 26, 46, 0.92);
+      color: #faf4e8;
+      border: 1px solid rgba(217, 180, 111, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .capsule-bg-thumb-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .capsule-bg-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -5972,6 +6271,27 @@
 
         <label for="capTitle">Título de la ocasión</label>
         <input type="text" id="capTitle" placeholder="Ej: Tu próximo cumpleaños, Nochebuena 2027, Aniversario..." />
+
+        <div class="family-form-grid">
+          <div>
+            <label for="capTheme">Tema del sobre celestial</label>
+            <select id="capTheme">
+              <option value="general">&#10024; General (Celestial dorado)</option>
+              <option value="navidad">&#127876; Navidad (Dorado invernal)</option>
+              <option value="cumpleanos">&#127874; Cumpleaños (Estelar festivo)</option>
+            </select>
+          </div>
+          <div>
+            <label for="btnCapPickBgPhoto">Foto de fondo (opcional)</label>
+            <div class="capsule-bg-thumb-row" style="margin:0;">
+              <img id="capBgPhotoPreview" class="capsule-bg-thumb" alt="Fondo cápsula" />
+              <button type="button" class="pill-btn" id="btnCapPickBgPhoto" style="padding:7px 11px; font-size:0.78rem;">&#128444; Elegir foto</button>
+              <button type="button" class="btn-danger-ghost" id="btnCapClearBgPhoto" style="display:none; padding:5px 8px; font-size:0.75rem;">Quitar</button>
+              <input type="file" id="capBgPhotoInput" accept="image/*" style="display:none" />
+            </div>
+          </div>
+        </div>
+        <p class="hint-small" style="margin-top:2px;">Si no eliges foto específica, se usará automáticamente el retrato de Papá desenfocado y oscurecido para alto contraste.</p>
 
         <label for="capMessage">Mensaje de Papá</label>
         <textarea id="capMessage" rows="3" placeholder="Escribe el mensaje o pulsa el botón dorado para redactarlo con IA con su forma de hablar..."></textarea>
@@ -6841,22 +7161,69 @@
     </div>
   </div>
 
-  <!-- MODAL APERTURA ANIMADA DE CÁPSULA DEL TIEMPO -->
+  <!-- MODAL APERTURA ANIMADA DE CÁPSULA DEL TIEMPO (CELESTIAL TEMÁTICA + EDICIÓN TEXTO + REEMPLAZO AUDIO) -->
   <div id="capsuleOpenModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="capsuleModalTitle">
-    <div class="capsule-reveal-box">
-      <div style="font-size:2.2rem; margin-bottom:6px;" aria-hidden="true">&#10024;&#127873;&#10024;</div>
-      <div id="capsuleModalBadge" class="capsule-countdown" style="margin:0 auto 8px; display:inline-flex;">Cápsula del Tiempo abierta</div>
-      <h3 id="capsuleModalTitle" style="margin:4px 0 4px; font-family:var(--font-serif); font-size:1.3rem; color:#f3d599;">Mensaje de Papá</h3>
-      <p id="capsuleModalMeta" style="margin:0; font-size:0.84rem; color:#c9d2e3;"></p>
-      <div id="capsuleModalLetter" class="capsule-reveal-letter"></div>
-      <div id="capsuleModalAudioWrap" style="margin-bottom:14px;"></div>
-      <div class="btn-group row">
-        <button type="button" class="btn btn-secondary" id="btnCapsuleSaveToChat" style="padding:10px 12px; font-size:0.84rem;">
-          Guardar en el chat
-        </button>
-        <button type="button" class="btn btn-primary" id="btnCloseCapsuleModal" style="padding:10px 12px; font-size:0.84rem;">
-          Cerrar cápsula
-        </button>
+    <div id="capsuleRevealBox" class="capsule-reveal-box theme-general">
+      <img id="capsuleModalBgImg" class="capsule-reveal-bg-img" alt="" aria-hidden="true" />
+      <div class="capsule-reveal-bg-scrim" aria-hidden="true"></div>
+      <div class="capsule-reveal-content">
+        <div id="capsuleModalThemeIcon" style="font-size:2.1rem; margin-bottom:4px;" aria-hidden="true">&#10024;&#9993;&#65039;&#10024;</div>
+        <div style="display:flex; gap:6px; justify-content:center; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
+          <span id="capsuleModalOccasionTag" class="capsule-occasion-pill" style="margin:0;">&#10024; General</span>
+          <span id="capsuleModalBadge" class="capsule-countdown" style="margin:0; display:inline-flex;">Cápsula del Tiempo abierta</span>
+        </div>
+        <h3 id="capsuleModalTitle" style="margin:4px 0 4px; font-family:var(--font-serif); font-size:1.3rem; color:#f3d599;">Mensaje de Papá</h3>
+        <p id="capsuleModalMeta" style="margin:0; font-size:0.84rem; color:#d3dcee;"></p>
+
+        <div id="capsuleModalLetter" class="capsule-reveal-letter"></div>
+
+        <!-- Botones de reedición de texto, copia limpia para Fish Audio y fondo -->
+        <div class="capsule-tools-row">
+          <button type="button" class="capsule-tool-pill" id="btnCapsuleEditText">&#9999;&#65039; Editar texto</button>
+          <button type="button" class="capsule-tool-pill" id="btnCapsuleCopyClean">&#128203; Copiar texto limpio</button>
+          <button type="button" class="capsule-tool-pill" id="btnCapsuleChangeBgPhoto" title="Asociar o cambiar foto de fondo con desenfoque">&#128444; Foto de fondo</button>
+          <input type="file" id="capsuleModalBgPhotoInput" accept="image/*" style="display:none" />
+        </div>
+
+        <!-- Panel inline de reedición de texto -->
+        <div id="capsuleEditTextWrap" class="capsule-edit-box">
+          <label for="capsuleEditTextInput" style="color:#f3d599; font-size:0.8rem; margin-bottom:5px; display:block;">Corrige la transcripción o el mensaje sin borrar la cápsula:</label>
+          <textarea id="capsuleEditTextInput" rows="4"></textarea>
+          <div class="btn-group row">
+            <button type="button" class="btn btn-secondary" id="btnCapsuleCancelTextEdit" style="padding:8px 10px; font-size:0.82rem;">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="btnCapsuleSaveTextEdit" style="padding:8px 10px; font-size:0.82rem;">&#128190; Guardar texto</button>
+          </div>
+        </div>
+
+        <!-- Reproductor de audio y panel de reemplazo / grabación -->
+        <div id="capsuleModalAudioWrap" style="margin-bottom:8px;"></div>
+        <div class="capsule-tools-row" style="margin-top:4px;">
+          <button type="button" class="capsule-tool-pill" id="btnCapsuleToggleAudioEditor">&#127908; Editar / Reemplazar audio</button>
+        </div>
+
+        <div id="capsuleAudioReplacePanel" class="capsule-audio-replace-box">
+          <div style="font-size:0.79rem; color:#e6d4ad; margin-bottom:8px; line-height:1.4;">
+            Graba un nuevo audio, sube un archivo (MP3/M4A/OGG/WAV) o regenéralo con Fish Audio. Si ocurre algún fallo, se conserva automáticamente el audio anterior.
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center;">
+            <button type="button" class="pill-btn pill-gold" id="btnCapsuleRecAudio" style="font-size:0.78rem; padding:7px 11px;">&#127908; Grabar nuevo audio</button>
+            <button type="button" class="pill-btn" id="btnCapsuleUploadAudio" style="font-size:0.78rem; padding:7px 11px;">&#128193; Subir archivo</button>
+            <button type="button" class="pill-btn" id="btnCapsuleRegenFish" style="font-size:0.78rem; padding:7px 11px;">&#10024; Regenerar Fish Audio</button>
+            <input type="file" id="capsuleAudioFileInput" accept="audio/*,.mp3,.m4a,.ogg,.opus,.wav,.webm" style="display:none" />
+          </div>
+          <div id="capsuleRecHint" class="hint-small" style="display:none; color:#f4dfb4; text-align:center; margin-top:7px;"></div>
+        </div>
+
+        <div id="capsuleModalStatus" class="status-msg" style="margin:6px 0 10px;"></div>
+
+        <div class="btn-group row">
+          <button type="button" class="btn btn-secondary" id="btnCapsuleSaveToChat" style="padding:10px 12px; font-size:0.84rem;">
+            Guardar sobre en el chat
+          </button>
+          <button type="button" class="btn btn-primary" id="btnCloseCapsuleModal" style="padding:10px 12px; font-size:0.84rem;">
+            Cerrar cápsula
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -8545,9 +8912,11 @@
       const userAudioDataUrl = entry.userAudioBase64
         ? ensureDataUrl(entry.userAudioBase64, cleanUserMime)
         : (entry.userAudioDataUrl || null);
+      const audioMime = cleanAudioMimeType(entry.audioMime || 'audio/mpeg');
       let audioDataUrl = entry.audioBase64
-        ? ensureDataUrl(entry.audioBase64, 'audio/mpeg')
+        ? ensureDataUrl(entry.audioBase64, audioMime)
         : (entry.audioDataUrl || null);
+      let capsuleBgPhoto = entry.capsuleBgPhoto || null;
 
       const buildPlainDoc = (includeDadAudio) => {
         const doc = {
@@ -8563,6 +8932,12 @@
             text: String(entry.replyTo.text || '').slice(0, 260)
           } : null,
           specialOccasion: entry.specialOccasion || null,
+          isTimeCapsule: Boolean(entry.isTimeCapsule),
+          capsuleId: entry.capsuleId ? String(entry.capsuleId) : null,
+          capsuleTheme: entry.capsuleTheme || null,
+          capsuleTitle: entry.capsuleTitle || null,
+          capsuleRecipient: entry.capsuleRecipient || null,
+          capsuleBgPhoto: capsuleBgPhoto || null,
           userText: String(entry.userText || ''),
           photoDataUrl: photoDataUrl || null,
           videoPosterDataUrl: entry.videoPosterDataUrl || null,
@@ -8573,6 +8948,8 @@
           userAudioDuration: entry.userAudioDuration || null,
           replyText: entry.replyText || null,
           audioDataUrl: includeDadAudio ? (audioDataUrl || null) : null,
+          audioMime: includeDadAudio && audioDataUrl ? audioMime : null,
+          audioVersion: Number(entry.audioVersion) || 1,
           audioStatus: entry.audioStatus || (audioDataUrl ? 'ready' : 'idle'),
           audioLockBy: entry.audioLockBy || null,
           audioLockTs: entry.audioLockTs || null,
@@ -8590,6 +8967,17 @@
       // 1. Verificar tamaño de foto y recomprimir si hace falta para no superar ~900 KB
       let plainDoc = buildPlainDoc(true);
       let docBytes = estimateUtf8Bytes(plainDoc);
+
+      if (docBytes > MAX_FIRESTORE_DOC_BYTES && capsuleBgPhoto) {
+        capsuleBgPhoto = await ensureCompressedDataUrl(capsuleBgPhoto, 480, 0.58);
+        plainDoc = buildPlainDoc(true);
+        docBytes = estimateUtf8Bytes(plainDoc);
+        if (docBytes > MAX_FIRESTORE_DOC_BYTES) {
+          capsuleBgPhoto = null;
+          plainDoc = buildPlainDoc(true);
+          docBytes = estimateUtf8Bytes(plainDoc);
+        }
+      }
 
       if (docBytes > MAX_FIRESTORE_DOC_BYTES && photoDataUrl) {
         for (const [maxW, q] of [[800, 0.65], [640, 0.6], [480, 0.55]]) {
@@ -8659,6 +9047,12 @@
         favorite: Boolean(data.favorite),
         replyTo: data.replyTo || null,
         specialOccasion: data.specialOccasion || null,
+        isTimeCapsule: Boolean(data.isTimeCapsule),
+        capsuleId: data.capsuleId || null,
+        capsuleTheme: data.capsuleTheme || null,
+        capsuleTitle: data.capsuleTitle || null,
+        capsuleRecipient: data.capsuleRecipient || null,
+        capsuleBgPhoto: data.capsuleBgPhoto || null,
         userText: typeof data.userText === 'string' ? data.userText : '',
         photoDataUrl: data.photoDataUrl || null,
         drivePhotoId: data.drivePhotoId || null,
@@ -8673,6 +9067,8 @@
         driveUserAudioId: data.driveUserAudioId || null,
         replyText: data.replyText || null,
         audioBase64: rawDadAudio ? stripDataUrlPrefix(rawDadAudio) : null,
+        audioMime: data.audioMime || (rawDadAudio && rawDadAudio.startsWith('data:') ? rawDadAudio.slice(5, rawDadAudio.indexOf(';')) : 'audio/mpeg'),
+        audioVersion: Number(data.audioVersion) || 1,
         audioStatus: data.audioStatus || (rawDadAudio ? 'ready' : 'idle'),
         audioLockBy: data.audioLockBy || null,
         audioLockTs: Number(data.audioLockTs) || null,
@@ -14433,6 +14829,51 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       return /^([01]\d|2[0-3]):[0-5]\d$/.test(str) ? str : '09:00';
     }
 
+    function normalizeCapsuleTheme(rawTheme, titleHint = '') {
+      const t = String(rawTheme || '').trim().toLowerCase();
+      if (t === 'navidad' || t === 'christmas') return 'navidad';
+      if (t === 'cumpleanos' || t === 'cumpleaños' || t === 'birthday') return 'cumpleanos';
+      if (t === 'general') return 'general';
+      const hint = String(titleHint || '').toLowerCase();
+      if (/navidad|nochebuena|nochevieja|reyes|a[ñn]o\s+nuevo|villancico/.test(hint)) return 'navidad';
+      if (/cumple|santo|aniversario|feliz\s+d[ií]a/.test(hint)) return 'cumpleanos';
+      return 'general';
+    }
+
+    function getCapsuleThemeMeta(theme) {
+      const norm = normalizeCapsuleTheme(theme);
+      if (norm === 'navidad') {
+        return { key: 'navidad', label: 'Navidad', badgeHtml: '&#127876; Navidad', sealHtml: '&#127876;', modalIconHtml: '&#127876;&#10024;&#10052;&#65039;' };
+      }
+      if (norm === 'cumpleanos') {
+        return { key: 'cumpleanos', label: 'Cumpleaños', badgeHtml: '&#127874; Cumpleaños', sealHtml: '&#127874;', modalIconHtml: '&#127874;&#10024;&#127880;' };
+      }
+      return { key: 'general', label: 'General', badgeHtml: '&#10024; General', sealHtml: '&#9993;&#65039;', modalIconHtml: '&#10024;&#9993;&#65039;&#10024;' };
+    }
+
+    function cleanTextForFishAudio(rawText) {
+      let txt = String(rawText || '');
+      txt = txt
+        .replace(/[*_`~#]+/g, '')
+        .replace(/\u2026+/g, '.')
+        .replace(/\.{2,}/g, '.')
+        .replace(/,{2,}/g, ',')
+        .replace(/!{2,}/g, '!')
+        .replace(/\?{2,}/g, '?')
+        .replace(/\s+([.,;:!?])/g, '$1')
+        .replace(/([.,;:!?])([^\s\n\r"'»)\]])/g, '$1 $2')
+        .replace(/[ \t]{2,}/g, ' ')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+      return txt;
+    }
+
+    function isEntryTimeCapsule(entry) {
+      if (!entry) return false;
+      if (entry.isTimeCapsule) return true;
+      return String(entry.specialOccasion || '').startsWith('Cápsula del Tiempo:');
+    }
+
     function normalizeTimeCapsule(raw) {
       if (!raw || typeof raw !== 'object') return null;
       const openDate = String(raw.openDate || '').trim();
@@ -14446,9 +14887,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         recipient: String(raw.recipient || (destination === 'group' ? 'Toda la familia' : 'Familiar')).trim(),
         openDate,
         openTime: normalizeOpenTime(raw.openTime),
+        theme: normalizeCapsuleTheme(raw.theme, title),
+        bgPhotoDataUrl: typeof raw.bgPhotoDataUrl === 'string' && raw.bgPhotoDataUrl.startsWith('data:image/') ? raw.bgPhotoDataUrl : '',
         title: title || 'Mensaje programado',
         message,
         audioBase64: typeof raw.audioBase64 === 'string' && raw.audioBase64.length > 20 ? raw.audioBase64 : '',
+        audioMime: cleanAudioMimeType(raw.audioMime || 'audio/mpeg'),
+        audioVersion: Number(raw.audioVersion) || 1,
         driveAudioId: raw.driveAudioId ? String(raw.driveAudioId) : null,
         opened: Boolean(raw.opened),
         openedAt: raw.openedAt || null,
@@ -14660,6 +15105,306 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       });
     }
 
+    // Contexto activo del modal de Cápsula del Tiempo (puede abrirse desde Calendario o desde un sobre celestial en el chat)
+    let activeCapsuleModalCtx = null; // { cap, entry, room }
+    let activeCapsuleAudioObjUrl = null;
+    let capsuleRecMediaRecorder = null;
+    let capsuleRecStream = null;
+    let capsuleRecChunks = [];
+    let capsuleRecTimer = null;
+    let capsuleRecStartMs = 0;
+    let pendingNewCapsuleBgPhoto = '';
+
+    function revokeCapsuleModalAudioUrl() {
+      if (activeCapsuleAudioObjUrl) {
+        try { URL.revokeObjectURL(activeCapsuleAudioObjUrl); } catch (_) {}
+        activeCapsuleAudioObjUrl = null;
+      }
+    }
+
+    function stopCapsuleModalRecorderIfActive(discard = true) {
+      clearInterval(capsuleRecTimer);
+      capsuleRecTimer = null;
+      if (capsuleRecMediaRecorder && capsuleRecMediaRecorder.state !== 'inactive') {
+        if (discard) capsuleRecChunks = [];
+        try { capsuleRecMediaRecorder.stop(); } catch (_) {}
+      }
+      if (capsuleRecStream) {
+        try { capsuleRecStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+        capsuleRecStream = null;
+      }
+      const recBtn = document.getElementById('btnCapsuleRecAudio');
+      if (recBtn) {
+        recBtn.classList.remove('recording');
+        recBtn.innerHTML = '&#127908; Grabar nuevo audio';
+      }
+      const hintEl = document.getElementById('capsuleRecHint');
+      if (hintEl) hintEl.style.display = 'none';
+    }
+
+    function clearOldCapsuleAudioCache(prevDriveAudioId) {
+      if (prevDriveAudioId && driveBlobCache.has(prevDriveAudioId)) {
+        const oldUrl = driveBlobCache.get(prevDriveAudioId);
+        if (oldUrl && String(oldUrl).startsWith('blob:')) {
+          try { URL.revokeObjectURL(oldUrl); } catch (_) {}
+        }
+        driveBlobCache.delete(prevDriveAudioId);
+      }
+      revokeCapsuleModalAudioUrl();
+      const oldAudioEl = document.getElementById('capsuleModalAudioEl');
+      if (oldAudioEl) {
+        try {
+          oldAudioEl.pause();
+          oldAudioEl.removeAttribute('src');
+          oldAudioEl.load();
+        } catch (_) {}
+      }
+    }
+
+    function getActiveCapsuleRecordData() {
+      if (!activeCapsuleModalCtx) return null;
+      const { cap, entry, room } = activeCapsuleModalCtx;
+      const title = (cap && cap.title) || (entry && entry.capsuleTitle) || (entry && String(entry.specialOccasion || '').replace(/^Cápsula del Tiempo:\s*/i, '')) || 'Cápsula del Tiempo';
+      const theme = normalizeCapsuleTheme((cap && cap.theme) || (entry && entry.capsuleTheme), title);
+      const message = (entry && entry.replyText) || (cap && cap.message) || '';
+      const recipient = (cap && cap.recipient) || (entry && entry.capsuleRecipient) || 'Toda la familia';
+      const bgPhoto = (cap && cap.bgPhotoDataUrl) || (entry && entry.capsuleBgPhoto) || state.essence.avatarBase64 || '';
+      const audioBase64 = (entry && entry.audioBase64) || (cap && cap.audioBase64) || '';
+      const audioMime = cleanAudioMimeType((entry && entry.audioMime) || (cap && cap.audioMime) || 'audio/mpeg');
+      const driveAudioId = (entry && entry.driveAudioId) || (cap && cap.driveAudioId) || null;
+      const audioVersion = Number((entry && entry.audioVersion) || (cap && cap.audioVersion) || 1);
+      return { cap, entry, room, title, theme, message, recipient, bgPhoto, audioBase64, audioMime, driveAudioId, audioVersion };
+    }
+
+    function applyCapsuleModalThemeAndBg(themeKey, bgPhotoSrc) {
+      const box = document.getElementById('capsuleRevealBox');
+      const bgImg = document.getElementById('capsuleModalBgImg');
+      const iconEl = document.getElementById('capsuleModalThemeIcon');
+      const occTagEl = document.getElementById('capsuleModalOccasionTag');
+      const meta = getCapsuleThemeMeta(themeKey);
+
+      if (box) {
+        box.classList.remove('theme-general', 'theme-navidad', 'theme-cumpleanos');
+        box.classList.add(`theme-${meta.key}`);
+      }
+      if (iconEl) iconEl.innerHTML = meta.modalIconHtml;
+      if (occTagEl) occTagEl.innerHTML = meta.badgeHtml;
+
+      if (bgImg) {
+        bgImg.onerror = () => {
+          bgImg.classList.remove('visible');
+          bgImg.removeAttribute('src');
+        };
+        if (bgPhotoSrc && typeof bgPhotoSrc === 'string' && (bgPhotoSrc.startsWith('data:image/') || bgPhotoSrc.startsWith('http') || bgPhotoSrc.startsWith('blob:'))) {
+          bgImg.src = bgPhotoSrc;
+          bgImg.classList.add('visible');
+        } else {
+          bgImg.classList.remove('visible');
+          bgImg.removeAttribute('src');
+        }
+      }
+    }
+
+    async function renderCapsuleModalAudioPlayer(autoPlay = true) {
+      const data = getActiveCapsuleRecordData();
+      const audioWrap = document.getElementById('capsuleModalAudioWrap');
+      if (!data || !audioWrap) return;
+      audioWrap.innerHTML = '';
+      revokeCapsuleModalAudioUrl();
+
+      let playableUrl = '';
+      if (data.audioBase64) {
+        try {
+          const cleanB64 = stripDataUrlPrefix(data.audioBase64);
+          const bytes = base64ToUint8Array(cleanB64);
+          const blob = new Blob([bytes], { type: data.audioMime || 'audio/mpeg' });
+          activeCapsuleAudioObjUrl = URL.createObjectURL(blob);
+          playableUrl = activeCapsuleAudioObjUrl;
+        } catch (_) {
+          playableUrl = ensureDataUrl(data.audioBase64, data.audioMime || 'audio/mpeg');
+        }
+      } else if (data.driveAudioId) {
+        playableUrl = driveBlobCache.get(data.driveAudioId) || '';
+        if (!playableUrl && driveToken) {
+          audioWrap.innerHTML = '<div class="hint-small" style="color:#d6deed;">Cargando su nota de voz desde Google Drive...</div>';
+          try {
+            playableUrl = await fetchDriveBlobUrl(data.driveAudioId, data.audioMime || 'audio/mpeg');
+          } catch (_) {}
+        }
+      }
+
+      if (playableUrl) {
+        audioWrap.innerHTML = `<audio id="capsuleModalAudioEl" controls style="width:100%; border-radius:12px;" data-audio-ver="${data.audioVersion}" src="${playableUrl}"></audio>`;
+        const aEl = document.getElementById('capsuleModalAudioEl');
+        if (aEl && autoPlay) aEl.play().catch(() => {});
+      } else {
+        audioWrap.innerHTML = `<button type="button" class="pill-btn pill-gold" id="btnGenCapsuleModalVoice">&#128266; Escuchar esta cápsula con su voz</button>`;
+        document.getElementById('btnGenCapsuleModalVoice').addEventListener('click', async (ev) => {
+          const b = ev.currentTarget;
+          b.disabled = true;
+          b.textContent = 'Generando su voz...';
+          try {
+            const latest = getActiveCapsuleRecordData();
+            const cleanForTts = cleanTextForFishAudio(latest.message);
+            const newB64 = await generateFishVoiceBase64(cleanForTts);
+            await replaceActiveCapsuleAudio({ base64: newB64, mimeType: 'audio/mpeg' });
+          } catch (err) {
+            b.disabled = false;
+            b.innerHTML = '&#128266; Reintentar con su voz';
+            showStatus('capsuleModalStatus', err.message || 'No se pudo generar la voz de la cápsula.', 'error');
+          }
+        });
+      }
+    }
+
+    async function persistActiveCapsuleChanges({ audioChanged = false } = {}) {
+      if (!activeCapsuleModalCtx) return true;
+      const { cap, entry, room } = activeCapsuleModalCtx;
+      saveState();
+
+      if (entry && room === 'group') {
+        const ok = await saveGroupEntryToFirestore(entry, { isNew: false, strictUserAudioLimit: false });
+        if (!ok) {
+          throw new Error('No se pudo guardar el cambio en Cloud Firestore. Comprueba tu conexión.');
+        }
+      }
+      if (driveToken && driveFolderId && (!entry || room !== 'group' || cap)) {
+        await backupJournalJsonToDrive();
+      }
+      renderTimeCapsulesUI();
+      checkReadyTimeCapsulesBanner();
+      renderEntries();
+      if (audioChanged) {
+        await renderCapsuleModalAudioPlayer(true);
+      }
+      return true;
+    }
+
+    async function replaceActiveCapsuleAudio({ base64, mimeType = 'audio/mpeg' }) {
+      const ctx = activeCapsuleModalCtx;
+      if (!ctx) return false;
+      const { cap, entry, room } = ctx;
+      const cleanB64 = stripDataUrlPrefix(base64);
+      const cleanMime = cleanAudioMimeType(mimeType || 'audio/mpeg');
+      if (!cleanB64 || cleanB64.length < 100) {
+        throw new Error('El nuevo audio está vacío o es inválido.');
+      }
+
+      // Snapshot de seguridad para rollback automático si falla la subida o excede el límite
+      const prevCap = cap ? {
+        audioBase64: cap.audioBase64,
+        audioMime: cap.audioMime,
+        driveAudioId: cap.driveAudioId,
+        audioVersion: cap.audioVersion
+      } : null;
+      const prevEntry = entry ? {
+        audioBase64: entry.audioBase64,
+        audioMime: entry.audioMime,
+        audioStatus: entry.audioStatus,
+        driveAudioId: entry.driveAudioId,
+        audioVersion: entry.audioVersion
+      } : null;
+      const prevDriveId = (entry && entry.driveAudioId) || (cap && cap.driveAudioId) || null;
+      const nextVersion = Math.max(Number(cap?.audioVersion || 1), Number(entry?.audioVersion || 1)) + 1;
+
+      // Validar tamaño antes de aplicar si la cápsula está en Grupo Familiar (Firestore ~900 KB)
+      if (entry && room === 'group') {
+        const probeEntry = { ...entry, audioBase64: cleanB64, audioMime: cleanMime, audioVersion: nextVersion, audioStatus: 'ready' };
+        const prepared = await prepareFirestoreMessageDoc(probeEntry, { isNew: false, strictUserAudioLimit: false });
+        if (prepared.dadAudioOmittedForSize) {
+          throw new Error('El nuevo audio supera el límite de ~900 KB para sincronizarse en Firestore. Sube o graba un audio más ligero.');
+        }
+      }
+
+      showStatus('capsuleModalStatus', 'Guardando el nuevo audio y limpiando caché anterior...', 'info', false);
+      try {
+        let newDriveAudioId = null;
+        if (driveToken && driveFolderId && (!entry || room !== 'group')) {
+          const ext = getAudioExtension(cleanMime);
+          const baseName = (cap && cap.id) || (entry && entry.id) || Date.now();
+          newDriveAudioId = await uploadFileToDrive(`capsula_${baseName}_v${nextVersion}.${ext}`, cleanMime, cleanB64, true);
+          if (!newDriveAudioId) {
+            throw new Error('No se recibió confirmación al subir el nuevo audio a Google Drive.');
+          }
+        }
+
+        if (cap) {
+          cap.audioBase64 = cleanB64;
+          cap.audioMime = cleanMime;
+          cap.driveAudioId = newDriveAudioId;
+          cap.audioVersion = nextVersion;
+        }
+        if (entry) {
+          entry.audioBase64 = cleanB64;
+          entry.audioMime = cleanMime;
+          entry.audioStatus = 'ready';
+          entry.driveAudioId = room === 'group' ? null : newDriveAudioId;
+          entry.audioVersion = nextVersion;
+        }
+
+        await persistActiveCapsuleChanges({ audioChanged: false });
+
+        // Limpiamos la caché local del audio anterior solo después de confirmar el guardado
+        clearOldCapsuleAudioCache(prevDriveId);
+        await renderCapsuleModalAudioPlayer(true);
+        document.getElementById('capsuleAudioReplacePanel')?.classList.remove('open');
+        showStatus('capsuleModalStatus', 'Audio reemplazado correctamente (caché anterior limpiada).', 'success');
+        return true;
+      } catch (err) {
+        // Rollback íntegro: conservamos el audio anterior sin perder nada ni borrar la cápsula
+        if (cap && prevCap) {
+          cap.audioBase64 = prevCap.audioBase64;
+          cap.audioMime = prevCap.audioMime;
+          cap.driveAudioId = prevCap.driveAudioId;
+          cap.audioVersion = prevCap.audioVersion;
+        }
+        if (entry && prevEntry) {
+          entry.audioBase64 = prevEntry.audioBase64;
+          entry.audioMime = prevEntry.audioMime;
+          entry.audioStatus = prevEntry.audioStatus;
+          entry.driveAudioId = prevEntry.driveAudioId;
+          entry.audioVersion = prevEntry.audioVersion;
+        }
+        saveState();
+        showStatus('capsuleModalStatus', `No se pudo reemplazar el audio (se conserva el anterior): ${err.message || err}`, 'error');
+        return false;
+      }
+    }
+
+    async function presentCapsuleModalContext({ cap = null, entry = null, room = 'private' }) {
+      activeCapsuleModalCtx = { cap, entry, room };
+      currentOpenedCapsuleId = cap ? cap.id : null;
+      const data = getActiveCapsuleRecordData();
+      if (!data) return;
+
+      const dadLabel = state.essence.dadName || 'Papá';
+      const destLabel = (cap ? cap.destination === 'group' : room === 'group') ? 'Grupo Familiar' : 'Chat privado';
+      const dateStr = cap
+        ? `${formatIsoToSpanishDate(cap.openDate)} ${normalizeOpenTime(cap.openTime)}`
+        : (entry?.date || '');
+
+      applyCapsuleModalThemeAndBg(data.theme, data.bgPhoto);
+      document.getElementById('capsuleModalBadge').textContent = dateStr ? `${dateStr} · ${destLabel}` : `Cápsula · ${destLabel}`;
+      document.getElementById('capsuleModalTitle').textContent = data.title;
+      document.getElementById('capsuleModalMeta').textContent = `De ${dadLabel} para ${data.recipient}`;
+      document.getElementById('capsuleModalLetter').textContent = data.message;
+
+      // Reset paneles internos de edición
+      document.getElementById('capsuleEditTextWrap')?.classList.remove('open');
+      document.getElementById('capsuleAudioReplacePanel')?.classList.remove('open');
+      const statusEl = document.getElementById('capsuleModalStatus');
+      if (statusEl) { statusEl.textContent = ''; statusEl.className = 'status-msg'; }
+
+      // Si ya se abrió desde un sobre del chat, ocultamos "Guardar sobre en el chat" para evitar duplicados
+      const saveChatBtn = document.getElementById('btnCapsuleSaveToChat');
+      if (saveChatBtn) {
+        saveChatBtn.style.display = entry ? 'none' : '';
+      }
+
+      await renderCapsuleModalAudioPlayer(true);
+      document.getElementById('capsuleOpenModal').classList.add('open');
+    }
+
     async function openTimeCapsuleModal(capsuleId) {
       const cap = (state.essence.timeCapsules || []).find(c => String(c.id) === String(capsuleId));
       if (!cap) return;
@@ -14668,7 +15413,6 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         return;
       }
 
-      currentOpenedCapsuleId = cap.id;
       if (!cap.opened) {
         cap.opened = true;
         cap.openedAt = new Date().toISOString();
@@ -14678,65 +15422,282 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
       }
 
-      const dadLabel = state.essence.dadName || 'Papá';
-      const destLabel = cap.destination === 'group' ? 'Grupo Familiar' : 'Chat privado';
-      document.getElementById('capsuleModalBadge').textContent = `Cápsula · ${formatIsoToSpanishDate(cap.openDate)} ${normalizeOpenTime(cap.openTime)} · ${destLabel}`;
-      document.getElementById('capsuleModalTitle').textContent = cap.title;
-      document.getElementById('capsuleModalMeta').textContent = `De ${dadLabel} para ${cap.recipient}`;
-      document.getElementById('capsuleModalLetter').textContent = cap.message;
+      // Buscar si esta cápsula ya tiene un sobre guardado en el chat para mantener ambos sincronizados
+      const linkedGroup = (ensureFamilyGroupState().entries || []).find(e => e && String(e.capsuleId) === String(cap.id));
+      const linkedPriv = (state.entries || []).find(e => e && String(e.capsuleId) === String(cap.id));
+      const linkedEntry = linkedGroup || linkedPriv || null;
+      const linkedRoom = linkedGroup ? 'group' : 'private';
 
-      const audioWrap = document.getElementById('capsuleModalAudioWrap');
-      audioWrap.innerHTML = '';
+      await presentCapsuleModalContext({ cap, entry: linkedEntry, room: linkedRoom });
+    }
 
-      let playableUrl = '';
-      if (cap.audioBase64) {
-        playableUrl = `data:audio/mpeg;base64,${cap.audioBase64}`;
-      } else if (cap.driveAudioId) {
-        playableUrl = driveBlobCache.get(cap.driveAudioId) || '';
-        if (!playableUrl && driveToken) {
-          audioWrap.innerHTML = '<div class="hint-small" style="color:#d6deed;">Cargando su nota de voz desde Google Drive...</div>';
-          try {
-            playableUrl = await fetchDriveBlobUrl(cap.driveAudioId, 'audio/mpeg');
-          } catch (_) {}
-        }
+    async function openChatCapsuleEnvelope(entryId, envelopeEl = null) {
+      const { entry, room } = findEntryWithRoom(entryId);
+      if (!entry) return;
+      const linkedCap = entry.capsuleId
+        ? (state.essence.timeCapsules || []).find(c => String(c.id) === String(entry.capsuleId)) || null
+        : null;
+
+      if (envelopeEl) {
+        envelopeEl.classList.add('is-opening');
+        await new Promise(resolve => setTimeout(resolve, 260));
+        envelopeEl.classList.remove('is-opening');
       }
-
-      if (playableUrl) {
-        audioWrap.innerHTML = `<audio id="capsuleModalAudioEl" controls autoplay style="width:100%; border-radius:12px;" src="${playableUrl}"></audio>`;
-        const aEl = document.getElementById('capsuleModalAudioEl');
-        if (aEl) aEl.play().catch(() => {});
-      } else {
-        audioWrap.innerHTML = `<button type="button" class="pill-btn pill-gold" id="btnGenCapsuleModalVoice">&#128266; Escuchar esta cápsula con su voz</button>`;
-        document.getElementById('btnGenCapsuleModalVoice').addEventListener('click', async (ev) => {
-          const b = ev.currentTarget;
-          b.disabled = true;
-          b.textContent = 'Generando su voz...';
-          try {
-            cap.audioBase64 = await generateFishVoiceBase64(cap.message);
-            if (driveToken && driveFolderId) {
-              const cid = await uploadFileToDrive(`capsula_${cap.id}.mp3`, 'audio/mpeg', cap.audioBase64, true).catch(() => null);
-              if (cid) cap.driveAudioId = cid;
-            }
-            saveState();
-            if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
-            audioWrap.innerHTML = `<audio id="capsuleModalAudioEl" controls autoplay style="width:100%; border-radius:12px;" src="data:audio/mpeg;base64,${cap.audioBase64}"></audio>`;
-            document.getElementById('capsuleModalAudioEl')?.play().catch(() => {});
-          } catch (err) {
-            b.disabled = false;
-            b.innerHTML = '&#128266; Reintentar con su voz';
-            showStatus('diarioStatus', err.message || 'No se pudo generar la voz de la cápsula.', 'error');
-          }
-        });
-      }
-
-      document.getElementById('capsuleOpenModal').classList.add('open');
+      await presentCapsuleModalContext({ cap: linkedCap, entry, room });
     }
 
     function closeTimeCapsuleModal() {
+      stopCapsuleModalRecorderIfActive(true);
       const aEl = document.getElementById('capsuleModalAudioEl');
       if (aEl) aEl.pause();
+      revokeCapsuleModalAudioUrl();
       document.getElementById('capsuleOpenModal').classList.remove('open');
+      activeCapsuleModalCtx = null;
     }
+
+    // Controles de edición de texto, copia limpia, foto de fondo y reemplazo de audio dentro de la cápsula
+    document.getElementById('btnCapsuleEditText')?.addEventListener('click', () => {
+      const data = getActiveCapsuleRecordData();
+      if (!data) return;
+      const wrap = document.getElementById('capsuleEditTextWrap');
+      const ta = document.getElementById('capsuleEditTextInput');
+      if (!wrap || !ta) return;
+      const willOpen = !wrap.classList.contains('open');
+      if (willOpen) {
+        ta.value = data.message;
+        wrap.classList.add('open');
+        setTimeout(() => ta.focus(), 40);
+      } else {
+        wrap.classList.remove('open');
+      }
+    });
+
+    document.getElementById('btnCapsuleCancelTextEdit')?.addEventListener('click', () => {
+      document.getElementById('capsuleEditTextWrap')?.classList.remove('open');
+    });
+
+    document.getElementById('btnCapsuleSaveTextEdit')?.addEventListener('click', async () => {
+      if (!activeCapsuleModalCtx) return;
+      const ta = document.getElementById('capsuleEditTextInput');
+      const newText = (ta ? ta.value : '').trim();
+      if (!newText) {
+        showStatus('capsuleModalStatus', 'El texto de la cápsula no puede quedar vacío.', 'error');
+        return;
+      }
+      const btn = document.getElementById('btnCapsuleSaveTextEdit');
+      btn.disabled = true;
+      try {
+        const { cap, entry } = activeCapsuleModalCtx;
+        if (cap) cap.message = newText;
+        if (entry) entry.replyText = newText;
+        await persistActiveCapsuleChanges({ audioChanged: false });
+        document.getElementById('capsuleModalLetter').textContent = newText;
+        document.getElementById('capsuleEditTextWrap')?.classList.remove('open');
+        showStatus('capsuleModalStatus', 'Texto actualizado y guardado sin borrar la cápsula.', 'success');
+      } catch (err) {
+        showStatus('capsuleModalStatus', err.message || 'No se pudo guardar el texto editado.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnCapsuleCopyClean')?.addEventListener('click', async () => {
+      const data = getActiveCapsuleRecordData();
+      if (!data || !data.message) return;
+      const clean = cleanTextForFishAudio(data.message);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(clean);
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = clean;
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          tmp.remove();
+        }
+        showStatus('capsuleModalStatus', 'Texto limpio copiado (sin dobles puntos ni errores, listo para Fish Audio).', 'success');
+      } catch (_) {
+        showStatus('capsuleModalStatus', 'No se pudo copiar automáticamente al portapapeles.', 'error');
+      }
+    });
+
+    document.getElementById('btnCapsuleChangeBgPhoto')?.addEventListener('click', () => {
+      const inp = document.getElementById('capsuleModalBgPhotoInput');
+      if (inp) { inp.value = ''; inp.click(); }
+    });
+
+    document.getElementById('capsuleModalBgPhotoInput')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !activeCapsuleModalCtx) return;
+      try {
+        showStatus('capsuleModalStatus', 'Aplicando foto de fondo con desenfoque...', 'info', false);
+        const compressed = await compressPhotoMaxWidth(file, 640, 0.68);
+        const { cap, entry } = activeCapsuleModalCtx;
+        if (cap) cap.bgPhotoDataUrl = compressed;
+        if (entry) entry.capsuleBgPhoto = compressed;
+        await persistActiveCapsuleChanges({ audioChanged: false });
+        const data = getActiveCapsuleRecordData();
+        applyCapsuleModalThemeAndBg(data.theme, compressed);
+        showStatus('capsuleModalStatus', 'Foto de fondo actualizada.', 'success');
+      } catch (err) {
+        showStatus('capsuleModalStatus', err.message || 'No se pudo cargar la foto de fondo.', 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('btnCapsuleToggleAudioEditor')?.addEventListener('click', () => {
+      document.getElementById('capsuleAudioReplacePanel')?.classList.toggle('open');
+    });
+
+    document.getElementById('btnCapsuleUploadAudio')?.addEventListener('click', () => {
+      const inp = document.getElementById('capsuleAudioFileInput');
+      if (inp) { inp.value = ''; inp.click(); }
+    });
+
+    document.getElementById('capsuleAudioFileInput')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !activeCapsuleModalCtx) return;
+      try {
+        if (file.size <= MIN_VOICE_BLOB_BYTES) {
+          showStatus('capsuleModalStatus', 'El archivo de audio está vacío o es demasiado pequeño.', 'error');
+          return;
+        }
+        const detected = detectRealVoiceMime(file);
+        const dataUrl = await blobToDataUrl(file);
+        await replaceActiveCapsuleAudio({ base64: stripDataUrlPrefix(dataUrl), mimeType: detected.mimeType });
+      } catch (err) {
+        showStatus('capsuleModalStatus', err.message || 'No se pudo cargar el archivo de audio.', 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('btnCapsuleRegenFish')?.addEventListener('click', async () => {
+      const data = getActiveCapsuleRecordData();
+      if (!data) return;
+      if (!state.settings.fishKey || !state.settings.fishVoiceId) {
+        showStatus('capsuleModalStatus', 'Configura Fish Audio en Ajustes o usa "Copiar texto limpio" y sube el MP3.', 'error');
+        return;
+      }
+      const btn = document.getElementById('btnCapsuleRegenFish');
+      btn.disabled = true;
+      try {
+        showStatus('capsuleModalStatus', 'Regenerando audio con Fish Audio desde el texto actual...', 'info', false);
+        const newB64 = await generateFishVoiceBase64(cleanTextForFishAudio(data.message));
+        await replaceActiveCapsuleAudio({ base64: newB64, mimeType: 'audio/mpeg' });
+      } catch (err) {
+        showStatus('capsuleModalStatus', err.message || 'No se pudo regenerar con Fish Audio.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnCapsuleRecAudio')?.addEventListener('click', async () => {
+      const recBtn = document.getElementById('btnCapsuleRecAudio');
+      const hintEl = document.getElementById('capsuleRecHint');
+      if (capsuleRecMediaRecorder && capsuleRecMediaRecorder.state === 'recording') {
+        try {
+          if (typeof capsuleRecMediaRecorder.requestData === 'function') capsuleRecMediaRecorder.requestData();
+        } catch (_) {}
+        capsuleRecMediaRecorder.stop();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        showStatus('capsuleModalStatus', 'Tu dispositivo no permite grabar audio aquí. Usa "Subir archivo".', 'error');
+        return;
+      }
+      try {
+        capsuleRecStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const prefMime = getSupportedAudioMimeType();
+        capsuleRecMediaRecorder = prefMime
+          ? new MediaRecorder(capsuleRecStream, { mimeType: prefMime })
+          : new MediaRecorder(capsuleRecStream);
+        capsuleRecChunks = [];
+        capsuleRecStartMs = Date.now();
+
+        capsuleRecMediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) capsuleRecChunks.push(ev.data);
+        };
+        capsuleRecMediaRecorder.onstop = async () => {
+          const chunksCopy = capsuleRecChunks.slice();
+          const elapsedSec = (Date.now() - capsuleRecStartMs) / 1000;
+          const actualMime = cleanAudioMimeType((capsuleRecMediaRecorder && capsuleRecMediaRecorder.mimeType) || prefMime || 'audio/webm');
+          stopCapsuleModalRecorderIfActive(false);
+
+          const blob = new Blob(chunksCopy, { type: actualMime });
+          if (!chunksCopy.length || blob.size <= MIN_VOICE_BLOB_BYTES || elapsedSec < MIN_VOICE_DURATION_SEC) {
+            showStatus('capsuleModalStatus', 'La grabación está vacía o fue demasiado corta. Se conserva el audio anterior.', 'error');
+            return;
+          }
+          try {
+            const dataUrl = await blobToDataUrl(blob);
+            await replaceActiveCapsuleAudio({ base64: stripDataUrlPrefix(dataUrl), mimeType: actualMime });
+          } catch (err) {
+            showStatus('capsuleModalStatus', err.message || 'No se pudo guardar el audio grabado.', 'error');
+          }
+        };
+
+        capsuleRecMediaRecorder.start(250);
+        if (recBtn) {
+          recBtn.classList.add('recording');
+          recBtn.innerHTML = '&#9209;&#65039; Grabando (0:00)... detener';
+        }
+        if (hintEl) {
+          hintEl.style.display = 'block';
+          hintEl.textContent = `Grabando nuevo audio (máx. ${MAX_VOICE_DURATION_SEC} s). Vuelve a tocar el botón para guardar.`;
+        }
+        capsuleRecTimer = setInterval(() => {
+          const sec = (Date.now() - capsuleRecStartMs) / 1000;
+          if (recBtn) recBtn.innerHTML = `&#9209;&#65039; Grabando (${formatDuration(sec)})... detener`;
+          if (sec >= MAX_VOICE_DURATION_SEC && capsuleRecMediaRecorder && capsuleRecMediaRecorder.state === 'recording') {
+            capsuleRecMediaRecorder.stop();
+          }
+        }, 250);
+      } catch (err) {
+        stopCapsuleModalRecorderIfActive(true);
+        showStatus('capsuleModalStatus', 'No se pudo acceder al micrófono: ' + (err.message || err), 'error');
+      }
+    });
+
+    // Foto de fondo opcional al crear una nueva Cápsula del Tiempo
+    document.getElementById('btnCapPickBgPhoto')?.addEventListener('click', () => {
+      const inp = document.getElementById('capBgPhotoInput');
+      if (inp) { inp.value = ''; inp.click(); }
+    });
+    document.getElementById('capBgPhotoInput')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        pendingNewCapsuleBgPhoto = await compressPhotoMaxWidth(file, 640, 0.68);
+        const prev = document.getElementById('capBgPhotoPreview');
+        const clr = document.getElementById('btnCapClearBgPhoto');
+        if (prev) { prev.src = pendingNewCapsuleBgPhoto; prev.style.display = 'block'; }
+        if (clr) clr.style.display = 'inline-flex';
+      } catch (err) {
+        showStatus('capsuleStatus', err.message || 'No se pudo preparar la foto de fondo.', 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+    document.getElementById('btnCapClearBgPhoto')?.addEventListener('click', () => {
+      pendingNewCapsuleBgPhoto = '';
+      const prev = document.getElementById('capBgPhotoPreview');
+      const clr = document.getElementById('btnCapClearBgPhoto');
+      if (prev) { prev.removeAttribute('src'); prev.style.display = 'none'; }
+      if (clr) clr.style.display = 'none';
+    });
+    document.getElementById('capTitle')?.addEventListener('blur', () => {
+      const themeSel = document.getElementById('capTheme');
+      const titleVal = document.getElementById('capTitle')?.value || '';
+      if (themeSel && themeSel.value === 'general' && titleVal.trim()) {
+        const auto = normalizeCapsuleTheme('', titleVal);
+        if (auto !== 'general') themeSel.value = auto;
+      }
+    });
 
     document.getElementById('btnCloseCapsuleModal').addEventListener('click', closeTimeCapsuleModal);
     document.getElementById('capsuleOpenModal').addEventListener('click', (e) => {
@@ -14757,6 +15718,12 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         timestamp: Date.now(),
         date: new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }),
         specialOccasion: `Cápsula del Tiempo: ${cap.title} (${cap.recipient})`,
+        isTimeCapsule: true,
+        capsuleId: cap.id,
+        capsuleTheme: normalizeCapsuleTheme(cap.theme, cap.title),
+        capsuleTitle: cap.title,
+        capsuleRecipient: cap.recipient,
+        capsuleBgPhoto: cap.bgPhotoDataUrl || '',
         favorite: true,
         reactions: {},
         dadReactions: {},
@@ -14775,6 +15742,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         driveUserAudioId: null,
         replyText: cap.message,
         audioBase64: cap.audioBase64 || null,
+        audioMime: cap.audioMime || 'audio/mpeg',
+        audioVersion: Number(cap.audioVersion) || 1,
         audioStatus: cap.audioBase64 ? 'ready' : 'idle',
         driveAudioId: cap.driveAudioId || null
       };
@@ -14792,7 +15761,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       closeTimeCapsuleModal();
       switchTab('diario');
       renderEntries({ scrollToBottom: true });
-      showStatus('diarioStatus', `Cápsula "${cap.title}" guardada en ${isGroupTarget ? getGroupDisplayName() : 'tu Chat Privado'} como destacada.`, 'success');
+      showStatus('diarioStatus', `Sobre celestial "${cap.title}" guardado en ${isGroupTarget ? getGroupDisplayName() : 'tu Chat Privado'}.`, 'success');
     });
 
     document.getElementById('btnGenerateCapsuleAI').addEventListener('click', async () => {
@@ -14857,15 +15826,20 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           }
         }
 
+        const selectedTheme = normalizeCapsuleTheme(document.getElementById('capTheme')?.value, title);
         const cap = normalizeTimeCapsule({
           id: capId,
           destination,
           recipient,
           openDate,
           openTime,
+          theme: selectedTheme,
+          bgPhotoDataUrl: pendingNewCapsuleBgPhoto || '',
           title,
           message,
           audioBase64,
+          audioMime: 'audio/mpeg',
+          audioVersion: 1,
           driveAudioId,
           opened: false,
           createdAt: new Date().toISOString()
@@ -14876,8 +15850,14 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         saveState();
         document.getElementById('capTitle').value = '';
         document.getElementById('capMessage').value = '';
+        if (document.getElementById('capTheme')) document.getElementById('capTheme').value = 'general';
         if (document.getElementById('capOpenTime')) document.getElementById('capOpenTime').value = '09:00';
         if (document.getElementById('capPregenAudioChk')) document.getElementById('capPregenAudioChk').checked = false;
+        pendingNewCapsuleBgPhoto = '';
+        const bgPrev = document.getElementById('capBgPhotoPreview');
+        const bgClr = document.getElementById('btnCapClearBgPhoto');
+        if (bgPrev) { bgPrev.removeAttribute('src'); bgPrev.style.display = 'none'; }
+        if (bgClr) bgClr.style.display = 'none';
 
         renderTimeCapsulesUI();
         checkReadyTimeCapsulesBanner();
@@ -19563,8 +20543,35 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         `;
       }
 
-      // Burbuja izquierda: respuesta de él con avatar, candado de audio compartido y reacciones
-      if (entry.replyText) {
+      // Burbuja izquierda: si es una Cápsula del Tiempo, renderizamos un Sobre Celestial cerrado con animación al abrir
+      if (entry.replyText && isEntryTimeCapsule(entry)) {
+        const capTitle = entry.capsuleTitle || String(entry.specialOccasion || '').replace(/^Cápsula del Tiempo:\s*/i, '') || 'Mensaje programado';
+        const capRecipient = entry.capsuleRecipient || 'Toda la familia';
+        const themeMeta = getCapsuleThemeMeta(normalizeCapsuleTheme(entry.capsuleTheme, capTitle));
+        const hasCapAudio = Boolean(entry.audioBase64 || entry.driveAudioId);
+        const dadReactionsHtml = buildReactionsRowHtml(entry, 'dad');
+        html += `
+          <div class="capsule-envelope-wrap" data-entry-id="${safeId}" data-bubble-side="dad">
+            <div class="capsule-envelope-card theme-${themeMeta.key} ${isFav ? 'is-fav-bubble' : ''}" data-open-chat-capsule="${safeId}" role="button" tabindex="0" aria-label="Abrir sobre celestial: ${escapeHtml(capTitle)}">
+              <div class="capsule-envelope-flap" aria-hidden="true"></div>
+              <div class="capsule-envelope-seal" aria-hidden="true">${themeMeta.sealHtml}</div>
+              <div class="capsule-occasion-pill">${themeMeta.badgeHtml}</div>
+              <div class="capsule-envelope-title">${escapeHtml(capTitle)}</div>
+              <p class="capsule-envelope-sub">De ${dadLabel} para ${escapeHtml(capRecipient)}${hasCapAudio ? ' · &#127908; Con voz' : ''}</p>
+              <span class="capsule-envelope-cta">&#10024; Tocar para abrir el sobre</span>
+              ${dadReactionsHtml}
+              <div class="capsule-envelope-footer">
+                <span>${timeLabel}</span>
+                <div class="bubble-meta-actions">
+                  ${favBtnHtml}
+                  <button type="button" class="bubble-action-link" data-open-react="${safeId}" data-react-side="dad" title="Reaccionar con emoticono">&#128522;</button>
+                  <button type="button" class="bubble-action-link danger" data-delete-entry="${safeId}">Borrar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (entry.replyText) {
         let dadAudioHtml = '';
         let mp3DownloadBtn = '';
         const isLockedGenerating = entry.audioStatus === 'generating'
@@ -20110,6 +21117,11 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
     }
 
     function handleEntryActionClick(e) {
+      const openCapEnv = e.target.closest('[data-open-chat-capsule]');
+      if (openCapEnv && !e.target.closest('button')) {
+        openChatCapsuleEnvelope(openCapEnv.dataset.openChatCapsule, openCapEnv);
+        return;
+      }
       const sharedCard = e.target.closest('[data-shared-photo-src]');
       if (sharedCard) {
         const lb = document.getElementById('sharedPhotoLightbox');
