@@ -5826,6 +5826,139 @@
       border: 1px solid var(--border-strong);
       display: none;
     }
+
+    /* Subida opcional de vídeo en Cápsulas del Tiempo + reproductor dorado + fallback Drive */
+    .capsule-video-upload-card {
+      background: rgba(217, 180, 111, 0.07);
+      border: 1px solid rgba(217, 180, 111, 0.34);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin: 8px 0 12px;
+    }
+
+    .capsule-video-upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .capsule-video-preview-wrap {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(217, 180, 111, 0.32);
+    }
+
+    .capsule-video-preview-wrap.open {
+      display: block;
+    }
+
+    .capsule-progress-wrap {
+      display: none;
+      margin: 8px 0 6px;
+    }
+
+    .capsule-progress-wrap.open {
+      display: block;
+    }
+
+    .capsule-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(217, 180, 111, 0.35);
+      overflow: hidden;
+    }
+
+    .capsule-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b68942, #f1cf87);
+      transition: width 0.18s ease;
+    }
+
+    .capsule-progress-text {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    #capsuleOpenModal .capsule-progress-text {
+      color: #e9d7b1;
+    }
+
+    .capsule-video-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(217, 180, 111, 0.78);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 22px rgba(217, 180, 111, 0.22);
+      background: #060a14;
+      margin: 10px 0 12px;
+    }
+
+    .capsule-video-player {
+      width: 100%;
+      max-height: 270px;
+      display: block;
+      background: #000;
+    }
+
+    .capsule-video-iframe {
+      width: 100%;
+      height: 225px;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .capsule-video-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 7px 11px;
+      background: rgba(12, 18, 34, 0.92);
+      border-top: 1px solid rgba(217, 180, 111, 0.28);
+      font-size: 0.75rem;
+      color: #e9d7b1;
+      text-align: left;
+    }
+
+    .capsule-video-fallback {
+      padding: 12px;
+      text-align: left;
+      background: rgba(18, 22, 38, 0.92);
+      color: #f4e6ca;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .capsule-video-fallback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .capsule-video-replace-box {
+      display: none;
+      text-align: left;
+      background: rgba(9, 14, 28, 0.84);
+      border: 1px solid rgba(217, 180, 111, 0.44);
+      border-radius: 15px;
+      padding: 12px;
+      margin: 8px 0 12px;
+    }
+
+    .capsule-video-replace-box.open {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -6292,6 +6425,29 @@
           </div>
         </div>
         <p class="hint-small" style="margin-top:2px;">Si no eliges foto específica, se usará automáticamente el retrato de Papá desenfocado y oscurecido para alto contraste.</p>
+
+        <div class="capsule-video-upload-card">
+          <label style="margin-bottom:6px; display:block;">&#127916; Vídeo opcional de la cápsula</label>
+          <div class="capsule-video-upload-row">
+            <button type="button" class="pill-btn pill-gold" id="btnCapUploadVideo" style="padding:8px 13px; font-size:0.82rem;">&#127916; Subir vídeo</button>
+            <span class="hint-small" style="margin:0;">MP4, MOV o WebM (se sube a tu Google Drive)</span>
+            <input type="file" id="capVideoFileInput" accept="video/*,.mp4,.mov,.webm" style="display:none" />
+          </div>
+          <label for="capVideoDriveUrl" style="font-size:0.78rem; font-weight:500; opacity:0.88; margin-bottom:4px;">Opción secundaria: pegar enlace de Google Drive</label>
+          <input type="url" id="capVideoDriveUrl" placeholder="https://drive.google.com/file/d/..." style="margin-bottom:4px; font-size:0.83rem;" />
+          <div id="capVideoProgressWrap" class="capsule-progress-wrap">
+            <div class="capsule-progress-track"><div id="capVideoProgressFill" class="capsule-progress-fill"></div></div>
+            <div id="capVideoProgressText" class="capsule-progress-text">Preparando subida...</div>
+          </div>
+          <div id="capVideoPreviewWrap" class="capsule-video-preview-wrap">
+            <video id="capVideoPreviewEl" controls playsinline muted style="display:none; width:100%; max-height:190px; border-radius:12px; border:1px solid rgba(217,180,111,0.55); background:#000;"></video>
+            <div id="capVideoMetaLabel" class="hint-small" style="margin:6px 0 6px;"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="pill-btn" id="btnCapReplaceVideo" style="padding:6px 10px; font-size:0.76rem;">&#128260; Reemplazar vídeo</button>
+              <button type="button" class="btn-danger-ghost" id="btnCapRemoveVideo" style="padding:6px 10px; font-size:0.76rem;">&#128465;&#65039; Quitar vídeo</button>
+            </div>
+          </div>
+        </div>
 
         <label for="capMessage">Mensaje de Papá</label>
         <textarea id="capMessage" rows="4" placeholder="Escribe el mensaje o pulsa el botón dorado para redactarlo con IA con su forma de hablar..."></textarea>
@@ -7181,6 +7337,9 @@
         <h3 id="capsuleModalTitle" style="margin:4px 0 4px; font-family:var(--font-serif); font-size:1.3rem; color:#f3d599;">Mensaje de Papá</h3>
         <p id="capsuleModalMeta" style="margin:0; font-size:0.84rem; color:#d3dcee;"></p>
 
+        <!-- Reproductor integrado opcional con borde dorado (solo visible si la cápsula incluye vídeo) -->
+        <div id="capsuleModalVideoWrap" style="display:none;"></div>
+
         <div id="capsuleModalLetter" class="capsule-reveal-letter"></div>
 
         <!-- Botones de reedición de texto, preparación pausada para Fish Audio, copia limpia y fondo -->
@@ -7205,10 +7364,31 @@
           </div>
         </div>
 
-        <!-- Reproductor de audio y panel de reemplazo / grabación -->
+        <!-- Reproductor de audio y paneles de reemplazo / grabación de audio y vídeo -->
         <div id="capsuleModalAudioWrap" style="margin-bottom:8px;"></div>
         <div class="capsule-tools-row" style="margin-top:4px;">
           <button type="button" class="capsule-tool-pill" id="btnCapsuleToggleAudioEditor">&#127908; Editar / Reemplazar audio</button>
+          <button type="button" class="capsule-tool-pill" id="btnCapsuleToggleVideoEditor">&#127916; Subir / Editar vídeo</button>
+        </div>
+
+        <div id="capsuleVideoReplacePanel" class="capsule-video-replace-box">
+          <div style="font-size:0.79rem; color:#e6d4ad; margin-bottom:8px; line-height:1.4;">
+            Sube un vídeo desde tu móvil o PC (MP4, MOV, WebM) a tu Google Drive o pega un enlace compartido de Google Drive sin perder el texto ni el audio.
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin-bottom:8px;">
+            <button type="button" class="pill-btn pill-gold" id="btnCapsuleUploadVideo" style="font-size:0.78rem; padding:7px 12px;">&#127916; Subir vídeo</button>
+            <button type="button" class="btn-danger-ghost" id="btnCapsuleRemoveVideo" style="display:none; font-size:0.76rem; padding:6px 10px;">&#128465;&#65039; Quitar vídeo</button>
+            <input type="file" id="capsuleModalVideoFileInput" accept="video/*,.mp4,.mov,.webm" style="display:none" />
+          </div>
+          <label for="capsuleModalVideoDriveUrl" style="color:#f3d599; font-size:0.75rem; margin-bottom:4px; display:block;">Opción secundaria: pegar enlace de Google Drive</label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="url" id="capsuleModalVideoDriveUrl" placeholder="https://drive.google.com/file/d/..." style="margin:0; flex:1; font-size:0.8rem; background:rgba(18,26,46,0.92); color:#faf4e8; border:1px solid rgba(217,180,111,0.42);" />
+            <button type="button" class="pill-btn" id="btnCapsuleApplyDriveVideo" style="padding:7px 10px; font-size:0.76rem; white-space:nowrap;">Aplicar</button>
+          </div>
+          <div id="capsuleModalVideoProgressWrap" class="capsule-progress-wrap">
+            <div class="capsule-progress-track"><div id="capsuleModalVideoProgressFill" class="capsule-progress-fill"></div></div>
+            <div id="capsuleModalVideoProgressText" class="capsule-progress-text">Subiendo vídeo a Google Drive...</div>
+          </div>
         </div>
 
         <div id="capsuleAudioReplacePanel" class="capsule-audio-replace-box">
@@ -8948,6 +9128,11 @@
           capsuleTitle: entry.capsuleTitle || null,
           capsuleRecipient: entry.capsuleRecipient || null,
           capsuleBgPhoto: capsuleBgPhoto || null,
+          capsuleVideoDriveId: entry.capsuleVideoDriveId || null,
+          capsuleVideoDriveUrl: entry.capsuleVideoDriveUrl || null,
+          capsuleVideoMime: entry.capsuleVideoMime || null,
+          capsuleVideoName: entry.capsuleVideoName || null,
+          capsuleVideoVersion: Number(entry.capsuleVideoVersion) || 1,
           userText: String(entry.userText || ''),
           photoDataUrl: photoDataUrl || null,
           videoPosterDataUrl: entry.videoPosterDataUrl || null,
@@ -9063,6 +9248,11 @@
         capsuleTitle: data.capsuleTitle || null,
         capsuleRecipient: data.capsuleRecipient || null,
         capsuleBgPhoto: data.capsuleBgPhoto || null,
+        capsuleVideoDriveId: data.capsuleVideoDriveId || null,
+        capsuleVideoDriveUrl: data.capsuleVideoDriveUrl || null,
+        capsuleVideoMime: data.capsuleVideoMime || null,
+        capsuleVideoName: data.capsuleVideoName || null,
+        capsuleVideoVersion: Number(data.capsuleVideoVersion) || 1,
         userText: typeof data.userText === 'string' ? data.userText : '',
         photoDataUrl: data.photoDataUrl || null,
         drivePhotoId: data.drivePhotoId || null,
@@ -15044,6 +15234,53 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       return String(entry.specialOccasion || '').startsWith('Cápsula del Tiempo:');
     }
 
+    const capsuleLocalVideoCache = new Map(); // capId or entryId -> { objectUrl, blob, mimeType, name }
+
+    function extractGoogleDriveFileId(input) {
+      const raw = String(input || '').trim();
+      if (!raw) return '';
+      const patterns = [
+        /\/file\/d\/([a-zA-Z0-9_-]{15,})/i,
+        /\/d\/([a-zA-Z0-9_-]{15,})/i,
+        /[?&]id=([a-zA-Z0-9_-]{15,})/i,
+        /\/open\?id=([a-zA-Z0-9_-]{15,})/i,
+        /\/uc\?(?:[^#]*&)?id=([a-zA-Z0-9_-]{15,})/i
+      ];
+      for (const re of patterns) {
+        const m = raw.match(re);
+        if (m && m[1]) return m[1];
+      }
+      if (/^[a-zA-Z0-9_-]{20,80}$/.test(raw)) return raw;
+      return '';
+    }
+
+    function buildGoogleDriveViewUrl(fileId) {
+      return fileId ? `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/view` : '';
+    }
+
+    function buildGoogleDrivePreviewUrl(fileId) {
+      return fileId ? `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview` : '';
+    }
+
+    function isDirectPlayableVideoUrl(url) {
+      const raw = String(url || '').trim();
+      if (!raw) return false;
+      if (raw.startsWith('blob:')) return true;
+      return /^https?:\/\/.+\.(mp4|mov|webm|m4v)(\?.*)?$/i.test(raw);
+    }
+
+    function getVideoExtensionFromFile(fileOrName, mimeType) {
+      const name = typeof fileOrName === 'string' ? fileOrName : (fileOrName && fileOrName.name ? fileOrName.name : '');
+      const m = name.match(/\.([a-z0-9]{2,5})$/i);
+      if (m && ['mp4', 'mov', 'webm', 'm4v', '3gp', 'ogg'].includes(m[1].toLowerCase())) {
+        return m[1].toLowerCase();
+      }
+      const mime = String(mimeType || '').toLowerCase();
+      if (mime.includes('quicktime')) return 'mov';
+      if (mime.includes('webm')) return 'webm';
+      return 'mp4';
+    }
+
     function normalizeTimeCapsule(raw) {
       if (!raw || typeof raw !== 'object') return null;
       const openDate = String(raw.openDate || '').trim();
@@ -15051,6 +15288,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const message = String(raw.message || '').trim();
       if (!openDate || (!title && !message)) return null;
       const destination = raw.destination === 'private' ? 'private' : 'group';
+      const rawVidUrl = typeof raw.videoDriveUrl === 'string' ? raw.videoDriveUrl.trim() : '';
+      const parsedVidId = raw.videoDriveId ? String(raw.videoDriveId).trim() : extractGoogleDriveFileId(rawVidUrl);
       return {
         id: String(raw.id || ('cap_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
         destination,
@@ -15065,6 +15304,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         audioMime: cleanAudioMimeType(raw.audioMime || 'audio/mpeg'),
         audioVersion: Number(raw.audioVersion) || 1,
         driveAudioId: raw.driveAudioId ? String(raw.driveAudioId) : null,
+        videoDriveId: parsedVidId || null,
+        videoDriveUrl: rawVidUrl || (parsedVidId ? buildGoogleDriveViewUrl(parsedVidId) : ''),
+        videoMime: cleanVideoMimeType(raw.videoMime || 'video/mp4'),
+        videoName: typeof raw.videoName === 'string' ? raw.videoName.trim() : '',
+        videoVersion: Number(raw.videoVersion) || 1,
         opened: Boolean(raw.opened),
         openedAt: raw.openedAt || null,
         createdAt: raw.createdAt || new Date().toISOString()
@@ -15228,6 +15472,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         const timeStr = normalizeOpenTime(c.openTime);
         const destLabel = c.destination === 'group' ? '\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67\u200D\uD83D\uDC66 Grupo Familiar' : '\uD83D\uDD12 Chat privado';
         const hasAudio = Boolean(c.audioBase64 || c.driveAudioId);
+        const hasVideo = Boolean(c.videoDriveId || c.videoDriveUrl || capsuleLocalVideoCache.has(String(c.id)));
 
         let statusBadge = '';
         let actionBtn = '';
@@ -15247,7 +15492,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
             <div class="capsule-head">
               <div>
                 <div class="capsule-title">${isUnlocked ? '&#127873;' : '&#128274;'} ${escapeHtml(c.title)}</div>
-                <div class="hint-small" style="margin:2px 0 0;">${destLabel} · Para: <strong>${escapeHtml(c.recipient)}</strong>${hasAudio ? ' · &#127908; Con voz' : ''}</div>
+                <div class="hint-small" style="margin:2px 0 0;">${destLabel} · Para: <strong>${escapeHtml(c.recipient)}</strong>${hasAudio ? ' · &#127908; Con voz' : ''}${hasVideo ? ' · &#127916; Con vídeo' : ''}</div>
               </div>
               <button type="button" class="btn-danger-ghost" data-del-capsule="${escapeHtml(c.id)}">Borrar</button>
             </div>
@@ -15284,6 +15529,38 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     let capsuleRecTimer = null;
     let capsuleRecStartMs = 0;
     let pendingNewCapsuleBgPhoto = '';
+    let pendingNewCapsuleVideo = null; // { file, objectUrl, driveId, driveUrl, mimeType, name, uploading }
+
+    function clearOldCapsuleVideoCache(prevDriveVideoId) {
+      if (prevDriveVideoId && driveBlobCache.has(prevDriveVideoId)) {
+        const oldUrl = driveBlobCache.get(prevDriveVideoId);
+        if (oldUrl && String(oldUrl).startsWith('blob:')) {
+          try { URL.revokeObjectURL(oldUrl); } catch (_) {}
+        }
+        driveBlobCache.delete(prevDriveVideoId);
+      }
+      const oldVidEl = document.getElementById('capsuleModalVideoEl');
+      if (oldVidEl) {
+        try {
+          oldVidEl.pause();
+          oldVidEl.removeAttribute('src');
+          oldVidEl.load();
+        } catch (_) {}
+      }
+    }
+
+    function getCapsuleCachedLocalVideo(cap, entry) {
+      if (cap && capsuleLocalVideoCache.has(String(cap.id))) {
+        return capsuleLocalVideoCache.get(String(cap.id));
+      }
+      if (entry && capsuleLocalVideoCache.has(String(entry.id))) {
+        return capsuleLocalVideoCache.get(String(entry.id));
+      }
+      if (entry && entry.capsuleId && capsuleLocalVideoCache.has(String(entry.capsuleId))) {
+        return capsuleLocalVideoCache.get(String(entry.capsuleId));
+      }
+      return null;
+    }
 
     function revokeCapsuleModalAudioUrl() {
       if (activeCapsuleAudioObjUrl) {
@@ -15343,7 +15620,157 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const audioMime = cleanAudioMimeType((entry && entry.audioMime) || (cap && cap.audioMime) || 'audio/mpeg');
       const driveAudioId = (entry && entry.driveAudioId) || (cap && cap.driveAudioId) || null;
       const audioVersion = Number((entry && entry.audioVersion) || (cap && cap.audioVersion) || 1);
-      return { cap, entry, room, title, theme, message, recipient, bgPhoto, audioBase64, audioMime, driveAudioId, audioVersion };
+      const videoDriveUrl = (entry && entry.capsuleVideoDriveUrl) || (cap && cap.videoDriveUrl) || '';
+      const videoDriveId = (entry && entry.capsuleVideoDriveId) || (cap && cap.videoDriveId) || extractGoogleDriveFileId(videoDriveUrl) || null;
+      const videoMime = cleanVideoMimeType((entry && entry.capsuleVideoMime) || (cap && cap.videoMime) || 'video/mp4');
+      const videoName = (entry && entry.capsuleVideoName) || (cap && cap.videoName) || '';
+      const videoVersion = Number((entry && entry.capsuleVideoVersion) || (cap && cap.videoVersion) || 1);
+      const localVideo = getCapsuleCachedLocalVideo(cap, entry);
+      const hasVideo = Boolean(localVideo || videoDriveId || videoDriveUrl);
+      return {
+        cap, entry, room, title, theme, message, recipient, bgPhoto,
+        audioBase64, audioMime, driveAudioId, audioVersion,
+        videoDriveId, videoDriveUrl, videoMime, videoName, videoVersion, localVideo, hasVideo
+      };
+    }
+
+    function renderCapsuleVideoFallbackCard(wrap, { reason, driveUrl, driveId, showDrivePreview = false }) {
+      const safeDriveUrl = driveUrl || (driveId ? buildGoogleDriveViewUrl(driveId) : '');
+      const previewHtml = (showDrivePreview && driveId)
+        ? `<iframe class="capsule-video-iframe" src="${escapeHtml(buildGoogleDrivePreviewUrl(driveId))}" allow="autoplay; fullscreen" allowfullscreen title="Vista previa de vídeo en Google Drive"></iframe>`
+        : '';
+      wrap.innerHTML = `
+        <div class="capsule-video-frame">
+          ${previewHtml}
+          <div class="capsule-video-fallback">
+            <div style="font-weight:700; color:#f3d599; margin-bottom:4px;">&#9888;&#65039; ${escapeHtml(reason || 'No se pudo cargar el vídeo directamente en la app')}</div>
+            <div>Si el vídeo está en Google Drive y aún no tiene permisos, compártelo en Drive (<em>«Cualquier persona con el enlace puede ver»</em> o con los correos familiares) o conecta tu Google Drive en <strong>Ajustes</strong>.</div>
+            <div class="capsule-video-fallback-actions">
+              ${safeDriveUrl ? `<a class="pill-btn pill-gold" href="${escapeHtml(safeDriveUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; font-size:0.76rem; padding:6px 11px;">&#8599; Abrir vídeo en Google Drive</a>` : ''}
+              <button type="button" class="pill-btn" id="btnRetryCapsuleVideoLoad" style="font-size:0.76rem; padding:6px 11px;">&#128260; Reintentar carga</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('btnRetryCapsuleVideoLoad')?.addEventListener('click', () => {
+        if (driveId && driveBlobCache.has(driveId)) {
+          const oldUrl = driveBlobCache.get(driveId);
+          if (oldUrl && String(oldUrl).startsWith('blob:')) {
+            try { URL.revokeObjectURL(oldUrl); } catch (_) {}
+          }
+          driveBlobCache.delete(driveId);
+        }
+        renderCapsuleModalVideoPlayer();
+      });
+    }
+
+    async function renderCapsuleModalVideoPlayer() {
+      const data = getActiveCapsuleRecordData();
+      const videoWrap = document.getElementById('capsuleModalVideoWrap');
+      const removeBtn = document.getElementById('btnCapsuleRemoveVideo');
+      const urlInput = document.getElementById('capsuleModalVideoDriveUrl');
+      if (!videoWrap) return;
+
+      if (removeBtn) removeBtn.style.display = (data && data.hasVideo) ? 'inline-flex' : 'none';
+      if (urlInput) urlInput.value = (data && data.videoDriveUrl) ? data.videoDriveUrl : '';
+
+      // Si la cápsula solo lleva texto y audio, el bloque de vídeo queda totalmente oculto
+      if (!data || !data.hasVideo) {
+        videoWrap.style.display = 'none';
+        videoWrap.innerHTML = '';
+        return;
+      }
+
+      videoWrap.style.display = 'block';
+      const openDriveUrl = data.videoDriveUrl || (data.videoDriveId ? buildGoogleDriveViewUrl(data.videoDriveId) : '');
+      const captionLabel = data.videoName || 'Recuerdo en vídeo de la cápsula';
+
+      const mountNativeVideo = (srcUrl) => {
+        videoWrap.innerHTML = `
+          <div class="capsule-video-frame">
+            <video id="capsuleModalVideoEl" class="capsule-video-player" controls playsinline preload="metadata" data-video-ver="${data.videoVersion}" src="${escapeHtml(srcUrl)}"></video>
+            <div class="capsule-video-caption">
+              <span>&#127916; ${escapeHtml(captionLabel)}</span>
+              ${openDriveUrl ? `<a href="${escapeHtml(openDriveUrl)}" target="_blank" rel="noopener noreferrer" style="color:#f3d599; text-decoration:underline;">Abrir en Drive &#8599;</a>` : ''}
+            </div>
+          </div>
+        `;
+        const vEl = document.getElementById('capsuleModalVideoEl');
+        if (vEl) {
+          vEl.addEventListener('play', () => {
+            const aEl = document.getElementById('capsuleModalAudioEl');
+            if (aEl && !aEl.paused) aEl.pause();
+          });
+          vEl.addEventListener('error', () => {
+            renderCapsuleVideoFallbackCard(videoWrap, {
+              reason: 'El navegador no pudo reproducir este archivo de vídeo directamente',
+              driveUrl: openDriveUrl,
+              driveId: data.videoDriveId,
+              showDrivePreview: Boolean(data.videoDriveId)
+            });
+          });
+        }
+      };
+
+      // 1. Vídeo en caché local recién subido o seleccionado en este dispositivo
+      if (data.localVideo && data.localVideo.objectUrl) {
+        mountNativeVideo(data.localVideo.objectUrl);
+        return;
+      }
+
+      // 2. Vídeo alojado en Google Drive
+      if (data.videoDriveId) {
+        if (driveBlobCache.has(data.videoDriveId)) {
+          mountNativeVideo(driveBlobCache.get(data.videoDriveId));
+          return;
+        }
+        if (driveToken) {
+          videoWrap.innerHTML = `
+            <div class="capsule-video-frame">
+              <div class="capsule-video-fallback" style="text-align:center;">
+                &#127916; Cargando vídeo desde Google Drive...
+              </div>
+            </div>
+          `;
+          try {
+            const fetchedUrl = await fetchDriveMediaUrl(data.videoDriveId, data.videoMime || 'video/mp4');
+            if (fetchedUrl) {
+              mountNativeVideo(fetchedUrl);
+              return;
+            }
+          } catch (_) {
+            // Caemos al reproductor/aviso de permisos de Drive
+          }
+          renderCapsuleVideoFallbackCard(videoWrap, {
+            reason: 'No se pudo descargar el vídeo desde Drive (puede faltar permiso de acceso o ser un enlace de otro familiar)',
+            driveUrl: openDriveUrl,
+            driveId: data.videoDriveId,
+            showDrivePreview: true
+          });
+          return;
+        }
+
+        // Sin Drive conectado en este dispositivo: mostramos vista integrada de Drive + aviso claro de permisos
+        renderCapsuleVideoFallbackCard(videoWrap, {
+          reason: 'Vídeo en Google Drive (conecta tu Drive en Ajustes o verifica permisos de lectura si pide acceso)',
+          driveUrl: openDriveUrl,
+          driveId: data.videoDriveId,
+          showDrivePreview: true
+        });
+        return;
+      }
+
+      // 3. Enlace directo a vídeo (.mp4 / .webm / .mov) o enlace externo
+      if (isDirectPlayableVideoUrl(data.videoDriveUrl)) {
+        mountNativeVideo(data.videoDriveUrl);
+      } else {
+        renderCapsuleVideoFallbackCard(videoWrap, {
+          reason: 'Enlace de vídeo detectado: ábrelo o revisa que sea un enlace válido de Google Drive',
+          driveUrl: openDriveUrl,
+          driveId: null,
+          showDrivePreview: false
+        });
+      }
     }
 
     function applyCapsuleModalThemeAndBg(themeKey, bgPhotoSrc) {
@@ -15398,7 +15825,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         if (!playableUrl && driveToken) {
           audioWrap.innerHTML = '<div class="hint-small" style="color:#d6deed;">Cargando su nota de voz desde Google Drive...</div>';
           try {
-            playableUrl = await fetchDriveBlobUrl(data.driveAudioId, data.audioMime || 'audio/mpeg');
+            playableUrl = await fetchDriveMediaUrl(data.driveAudioId, data.audioMime || 'audio/mpeg');
           } catch (_) {}
         }
       }
@@ -15406,7 +15833,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       if (playableUrl) {
         audioWrap.innerHTML = `<audio id="capsuleModalAudioEl" controls style="width:100%; border-radius:12px;" data-audio-ver="${data.audioVersion}" src="${playableUrl}"></audio>`;
         const aEl = document.getElementById('capsuleModalAudioEl');
-        if (aEl && autoPlay) aEl.play().catch(() => {});
+        if (aEl) {
+          aEl.addEventListener('play', () => {
+            const vEl = document.getElementById('capsuleModalVideoEl');
+            if (vEl && !vEl.paused) vEl.pause();
+          });
+          if (autoPlay && !data.hasVideo) aEl.play().catch(() => {});
+        }
       } else {
         audioWrap.innerHTML = `<button type="button" class="pill-btn pill-gold" id="btnGenCapsuleModalVoice">&#128266; Escuchar esta cápsula con su voz</button>`;
         document.getElementById('btnGenCapsuleModalVoice').addEventListener('click', async (ev) => {
@@ -15562,6 +15995,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       // Reset paneles internos de edición
       document.getElementById('capsuleEditTextWrap')?.classList.remove('open');
       document.getElementById('capsuleAudioReplacePanel')?.classList.remove('open');
+      document.getElementById('capsuleVideoReplacePanel')?.classList.remove('open');
+      document.getElementById('capsuleModalVideoProgressWrap')?.classList.remove('open');
       const statusEl = document.getElementById('capsuleModalStatus');
       if (statusEl) { statusEl.textContent = ''; statusEl.className = 'status-msg'; }
 
@@ -15571,6 +16006,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         saveChatBtn.style.display = entry ? 'none' : '';
       }
 
+      await renderCapsuleModalVideoPlayer();
       await renderCapsuleModalAudioPlayer(true);
       document.getElementById('capsuleOpenModal').classList.add('open');
     }
@@ -15620,6 +16056,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       stopCapsuleModalRecorderIfActive(true);
       const aEl = document.getElementById('capsuleModalAudioEl');
       if (aEl) aEl.pause();
+      const vEl = document.getElementById('capsuleModalVideoEl');
+      if (vEl) vEl.pause();
       revokeCapsuleModalAudioUrl();
       document.getElementById('capsuleOpenModal').classList.remove('open');
       activeCapsuleModalCtx = null;
@@ -15748,6 +16186,203 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
     document.getElementById('btnCapsuleToggleAudioEditor')?.addEventListener('click', () => {
       document.getElementById('capsuleAudioReplacePanel')?.classList.toggle('open');
+    });
+
+    document.getElementById('btnCapsuleToggleVideoEditor')?.addEventListener('click', () => {
+      const panel = document.getElementById('capsuleVideoReplacePanel');
+      if (panel) {
+        panel.classList.toggle('open');
+        const data = getActiveCapsuleRecordData();
+        const urlInput = document.getElementById('capsuleModalVideoDriveUrl');
+        if (panel.classList.contains('open') && urlInput && data) {
+          urlInput.value = data.videoDriveUrl || '';
+        }
+      }
+    });
+
+    async function replaceActiveCapsuleVideo({ file = null, driveId = null, driveUrl = '', mimeType = 'video/mp4', name = '' }) {
+      const ctx = activeCapsuleModalCtx;
+      if (!ctx) return false;
+      const { cap, entry, room } = ctx;
+
+      const prevCap = cap ? {
+        videoDriveId: cap.videoDriveId,
+        videoDriveUrl: cap.videoDriveUrl,
+        videoMime: cap.videoMime,
+        videoName: cap.videoName,
+        videoVersion: cap.videoVersion
+      } : null;
+      const prevEntry = entry ? {
+        capsuleVideoDriveId: entry.capsuleVideoDriveId,
+        capsuleVideoDriveUrl: entry.capsuleVideoDriveUrl,
+        capsuleVideoMime: entry.capsuleVideoMime,
+        capsuleVideoName: entry.capsuleVideoName,
+        capsuleVideoVersion: entry.capsuleVideoVersion
+      } : null;
+      const prevDriveVidId = (entry && entry.capsuleVideoDriveId) || (cap && cap.videoDriveId) || null;
+      const nextVersion = Math.max(Number(cap?.videoVersion || 1), Number(entry?.capsuleVideoVersion || 1)) + 1;
+
+      const progWrap = document.getElementById('capsuleModalVideoProgressWrap');
+      const progFill = document.getElementById('capsuleModalVideoProgressFill');
+      const progText = document.getElementById('capsuleModalVideoProgressText');
+      const setModalProg = (show, pct = 0, label = '') => {
+        if (!progWrap) return;
+        progWrap.classList.toggle('open', Boolean(show));
+        if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+        if (progText && label) progText.textContent = label;
+      };
+
+      try {
+        let finalDriveId = driveId ? String(driveId).trim() : extractGoogleDriveFileId(driveUrl);
+        let finalDriveUrl = String(driveUrl || '').trim() || (finalDriveId ? buildGoogleDriveViewUrl(finalDriveId) : '');
+        const cleanMime = cleanVideoMimeType(mimeType || (file && file.type) || 'video/mp4');
+        const finalName = String(name || (file && file.name) || '').trim();
+        let newLocalObjUrl = null;
+
+        if (file) {
+          newLocalObjUrl = URL.createObjectURL(file);
+          if (driveToken && driveFolderId) {
+            const targetFolder = (room === 'group' && state.familyGroup?.folderId) ? state.familyGroup.folderId : driveFolderId;
+            const ext = getVideoExtensionFromFile(file, cleanMime);
+            const baseId = (cap && cap.id) || (entry && entry.id) || Date.now();
+            setModalProg(true, 4, `Subiendo "${finalName || 'vídeo'}" a Google Drive (0%)...`);
+            const uploaded = await uploadFileToDriveWithProgress(
+              `capsula_video_${baseId}_v${nextVersion}.${ext}`,
+              cleanMime,
+              file,
+              (pct) => setModalProg(true, pct, `Subiendo vídeo a Google Drive (${pct}%)...`),
+              targetFolder
+            );
+            if (!uploaded || !uploaded.id) {
+              throw new Error('Google Drive no confirmó la subida del vídeo.');
+            }
+            finalDriveId = uploaded.id;
+            finalDriveUrl = uploaded.webViewLink || buildGoogleDriveViewUrl(uploaded.id);
+            setModalProg(true, 100, 'Vídeo subido a Google Drive.');
+          }
+        }
+
+        if (cap) {
+          cap.videoDriveId = finalDriveId || null;
+          cap.videoDriveUrl = finalDriveUrl || '';
+          cap.videoMime = cleanMime;
+          cap.videoName = finalName;
+          cap.videoVersion = nextVersion;
+        }
+        if (entry) {
+          entry.capsuleVideoDriveId = finalDriveId || null;
+          entry.capsuleVideoDriveUrl = finalDriveUrl || null;
+          entry.capsuleVideoMime = (finalDriveId || finalDriveUrl || file) ? cleanMime : null;
+          entry.capsuleVideoName = finalName || null;
+          entry.capsuleVideoVersion = nextVersion;
+        }
+
+        // Actualizar caché local del vídeo si es un archivo recién subido
+        if (file && newLocalObjUrl) {
+          const cacheRec = { objectUrl: newLocalObjUrl, blob: file, mimeType: cleanMime, name: finalName };
+          const cacheKeys = [cap && String(cap.id), entry && String(entry.id), entry && entry.capsuleId && String(entry.capsuleId)].filter(Boolean);
+          cacheKeys.forEach((k) => {
+            const prevRec = capsuleLocalVideoCache.get(k);
+            if (prevRec && prevRec.objectUrl && prevRec.objectUrl !== newLocalObjUrl) {
+              try { URL.revokeObjectURL(prevRec.objectUrl); } catch (_) {}
+            }
+            capsuleLocalVideoCache.set(k, cacheRec);
+          });
+        } else if (!file) {
+          // Si se cambió por enlace o se quitó, limpiamos caché local previa para no reproducir el vídeo viejo
+          const cacheKeys = [cap && String(cap.id), entry && String(entry.id), entry && entry.capsuleId && String(entry.capsuleId)].filter(Boolean);
+          cacheKeys.forEach((k) => {
+            const prevRec = capsuleLocalVideoCache.get(k);
+            if (prevRec && prevRec.objectUrl) {
+              try { URL.revokeObjectURL(prevRec.objectUrl); } catch (_) {}
+            }
+            capsuleLocalVideoCache.delete(k);
+          });
+        }
+
+        await persistActiveCapsuleChanges({ audioChanged: false });
+        clearOldCapsuleVideoCache(prevDriveVidId);
+        await renderCapsuleModalVideoPlayer();
+        setModalProg(false, 0, '');
+        document.getElementById('capsuleVideoReplacePanel')?.classList.remove('open');
+
+        if (!file && !finalDriveId && !finalDriveUrl) {
+          showStatus('capsuleModalStatus', 'Vídeo quitado de la cápsula (se conservan el texto y el audio).', 'info');
+        } else if (file && !finalDriveId) {
+          showStatus('capsuleModalStatus', 'Vídeo guardado en este dispositivo. Conecta Google Drive en Ajustes para sincronizarlo con otros móviles.', 'info');
+        } else {
+          showStatus('capsuleModalStatus', 'Vídeo de la cápsula actualizado correctamente.', 'success');
+        }
+        return true;
+      } catch (err) {
+        if (cap && prevCap) {
+          cap.videoDriveId = prevCap.videoDriveId;
+          cap.videoDriveUrl = prevCap.videoDriveUrl;
+          cap.videoMime = prevCap.videoMime;
+          cap.videoName = prevCap.videoName;
+          cap.videoVersion = prevCap.videoVersion;
+        }
+        if (entry && prevEntry) {
+          entry.capsuleVideoDriveId = prevEntry.capsuleVideoDriveId;
+          entry.capsuleVideoDriveUrl = prevEntry.capsuleVideoDriveUrl;
+          entry.capsuleVideoMime = prevEntry.capsuleVideoMime;
+          entry.capsuleVideoName = prevEntry.capsuleVideoName;
+          entry.capsuleVideoVersion = prevEntry.capsuleVideoVersion;
+        }
+        saveState();
+        setModalProg(false, 0, '');
+        showStatus('capsuleModalStatus', `No se pudo actualizar el vídeo (se conserva el anterior): ${err.message || err}`, 'error');
+        return false;
+      }
+    }
+
+    document.getElementById('btnCapsuleUploadVideo')?.addEventListener('click', () => {
+      const inp = document.getElementById('capsuleModalVideoFileInput');
+      if (inp) { inp.value = ''; inp.click(); }
+    });
+
+    document.getElementById('capsuleModalVideoFileInput')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !activeCapsuleModalCtx) return;
+      try {
+        if (file.size <= 0) {
+          showStatus('capsuleModalStatus', 'El archivo de vídeo seleccionado está vacío.', 'error');
+          return;
+        }
+        await replaceActiveCapsuleVideo({
+          file,
+          mimeType: file.type || 'video/mp4',
+          name: file.name || 'video_capsula.mp4'
+        });
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('btnCapsuleApplyDriveVideo')?.addEventListener('click', async () => {
+      if (!activeCapsuleModalCtx) return;
+      const rawUrl = (document.getElementById('capsuleModalVideoDriveUrl')?.value || '').trim();
+      if (!rawUrl) {
+        showStatus('capsuleModalStatus', 'Pega un enlace de Google Drive o pulsa "Quitar vídeo" si deseas eliminarlo.', 'error');
+        return;
+      }
+      const parsedId = extractGoogleDriveFileId(rawUrl);
+      if (!parsedId && !isDirectPlayableVideoUrl(rawUrl) && !/^https?:\/\//i.test(rawUrl)) {
+        showStatus('capsuleModalStatus', 'Introduce un enlace válido de Google Drive (ej. https://drive.google.com/file/d/...).', 'error');
+        return;
+      }
+      await replaceActiveCapsuleVideo({
+        file: null,
+        driveId: parsedId || null,
+        driveUrl: parsedId ? buildGoogleDriveViewUrl(parsedId) : rawUrl,
+        mimeType: 'video/mp4',
+        name: parsedId ? 'Vídeo en Google Drive' : 'Enlace de vídeo'
+      });
+    });
+
+    document.getElementById('btnCapsuleRemoveVideo')?.addEventListener('click', async () => {
+      if (!activeCapsuleModalCtx) return;
+      await replaceActiveCapsuleVideo({ file: null, driveId: null, driveUrl: '', mimeType: 'video/mp4', name: '' });
     });
 
     document.getElementById('btnCapsuleUploadAudio')?.addEventListener('click', () => {
@@ -15887,6 +16522,176 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       if (prev) { prev.removeAttribute('src'); prev.style.display = 'none'; }
       if (clr) clr.style.display = 'none';
     });
+
+    // Vídeo opcional al crear una nueva Cápsula del Tiempo (archivo local -> Drive con progreso + enlace Drive secundario)
+    function setNewCapsuleVideoProgress(show, pct = 0, label = '') {
+      const wrap = document.getElementById('capVideoProgressWrap');
+      const fill = document.getElementById('capVideoProgressFill');
+      const text = document.getElementById('capVideoProgressText');
+      if (!wrap) return;
+      wrap.classList.toggle('open', Boolean(show));
+      if (fill) fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      if (text && label) text.textContent = label;
+    }
+
+    function renderNewCapsuleVideoPreviewUI() {
+      const wrap = document.getElementById('capVideoPreviewWrap');
+      const vidEl = document.getElementById('capVideoPreviewEl');
+      const metaEl = document.getElementById('capVideoMetaLabel');
+      const urlInput = document.getElementById('capVideoDriveUrl');
+      if (!wrap || !vidEl || !metaEl) return;
+
+      const v = pendingNewCapsuleVideo;
+      if (!v) {
+        wrap.classList.remove('open');
+        vidEl.pause();
+        vidEl.removeAttribute('src');
+        vidEl.style.display = 'none';
+        metaEl.textContent = '';
+        return;
+      }
+
+      wrap.classList.add('open');
+      if (v.objectUrl) {
+        vidEl.src = v.objectUrl;
+        vidEl.style.display = 'block';
+      } else {
+        vidEl.pause();
+        vidEl.removeAttribute('src');
+        vidEl.style.display = 'none';
+      }
+
+      const sizeMb = v.file ? ` (${(v.file.size / (1024 * 1024)).toFixed(1)} MB)` : '';
+      if (v.uploading) {
+        metaEl.textContent = `Subiendo "${v.name || 'vídeo'}"${sizeMb} a Google Drive...`;
+      } else if (v.driveId) {
+        metaEl.textContent = v.file
+          ? `✅ "${v.name || 'Vídeo'}"${sizeMb} subido a Google Drive y listo para sellar.`
+          : `✅ Enlace de Google Drive listo (ID: ${v.driveId.slice(0, 10)}...).`;
+      } else if (v.file) {
+        metaEl.textContent = `🎬 "${v.name || 'Vídeo'}"${sizeMb} listo en este dispositivo. Conecta Google Drive en Ajustes para subirlo a tu nube, o pega un enlace de Drive.`;
+      } else if (v.driveUrl) {
+        metaEl.textContent = `🔗 Enlace de vídeo listo: ${v.driveUrl}`;
+      }
+      if (urlInput && v.driveUrl && urlInput.value.trim() !== v.driveUrl) {
+        urlInput.value = v.driveUrl;
+      }
+    }
+
+    function resetPendingNewCapsuleVideo({ revokeObjectUrl = true } = {}) {
+      if (pendingNewCapsuleVideo && revokeObjectUrl && pendingNewCapsuleVideo.objectUrl) {
+        try { URL.revokeObjectURL(pendingNewCapsuleVideo.objectUrl); } catch (_) {}
+      }
+      pendingNewCapsuleVideo = null;
+      const urlInput = document.getElementById('capVideoDriveUrl');
+      if (urlInput) urlInput.value = '';
+      setNewCapsuleVideoProgress(false, 0, '');
+      renderNewCapsuleVideoPreviewUI();
+    }
+
+    const triggerNewCapsuleVideoPicker = () => {
+      const inp = document.getElementById('capVideoFileInput');
+      if (inp) { inp.value = ''; inp.click(); }
+    };
+    document.getElementById('btnCapUploadVideo')?.addEventListener('click', triggerNewCapsuleVideoPicker);
+    document.getElementById('btnCapReplaceVideo')?.addEventListener('click', triggerNewCapsuleVideoPicker);
+    document.getElementById('btnCapRemoveVideo')?.addEventListener('click', () => {
+      resetPendingNewCapsuleVideo({ revokeObjectUrl: true });
+      showStatus('capsuleStatus', 'Vídeo quitado del borrador.', 'info');
+    });
+
+    document.getElementById('capVideoFileInput')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        if (file.size <= 0) {
+          showStatus('capsuleStatus', 'El archivo de vídeo está vacío.', 'error');
+          return;
+        }
+        if (pendingNewCapsuleVideo && pendingNewCapsuleVideo.objectUrl) {
+          try { URL.revokeObjectURL(pendingNewCapsuleVideo.objectUrl); } catch (_) {}
+        }
+        const objUrl = URL.createObjectURL(file);
+        const cleanMime = cleanVideoMimeType(file.type || 'video/mp4');
+        pendingNewCapsuleVideo = {
+          file,
+          objectUrl: objUrl,
+          driveId: null,
+          driveUrl: '',
+          mimeType: cleanMime,
+          name: file.name || 'video_capsula.mp4',
+          uploading: false
+        };
+        const urlInput = document.getElementById('capVideoDriveUrl');
+        if (urlInput) urlInput.value = '';
+        renderNewCapsuleVideoPreviewUI();
+
+        if (driveToken && driveFolderId) {
+          pendingNewCapsuleVideo.uploading = true;
+          renderNewCapsuleVideoPreviewUI();
+          setNewCapsuleVideoProgress(true, 4, `Subiendo "${file.name}" a tu Google Drive (0%)...`);
+          const destination = document.getElementById('capDestination')?.value === 'private' ? 'private' : 'group';
+          const targetFolder = (destination === 'group' && state.familyGroup?.folderId) ? state.familyGroup.folderId : driveFolderId;
+          const ext = getVideoExtensionFromFile(file, cleanMime);
+          const uploaded = await uploadFileToDriveWithProgress(
+            `capsula_video_${Date.now()}.${ext}`,
+            cleanMime,
+            file,
+            (pct) => setNewCapsuleVideoProgress(true, pct, `Subiendo "${file.name}" a Google Drive (${pct}%)...`),
+            targetFolder
+          );
+          if (pendingNewCapsuleVideo && pendingNewCapsuleVideo.objectUrl === objUrl) {
+            pendingNewCapsuleVideo.uploading = false;
+            if (uploaded && uploaded.id) {
+              pendingNewCapsuleVideo.driveId = uploaded.id;
+              pendingNewCapsuleVideo.driveUrl = uploaded.webViewLink || buildGoogleDriveViewUrl(uploaded.id);
+              setNewCapsuleVideoProgress(true, 100, 'Vídeo subido a Google Drive correctamente.');
+              setTimeout(() => setNewCapsuleVideoProgress(false, 0, ''), 1800);
+              showStatus('capsuleStatus', 'Vídeo subido a tu Google Drive y listo para sellar la cápsula.', 'success');
+            } else {
+              setNewCapsuleVideoProgress(false, 0, '');
+              showStatus('capsuleStatus', 'No se pudo subir el vídeo a Google Drive. Queda en vista previa local o puedes reintentar.', 'error');
+            }
+            renderNewCapsuleVideoPreviewUI();
+          }
+        } else {
+          showStatus('capsuleStatus', 'Vista previa del vídeo lista. Conecta Google Drive en Ajustes para subirlo a la nube o pega un enlace de Drive.', 'info');
+        }
+      } catch (err) {
+        if (pendingNewCapsuleVideo) pendingNewCapsuleVideo.uploading = false;
+        setNewCapsuleVideoProgress(false, 0, '');
+        renderNewCapsuleVideoPreviewUI();
+        showStatus('capsuleStatus', `Error al subir el vídeo a Drive (se conserva la vista previa local): ${err.message || err}`, 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('capVideoDriveUrl')?.addEventListener('change', () => {
+      const rawUrl = (document.getElementById('capVideoDriveUrl')?.value || '').trim();
+      if (!rawUrl) {
+        if (pendingNewCapsuleVideo && !pendingNewCapsuleVideo.file) {
+          resetPendingNewCapsuleVideo({ revokeObjectUrl: true });
+        }
+        return;
+      }
+      const parsedId = extractGoogleDriveFileId(rawUrl);
+      if (pendingNewCapsuleVideo && pendingNewCapsuleVideo.driveUrl === rawUrl) return;
+      if (pendingNewCapsuleVideo && pendingNewCapsuleVideo.objectUrl) {
+        try { URL.revokeObjectURL(pendingNewCapsuleVideo.objectUrl); } catch (_) {}
+      }
+      pendingNewCapsuleVideo = {
+        file: null,
+        objectUrl: null,
+        driveId: parsedId || null,
+        driveUrl: parsedId ? buildGoogleDriveViewUrl(parsedId) : rawUrl,
+        mimeType: 'video/mp4',
+        name: parsedId ? 'Vídeo en Google Drive' : 'Enlace de vídeo',
+        uploading: false
+      };
+      setNewCapsuleVideoProgress(false, 0, '');
+      renderNewCapsuleVideoPreviewUI();
+    });
     document.getElementById('capTitle')?.addEventListener('blur', () => {
       const themeSel = document.getElementById('capTheme');
       const titleVal = document.getElementById('capTitle')?.value || '';
@@ -15921,6 +16726,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         capsuleTitle: cap.title,
         capsuleRecipient: cap.recipient,
         capsuleBgPhoto: cap.bgPhotoDataUrl || '',
+        capsuleVideoDriveId: cap.videoDriveId || null,
+        capsuleVideoDriveUrl: cap.videoDriveUrl || null,
+        capsuleVideoMime: cap.videoMime || 'video/mp4',
+        capsuleVideoName: cap.videoName || null,
+        capsuleVideoVersion: Number(cap.videoVersion) || 1,
         favorite: true,
         reactions: {},
         dadReactions: {},
@@ -16047,6 +16857,38 @@ FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
         }
 
         const selectedTheme = normalizeCapsuleTheme(document.getElementById('capTheme')?.value, title);
+        const manualVidUrl = (document.getElementById('capVideoDriveUrl')?.value || '').trim();
+        let capVideoDriveId = pendingNewCapsuleVideo?.driveId || extractGoogleDriveFileId(manualVidUrl) || null;
+        let capVideoDriveUrl = pendingNewCapsuleVideo?.driveUrl || (capVideoDriveId ? buildGoogleDriveViewUrl(capVideoDriveId) : manualVidUrl);
+        const capVideoMime = pendingNewCapsuleVideo?.mimeType || 'video/mp4';
+        const capVideoName = pendingNewCapsuleVideo?.name || (capVideoDriveId ? 'Vídeo en Google Drive' : '');
+
+        if (pendingNewCapsuleVideo?.uploading) {
+          showStatus('capsuleStatus', 'Espera unos segundos a que termine la subida del vídeo a Google Drive antes de sellar.', 'info');
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+          return;
+        }
+
+        if (pendingNewCapsuleVideo?.file && !capVideoDriveId && driveToken && driveFolderId) {
+          btn.textContent = 'Subiendo vídeo a Drive...';
+          const targetFolder = (destination === 'group' && state.familyGroup?.folderId) ? state.familyGroup.folderId : driveFolderId;
+          const ext = getVideoExtensionFromFile(pendingNewCapsuleVideo.file, capVideoMime);
+          setNewCapsuleVideoProgress(true, 4, 'Subiendo vídeo a Google Drive (0%)...');
+          const uploaded = await uploadFileToDriveWithProgress(
+            `capsula_video_${capId}.${ext}`,
+            capVideoMime,
+            pendingNewCapsuleVideo.file,
+            (pct) => setNewCapsuleVideoProgress(true, pct, `Subiendo vídeo a Google Drive (${pct}%)...`),
+            targetFolder
+          ).catch(() => null);
+          setNewCapsuleVideoProgress(false, 0, '');
+          if (uploaded && uploaded.id) {
+            capVideoDriveId = uploaded.id;
+            capVideoDriveUrl = uploaded.webViewLink || buildGoogleDriveViewUrl(uploaded.id);
+          }
+        }
+
         const cap = normalizeTimeCapsule({
           id: capId,
           destination,
@@ -16061,9 +16903,23 @@ FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
           audioMime: 'audio/mpeg',
           audioVersion: 1,
           driveAudioId,
+          videoDriveId: capVideoDriveId,
+          videoDriveUrl: capVideoDriveUrl,
+          videoMime: capVideoMime,
+          videoName: capVideoName,
+          videoVersion: 1,
           opened: false,
           createdAt: new Date().toISOString()
         });
+
+        if (pendingNewCapsuleVideo?.file && pendingNewCapsuleVideo?.objectUrl) {
+          capsuleLocalVideoCache.set(String(cap.id), {
+            objectUrl: pendingNewCapsuleVideo.objectUrl,
+            blob: pendingNewCapsuleVideo.file,
+            mimeType: capVideoMime,
+            name: capVideoName
+          });
+        }
 
         state.essence.timeCapsules = Array.isArray(state.essence.timeCapsules) ? state.essence.timeCapsules : [];
         state.essence.timeCapsules.push(cap);
@@ -16078,6 +16934,7 @@ FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
         const bgClr = document.getElementById('btnCapClearBgPhoto');
         if (bgPrev) { bgPrev.removeAttribute('src'); bgPrev.style.display = 'none'; }
         if (bgClr) bgClr.style.display = 'none';
+        resetPendingNewCapsuleVideo({ revokeObjectUrl: false });
 
         renderTimeCapsulesUI();
         checkReadyTimeCapsulesBanner();
@@ -18497,6 +19354,48 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
       return data.id || null;
     }
 
+    function uploadFileToDriveWithProgress(filename, mimeType, blob, onProgress = null, customFolderId = null) {
+      return new Promise((resolve, reject) => {
+        const targetParent = customFolderId || driveFolderId;
+        if (!driveToken || !targetParent) {
+          reject(new Error('Conecta tu Google Drive en Ajustes para subir el vídeo.'));
+          return;
+        }
+        const metadata = { name: filename, parents: [targetParent] };
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+        form.append('file', blob);
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id,webViewLink');
+        xhr.setRequestHeader('Authorization', 'Bearer ' + driveToken);
+
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable && typeof onProgress === 'function') {
+            const pct = Math.min(99, Math.max(1, Math.round((ev.loaded / ev.total) * 100)));
+            onProgress(pct);
+          }
+        };
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              const parsed = JSON.parse(xhr.responseText || '{}');
+              if (typeof onProgress === 'function') onProgress(100);
+              resolve({ id: parsed.id || null, webViewLink: parsed.webViewLink || '' });
+            } catch (_) {
+              reject(new Error('Respuesta inesperada de Google Drive al subir el vídeo.'));
+            }
+          } else if (xhr.status === 401) {
+            reject(new Error('Tu sesión de Google Drive ha caducado. Reconecta Drive en Ajustes e inténtalo de nuevo.'));
+          } else {
+            reject(new Error(`Error de Google Drive (${xhr.status}) al subir el vídeo.`));
+          }
+        };
+        xhr.onerror = () => reject(new Error('Error de red al subir el vídeo a Google Drive.'));
+        xhr.send(form);
+      });
+    }
+
     async function fetchDriveMediaUrl(fileId, mimeType) {
       if (!fileId || !driveToken) return null;
       if (driveBlobCache.has(fileId)) return driveBlobCache.get(fileId);
@@ -18507,6 +19406,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
       driveBlobCache.set(fileId, objUrl);
       return objUrl;
     }
+    const fetchDriveBlobUrl = fetchDriveMediaUrl;
 
     async function syncBidirectionalDrive() {
       if (!driveToken || !driveFolderId) return;
@@ -18559,12 +19459,22 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
         }
       }
 
-      // 1c. Subir audios de Cápsulas del Tiempo que aún no tengan respaldo en Drive
+      // 1c. Subir audios y vídeos locales pendientes de Cápsulas del Tiempo que aún no tengan respaldo en Drive
       for (const cap of (state.essence.timeCapsules || [])) {
         if (cap.audioBase64 && !cap.driveAudioId) {
           const cid = await uploadFileToDrive(`capsula_${cap.id}.mp3`, 'audio/mpeg', cap.audioBase64, true).catch(() => null);
           if (cid) {
             cap.driveAudioId = cid;
+            uploadedPending = true;
+          }
+        }
+        const localCapVid = capsuleLocalVideoCache.get(String(cap.id));
+        if (localCapVid && localCapVid.blob && !cap.videoDriveId) {
+          const ext = getVideoExtensionFromFile(localCapVid.name || '', localCapVid.mimeType);
+          const vidRes = await uploadFileToDriveWithProgress(`capsula_video_${cap.id}.${ext}`, localCapVid.mimeType || 'video/mp4', localCapVid.blob, null).catch(() => null);
+          if (vidRes && vidRes.id) {
+            cap.videoDriveId = vidRes.id;
+            cap.videoDriveUrl = vidRes.webViewLink || buildGoogleDriveViewUrl(vidRes.id);
             uploadedPending = true;
           }
         }
@@ -20769,6 +21679,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
         const capRecipient = entry.capsuleRecipient || 'Toda la familia';
         const themeMeta = getCapsuleThemeMeta(normalizeCapsuleTheme(entry.capsuleTheme, capTitle));
         const hasCapAudio = Boolean(entry.audioBase64 || entry.driveAudioId);
+        const hasCapVideo = Boolean(entry.capsuleVideoDriveId || entry.capsuleVideoDriveUrl || capsuleLocalVideoCache.has(String(entry.id)) || (entry.capsuleId && capsuleLocalVideoCache.has(String(entry.capsuleId))));
         const dadReactionsHtml = buildReactionsRowHtml(entry, 'dad');
         html += `
           <div class="capsule-envelope-wrap" data-entry-id="${safeId}" data-bubble-side="dad">
@@ -20777,7 +21688,7 @@ Devuelve la memoria actualizada (máximo 15-20 líneas breves y factuales, prior
               <div class="capsule-envelope-seal" aria-hidden="true">${themeMeta.sealHtml}</div>
               <div class="capsule-occasion-pill">${themeMeta.badgeHtml}</div>
               <div class="capsule-envelope-title">${escapeHtml(capTitle)}</div>
-              <p class="capsule-envelope-sub">De ${dadLabel} para ${escapeHtml(capRecipient)}${hasCapAudio ? ' · &#127908; Con voz' : ''}</p>
+              <p class="capsule-envelope-sub">De ${dadLabel} para ${escapeHtml(capRecipient)}${hasCapAudio ? ' · &#127908; Con voz' : ''}${hasCapVideo ? ' · &#127916; Con vídeo' : ''}</p>
               <span class="capsule-envelope-cta">&#10024; Tocar para abrir el sobre</span>
               ${dadReactionsHtml}
               <div class="capsule-envelope-footer">
