@@ -6294,11 +6294,17 @@
         <p class="hint-small" style="margin-top:2px;">Si no eliges foto específica, se usará automáticamente el retrato de Papá desenfocado y oscurecido para alto contraste.</p>
 
         <label for="capMessage">Mensaje de Papá</label>
-        <textarea id="capMessage" rows="3" placeholder="Escribe el mensaje o pulsa el botón dorado para redactarlo con IA con su forma de hablar..."></textarea>
+        <textarea id="capMessage" rows="4" placeholder="Escribe el mensaje o pulsa el botón dorado para redactarlo con IA con su forma de hablar..."></textarea>
 
-        <button type="button" class="btn btn-secondary" id="btnGenerateCapsuleAI" style="padding:9px 12px; font-size:0.84rem; margin-bottom:10px;">
-          &#10024; Redactar mensaje con IA (estilo de Papá)
-        </button>
+        <div class="btn-group row" style="margin-bottom:10px; gap:8px;">
+          <button type="button" class="btn btn-secondary" id="btnGenerateCapsuleAI" style="padding:9px 10px; font-size:0.82rem;">
+            &#10024; Redactar con IA (pausado)
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnPrepareCapDraftFish" style="padding:9px 10px; font-size:0.82rem;">
+            &#127897;&#65039; Preparar para Fish Audio
+          </button>
+        </div>
+        <p class="hint-small" style="margin-top:-4px; margin-bottom:10px;">El formato pausado usa frases cortas, punto y aparte, comas para respirar y siempre tres puntos (...) para que Fish Audio hable despacio y sin acelerar.</p>
 
         <label style="display:flex; align-items:center; gap:8px; font-size:0.83rem; font-weight:500; margin-bottom:12px; cursor:pointer;">
           <input type="checkbox" id="capPregenAudioChk" style="width:auto; margin:0;" />
@@ -7177,9 +7183,10 @@
 
         <div id="capsuleModalLetter" class="capsule-reveal-letter"></div>
 
-        <!-- Botones de reedición de texto, copia limpia para Fish Audio y fondo -->
+        <!-- Botones de reedición de texto, preparación pausada para Fish Audio, copia limpia y fondo -->
         <div class="capsule-tools-row">
           <button type="button" class="capsule-tool-pill" id="btnCapsuleEditText">&#9999;&#65039; Editar texto</button>
+          <button type="button" class="capsule-tool-pill" id="btnCapsulePrepareFish" title="Limpia errores de transcripción, aplica frases cortas, comas, saltos de línea y pausas (...) y copia para Fish Audio">&#127897;&#65039; Preparar para Fish Audio</button>
           <button type="button" class="capsule-tool-pill" id="btnCapsuleCopyClean">&#128203; Copiar texto limpio</button>
           <button type="button" class="capsule-tool-pill" id="btnCapsuleChangeBgPhoto" title="Asociar o cambiar foto de fondo con desenfoque">&#128444; Foto de fondo</button>
           <input type="file" id="capsuleModalBgPhotoInput" accept="image/*" style="display:none" />
@@ -7188,7 +7195,10 @@
         <!-- Panel inline de reedición de texto -->
         <div id="capsuleEditTextWrap" class="capsule-edit-box">
           <label for="capsuleEditTextInput" style="color:#f3d599; font-size:0.8rem; margin-bottom:5px; display:block;">Corrige la transcripción o el mensaje sin borrar la cápsula:</label>
-          <textarea id="capsuleEditTextInput" rows="4"></textarea>
+          <textarea id="capsuleEditTextInput" rows="5"></textarea>
+          <div style="display:flex; justify-content:flex-end; margin-bottom:7px;">
+            <button type="button" class="capsule-tool-pill" id="btnCapsuleFormatEditBox" style="font-size:0.74rem; padding:4px 10px;">&#127897;&#65039; Aplicar ritmado pausado y copiar</button>
+          </div>
           <div class="btn-group row">
             <button type="button" class="btn btn-secondary" id="btnCapsuleCancelTextEdit" style="padding:8px 10px; font-size:0.82rem;">Cancelar</button>
             <button type="button" class="btn btn-primary" id="btnCapsuleSaveTextEdit" style="padding:8px 10px; font-size:0.82rem;">&#128190; Guardar texto</button>
@@ -14851,21 +14861,181 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       return { key: 'general', label: 'General', badgeHtml: '&#10024; General', sealHtml: '&#9993;&#65039;', modalIconHtml: '&#10024;&#9993;&#65039;&#10024;' };
     }
 
-    function cleanTextForFishAudio(rawText) {
+    function getKnownFamilyFirstNames() {
+      const stopWords = new Set(['el', 'la', 'los', 'las', 'de', 'del', 'mi', 'mis', 'tu', 'tus', 'su', 'sus', 'un', 'una', 'toda', 'todo', 'todos', 'todas', 'familia', 'familiar']);
+      const names = new Set();
+      const addFromStr = (str) => {
+        String(str || '').split(/[\s,;/()]+/).forEach((tok) => {
+          const clean = tok.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ'-]/g, '');
+          if (clean.length >= 2 && !stopWords.has(clean.toLowerCase())) {
+            names.add(clean);
+          }
+        });
+      };
+      (state.essence?.familyMembers || []).forEach(m => addFromStr(m && m.name));
+      (state.essence?.speakerProfiles || []).forEach(p => addFromStr(p && p.name));
+      const recInput = document.getElementById('capRecipient');
+      if (recInput && recInput.value) addFromStr(recInput.value);
+      return Array.from(names).sort((a, b) => b.length - a.length);
+    }
+
+    function escapeRegExpStr(str) {
+      return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function formatCapsuleTextForFishAudio(rawText) {
       let txt = String(rawText || '');
+      if (!txt.trim()) return '';
+
+      const ELLIPSIS_TOKEN = '__FISH_ELLIPSIS__';
+      const ABBR_LIST = ['Sr.', 'Sra.', 'Dr.', 'Dra.', 'Ud.', 'Uds.'];
+
+      // 1. Limpieza de errores de transcripción y markdown
       txt = txt
+        .replace(/\r\n?/g, '\n')
+        .replace(/[\u200B-\u200D\uFEFF]/g, '')
         .replace(/[*_`~#]+/g, '')
-        .replace(/\u2026+/g, '.')
-        .replace(/\.{2,}/g, '.')
+        // Normalizar puntos suspensivos: siempre exactamente 3 puntos (...), nunca dobles (..) ni 4+
+        .replace(/\u2026+/g, ELLIPSIS_TOKEN)
+        .replace(/\.{2,}/g, ELLIPSIS_TOKEN)
+        .replace(/\.\s+\.\s+\./g, ELLIPSIS_TOKEN)
+        .replace(new RegExp(`(?:${ELLIPSIS_TOKEN}|\\.)*${ELLIPSIS_TOKEN}(?:${ELLIPSIS_TOKEN}|\\.)*`, 'g'), ELLIPSIS_TOKEN)
         .replace(/,{2,}/g, ',')
         .replace(/!{2,}/g, '!')
         .replace(/\?{2,}/g, '?')
+        .replace(/([,;:])\s*\./g, '.')
+        .replace(/\.\s*([,;:])/g, '$1')
+        // Corregir palabras funcionales duplicadas por error de dictado (ej. "el el", "que que")
+        .replace(/\b(el|la|los|las|de|del|que|en|y|a|un|una|con|por|para|al|su|sus|mi|mis|tu|tus|te|me|se|nos|os)\s+\1\b/gi, '$1')
+        // Espacios limpios alrededor de signos
         .replace(/\s+([.,;:!?])/g, '$1')
-        .replace(/([.,;:!?])([^\s\n\r"'»)\]])/g, '$1 $2')
+        .replace(/([¿¡])\s+/g, '$1')
+        .replace(new RegExp(`\\s*${ELLIPSIS_TOKEN}`, 'g'), ELLIPSIS_TOKEN)
+        .replace(new RegExp(`${ELLIPSIS_TOKEN}\\s*\\.`, 'g'), ELLIPSIS_TOKEN)
+        .replace(new RegExp(`${ELLIPSIS_TOKEN}([^\\s\\n"'»)\\],;:!?])`, 'g'), `${ELLIPSIS_TOKEN} $1`)
+        .replace(/([,;:])([^\s\n"'»)\]])/g, '$1 $2')
+        .replace(/([!?])([^\s\n"'»)\],;.!?])/g, '$1 $2')
+        .replace(/(?<!\d)\.([^\s\n\d"'»)\],;.!?])/g, '. $1')
         .replace(/[ \t]{2,}/g, ' ')
+        .trim();
+
+      // Proteger abreviaturas comunes para no cortar líneas en ellas
+      ABBR_LIST.forEach((abbr, idx) => {
+        txt = txt.replace(new RegExp(`\\b${escapeRegExpStr(abbr)}`, 'g'), `__FISH_ABBR_${idx}__`);
+      });
+
+      // 2. Separar nombres conocidos y vocativos con comas (,) para respiración natural
+      const knownNames = getKnownFamilyFirstNames();
+      if (knownNames.length >= 2) {
+        const namesAlt = knownNames.map(escapeRegExpStr).join('|');
+        const adjNamesRe = new RegExp(`\\b(${namesAlt})\\s+(${namesAlt})\\b`, 'g');
+        for (let pass = 0; pass < 4; pass++) {
+          const next = txt.replace(adjNamesRe, (m, n1, n2) => (n1.toLowerCase() === n2.toLowerCase() ? n1 : `${n1}, ${n2}`));
+          if (next === txt) break;
+          txt = next;
+        }
+      }
+
+      const greetingRe = /\b(Hola|Buenos d[ií]as|Buenas tardes|Buenas noches|Feliz Navidad|Felices fiestas|Feliz cumplea[nñ]os|Felicidades|Oye|Mira|Escucha)\s+(?=(?:[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+|familia|hijo|hija|hijos|hijas|cari[nñ]o|amor|coraz[oó]n|chicos|chicas|ni[nñ]o|ni[nñ]a|todos|todas)\b)/gi;
+      txt = txt.replace(greetingRe, '$1, ');
+
+      // 3. Frases cortas y saltos de línea (punto y aparte) entre ideas para reiniciar el ritmo
+      const rawParagraphs = txt.split(/\n+/).map(p => p.trim()).filter(Boolean);
+      const pacedLines = [];
+
+      const softenAndBreakClause = (sentence) => {
+        let s = sentence.trim();
+        if (!s) return [];
+
+        // Añadir coma suave ante conectores de respiración en frases medianas/largas
+        if (s.length > 68) {
+          s = s.replace(/([^,;:¿¡\n])\s+(pero|porque|aunque|mientras|así que|por eso|sin embargo|además)\b/gi, '$1, $2');
+        }
+
+        // Si la frase supera ~100 caracteres, dividirla en ideas cortas (punto y aparte)
+        if (s.length > 100) {
+          const mid = Math.floor(s.length / 2);
+          const breakRe = /,\s+(?:y|pero|porque|aunque|que|mientras|así que|por eso)\s+|;\s+|\s+y\s+(?=(?:quiero|recuerda|no olvides|que|siempre|espero)\b)/gi;
+          let bestMatch = null;
+          let bestDist = Infinity;
+          let m;
+          while ((m = breakRe.exec(s)) !== null) {
+            const idx = m.index;
+            if (idx >= 30 && idx <= s.length - 24) {
+              const dist = Math.abs(idx - mid);
+              if (dist < bestDist) {
+                bestDist = dist;
+                bestMatch = m;
+              }
+            }
+          }
+          if (bestMatch) {
+            const left = s.slice(0, bestMatch.index).trim().replace(/[,;:]$/, '');
+            const cutOffset = (bestMatch[0].startsWith(',') || bestMatch[0].startsWith(';')) ? 1 : 0;
+            const rightRaw = s.slice(bestMatch.index + cutOffset).trim();
+            const rightCap = rightRaw.replace(/^([a-záéíóúüñ])/, (ch) => ch.toUpperCase());
+            const leftEnded = /[.!?]$/.test(left) || left.endsWith(ELLIPSIS_TOKEN) ? left : `${left}.`;
+            return [...softenAndBreakClause(leftEnded), ...softenAndBreakClause(rightCap)];
+          }
+        }
+
+        return [s];
+      };
+
+      for (const para of rawParagraphs) {
+        // Dividir por fin de frase (. ! ?) o por puntos suspensivos seguidos de mayúscula / ¿ / ¡
+        const splitRegex = new RegExp(`((?:${ELLIPSIS_TOKEN}|(?<!\\d)[.!?])["'»)\\]]*)\\s+(?=[A-ZÁÉÍÓÚÜÑ¿¡0-9])`, 'g');
+        const preparedPara = para.replace(splitRegex, '$1\n');
+        const sentences = preparedPara.split('\n').map(s => s.trim()).filter(Boolean);
+        for (const sent of sentences) {
+          const parts = softenAndBreakClause(sent);
+          parts.forEach(p => {
+            if (p) pacedLines.push(p);
+          });
+        }
+      }
+
+      let finalTxt = pacedLines.join('\n\n');
+
+      // Restaurar abreviaturas y puntos suspensivos reales (...)
+      ABBR_LIST.forEach((abbr, idx) => {
+        finalTxt = finalTxt.replace(new RegExp(`__FISH_ABBR_${idx}__`, 'g'), abbr);
+      });
+      finalTxt = finalTxt
+        .replace(new RegExp(ELLIPSIS_TOKEN, 'g'), '...')
+        // Garantía estricta: nunca dobles puntos (..) ni 4+ puntos (....)
+        .replace(/\.{4,}/g, '...')
+        .replace(/(?<!\.)\.\.(?!\.)/g, '...')
+        .replace(/\s+\.{3}/g, '...')
+        .replace(/,{2,}/g, ',')
+        .replace(/[ \t]+\n/g, '\n')
+        .replace(/\n[ \t]+/g, '\n')
         .replace(/\n{3,}/g, '\n\n')
         .trim();
-      return txt;
+
+      return finalTxt;
+    }
+
+    function cleanTextForFishAudio(rawText) {
+      return formatCapsuleTextForFishAudio(rawText);
+    }
+
+    async function copyTextToClipboardSafe(text) {
+      const value = String(text || '');
+      if (!value) return false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(value);
+        return true;
+      }
+      const tmp = document.createElement('textarea');
+      tmp.value = value;
+      tmp.style.position = 'fixed';
+      tmp.style.opacity = '0';
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      tmp.remove();
+      return true;
     }
 
     function isEntryTimeCapsule(entry) {
@@ -15501,24 +15671,51 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       }
     });
 
+    async function handlePrepareActiveCapsuleForFishAudio() {
+      const data = getActiveCapsuleRecordData();
+      if (!data) return;
+      const wrap = document.getElementById('capsuleEditTextWrap');
+      const ta = document.getElementById('capsuleEditTextInput');
+      const isEditing = Boolean(wrap && wrap.classList.contains('open') && ta);
+      const sourceText = isEditing ? ta.value : data.message;
+      const formatted = formatCapsuleTextForFishAudio(sourceText);
+      if (!formatted) {
+        showStatus('capsuleModalStatus', 'No hay texto que preparar para Fish Audio.', 'error');
+        return;
+      }
+      try {
+        if (isEditing) {
+          ta.value = formatted;
+        } else if (activeCapsuleModalCtx && formatted !== data.message) {
+          const { cap, entry } = activeCapsuleModalCtx;
+          if (cap) cap.message = formatted;
+          if (entry) entry.replyText = formatted;
+          document.getElementById('capsuleModalLetter').textContent = formatted;
+          await persistActiveCapsuleChanges({ audioChanged: false });
+        }
+        await copyTextToClipboardSafe(formatted);
+        showStatus(
+          'capsuleModalStatus',
+          isEditing
+            ? 'Texto limpiado, ritmado para voz pausada y copiado. Pulsa "Guardar texto" si quieres dejarlo fijo en la cápsula.'
+            : 'Texto limpiado, ritmado para Fish Audio (frases cortas, comas, saltos de línea y ...) y copiado al portapapeles.',
+          'success'
+        );
+      } catch (err) {
+        showStatus('capsuleModalStatus', err.message || 'Se aplicó el formato pausado, pero no se pudo copiar al portapapeles.', 'error');
+      }
+    }
+
+    document.getElementById('btnCapsulePrepareFish')?.addEventListener('click', handlePrepareActiveCapsuleForFishAudio);
+    document.getElementById('btnCapsuleFormatEditBox')?.addEventListener('click', handlePrepareActiveCapsuleForFishAudio);
+
     document.getElementById('btnCapsuleCopyClean')?.addEventListener('click', async () => {
       const data = getActiveCapsuleRecordData();
       if (!data || !data.message) return;
-      const clean = cleanTextForFishAudio(data.message);
+      const clean = formatCapsuleTextForFishAudio(data.message);
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(clean);
-        } else {
-          const tmp = document.createElement('textarea');
-          tmp.value = clean;
-          tmp.style.position = 'fixed';
-          tmp.style.opacity = '0';
-          document.body.appendChild(tmp);
-          tmp.select();
-          document.execCommand('copy');
-          tmp.remove();
-        }
-        showStatus('capsuleModalStatus', 'Texto limpio copiado (sin dobles puntos ni errores, listo para Fish Audio).', 'success');
+        await copyTextToClipboardSafe(clean);
+        showStatus('capsuleModalStatus', 'Texto limpio y pausado copiado (sin dobles puntos ni errores, listo para Fish Audio).', 'success');
       } catch (_) {
         showStatus('capsuleModalStatus', 'No se pudo copiar automáticamente al portapapeles.', 'error');
       }
@@ -15764,6 +15961,24 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       showStatus('diarioStatus', `Sobre celestial "${cap.title}" guardado en ${isGroupTarget ? getGroupDisplayName() : 'tu Chat Privado'}.`, 'success');
     });
 
+    document.getElementById('btnPrepareCapDraftFish')?.addEventListener('click', async () => {
+      const ta = document.getElementById('capMessage');
+      const raw = (ta ? ta.value : '').trim();
+      if (!raw) {
+        showStatus('capsuleStatus', 'Escribe o redacta primero el mensaje de la cápsula antes de prepararlo para Fish Audio.', 'error');
+        if (ta) ta.focus();
+        return;
+      }
+      const formatted = formatCapsuleTextForFishAudio(raw);
+      if (ta) ta.value = formatted;
+      try {
+        await copyTextToClipboardSafe(formatted);
+        showStatus('capsuleStatus', 'Borrador limpiado, ritmado para voz pausada (frases cortas, punto y aparte, comas y ...) y copiado para Fish Audio.', 'success');
+      } catch (_) {
+        showStatus('capsuleStatus', 'Borrador formateado para Fish Audio (no se pudo copiar automáticamente al portapapeles).', 'info');
+      }
+    });
+
     document.getElementById('btnGenerateCapsuleAI').addEventListener('click', async () => {
       const recipient = document.getElementById('capRecipient').value.trim() || 'toda la familia';
       const title = document.getElementById('capTitle').value.trim() || 'un día muy especial';
@@ -15777,10 +15992,15 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       btn.disabled = true;
       btn.textContent = 'Redactando con su estilo...';
       try {
-        const prompt = `Escribe una Cápsula del Tiempo emotiva, cercana y natural en primera persona dirigida a ${recipient} para la ocasión "${title}"${openDate ? ` (que abrirá el ${formatIsoToSpanishDate(openDate)})` : ''}. Hazlo cálido y auténtico en 3 a 5 frases con tu forma real de hablar.`;
+        const prompt = `Escribe una Cápsula del Tiempo emotiva, cercana y natural en primera persona dirigida a ${recipient} para la ocasión "${title}"${openDate ? ` (que abrirá el ${formatIsoToSpanishDate(openDate)})` : ''}.
+FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
+- Escribe frases cortas y cálidas (4 a 6 ideas) separadas por saltos de línea (punto y aparte) para que la voz respire despacio y no acelere.
+- Separa nombres, vocativos y enumeraciones con comas (,).
+- Usa siempre exactamente tres puntos (...) para pausas emocionales; NUNCA uses dobles puntos (..).
+- Sin asteriscos, sin listas ni símbolos raros; solo texto natural con tu forma real de hablar.`;
         const generated = await generateDadReply(prompt, null, null);
-        document.getElementById('capMessage').value = generated;
-        showStatus('capsuleStatus', 'Mensaje redactado con su estilo. Puedes revisarlo y pulsar "Sellar Cápsula del Tiempo".', 'success');
+        document.getElementById('capMessage').value = formatCapsuleTextForFishAudio(generated);
+        showStatus('capsuleStatus', 'Mensaje redactado con ritmo pausado para Fish Audio. Puedes revisarlo, copiarlo o pulsar "Sellar Cápsula del Tiempo".', 'success');
       } catch (err) {
         showStatus('capsuleStatus', err.message || 'No se pudo generar el mensaje con IA.', 'error');
       } finally {
@@ -15819,8 +16039,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
         if (pregenAudio && state.settings.fishKey && state.settings.fishVoiceId) {
           btn.textContent = 'Pregenerando su voz...';
-          showStatus('capsuleStatus', 'Generando el audio de la cápsula con Fish Audio...', 'info', false);
-          audioBase64 = await generateFishVoiceBase64(message);
+          showStatus('capsuleStatus', 'Generando el audio de la cápsula con Fish Audio (voz pausada)...', 'info', false);
+          audioBase64 = await generateFishVoiceBase64(formatCapsuleTextForFishAudio(message));
           if (driveToken && driveFolderId && audioBase64) {
             driveAudioId = await uploadFileToDrive(`capsula_${capId}.mp3`, 'audio/mpeg', audioBase64, true).catch(() => null);
           }
