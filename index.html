@@ -7173,7 +7173,15 @@
     const STORAGE_KEY = 'eternity_app_data_v3';
     const DRIVE_SESSION_STORAGE_KEY = 'eternity_drive_session_v1';
     const DRIVE_FOLDER_NAME = 'Eternity_Diario';
-    const GOOGLE_OAUTH_CLIENT_ID = '407364493237-bim91jkhs25t3kjk9p23b615lndpdtsl.apps.googleusercontent.com'; // Google OAuth Client ID por defecto (editable en Ajustes)
+    const GOOGLE_OAUTH_CLIENT_ID = '398792964551-j1cdacpqg61k9pfeje0qg5go1pvg4nke.apps.googleusercontent.com'; // Google OAuth Client ID público (sin client_secret)
+    const LEGACY_GOOGLE_OAUTH_CLIENT_IDS = new Set([
+      '407364493237-bim91jkhs25t3kjk9p23b615lndpdtsl.apps.googleusercontent.com'
+    ]);
+    function normalizeGoogleClientId(rawId) {
+      const clean = String(rawId || '').trim();
+      if (!clean || LEGACY_GOOGLE_OAUTH_CLIENT_IDS.has(clean)) return GOOGLE_OAUTH_CLIENT_ID;
+      return clean;
+    }
     const NATIVE_OAUTH_REDIRECT_URI = 'https://mensey29.github.io/eternity/oauth-callback.html';
     const NATIVE_OAUTH_SCHEME = 'com.eternity.diario://oauth-callback';
 
@@ -7704,7 +7712,7 @@
             settings: {
               ...state.settings,
               ...(parsed.settings || {}),
-              googleClientId: (parsed.settings?.googleClientId || GOOGLE_OAUTH_CLIENT_ID || '').trim(),
+              googleClientId: normalizeGoogleClientId(parsed.settings?.googleClientId),
               textOnlyMode: Boolean(parsed.settings?.textOnlyMode),
               celestialSoundType: normalizeCelestialSoundType(parsed.settings?.celestialSoundType),
               celestialSoundVolume: normalizeCelestialSoundVolume(parsed.settings?.celestialSoundVolume)
@@ -13142,7 +13150,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       state.settings.geminiKey = document.getElementById('geminiKey').value.trim();
       state.settings.fishKey = document.getElementById('fishKey').value.trim();
       state.settings.fishVoiceId = document.getElementById('fishVoiceId').value.trim();
-      state.settings.googleClientId = document.getElementById('googleClientId').value.trim() || GOOGLE_OAUTH_CLIENT_ID;
+      state.settings.googleClientId = normalizeGoogleClientId(document.getElementById('googleClientId').value);
       const textOnlyChk = document.getElementById('toggleTextOnlySettings');
       if (textOnlyChk) state.settings.textOnlyMode = Boolean(textOnlyChk.checked);
       saveState();
@@ -15236,7 +15244,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           geminiKey: document.getElementById('geminiKey').value.trim() || state.settings.geminiKey || '',
           fishKey: document.getElementById('fishKey').value.trim() || state.settings.fishKey || '',
           fishVoiceId: document.getElementById('fishVoiceId').value.trim() || state.settings.fishVoiceId || '',
-          googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID,
+          googleClientId: normalizeGoogleClientId(document.getElementById('googleClientId').value || state.settings.googleClientId),
           textOnlyMode: Boolean(state.settings.textOnlyMode),
           celestialSoundType: normalizeCelestialSoundType(state.settings.celestialSoundType),
           celestialSoundVolume: normalizeCelestialSoundVolume(state.settings.celestialSoundVolume)
@@ -15350,7 +15358,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
               ...state.settings,
               ...data.settings,
               geminiKey: (data.settings.geminiKey || '').trim() || state.settings.geminiKey || '',
-              googleClientId: (data.settings.googleClientId || '').trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID,
+              googleClientId: normalizeGoogleClientId(data.settings.googleClientId || state.settings.googleClientId),
               textOnlyMode: data.settings.textOnlyMode !== undefined ? Boolean(data.settings.textOnlyMode) : Boolean(state.settings.textOnlyMode),
               celestialSoundType: data.settings.celestialSoundType !== undefined
                 ? normalizeCelestialSoundType(data.settings.celestialSoundType)
@@ -16510,7 +16518,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
           geminiKey: '', // Vacía a propósito: cada hermano pega su propia clave gratuita de Gemini
           fishKey: document.getElementById('fishKey').value.trim() || state.settings.fishKey || '',
           fishVoiceId: document.getElementById('fishVoiceId').value.trim() || state.settings.fishVoiceId || '',
-          googleClientId: document.getElementById('googleClientId').value.trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID,
+          googleClientId: normalizeGoogleClientId(document.getElementById('googleClientId').value || state.settings.googleClientId),
           celestialSoundType: normalizeCelestialSoundType(state.settings.celestialSoundType),
           celestialSoundVolume: normalizeCelestialSoundVolume(state.settings.celestialSoundVolume)
         },
@@ -16622,7 +16630,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
               ...data.settings,
               // Si el archivo compartido trae la clave de Gemini vacía, conservamos la que ya tuviera este dispositivo (o la dejamos vacía si es nueva instalación)
               geminiKey: incomingGemini || state.settings.geminiKey || '',
-              googleClientId: (data.settings.googleClientId || '').trim() || state.settings.googleClientId || GOOGLE_OAUTH_CLIENT_ID,
+              googleClientId: normalizeGoogleClientId(data.settings.googleClientId || state.settings.googleClientId),
               celestialSoundType: data.settings.celestialSoundType !== undefined
                 ? normalizeCelestialSoundType(data.settings.celestialSoundType)
                 : normalizeCelestialSoundType(state.settings.celestialSoundType),
@@ -16930,7 +16938,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
       if (now - lastSilentRenewAttemptAt < 20000) return false;
       lastSilentRenewAttemptAt = now;
 
-      const clientId = (state.settings.googleClientId || document.getElementById('googleClientId')?.value || GOOGLE_OAUTH_CLIENT_ID || '').trim();
+      const clientId = normalizeGoogleClientId(state.settings.googleClientId || document.getElementById('googleClientId')?.value);
       if (!clientId) return false;
 
       // 1. Si estuviera instalado el plugin nativo GoogleAuth en Capacitor
@@ -17009,9 +17017,6 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
               finish(false);
             }
           };
-          if (savedSession?.user_email) {
-            tokenClientConfig.hint = savedSession.user_email;
-          }
           const silentClient = google.accounts.oauth2.initTokenClient(tokenClientConfig);
           silentClient.requestAccessToken({ prompt: 'none' });
         } catch (_) {
@@ -17125,7 +17130,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
         return;
       }
 
-      const clientId = (state.settings.googleClientId || document.getElementById('googleClientId').value || GOOGLE_OAUTH_CLIENT_ID || '').trim();
+      const clientId = normalizeGoogleClientId(state.settings.googleClientId || document.getElementById('googleClientId').value);
       if (!clientId) {
         showStatus('diarioStatus', 'Primero guarda tu Google OAuth Client ID en la pestaña Ajustes.', 'error');
         switchTab('ajustes');
@@ -17145,16 +17150,9 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
           response_type: 'token',
           scope: 'https://www.googleapis.com/auth/drive.file',
           include_granted_scopes: 'true',
+          prompt: 'select_account',
           state: oauthState
         });
-        if (forceGoogleAccountSelect) {
-          authParams.set('prompt', 'select_account consent');
-        } else if (existingSession && existingSession.was_connected && existingSession.user_email) {
-          // Reconexión rápida a la cuenta ya conectada sin volver a pedir selector de cuenta
-          authParams.set('login_hint', existingSession.user_email);
-        } else {
-          authParams.set('prompt', 'select_account');
-        }
         const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?${authParams.toString()}`;
 
         try {
@@ -17170,7 +17168,7 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
         return;
       }
 
-      // Modo web (navegador / GitHub Pages): Google Identity Services initTokenClient
+      // Modo web (navegador / GitHub Pages): Google Identity Services initTokenClient (siempre con prompt: 'select_account', sin login_hint ni correo fijo)
       if (!window.google || !google.accounts || !google.accounts.oauth2) {
         showStatus('diarioStatus', 'Servicios de Google no disponibles aún. Verifica conexión a internet e inténtalo de nuevo.', 'error');
         return;
@@ -17196,11 +17194,8 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
             await onDriveConnected('Conectado', { expiresInSec });
           }
         };
-        if (!forceGoogleAccountSelect && existingSession?.user_email) {
-          gisConfig.hint = existingSession.user_email;
-        }
         const tokenClient = google.accounts.oauth2.initTokenClient(gisConfig);
-        tokenClient.requestAccessToken(forceGoogleAccountSelect ? { prompt: 'select_account' } : {});
+        tokenClient.requestAccessToken({ prompt: 'select_account' });
         forceGoogleAccountSelect = false;
       } catch (err) {
         showStatus('diarioStatus', 'No se pudo abrir el acceso de Google: ' + err.message, 'error');
