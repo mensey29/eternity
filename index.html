@@ -5959,6 +5959,109 @@
     .capsule-video-replace-box.open {
       display: block;
     }
+
+    /* Contador preventivo Fish Audio (caracteres, duración pausada y tamaño estimado ~900 KB) */
+    .fish-text-meter {
+      display: block;
+      margin: -4px 0 10px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 0.76rem;
+      line-height: 1.4;
+      border: 1px solid rgba(120, 195, 145, 0.35);
+      background: rgba(44, 130, 82, 0.1);
+      color: var(--text-main);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    #capsuleOpenModal .fish-text-meter {
+      color: #eef3fb;
+      margin: 0 0 8px;
+    }
+
+    .fish-text-meter.is-warn {
+      border-color: rgba(243, 183, 73, 0.65);
+      background: rgba(243, 183, 73, 0.14);
+      color: #9a5d00;
+    }
+
+    body.dark-theme .fish-text-meter.is-warn,
+    #capsuleOpenModal .fish-text-meter.is-warn {
+      color: #ffd782;
+    }
+
+    .fish-text-meter.is-danger {
+      border-color: rgba(235, 92, 92, 0.78);
+      background: rgba(220, 62, 62, 0.15);
+      color: #a61c1c;
+    }
+
+    body.dark-theme .fish-text-meter.is-danger,
+    #capsuleOpenModal .fish-text-meter.is-danger {
+      color: #ffb0b0;
+    }
+
+    .fish-meter-bar-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.22);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .fish-meter-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #4db87a;
+      transition: width 0.18s ease, background 0.18s ease;
+    }
+
+    .fish-text-meter.is-warn .fish-meter-bar-fill {
+      background: #f0ab35;
+    }
+
+    .fish-text-meter.is-danger .fish-meter-bar-fill {
+      background: #e65252;
+    }
+
+    /* Indicador de audio activo y panel de decisión > 900 KB (Drive / Comprimir / Descartar) */
+    .capsule-active-audio-badge {
+      font-size: 0.76rem;
+      line-height: 1.4;
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 9px;
+      background: rgba(217, 180, 111, 0.12);
+      border: 1px solid rgba(217, 180, 111, 0.36);
+      color: #f4dfb4;
+      text-align: left;
+    }
+
+    .capsule-oversize-box {
+      display: none;
+      margin-top: 9px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(176, 98, 22, 0.22);
+      border: 1px solid rgba(243, 183, 73, 0.72);
+      color: #ffe8b8;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    .capsule-oversize-box.open {
+      display: block;
+    }
+
+    .capsule-oversize-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -6451,6 +6554,7 @@
 
         <label for="capMessage">Mensaje de Papá</label>
         <textarea id="capMessage" rows="4" placeholder="Escribe el mensaje o pulsa el botón dorado para redactarlo con IA con su forma de hablar..."></textarea>
+        <div id="capMessageFishMeter" class="fish-text-meter is-ok" aria-live="polite">0 caracteres · ~0 s en voz pausada · ~0 KB / 900 KB</div>
 
         <div class="btn-group row" style="margin-bottom:10px; gap:8px;">
           <button type="button" class="btn btn-secondary" id="btnGenerateCapsuleAI" style="padding:9px 10px; font-size:0.82rem;">
@@ -7355,6 +7459,7 @@
         <div id="capsuleEditTextWrap" class="capsule-edit-box">
           <label for="capsuleEditTextInput" style="color:#f3d599; font-size:0.8rem; margin-bottom:5px; display:block;">Corrige la transcripción o el mensaje sin borrar la cápsula:</label>
           <textarea id="capsuleEditTextInput" rows="5"></textarea>
+          <div id="capsuleEditFishMeter" class="fish-text-meter is-ok" aria-live="polite">0 caracteres · ~0 s en voz pausada · ~0 KB / 900 KB</div>
           <div style="display:flex; justify-content:flex-end; margin-bottom:7px;">
             <button type="button" class="capsule-tool-pill" id="btnCapsuleFormatEditBox" style="font-size:0.74rem; padding:4px 10px;">&#127897;&#65039; Aplicar ritmado pausado y copiar</button>
           </div>
@@ -7394,8 +7499,9 @@
         </div>
 
         <div id="capsuleAudioReplacePanel" class="capsule-audio-replace-box">
+          <div id="capsuleActiveAudioBadge" class="capsule-active-audio-badge">Audio activo: ninguno todavía.</div>
           <div style="font-size:0.79rem; color:#e6d4ad; margin-bottom:8px; line-height:1.4;">
-            Graba un nuevo audio, sube un archivo (MP3/M4A/OGG/WAV) o regenéralo con Fish Audio. Si ocurre algún fallo, se conserva automáticamente el audio anterior.
+            Graba un nuevo audio, sube un archivo (MP3/M4A/OGG/WAV) o regenéralo con Fish Audio. Si supera ~900 KB podrás subirlo a Google Drive o comprimirlo sin perder el audio anterior.
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center;">
             <button type="button" class="pill-btn pill-gold" id="btnCapsuleRecAudio" style="font-size:0.78rem; padding:7px 11px;">&#127908; Grabar nuevo audio</button>
@@ -7404,6 +7510,19 @@
             <input type="file" id="capsuleAudioFileInput" accept="audio/*,.mp3,.m4a,.ogg,.opus,.wav,.webm" style="display:none" />
           </div>
           <div id="capsuleRecHint" class="hint-small" style="display:none; color:#f4dfb4; text-align:center; margin-top:7px;"></div>
+          <div id="capsuleModalAudioProgressWrap" class="capsule-progress-wrap">
+            <div class="capsule-progress-track"><div id="capsuleModalAudioProgressFill" class="capsule-progress-fill"></div></div>
+            <div id="capsuleModalAudioProgressText" class="capsule-progress-text">Subiendo audio a Google Drive...</div>
+          </div>
+          <div id="capsuleAudioOversizeBox" class="capsule-oversize-box" aria-live="polite">
+            <div id="capsuleOversizeSummary" style="font-weight:700; color:#ffd782; margin-bottom:4px;"></div>
+            <div id="capsuleOversizeDetail" style="margin-bottom:4px;"></div>
+            <div class="capsule-oversize-actions">
+              <button type="button" class="pill-btn pill-gold" id="btnCapsuleOversizeUploadDrive" style="font-size:0.76rem; padding:6px 10px;">&#9729;&#65039; Subir a Google Drive</button>
+              <button type="button" class="pill-btn" id="btnCapsuleOversizeCompress" style="font-size:0.76rem; padding:6px 10px;">&#128476;&#65039; Comprimir / Recortar (&lt;900 KB)</button>
+              <button type="button" class="btn-danger-ghost" id="btnCapsuleOversizeDiscard" style="font-size:0.75rem; padding:5px 9px;">&#10005; Descartar y conservar anterior</button>
+            </div>
+          </div>
         </div>
 
         <div id="capsuleModalStatus" class="status-msg" style="margin:6px 0 10px;"></div>
@@ -9145,9 +9264,10 @@
           userAudioDuration: entry.userAudioDuration || null,
           replyText: entry.replyText || null,
           audioDataUrl: includeDadAudio ? (audioDataUrl || null) : null,
-          audioMime: includeDadAudio && audioDataUrl ? audioMime : null,
+          audioMime: (includeDadAudio && audioDataUrl) || entry.driveAudioId ? audioMime : null,
+          audioName: entry.audioName || null,
           audioVersion: Number(entry.audioVersion) || 1,
-          audioStatus: entry.audioStatus || (audioDataUrl ? 'ready' : 'idle'),
+          audioStatus: entry.audioStatus || ((audioDataUrl || entry.driveAudioId) ? 'ready' : 'idle'),
           audioLockBy: entry.audioLockBy || null,
           audioLockTs: entry.audioLockTs || null,
           reactions: entry.reactions && typeof entry.reactions === 'object' ? entry.reactions : {},
@@ -9156,7 +9276,8 @@
           drivePhotoId: entry.drivePhotoId || null,
           driveVideoId: entry.driveVideoId || null,
           driveUserAudioId: entry.driveUserAudioId || null,
-          driveAudioId: entry.driveAudioId || null
+          driveAudioId: entry.driveAudioId || null,
+          driveAudioUrl: entry.driveAudioUrl || (entry.driveAudioId ? buildGoogleDriveViewUrl(entry.driveAudioId) : null)
         };
         return doc;
       };
@@ -9195,11 +9316,11 @@
         throw new Error('El mensaje con sus archivos adjuntos supera el límite seguro de ~900 KB de Firestore. Prueba con un audio o foto más ligeros.');
       }
 
-      // 3. Si al sumar el MP3 de Papá supera ~900 KB, guardamos el mensaje sin incrustar el MP3 en Firestore (queda local) y dejamos audioStatus en 'idle' en la nube
+      // 3. Si al sumar el MP3 de Papá supera ~900 KB, guardamos el mensaje sin incrustar el MP3 en Firestore (si tiene driveAudioId queda 'ready' por enlace Drive; si no, queda 'idle' en la nube)
       let dadAudioOmittedForSize = false;
       if (docBytes > MAX_FIRESTORE_DOC_BYTES && audioDataUrl) {
         plainDoc = docWithoutDadAudio;
-        plainDoc.audioStatus = 'idle';
+        plainDoc.audioStatus = entry.driveAudioId ? 'ready' : 'idle';
         plainDoc.audioLockBy = null;
         plainDoc.audioLockTs = null;
         docBytes = bytesWithoutDadAudio;
@@ -9270,14 +9391,16 @@
         replyText: data.replyText || null,
         audioBase64: rawDadAudio ? stripDataUrlPrefix(rawDadAudio) : null,
         audioMime: data.audioMime || (rawDadAudio && rawDadAudio.startsWith('data:') ? rawDadAudio.slice(5, rawDadAudio.indexOf(';')) : 'audio/mpeg'),
+        audioName: data.audioName || null,
         audioVersion: Number(data.audioVersion) || 1,
-        audioStatus: data.audioStatus || (rawDadAudio ? 'ready' : 'idle'),
+        audioStatus: data.audioStatus || ((rawDadAudio || data.driveAudioId) ? 'ready' : 'idle'),
         audioLockBy: data.audioLockBy || null,
         audioLockTs: Number(data.audioLockTs) || null,
         reactions: data.reactions && typeof data.reactions === 'object' ? data.reactions : {},
         dadReactions: data.dadReactions && typeof data.dadReactions === 'object' ? data.dadReactions : {},
         authorPhoto: data.authorPhoto || null,
         driveAudioId: data.driveAudioId || null,
+        driveAudioUrl: data.driveAudioUrl || null,
         firestoreSynced: !docSnap.metadata?.hasPendingWrites,
         pendingFirestoreSync: Boolean(docSnap.metadata?.hasPendingWrites)
       };
@@ -9307,6 +9430,10 @@
       } catch (err) {
         entry.pendingFirestoreSync = true;
         firestoreLastErrorMsg = err?.code || err?.message || 'Error al guardar';
+        window.__lastFirestoreErrorDetail = {
+          code: err?.code || 'FIRESTORE_WRITE_ERROR',
+          message: err?.message || 'Error desconocido al escribir en Firestore'
+        };
         console.warn('Firestore saveGroupEntry fallback a caché local:', err);
         saveState();
         updateFirestoreStatusUI();
@@ -15351,8 +15478,10 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         message,
         audioBase64: typeof raw.audioBase64 === 'string' && raw.audioBase64.length > 20 ? raw.audioBase64 : '',
         audioMime: cleanAudioMimeType(raw.audioMime || 'audio/mpeg'),
+        audioName: typeof raw.audioName === 'string' ? raw.audioName.trim() : '',
         audioVersion: Number(raw.audioVersion) || 1,
         driveAudioId: raw.driveAudioId ? String(raw.driveAudioId) : null,
+        driveAudioUrl: typeof raw.driveAudioUrl === 'string' ? raw.driveAudioUrl.trim() : (raw.driveAudioId ? buildGoogleDriveViewUrl(raw.driveAudioId) : ''),
         videoDriveId: parsedVidId || null,
         videoDriveUrl: rawVidUrl || (parsedVidId ? buildGoogleDriveViewUrl(parsedVidId) : ''),
         videoMime: cleanVideoMimeType(raw.videoMime || 'video/mp4'),
@@ -15667,7 +15796,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const bgPhoto = (cap && cap.bgPhotoDataUrl) || (entry && entry.capsuleBgPhoto) || state.essence.avatarBase64 || '';
       const audioBase64 = (entry && entry.audioBase64) || (cap && cap.audioBase64) || '';
       const audioMime = cleanAudioMimeType((entry && entry.audioMime) || (cap && cap.audioMime) || 'audio/mpeg');
+      const audioName = (entry && entry.audioName) || (cap && cap.audioName) || '';
       const driveAudioId = (entry && entry.driveAudioId) || (cap && cap.driveAudioId) || null;
+      const driveAudioUrl = (entry && entry.driveAudioUrl) || (cap && cap.driveAudioUrl) || (driveAudioId ? buildGoogleDriveViewUrl(driveAudioId) : '');
       const audioVersion = Number((entry && entry.audioVersion) || (cap && cap.audioVersion) || 1);
       const videoDriveUrl = (entry && entry.capsuleVideoDriveUrl) || (cap && cap.videoDriveUrl) || '';
       const videoDriveId = (entry && entry.capsuleVideoDriveId) || (cap && cap.videoDriveId) || extractGoogleDriveFileId(videoDriveUrl) || null;
@@ -15678,9 +15809,287 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const hasVideo = Boolean(localVideo || videoDriveId || videoDriveUrl);
       return {
         cap, entry, room, title, theme, message, recipient, bgPhoto,
-        audioBase64, audioMime, driveAudioId, audioVersion,
+        audioBase64, audioMime, audioName, driveAudioId, driveAudioUrl, audioVersion,
         videoDriveId, videoDriveUrl, videoMime, videoName, videoVersion, localVideo, hasVideo
       };
+    }
+
+    // --- AVISO PREVENTIVO DE TEXTO (FISH AUDIO PAUSADO), TAMAÑO DE AUDIO >900 KB, COMPRESIÓN Y DIAGNÓSTICO ---
+    let pendingOversizeCapsuleAudio = null; // { blob, base64, mimeType, fileName, rawBytes, b64Bytes, estDocBytes }
+    let lastDiscardedCapsuleAudioNote = '';
+
+    function formatStageDiagnostic(stage, code, detail) {
+      const codePart = code ? ` · ${code}` : '';
+      return `[Etapa: ${stage}${codePart}] ${detail}`;
+    }
+
+    function clearCapsuleModalStatus() {
+      const el = document.getElementById('capsuleModalStatus');
+      if (el) {
+        el.textContent = '';
+        el.className = 'status-msg';
+      }
+    }
+
+    function setCapsuleAudioProgress(show, pct = 0, label = '') {
+      const wrap = document.getElementById('capsuleModalAudioProgressWrap');
+      const fill = document.getElementById('capsuleModalAudioProgressFill');
+      const text = document.getElementById('capsuleModalAudioProgressText');
+      if (!wrap) return;
+      wrap.classList.toggle('open', Boolean(show));
+      if (fill) fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      if (text && label) text.textContent = label;
+    }
+
+    function estimateFishAudioTextMetrics(rawText) {
+      const text = String(rawText || '').trim();
+      const chars = text.length;
+      if (!chars) {
+        return { chars: 0, seconds: 0, estMp3Kb: 0, estBase64Kb: 0, pctOfLimit: 0, level: 'ok' };
+      }
+      const lineBreaks = (text.match(/\n+/g) || []).length;
+      const ellipses = (text.match(/\.{3}|\u2026/g) || []).length;
+      const shortPauses = (text.match(/[,.;:!?]/g) || []).length;
+      // Voz pausada en español con Fish Audio (~11.5 chars/s + pausas reales)
+      const seconds = Math.max(1, Math.round((chars / 11.5) + (lineBreaks * 0.48) + (ellipses * 0.55) + (shortPauses * 0.16)));
+      // MP3 ~128 kbps = ~16 KB/s binario -> ~21.4 KB/s en Base64
+      const estMp3Kb = Math.round(seconds * 16);
+      const estBase64Kb = Math.round(estMp3Kb * 1.34);
+      const pctOfLimit = Math.min(100, Math.round((estBase64Kb / 900) * 100));
+      let level = 'ok';
+      if (estBase64Kb > 880) level = 'danger';
+      else if (estBase64Kb >= 650) level = 'warn';
+      return { chars, seconds, estMp3Kb, estBase64Kb, pctOfLimit, level };
+    }
+
+    function updateFishTextMeterEl(rawText, meterEl) {
+      if (!meterEl) return;
+      const m = estimateFishAudioTextMetrics(rawText);
+      meterEl.classList.remove('is-ok', 'is-warn', 'is-danger');
+      meterEl.classList.add(`is-${m.level}`);
+      let hint = 'Ritmo ideal para sincronizar en Firestore.';
+      if (m.chars === 0) {
+        hint = 'Escribe o redacta para calcular duración estimada en Fish Audio.';
+      } else if (m.level === 'warn') {
+        hint = 'Cerca del límite de ~900 KB en Firestore. Si lo supera podrás subir el audio a Google Drive.';
+      } else if (m.level === 'danger') {
+        hint = 'Probablemente superará ~900 KB en Firestore: acorta un poco el texto o usa Google Drive para el audio.';
+      }
+      const prefix = m.level === 'danger' ? '&#128308; ' : (m.level === 'warn' ? '&#9888;&#65039; ' : '&#10003; ');
+      meterEl.innerHTML = `
+        <div><strong>${prefix}${m.chars} caracteres</strong> · ~${m.seconds} s (voz pausada Fish) · ~${m.estBase64Kb} KB / 900 KB</div>
+        <div style="opacity:0.9; margin-top:2px;">${hint}</div>
+        <div class="fish-meter-bar-track"><div class="fish-meter-bar-fill" style="width:${m.pctOfLimit}%;"></div></div>
+      `;
+    }
+
+    function formatActiveCapsuleAudioLabel(data) {
+      if (!data) return 'Ninguno';
+      const ext = getAudioExtension(data.audioMime || 'audio/mpeg');
+      const fallbackName = `capsula_v${data.audioVersion || 1}.${ext}`;
+      const labelName = data.audioName || fallbackName;
+      if (data.audioBase64) {
+        const b64Kb = Math.max(1, Math.round(stripDataUrlPrefix(data.audioBase64).length / 1024));
+        const storage = data.driveAudioId ? 'Local + Drive' : 'Local + Firestore';
+        return `${labelName} (~${b64Kb} KB base64 · ${storage})`;
+      }
+      if (data.driveAudioId) {
+        return `${labelName} (Google Drive · enlace/ID sincronizado)`;
+      }
+      return 'Ninguno todavía';
+    }
+
+    function renderActiveCapsuleAudioBadge() {
+      const badge = document.getElementById('capsuleActiveAudioBadge');
+      if (!badge) return;
+      const data = getActiveCapsuleRecordData();
+      const activeText = formatActiveCapsuleAudioLabel(data);
+      badge.innerHTML = `
+        <div><strong>&#127925; Audio activo:</strong> ${escapeHtml(activeText)}</div>
+        ${lastDiscardedCapsuleAudioNote ? `<div style="margin-top:3px; color:#ffd782;">${escapeHtml(lastDiscardedCapsuleAudioNote)}</div>` : ''}
+      `;
+    }
+
+    function clearPendingOversizeCapsuleAudio({ clearNotice = false } = {}) {
+      pendingOversizeCapsuleAudio = null;
+      if (clearNotice) lastDiscardedCapsuleAudioNote = '';
+      const box = document.getElementById('capsuleAudioOversizeBox');
+      if (box) box.classList.remove('open');
+      setCapsuleAudioProgress(false, 0, '');
+      renderActiveCapsuleAudioBadge();
+    }
+
+    function showOversizeCapsuleAudioBox(candidate) {
+      pendingOversizeCapsuleAudio = candidate;
+      const box = document.getElementById('capsuleAudioOversizeBox');
+      const sumEl = document.getElementById('capsuleOversizeSummary');
+      const detEl = document.getElementById('capsuleOversizeDetail');
+      if (!box || !sumEl || !detEl) return;
+      const activeLabel = formatActiveCapsuleAudioLabel(getActiveCapsuleRecordData());
+      const rawKb = Math.max(1, Math.round((candidate.rawBytes || 0) / 1024));
+      const b64Kb = Math.max(1, Math.round((candidate.b64Bytes || 0) / 1024));
+      const docKb = Math.max(1, Math.round((candidate.estDocBytes || 0) / 1024));
+      sumEl.textContent = `⚠️ "${candidate.fileName || 'Nuevo audio'}" supera el límite de ~900 KB de Firestore (${rawKb} KB archivo · ${b64Kb} KB base64 · ~${docKb} KB doc).`;
+      detEl.textContent = `Audio activo conservado: ${activeLabel}. Elige subir el nuevo archivo a Google Drive (sin límite de 900 KB), comprimir/recortar automáticamente o descartarlo:`;
+      box.classList.add('open');
+      renderActiveCapsuleAudioBadge();
+    }
+
+    function encodeMonoPcmWav(float32Samples, sampleRate) {
+      const numSamples = float32Samples.length;
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+      let offset = 44;
+      for (let i = 0; i < numSamples; i++, offset += 2) {
+        const s = Math.max(-1, Math.min(1, float32Samples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    async function compressOrTrimAudioToLimit(blob, targetMaxB64Bytes = 820 * 1024) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!AudioCtx || !OfflineCtx) {
+        throw new Error(formatStageDiagnostic('Compresión de audio', 'NO_WEBAUDIO', 'Este navegador no soporta compresión local de audio. Usa "Subir a Google Drive".'));
+      }
+      let decoded;
+      const ctx = new AudioCtx();
+      try {
+        const arrBuf = await blob.arrayBuffer();
+        decoded = await ctx.decodeAudioData(arrBuf.slice(0));
+      } catch (err) {
+        throw new Error(formatStageDiagnostic('Compresión de audio', 'DECODE_ERROR', `No se pudo decodificar el archivo localmente (${err?.message || 'formato no compatible'}). Usa "Subir a Google Drive".`));
+      } finally {
+        try { await ctx.close(); } catch (_) {}
+      }
+
+      const maxBinaryBytes = Math.floor((targetMaxB64Bytes * 3) / 4) - 44;
+      const srcDuration = decoded.duration || 1;
+      let targetRate = srcDuration <= 26 ? 12000 : 8000;
+      const maxSecAtRate = Math.max(5, Math.floor((maxBinaryBytes / (targetRate * 2)) * 10) / 10);
+      const finalDuration = Math.min(srcDuration, maxSecAtRate);
+      const trimmed = srcDuration > maxSecAtRate + 0.25;
+      const frameCount = Math.max(1, Math.ceil(finalDuration * targetRate));
+
+      const offline = new OfflineCtx(1, frameCount, targetRate);
+      const source = offline.createBufferSource();
+      source.buffer = decoded;
+      source.connect(offline.destination);
+      source.start(0, 0, finalDuration);
+      const rendered = await offline.startRendering();
+      const chData = rendered.getChannelData(0);
+
+      // Suave fade-out de 0.25 s si se recortó para que no corte de golpe
+      if (trimmed) {
+        const fadeSamples = Math.min(chData.length, Math.floor(targetRate * 0.25));
+        for (let i = 0; i < fadeSamples; i++) {
+          chData[chData.length - 1 - i] *= (i / fadeSamples);
+        }
+      }
+
+      const wavBlob = encodeMonoPcmWav(chData, targetRate);
+      const dataUrl = await blobToDataUrl(wavBlob);
+      const cleanB64 = stripDataUrlPrefix(dataUrl);
+      return {
+        blob: wavBlob,
+        base64: cleanB64,
+        mimeType: 'audio/wav',
+        durationSec: Math.round(finalDuration * 10) / 10,
+        trimmed,
+        sampleRate: targetRate
+      };
+    }
+
+    async function inspectAndApplyCapsuleAudioCandidate({ blob = null, base64 = '', mimeType = 'audio/mpeg', fileName = '' }) {
+      const ctx = activeCapsuleModalCtx;
+      if (!ctx) return false;
+      clearCapsuleModalStatus();
+      clearPendingOversizeCapsuleAudio({ clearNotice: false });
+
+      const cleanMime = cleanAudioMimeType(mimeType || (blob && blob.type) || 'audio/mpeg');
+      const ext = getAudioExtension(cleanMime);
+      const safeName = String(fileName || `audio_capsula.${ext}`).trim();
+      let cleanB64 = stripDataUrlPrefix(base64);
+      let workingBlob = blob;
+
+      if (!cleanB64 && workingBlob) {
+        const dataUrl = await blobToDataUrl(workingBlob);
+        cleanB64 = stripDataUrlPrefix(dataUrl);
+      }
+      if (!workingBlob && cleanB64) {
+        const bytes = base64ToUint8Array(cleanB64);
+        workingBlob = new Blob([bytes], { type: cleanMime });
+      }
+      const rawBytes = workingBlob ? workingBlob.size : Math.floor((cleanB64.length * 3) / 4);
+      const b64Bytes = cleanB64.length;
+
+      if (!cleanB64 || rawBytes <= MIN_VOICE_BLOB_BYTES) {
+        lastDiscardedCapsuleAudioNote = `Nuevo archivo "${safeName}" descartado (vacío o < 1 KB). Se conserva el audio anterior.`;
+        renderActiveCapsuleAudioBadge();
+        showStatus('capsuleModalStatus', formatStageDiagnostic('Validación de archivo', 'FILE_EMPTY', `"${safeName}" está vacío o es demasiado pequeño. Se conserva el audio anterior.`), 'error');
+        return false;
+      }
+
+      // Calcular tamaño real del documento (incluyendo overhead) antes de intentar guardar
+      let estDocBytes = b64Bytes + 4096;
+      let exceedsFirestore = b64Bytes > (MAX_FIRESTORE_DOC_BYTES - 35 * 1024);
+      if (ctx.entry && ctx.room === 'group') {
+        try {
+          const probeEntry = { ...ctx.entry, audioBase64: cleanB64, audioMime: cleanMime, audioName: safeName, audioStatus: 'ready' };
+          const prepared = await prepareFirestoreMessageDoc(probeEntry, { isNew: false, strictUserAudioLimit: false });
+          estDocBytes = prepared.dadAudioOmittedForSize ? (b64Bytes + prepared.bytes) : prepared.bytes;
+          exceedsFirestore = Boolean(prepared.dadAudioOmittedForSize || estDocBytes > MAX_FIRESTORE_DOC_BYTES);
+        } catch (_) {
+          exceedsFirestore = b64Bytes > (MAX_FIRESTORE_DOC_BYTES - 35 * 1024);
+        }
+      }
+
+      if (exceedsFirestore) {
+        showOversizeCapsuleAudioBox({
+          blob: workingBlob,
+          base64: cleanB64,
+          mimeType: cleanMime,
+          fileName: safeName,
+          rawBytes,
+          b64Bytes,
+          estDocBytes
+        });
+        showStatus(
+          'capsuleModalStatus',
+          formatStageDiagnostic(
+            'Validación de tamaño',
+            'SIZE_OVER_900KB',
+            `"${safeName}" (${Math.round(rawBytes / 1024)} KB archivo · ${Math.round(b64Bytes / 1024)} KB base64) supera el límite de ~900 KB de Firestore. Elige subirlo a Google Drive, comprimirlo o descartarlo arriba.`
+          ),
+          'info'
+        );
+        return false;
+      }
+
+      return await replaceActiveCapsuleAudio({
+        base64: cleanB64,
+        blob: workingBlob,
+        mimeType: cleanMime,
+        fileName: safeName,
+        forceDriveOnly: false
+      });
     }
 
     function renderCapsuleVideoFallbackCard(wrap, { reason, driveUrl, driveId, showDrivePreview = false }) {
@@ -15917,7 +16326,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
             const latest = getActiveCapsuleRecordData();
             const cleanForTts = cleanTextForFishAudio(latest.message);
             const newB64 = await generateFishVoiceBase64(cleanForTts);
-            await replaceActiveCapsuleAudio({ base64: newB64, mimeType: 'audio/mpeg' });
+            await inspectAndApplyCapsuleAudioCandidate({
+              base64: newB64,
+              mimeType: 'audio/mpeg',
+              fileName: buildCapsuleAudioFileName(latest, 'audio/mpeg')
+            });
           } catch (err) {
             b.disabled = false;
             b.innerHTML = '&#128266; Reintentar con su voz';
@@ -16168,82 +16581,116 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       saveState();
 
       if (entry && room === 'group') {
+        window.__lastFirestoreErrorDetail = null;
         const ok = await saveGroupEntryToFirestore(entry, { isNew: false, strictUserAudioLimit: false });
         if (!ok) {
-          throw new Error('No se pudo guardar el cambio en Cloud Firestore. Comprueba tu conexión.');
+          const fsErr = window.__lastFirestoreErrorDetail || {};
+          throw new Error(formatStageDiagnostic(
+            'Guardado en Firestore',
+            fsErr.code || (!firestoreDb ? 'NO_FIRESTORE_DB' : 'WRITE_FAILED'),
+            fsErr.message || 'No se pudo guardar el cambio en Cloud Firestore. Comprueba tu conexión o permisos.'
+          ));
         }
       }
       if (driveToken && driveFolderId && (!entry || room !== 'group' || cap)) {
-        await backupJournalJsonToDrive();
+        try {
+          await backupJournalJsonToDrive();
+        } catch (drvErr) {
+          throw new Error(formatStageDiagnostic('Respaldo en Google Drive', drvErr?.code || 'DRIVE_BACKUP_ERR', drvErr?.message || 'Error al actualizar diario.json en Drive.'));
+        }
       }
       renderTimeCapsulesUI();
       checkReadyTimeCapsulesBanner();
       renderEntries();
+      renderActiveCapsuleAudioBadge();
       if (audioChanged) {
         await renderCapsuleModalAudioPlayer(true);
       }
       return true;
     }
 
-    async function replaceActiveCapsuleAudio({ base64, mimeType = 'audio/mpeg' }) {
+    async function replaceActiveCapsuleAudio({ base64 = '', blob = null, mimeType = 'audio/mpeg', fileName = '', forceDriveOnly = false }) {
       const ctx = activeCapsuleModalCtx;
       if (!ctx) return false;
       const { cap, entry, room } = ctx;
       const cleanB64 = stripDataUrlPrefix(base64);
-      const cleanMime = cleanAudioMimeType(mimeType || 'audio/mpeg');
-      if (!cleanB64 || cleanB64.length < 100) {
-        throw new Error('El nuevo audio está vacío o es inválido.');
+      const cleanMime = cleanAudioMimeType(mimeType || (blob && blob.type) || 'audio/mpeg');
+      const ext = getAudioExtension(cleanMime);
+      const safeName = String(fileName || `capsula_${Date.now()}.${ext}`).trim();
+      const workingBlob = blob || (cleanB64 ? new Blob([base64ToUint8Array(cleanB64)], { type: cleanMime }) : null);
+
+      if ((!cleanB64 || cleanB64.length < 100) && (!workingBlob || workingBlob.size <= MIN_VOICE_BLOB_BYTES)) {
+        throw new Error(formatStageDiagnostic('Validación de archivo', 'AUDIO_EMPTY', 'El nuevo audio está vacío o es inválido.'));
       }
 
-      // Snapshot de seguridad para rollback automático si falla la subida o excede el límite
+      // Snapshot de seguridad para rollback automático si falla cualquier etapa
       const prevCap = cap ? {
         audioBase64: cap.audioBase64,
         audioMime: cap.audioMime,
+        audioName: cap.audioName,
         driveAudioId: cap.driveAudioId,
+        driveAudioUrl: cap.driveAudioUrl,
         audioVersion: cap.audioVersion
       } : null;
       const prevEntry = entry ? {
         audioBase64: entry.audioBase64,
         audioMime: entry.audioMime,
+        audioName: entry.audioName,
         audioStatus: entry.audioStatus,
         driveAudioId: entry.driveAudioId,
+        driveAudioUrl: entry.driveAudioUrl,
         audioVersion: entry.audioVersion
       } : null;
       const prevDriveId = (entry && entry.driveAudioId) || (cap && cap.driveAudioId) || null;
       const nextVersion = Math.max(Number(cap?.audioVersion || 1), Number(entry?.audioVersion || 1)) + 1;
 
-      // Validar tamaño antes de aplicar si la cápsula está en Grupo Familiar (Firestore ~900 KB)
-      if (entry && room === 'group') {
-        const probeEntry = { ...entry, audioBase64: cleanB64, audioMime: cleanMime, audioVersion: nextVersion, audioStatus: 'ready' };
-        const prepared = await prepareFirestoreMessageDoc(probeEntry, { isNew: false, strictUserAudioLimit: false });
-        if (prepared.dadAudioOmittedForSize) {
-          throw new Error('El nuevo audio supera el límite de ~900 KB para sincronizarse en Firestore. Sube o graba un audio más ligero.');
-        }
+      if (forceDriveOnly && (!driveToken || !driveFolderId)) {
+        const msg = formatStageDiagnostic('Subida a Google Drive', 'NO_OAUTH_TOKEN', 'Conecta tu Google Drive en Ajustes primero para guardar audios mayores de 900 KB en Drive.');
+        showStatus('capsuleModalStatus', msg, 'error');
+        return false;
       }
 
-      showStatus('capsuleModalStatus', 'Guardando el nuevo audio y limpiando caché anterior...', 'info', false);
+      clearCapsuleModalStatus();
+      showStatus('capsuleModalStatus', forceDriveOnly ? 'Subiendo audio a Google Drive y guardando enlace en la cápsula...' : 'Guardando el nuevo audio y limpiando caché anterior...', 'info', false);
       try {
         let newDriveAudioId = null;
-        if (driveToken && driveFolderId && (!entry || room !== 'group')) {
-          const ext = getAudioExtension(cleanMime);
+        let newDriveAudioUrl = '';
+
+        const shouldUploadDrive = forceDriveOnly || (driveToken && driveFolderId && (!entry || room !== 'group'));
+        if (shouldUploadDrive) {
           const baseName = (cap && cap.id) || (entry && entry.id) || Date.now();
-          newDriveAudioId = await uploadFileToDrive(`capsula_${baseName}_v${nextVersion}.${ext}`, cleanMime, cleanB64, true);
-          if (!newDriveAudioId) {
-            throw new Error('No se recibió confirmación al subir el nuevo audio a Google Drive.');
+          const targetFolder = (room === 'group' && state.familyGroup?.folderId) ? state.familyGroup.folderId : driveFolderId;
+          setCapsuleAudioProgress(true, 5, `Subiendo "${safeName}" a Google Drive (0%)...`);
+          const uploaded = await uploadFileToDriveWithProgress(
+            `capsula_${baseName}_v${nextVersion}.${ext}`,
+            cleanMime,
+            workingBlob,
+            (pct) => setCapsuleAudioProgress(true, pct, `Subiendo "${safeName}" a Google Drive (${pct}%)...`),
+            targetFolder
+          );
+          if (!uploaded || !uploaded.id) {
+            throw new Error(formatStageDiagnostic('Subida a Google Drive', 'NO_FILE_ID', 'Google Drive no devolvió un ID de archivo confirmado.'));
           }
+          newDriveAudioId = uploaded.id;
+          newDriveAudioUrl = uploaded.webViewLink || buildGoogleDriveViewUrl(uploaded.id);
+          setCapsuleAudioProgress(true, 100, 'Audio subido a Google Drive.');
         }
 
         if (cap) {
-          cap.audioBase64 = cleanB64;
+          cap.audioBase64 = forceDriveOnly ? '' : cleanB64;
           cap.audioMime = cleanMime;
+          cap.audioName = safeName;
           cap.driveAudioId = newDriveAudioId;
+          cap.driveAudioUrl = newDriveAudioUrl;
           cap.audioVersion = nextVersion;
         }
         if (entry) {
-          entry.audioBase64 = cleanB64;
+          entry.audioBase64 = forceDriveOnly ? null : cleanB64;
           entry.audioMime = cleanMime;
+          entry.audioName = safeName;
           entry.audioStatus = 'ready';
-          entry.driveAudioId = room === 'group' ? null : newDriveAudioId;
+          entry.driveAudioId = newDriveAudioId || (room === 'group' ? null : newDriveAudioId);
+          entry.driveAudioUrl = newDriveAudioUrl || null;
           entry.audioVersion = nextVersion;
         }
 
@@ -16251,27 +16698,50 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
         // Limpiamos la caché local del audio anterior solo después de confirmar el guardado
         clearOldCapsuleAudioCache(prevDriveId);
+        if (forceDriveOnly && newDriveAudioId && workingBlob) {
+          driveBlobCache.set(newDriveAudioId, URL.createObjectURL(workingBlob));
+        }
+
+        lastDiscardedCapsuleAudioNote = '';
+        clearPendingOversizeCapsuleAudio({ clearNotice: true });
         await renderCapsuleModalAudioPlayer(true);
         document.getElementById('capsuleAudioReplacePanel')?.classList.remove('open');
-        showStatus('capsuleModalStatus', 'Audio reemplazado correctamente (caché anterior limpiada).', 'success');
+        showStatus(
+          'capsuleModalStatus',
+          forceDriveOnly
+            ? `Audio "${safeName}" subido a Google Drive y vinculado a la cápsula (sin superar el límite de Firestore).`
+            : `Audio "${safeName}" reemplazado correctamente (caché anterior limpiada).`,
+          'success'
+        );
         return true;
       } catch (err) {
         // Rollback íntegro: conservamos el audio anterior sin perder nada ni borrar la cápsula
         if (cap && prevCap) {
           cap.audioBase64 = prevCap.audioBase64;
           cap.audioMime = prevCap.audioMime;
+          cap.audioName = prevCap.audioName;
           cap.driveAudioId = prevCap.driveAudioId;
+          cap.driveAudioUrl = prevCap.driveAudioUrl;
           cap.audioVersion = prevCap.audioVersion;
         }
         if (entry && prevEntry) {
           entry.audioBase64 = prevEntry.audioBase64;
           entry.audioMime = prevEntry.audioMime;
+          entry.audioName = prevEntry.audioName;
           entry.audioStatus = prevEntry.audioStatus;
           entry.driveAudioId = prevEntry.driveAudioId;
+          entry.driveAudioUrl = prevEntry.driveAudioUrl;
           entry.audioVersion = prevEntry.audioVersion;
         }
         saveState();
-        showStatus('capsuleModalStatus', `No se pudo reemplazar el audio (se conserva el anterior): ${err.message || err}`, 'error');
+        setCapsuleAudioProgress(false, 0, '');
+        lastDiscardedCapsuleAudioNote = `Fallo al guardar "${safeName}". Se conserva el audio anterior.`;
+        renderActiveCapsuleAudioBadge();
+        const diagMsg = String(err?.message || err || 'Error desconocido');
+        const finalMsg = diagMsg.startsWith('[Etapa:')
+          ? `${diagMsg} (Se conserva el audio anterior).`
+          : formatStageDiagnostic('Guardado de audio', err?.code || 'SAVE_FAILED', `${diagMsg} (Se conserva el audio anterior).`);
+        showStatus('capsuleModalStatus', finalMsg, 'error');
         return false;
       }
     }
@@ -16294,13 +16764,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       document.getElementById('capsuleModalMeta').textContent = `De ${dadLabel} para ${data.recipient}`;
       document.getElementById('capsuleModalLetter').textContent = data.message;
 
-      // Reset paneles internos de edición
+      // Reset paneles internos de edición y estado limpio de avisos/borradores
       document.getElementById('capsuleEditTextWrap')?.classList.remove('open');
       document.getElementById('capsuleAudioReplacePanel')?.classList.remove('open');
       document.getElementById('capsuleVideoReplacePanel')?.classList.remove('open');
       document.getElementById('capsuleModalVideoProgressWrap')?.classList.remove('open');
-      const statusEl = document.getElementById('capsuleModalStatus');
-      if (statusEl) { statusEl.textContent = ''; statusEl.className = 'status-msg'; }
+      clearCapsuleModalStatus();
+      clearPendingOversizeCapsuleAudio({ clearNotice: true });
 
       // Si ya se abrió desde un sobre del chat, ocultamos "Guardar sobre en el chat" para evitar duplicados
       const saveChatBtn = document.getElementById('btnCapsuleSaveToChat');
@@ -16310,6 +16780,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
       await renderCapsuleModalVideoPlayer();
       await renderCapsuleModalAudioPlayer(true);
+      renderActiveCapsuleAudioBadge();
       document.getElementById('capsuleOpenModal').classList.add('open');
     }
 
@@ -16363,6 +16834,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       revokeCapsuleModalAudioUrl();
       document.getElementById('capsuleOpenModal').classList.remove('open');
       hideCapsuleAudioDownloadFallback();
+      clearPendingOversizeCapsuleAudio({ clearNotice: true });
+      clearCapsuleModalStatus();
       activeCapsuleModalCtx = null;
     }
 
@@ -16380,12 +16853,22 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const willOpen = !wrap.classList.contains('open');
       if (willOpen) {
         ta.value = data.message;
+        updateFishTextMeterEl(ta.value, document.getElementById('capsuleEditFishMeter'));
         wrap.classList.add('open');
         setTimeout(() => ta.focus(), 40);
       } else {
         wrap.classList.remove('open');
       }
     });
+
+    document.getElementById('capsuleEditTextInput')?.addEventListener('input', (e) => {
+      updateFishTextMeterEl(e.target.value, document.getElementById('capsuleEditFishMeter'));
+    });
+
+    document.getElementById('capMessage')?.addEventListener('input', (e) => {
+      updateFishTextMeterEl(e.target.value, document.getElementById('capMessageFishMeter'));
+    });
+    updateFishTextMeterEl(document.getElementById('capMessage')?.value || '', document.getElementById('capMessageFishMeter'));
 
     document.getElementById('btnCapsuleCancelTextEdit')?.addEventListener('click', () => {
       document.getElementById('capsuleEditTextWrap')?.classList.remove('open');
@@ -16431,6 +16914,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       try {
         if (isEditing) {
           ta.value = formatted;
+          updateFishTextMeterEl(ta.value, document.getElementById('capsuleEditFishMeter'));
         } else if (activeCapsuleModalCtx && formatted !== data.message) {
           const { cap, entry } = activeCapsuleModalCtx;
           if (cap) cap.message = formatted;
@@ -16693,6 +17177,7 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     });
 
     document.getElementById('btnCapsuleUploadAudio')?.addEventListener('click', () => {
+      clearCapsuleModalStatus();
       const inp = document.getElementById('capsuleAudioFileInput');
       if (inp) { inp.value = ''; inp.click(); }
     });
@@ -16701,25 +17186,96 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const file = e.target.files?.[0];
       if (!file || !activeCapsuleModalCtx) return;
       try {
+        clearCapsuleModalStatus();
         if (file.size <= MIN_VOICE_BLOB_BYTES) {
-          showStatus('capsuleModalStatus', 'El archivo de audio está vacío o es demasiado pequeño.', 'error');
+          lastDiscardedCapsuleAudioNote = `Archivo "${file.name}" descartado (vacío o < 1 KB). Se conserva el audio anterior.`;
+          renderActiveCapsuleAudioBadge();
+          showStatus('capsuleModalStatus', formatStageDiagnostic('Validación de archivo', 'FILE_EMPTY', `El archivo "${file.name}" está vacío o es demasiado pequeño.`), 'error');
           return;
         }
         const detected = detectRealVoiceMime(file);
         const dataUrl = await blobToDataUrl(file);
-        await replaceActiveCapsuleAudio({ base64: stripDataUrlPrefix(dataUrl), mimeType: detected.mimeType });
+        await inspectAndApplyCapsuleAudioCandidate({
+          blob: file,
+          base64: stripDataUrlPrefix(dataUrl),
+          mimeType: detected.mimeType,
+          fileName: file.name || `audio.${detected.ext || 'mp3'}`
+        });
       } catch (err) {
-        showStatus('capsuleModalStatus', err.message || 'No se pudo cargar el archivo de audio.', 'error');
+        showStatus('capsuleModalStatus', formatStageDiagnostic('Carga de archivo', err?.code || 'READ_ERROR', err.message || 'No se pudo leer el archivo de audio.'), 'error');
       } finally {
         e.target.value = '';
       }
     });
 
+    document.getElementById('btnCapsuleOversizeUploadDrive')?.addEventListener('click', async () => {
+      if (!pendingOversizeCapsuleAudio || !activeCapsuleModalCtx) return;
+      const cand = pendingOversizeCapsuleAudio;
+      const btn = document.getElementById('btnCapsuleOversizeUploadDrive');
+      if (btn) btn.disabled = true;
+      try {
+        await replaceActiveCapsuleAudio({
+          base64: cand.base64,
+          blob: cand.blob,
+          mimeType: cand.mimeType,
+          fileName: cand.fileName,
+          forceDriveOnly: true
+        });
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnCapsuleOversizeCompress')?.addEventListener('click', async () => {
+      if (!pendingOversizeCapsuleAudio || !activeCapsuleModalCtx) return;
+      const cand = pendingOversizeCapsuleAudio;
+      const btn = document.getElementById('btnCapsuleOversizeCompress');
+      const origHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Comprimiendo...';
+      }
+      clearCapsuleModalStatus();
+      try {
+        showStatus('capsuleModalStatus', 'Comprimiendo audio localmente para que quepa en Firestore (<900 KB)...', 'info', false);
+        const comp = await compressOrTrimAudioToLimit(cand.blob, 820 * 1024);
+        const baseClean = String(cand.fileName || 'audio').replace(/\.[^.]+$/, '');
+        const compName = `${baseClean}_comprimido.wav`;
+        const ok = await replaceActiveCapsuleAudio({
+          base64: comp.base64,
+          blob: comp.blob,
+          mimeType: comp.mimeType,
+          fileName: compName,
+          forceDriveOnly: false
+        });
+        if (ok && comp.trimmed) {
+          showStatus('capsuleModalStatus', `Audio comprimido y recortado a ${comp.durationSec} s (${Math.round(comp.base64.length / 1024)} KB base64) y guardado correctamente.`, 'success');
+        }
+      } catch (err) {
+        showStatus('capsuleModalStatus', err?.message || formatStageDiagnostic('Compresión de audio', 'COMPRESS_ERR', 'No se pudo comprimir el audio.'), 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    });
+
+    document.getElementById('btnCapsuleOversizeDiscard')?.addEventListener('click', () => {
+      const discardedName = pendingOversizeCapsuleAudio?.fileName || 'nuevo audio';
+      clearCapsuleModalStatus();
+      lastDiscardedCapsuleAudioNote = `Nuevo archivo "${discardedName}" descartado. Se conserva el audio anterior.`;
+      clearPendingOversizeCapsuleAudio({ clearNotice: false });
+      showStatus('capsuleModalStatus', `Se descartó "${discardedName}". Sigue activo el audio anterior: ${formatActiveCapsuleAudioLabel(getActiveCapsuleRecordData())}.`, 'info');
+    });
+
     document.getElementById('btnCapsuleRegenFish')?.addEventListener('click', async () => {
       const data = getActiveCapsuleRecordData();
       if (!data) return;
+      clearCapsuleModalStatus();
+      clearPendingOversizeCapsuleAudio({ clearNotice: false });
       if (!state.settings.fishKey || !state.settings.fishVoiceId) {
-        showStatus('capsuleModalStatus', 'Configura Fish Audio en Ajustes o usa "Copiar texto limpio" y sube el MP3.', 'error');
+        showStatus('capsuleModalStatus', formatStageDiagnostic('Fish Audio', 'MISSING_CONFIG', 'Configura Fish Audio en Ajustes o usa "Preparar para Fish Audio" y sube el MP3.'), 'error');
         return;
       }
       const btn = document.getElementById('btnCapsuleRegenFish');
@@ -16727,9 +17283,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       try {
         showStatus('capsuleModalStatus', 'Regenerando audio con Fish Audio desde el texto actual...', 'info', false);
         const newB64 = await generateFishVoiceBase64(cleanTextForFishAudio(data.message));
-        await replaceActiveCapsuleAudio({ base64: newB64, mimeType: 'audio/mpeg' });
+        await inspectAndApplyCapsuleAudioCandidate({
+          base64: newB64,
+          mimeType: 'audio/mpeg',
+          fileName: buildCapsuleAudioFileName(data, 'audio/mpeg')
+        });
       } catch (err) {
-        showStatus('capsuleModalStatus', err.message || 'No se pudo regenerar con Fish Audio.', 'error');
+        showStatus('capsuleModalStatus', formatStageDiagnostic('Fish Audio', err?.code || 'TTS_ERROR', err.message || 'No se pudo regenerar con Fish Audio.'), 'error');
       } finally {
         btn.disabled = false;
       }
@@ -16745,8 +17305,10 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         capsuleRecMediaRecorder.stop();
         return;
       }
+      clearCapsuleModalStatus();
+      clearPendingOversizeCapsuleAudio({ clearNotice: false });
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-        showStatus('capsuleModalStatus', 'Tu dispositivo no permite grabar audio aquí. Usa "Subir archivo".', 'error');
+        showStatus('capsuleModalStatus', formatStageDiagnostic('Grabación / Micrófono', 'NO_MEDIA_RECORDER', 'Tu dispositivo no permite grabar audio aquí. Usa "Subir archivo".'), 'error');
         return;
       }
       try {
@@ -16761,6 +17323,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         capsuleRecMediaRecorder.ondataavailable = (ev) => {
           if (ev.data && ev.data.size > 0) capsuleRecChunks.push(ev.data);
         };
+        capsuleRecMediaRecorder.onerror = (ev) => {
+          stopCapsuleModalRecorderIfActive(true);
+          const errName = ev?.error?.name || 'RECORDER_ERROR';
+          showStatus('capsuleModalStatus', formatStageDiagnostic('Grabación / Micrófono', errName, ev?.error?.message || 'Error inesperado durante la grabación.'), 'error');
+        };
         capsuleRecMediaRecorder.onstop = async () => {
           const chunksCopy = capsuleRecChunks.slice();
           const elapsedSec = (Date.now() - capsuleRecStartMs) / 1000;
@@ -16769,14 +17336,23 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
           const blob = new Blob(chunksCopy, { type: actualMime });
           if (!chunksCopy.length || blob.size <= MIN_VOICE_BLOB_BYTES || elapsedSec < MIN_VOICE_DURATION_SEC) {
-            showStatus('capsuleModalStatus', 'La grabación está vacía o fue demasiado corta. Se conserva el audio anterior.', 'error');
+            const code = blob.size <= MIN_VOICE_BLOB_BYTES ? 'EMPTY_BLOB' : 'TOO_SHORT';
+            lastDiscardedCapsuleAudioNote = 'Grabación descartada (vacía o demasiado corta). Se conserva el audio anterior.';
+            renderActiveCapsuleAudioBadge();
+            showStatus('capsuleModalStatus', formatStageDiagnostic('Grabación / Micrófono', code, 'La grabación está vacía o fue demasiado corta (< 1 s). Se conserva el audio anterior.'), 'error');
             return;
           }
           try {
             const dataUrl = await blobToDataUrl(blob);
-            await replaceActiveCapsuleAudio({ base64: stripDataUrlPrefix(dataUrl), mimeType: actualMime });
+            const recExt = getAudioExtension(actualMime);
+            await inspectAndApplyCapsuleAudioCandidate({
+              blob,
+              base64: stripDataUrlPrefix(dataUrl),
+              mimeType: actualMime,
+              fileName: `grabacion_capsula.${recExt}`
+            });
           } catch (err) {
-            showStatus('capsuleModalStatus', err.message || 'No se pudo guardar el audio grabado.', 'error');
+            showStatus('capsuleModalStatus', formatStageDiagnostic('Grabación / Micrófono', err?.code || 'REC_SAVE_ERROR', err.message || 'No se pudo procesar el audio grabado.'), 'error');
           }
         };
 
@@ -16787,18 +17363,26 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         }
         if (hintEl) {
           hintEl.style.display = 'block';
-          hintEl.textContent = `Grabando nuevo audio (máx. ${MAX_VOICE_DURATION_SEC} s). Vuelve a tocar el botón para guardar.`;
+          hintEl.style.color = '#f4dfb4';
+          hintEl.textContent = `Grabando: 0:00 · ~0 KB / 900 KB base64 (si supera 900 KB podrás subirlo a Google Drive).`;
         }
         capsuleRecTimer = setInterval(() => {
           const sec = (Date.now() - capsuleRecStartMs) / 1000;
+          const rawRecBytes = capsuleRecChunks.reduce((acc, c) => acc + (c?.size || 0), 0);
+          const estB64Kb = Math.round((rawRecBytes * 4 / 3) / 1024);
           if (recBtn) recBtn.innerHTML = `&#9209;&#65039; Grabando (${formatDuration(sec)})... detener`;
+          if (hintEl) {
+            hintEl.style.color = estB64Kb > 880 ? '#ffb0b0' : (estB64Kb >= 650 ? '#ffd782' : '#f4dfb4');
+            hintEl.textContent = `Grabando: ${formatDuration(sec)} · ~${estB64Kb} KB / 900 KB base64${estB64Kb >= 650 ? ' (cerca del límite Firestore; podrás subirlo a Drive)' : ''}`;
+          }
           if (sec >= MAX_VOICE_DURATION_SEC && capsuleRecMediaRecorder && capsuleRecMediaRecorder.state === 'recording') {
             capsuleRecMediaRecorder.stop();
           }
         }, 250);
       } catch (err) {
         stopCapsuleModalRecorderIfActive(true);
-        showStatus('capsuleModalStatus', 'No se pudo acceder al micrófono: ' + (err.message || err), 'error');
+        const errCode = err?.name || 'MIC_ACCESS_ERROR';
+        showStatus('capsuleModalStatus', formatStageDiagnostic('Grabación / Micrófono', errCode, 'No se pudo acceder al micrófono: ' + (err.message || err)), 'error');
       }
     });
 
@@ -17057,9 +17641,11 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         replyText: cap.message,
         audioBase64: cap.audioBase64 || null,
         audioMime: cap.audioMime || 'audio/mpeg',
+        audioName: cap.audioName || null,
         audioVersion: Number(cap.audioVersion) || 1,
-        audioStatus: cap.audioBase64 ? 'ready' : 'idle',
-        driveAudioId: cap.driveAudioId || null
+        audioStatus: (cap.audioBase64 || cap.driveAudioId) ? 'ready' : 'idle',
+        driveAudioId: cap.driveAudioId || null,
+        driveAudioUrl: cap.driveAudioUrl || null
       };
       if (isGroupTarget) {
         ensureFamilyGroupState().entries.unshift(entry);
@@ -17087,7 +17673,10 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         return;
       }
       const formatted = formatCapsuleTextForFishAudio(raw);
-      if (ta) ta.value = formatted;
+      if (ta) {
+        ta.value = formatted;
+        updateFishTextMeterEl(ta.value, document.getElementById('capMessageFishMeter'));
+      }
       try {
         await copyTextToClipboardSafe(formatted);
         showStatus('capsuleStatus', 'Borrador limpiado, ritmado para voz pausada (frases cortas, punto y aparte, comas y ...) y copiado para Fish Audio.', 'success');
@@ -17117,6 +17706,7 @@ FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
 - Sin asteriscos, sin listas ni símbolos raros; solo texto natural con tu forma real de hablar.`;
         const generated = await generateDadReply(prompt, null, null);
         document.getElementById('capMessage').value = formatCapsuleTextForFishAudio(generated);
+        updateFishTextMeterEl(document.getElementById('capMessage').value, document.getElementById('capMessageFishMeter'));
         showStatus('capsuleStatus', 'Mensaje redactado con ritmo pausado para Fish Audio. Puedes revisarlo, copiarlo o pulsar "Sellar Cápsula del Tiempo".', 'success');
       } catch (err) {
         showStatus('capsuleStatus', err.message || 'No se pudo generar el mensaje con IA.', 'error');
@@ -17233,6 +17823,7 @@ FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
         saveState();
         document.getElementById('capTitle').value = '';
         document.getElementById('capMessage').value = '';
+        updateFishTextMeterEl('', document.getElementById('capMessageFishMeter'));
         if (document.getElementById('capTheme')) document.getElementById('capTheme').value = 'general';
         if (document.getElementById('capOpenTime')) document.getElementById('capOpenTime').value = '09:00';
         if (document.getElementById('capPregenAudioChk')) document.getElementById('capPregenAudioChk').checked = false;
@@ -19690,15 +20281,33 @@ Devuelve ÚNICAMENTE un objeto JSON válido con estas 3 claves exactas: {"toque1
               if (typeof onProgress === 'function') onProgress(100);
               resolve({ id: parsed.id || null, webViewLink: parsed.webViewLink || '' });
             } catch (_) {
-              reject(new Error('Respuesta inesperada de Google Drive al subir el vídeo.'));
+              const parseErr = new Error(formatStageDiagnostic('Subida a Google Drive', 'INVALID_JSON', 'Respuesta inesperada de Google Drive al subir el archivo.'));
+              parseErr.code = 'INVALID_JSON';
+              reject(parseErr);
             }
           } else if (xhr.status === 401) {
-            reject(new Error('Tu sesión de Google Drive ha caducado. Reconecta Drive en Ajustes e inténtalo de nuevo.'));
+            const authErr = new Error(formatStageDiagnostic('Subida a Google Drive', 'HTTP_401', 'Tu sesión de Google Drive ha caducado. Reconecta Drive en Ajustes e inténtalo de nuevo.'));
+            authErr.code = 'HTTP_401';
+            reject(authErr);
+          } else if (xhr.status === 403) {
+            const permErr = new Error(formatStageDiagnostic('Subida a Google Drive', 'HTTP_403', 'Sin permisos de escritura en Google Drive o en la carpeta seleccionada.'));
+            permErr.code = 'HTTP_403';
+            reject(permErr);
+          } else if (xhr.status === 404) {
+            const nfErr = new Error(formatStageDiagnostic('Subida a Google Drive', 'HTTP_404', 'No se encontró la carpeta destino en Google Drive.'));
+            nfErr.code = 'HTTP_404';
+            reject(nfErr);
           } else {
-            reject(new Error(`Error de Google Drive (${xhr.status}) al subir el vídeo.`));
+            const httpErr = new Error(formatStageDiagnostic('Subida a Google Drive', `HTTP_${xhr.status}`, `Google Drive rechazó la subida (código ${xhr.status}).`));
+            httpErr.code = `HTTP_${xhr.status}`;
+            reject(httpErr);
           }
         };
-        xhr.onerror = () => reject(new Error('Error de red al subir el vídeo a Google Drive.'));
+        xhr.onerror = () => {
+          const netErr = new Error(formatStageDiagnostic('Subida a Google Drive', 'NETWORK_ERROR', 'Error de red o conexión interrumpida al subir a Google Drive.'));
+          netErr.code = 'NETWORK_ERROR';
+          reject(netErr);
+        };
         xhr.send(form);
       });
     }
