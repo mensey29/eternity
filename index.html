@@ -7366,7 +7366,9 @@
 
         <!-- Reproductor de audio y paneles de reemplazo / grabación de audio y vídeo -->
         <div id="capsuleModalAudioWrap" style="margin-bottom:8px;"></div>
+        <div id="capsuleAudioDownloadFallback" class="capsule-video-fallback" style="display:none; border-radius:14px; border:1px solid rgba(217,180,111,0.45); margin:6px 0 10px;"></div>
         <div class="capsule-tools-row" style="margin-top:4px;">
+          <button type="button" class="capsule-tool-pill" id="btnCapsuleDownloadAudio" style="display:none;" title="Guardar o compartir el audio de la cápsula">&#8595; Descargar audio</button>
           <button type="button" class="capsule-tool-pill" id="btnCapsuleToggleAudioEditor">&#127908; Editar / Reemplazar audio</button>
           <button type="button" class="capsule-tool-pill" id="btnCapsuleToggleVideoEditor">&#127916; Subir / Editar vídeo</button>
         </div>
@@ -12958,8 +12960,9 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
 
     function getAudioExtension(mime) {
       const clean = cleanAudioMimeType(mime);
+      if (clean.includes('wav') || clean.includes('wave')) return 'wav';
       if (clean.includes('mp4') || clean.includes('m4a') || clean.includes('aac')) return 'm4a';
-      if (clean.includes('ogg')) return 'ogg';
+      if (clean.includes('ogg') || clean.includes('opus')) return 'ogg';
       if (clean.includes('mpeg') || clean.includes('mp3')) return 'mp3';
       return 'webm';
     }
@@ -15262,6 +15265,52 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       return fileId ? `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview` : '';
     }
 
+    function buildGoogleDriveDownloadUrl(fileId) {
+      return fileId ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}` : '';
+    }
+
+    function buildCapsuleAudioFileName(data, mimeType) {
+      const cleanMime = cleanAudioMimeType(mimeType || data?.audioMime || 'audio/mpeg');
+      let ext = getAudioExtension(cleanMime);
+      if (!['mp3', 'wav', 'm4a', 'ogg', 'webm'].includes(ext)) ext = 'mp3';
+      const rawTitle = String(data?.title || 'Capsula_Papa')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '')
+        .slice(0, 32) || 'Capsula_Papa';
+      const now = new Date();
+      const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      return `Eternity_${rawTitle}_${stamp}.${ext}`;
+    }
+
+    function hideCapsuleAudioDownloadFallback() {
+      const fb = document.getElementById('capsuleAudioDownloadFallback');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.innerHTML = '';
+      }
+    }
+
+    function showCapsuleAudioDownloadFallback({ reason, driveAudioId = null }) {
+      const fb = document.getElementById('capsuleAudioDownloadFallback');
+      if (!fb) return;
+      const directUrl = driveAudioId ? buildGoogleDriveDownloadUrl(driveAudioId) : '';
+      const viewUrl = driveAudioId ? buildGoogleDriveViewUrl(driveAudioId) : '';
+      fb.innerHTML = `
+        <div style="font-weight:700; color:#f3d599; margin-bottom:4px;">&#9888;&#65039; ${escapeHtml(reason || 'No se pudo descargar el audio directamente')}</div>
+        <div>${driveAudioId
+          ? 'Comprueba que hayas conectado Google Drive en <strong>Ajustes</strong> y que el archivo tenga permisos de lectura en Drive, o ábrelo con el enlace de descarga directa:'
+          : 'Asegúrate de que el audio de la cápsula esté generado o guardado e inténtalo de nuevo.'}</div>
+        ${driveAudioId ? `
+          <div class="capsule-video-fallback-actions">
+            <a class="pill-btn pill-gold" href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; font-size:0.76rem; padding:6px 11px;">&#8595; Descarga directa en Drive</a>
+            <a class="pill-btn" href="${escapeHtml(viewUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; font-size:0.76rem; padding:6px 11px;">&#8599; Ver en Google Drive</a>
+          </div>
+        ` : ''}
+      `;
+      fb.style.display = 'block';
+    }
+
     function isDirectPlayableVideoUrl(url) {
       const raw = String(url || '').trim();
       if (!raw) return false;
@@ -15805,11 +15854,19 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
     async function renderCapsuleModalAudioPlayer(autoPlay = true) {
       const data = getActiveCapsuleRecordData();
       const audioWrap = document.getElementById('capsuleModalAudioWrap');
+      const dlBtn = document.getElementById('btnCapsuleDownloadAudio');
       if (!data || !audioWrap) return;
       audioWrap.innerHTML = '';
+      hideCapsuleAudioDownloadFallback();
       revokeCapsuleModalAudioUrl();
 
+      const hasAnyAudio = Boolean(data.audioBase64 || data.driveAudioId);
+      if (dlBtn) {
+        dlBtn.style.display = hasAnyAudio ? 'inline-flex' : 'none';
+      }
+
       let playableUrl = '';
+      let driveLoadErr = '';
       if (data.audioBase64) {
         try {
           const cleanB64 = stripDataUrlPrefix(data.audioBase64);
@@ -15826,12 +15883,16 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           audioWrap.innerHTML = '<div class="hint-small" style="color:#d6deed;">Cargando su nota de voz desde Google Drive...</div>';
           try {
             playableUrl = await fetchDriveMediaUrl(data.driveAudioId, data.audioMime || 'audio/mpeg');
-          } catch (_) {}
+          } catch (err) {
+            driveLoadErr = err?.message || 'No se pudo leer el audio desde Google Drive.';
+          }
+        } else if (!playableUrl && !driveToken) {
+          driveLoadErr = 'El audio está en Google Drive. Conecta Drive en Ajustes o pulsa "Descargar audio" para abrir el enlace directo.';
         }
       }
 
       if (playableUrl) {
-        audioWrap.innerHTML = `<audio id="capsuleModalAudioEl" controls style="width:100%; border-radius:12px;" data-audio-ver="${data.audioVersion}" src="${playableUrl}"></audio>`;
+        audioWrap.innerHTML = `<audio id="capsuleModalAudioEl" controls controlsList="nodownload" style="width:100%; border-radius:12px;" data-audio-ver="${data.audioVersion}" src="${playableUrl}"></audio>`;
         const aEl = document.getElementById('capsuleModalAudioEl');
         if (aEl) {
           aEl.addEventListener('play', () => {
@@ -15840,6 +15901,12 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
           });
           if (autoPlay && !data.hasVideo) aEl.play().catch(() => {});
         }
+      } else if (data.driveAudioId) {
+        audioWrap.innerHTML = '';
+        showCapsuleAudioDownloadFallback({
+          reason: driveLoadErr || 'No se pudo cargar el audio desde Google Drive',
+          driveAudioId: data.driveAudioId
+        });
       } else {
         audioWrap.innerHTML = `<button type="button" class="pill-btn pill-gold" id="btnGenCapsuleModalVoice">&#128266; Escuchar esta cápsula con su voz</button>`;
         document.getElementById('btnGenCapsuleModalVoice').addEventListener('click', async (ev) => {
@@ -15857,6 +15924,241 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
             showStatus('capsuleModalStatus', err.message || 'No se pudo generar la voz de la cápsula.', 'error');
           }
         });
+      }
+    }
+
+    async function downloadActiveCapsuleAudio(triggerBtn = null) {
+      const data = getActiveCapsuleRecordData();
+      if (!data) return;
+      hideCapsuleAudioDownloadFallback();
+
+      if (!data.audioBase64 && !data.driveAudioId) {
+        showStatus('capsuleModalStatus', 'Esta cápsula todavía no tiene audio. Genera o sube uno primero.', 'error');
+        return;
+      }
+
+      const origHtml = triggerBtn ? triggerBtn.innerHTML : '';
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = 'Descargando audio...';
+      }
+
+      try {
+        let cleanBase64 = '';
+        let resolvedMime = cleanAudioMimeType(data.audioMime || 'audio/mpeg');
+        let audioBlob = null;
+
+        if (data.audioBase64) {
+          cleanBase64 = stripDataUrlPrefix(data.audioBase64);
+          const bytes = base64ToUint8Array(cleanBase64);
+          if (!bytes.length) throw new Error('El audio guardado está vacío.');
+          audioBlob = new Blob([bytes], { type: resolvedMime });
+        } else if (data.driveAudioId) {
+          const cachedObjUrl = driveBlobCache.get(data.driveAudioId);
+          if (cachedObjUrl) {
+            const cResp = await fetch(cachedObjUrl);
+            if (!cResp.ok) throw new Error('No se pudo leer la caché local del audio.');
+            audioBlob = await cResp.blob();
+            if (audioBlob.type && audioBlob.type.startsWith('audio/')) {
+              resolvedMime = cleanAudioMimeType(audioBlob.type);
+            }
+            const buf = await audioBlob.arrayBuffer();
+            cleanBase64 = arrayBufferToBase64(buf);
+          } else if (driveToken) {
+            showStatus('capsuleModalStatus', 'Descargando audio desde Google Drive...', 'info', false);
+            const resp = await fetch(
+              `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(data.driveAudioId)}?alt=media&supportsAllDrives=true`,
+              { headers: { Authorization: 'Bearer ' + driveToken } }
+            );
+            if (!resp.ok) {
+              if (resp.status === 401) {
+                showCapsuleAudioDownloadFallback({
+                  reason: 'Tu sesión de Google Drive ha caducado (401)',
+                  driveAudioId: data.driveAudioId
+                });
+                showStatus('capsuleModalStatus', 'Tu sesión de Google Drive ha caducado. Reconecta Drive en Ajustes o usa el enlace directo.', 'error');
+                return;
+              }
+              if (resp.status === 403 || resp.status === 404) {
+                showCapsuleAudioDownloadFallback({
+                  reason: `Sin permisos o archivo no accesible en Google Drive (${resp.status})`,
+                  driveAudioId: data.driveAudioId
+                });
+                showStatus('capsuleModalStatus', 'Faltan permisos en Google Drive para descargar este audio directamente. Usa el enlace de descarga directa abajo.', 'error');
+                return;
+              }
+              throw new Error(`Google Drive devolvió el error ${resp.status} al descargar el audio.`);
+            }
+            const ct = resp.headers.get('content-type') || '';
+            if (ct.includes('text/html')) {
+              showCapsuleAudioDownloadFallback({
+                reason: 'Google Drive pidió permisos adicionales para este archivo',
+                driveAudioId: data.driveAudioId
+              });
+              showStatus('capsuleModalStatus', 'No se pudo descargar directamente por permisos de Drive. Usa el enlace de descarga directa abajo.', 'error');
+              return;
+            }
+            if (ct && ct.startsWith('audio/')) {
+              resolvedMime = cleanAudioMimeType(ct);
+            }
+            const buf = await resp.arrayBuffer();
+            if (!buf || buf.byteLength < 64) {
+              throw new Error('El archivo descargado de Google Drive está vacío o incompleto.');
+            }
+            cleanBase64 = arrayBufferToBase64(buf);
+            audioBlob = new Blob([buf], { type: resolvedMime });
+            const newObjUrl = URL.createObjectURL(audioBlob);
+            driveBlobCache.set(data.driveAudioId, newObjUrl);
+          } else {
+            // Sin token OAuth de Drive: mostrar aviso claro + fallback de enlace directo de Google Drive
+            const directUrl = buildGoogleDriveDownloadUrl(data.driveAudioId);
+            showCapsuleAudioDownloadFallback({
+              reason: 'Conecta Google Drive en Ajustes o abre la descarga directa',
+              driveAudioId: data.driveAudioId
+            });
+            showStatus('capsuleModalStatus', 'Google Drive no está conectado en este dispositivo. Abriendo enlace de descarga directa como respaldo...', 'info');
+            try {
+              if (isCapacitorNative() && window.Capacitor?.Plugins?.Browser?.open) {
+                await window.Capacitor.Plugins.Browser.open({ url: directUrl });
+              } else {
+                window.open(directUrl, '_blank', 'noopener,noreferrer');
+              }
+            } catch (_) {}
+            return;
+          }
+        }
+
+        if (!cleanBase64 || !audioBlob || audioBlob.size < 64) {
+          throw new Error('No se pudo preparar el archivo de audio para descargar.');
+        }
+
+        const fileName = buildCapsuleAudioFileName(data, resolvedMime);
+        const audioFile = typeof File !== 'undefined'
+          ? new File([audioBlob], fileName, { type: resolvedMime })
+          : null;
+
+        // 1. Android/Capacitor nativo: guardar con @capacitor/filesystem + abrir diálogo nativo @capacitor/share
+        if (isCapacitorNative()) {
+          const fsPlugin = window.Capacitor?.Plugins?.Filesystem;
+          const sharePlugin = window.Capacitor?.Plugins?.Share;
+
+          if (fsPlugin) {
+            let savedInDocs = false;
+            try {
+              await fsPlugin.writeFile({
+                path: `Eternity/${fileName}`,
+                data: cleanBase64,
+                directory: 'DOCUMENTS',
+                recursive: true
+              });
+              savedInDocs = true;
+            } catch (_) {
+              savedInDocs = false;
+            }
+
+            let shareUri = null;
+            try {
+              const cacheWrite = await fsPlugin.writeFile({
+                path: fileName,
+                data: cleanBase64,
+                directory: 'CACHE'
+              });
+              shareUri = cacheWrite?.uri || null;
+              if (!shareUri && typeof fsPlugin.getUri === 'function') {
+                const uriRes = await fsPlugin.getUri({ path: fileName, directory: 'CACHE' });
+                shareUri = uriRes?.uri || null;
+              }
+            } catch (_) {}
+
+            if (sharePlugin && shareUri) {
+              try {
+                await sharePlugin.share({
+                  title: `Audio de cápsula: ${data.title}`,
+                  text: `Nota de voz de Papá (${fileName})`,
+                  files: [shareUri],
+                  dialogTitle: 'Guardar o compartir audio'
+                });
+                showStatus(
+                  'capsuleModalStatus',
+                  savedInDocs
+                    ? `Audio guardado como ${fileName} en Documentos/Eternity y listo para compartir.`
+                    : `Audio preparado como ${fileName}.`,
+                  'success'
+                );
+                return;
+              } catch (shareErr) {
+                const msgLower = String(shareErr?.message || shareErr || '').toLowerCase();
+                if (savedInDocs) {
+                  showStatus('capsuleModalStatus', `Audio guardado como ${fileName} en Documentos/Eternity.`, 'success');
+                  return;
+                }
+                if (msgLower.includes('cancel')) {
+                  showStatus('capsuleModalStatus', 'Guardado/compartido cancelado.', 'info');
+                  return;
+                }
+              }
+            } else if (savedInDocs) {
+              showStatus('capsuleModalStatus', `Audio guardado como ${fileName} en Documentos/Eternity.`, 'success');
+              return;
+            }
+          }
+
+          // Fallback nativo si Filesystem fallara y existe enlace de Drive
+          if (data.driveAudioId) {
+            showCapsuleAudioDownloadFallback({
+              reason: 'No se pudo escribir el audio en el almacenamiento del móvil',
+              driveAudioId: data.driveAudioId
+            });
+            showStatus('capsuleModalStatus', 'No se pudo guardar localmente. Usa el botón de descarga directa en Drive abajo.', 'error');
+            return;
+          }
+          throw new Error('No se pudo acceder al almacenamiento local de Android para guardar el audio.');
+        }
+
+        // 2. Navegador móvil (PWA Android/iOS): Web Share API con archivos si está disponible
+        const isMobileBrowser = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        if (isMobileBrowser && audioFile && navigator.share && (!navigator.canShare || navigator.canShare({ files: [audioFile] }))) {
+          try {
+            await navigator.share({
+              files: [audioFile],
+              title: `Audio de cápsula: ${data.title}`
+            });
+            showStatus('capsuleModalStatus', `Audio listo: ${fileName}`, 'success');
+            return;
+          } catch (webShareErr) {
+            if (String(webShareErr?.name || '') === 'AbortError') {
+              showStatus('capsuleModalStatus', 'Descarga cancelada.', 'info');
+              return;
+            }
+          }
+        }
+
+        // 3. Navegador de escritorio (PC) o respaldo universal: descarga forzada vía Blob con extensión real
+        const downloadUrl = URL.createObjectURL(audioBlob);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = fileName;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => {
+          try { URL.revokeObjectURL(downloadUrl); } catch (_) {}
+        }, 12000);
+        showStatus('capsuleModalStatus', `Audio descargado como ${fileName}.`, 'success');
+      } catch (err) {
+        if (data.driveAudioId) {
+          showCapsuleAudioDownloadFallback({
+            reason: err?.message || 'Error al descargar el audio',
+            driveAudioId: data.driveAudioId
+          });
+        }
+        showStatus('capsuleModalStatus', `Error al descargar el audio: ${err?.message || err}`, 'error');
+      } finally {
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.innerHTML = origHtml;
+        }
       }
     }
 
@@ -16060,8 +16362,13 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       if (vEl) vEl.pause();
       revokeCapsuleModalAudioUrl();
       document.getElementById('capsuleOpenModal').classList.remove('open');
+      hideCapsuleAudioDownloadFallback();
       activeCapsuleModalCtx = null;
     }
+
+    document.getElementById('btnCapsuleDownloadAudio')?.addEventListener('click', (e) => {
+      downloadActiveCapsuleAudio(e.currentTarget);
+    });
 
     // Controles de edición de texto, copia limpia, foto de fondo y reemplazo de audio dentro de la cápsula
     document.getElementById('btnCapsuleEditText')?.addEventListener('click', () => {
