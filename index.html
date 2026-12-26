@@ -6062,6 +6062,42 @@
       gap: 7px;
       margin-top: 8px;
     }
+
+    .capsule-second-hint {
+      display: none;
+      margin: -4px 0 10px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: rgba(217, 180, 111, 0.14);
+      border: 1px solid rgba(217, 180, 111, 0.55);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    body.dark-theme .capsule-second-hint {
+      color: #f6e2b8;
+    }
+
+    .capsule-second-hint.open {
+      display: block;
+    }
+
+    .siblings-guide-step {
+      background: rgba(217, 180, 111, 0.09);
+      border: 1px solid rgba(217, 180, 111, 0.34);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .siblings-guide-step strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -6478,6 +6514,13 @@
         </div>
         <p class="subtitle">Programa mensajes de Papá con <strong>fecha y hora exacta (hora local de Canarias)</strong> para el <strong>Grupo Familiar</strong> o en privado para un familiar concreto de <em>Quién es quién</em>.</p>
 
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+          <button type="button" class="pill-btn pill-gold" id="btnOpenSiblingsGuideFromCapsule" style="padding:6px 12px; font-size:0.78rem;">
+            &#128106; Guía rápida para hermanos
+          </button>
+          <span class="hint-small" style="margin:0;">Pistas, voz pausada, aviso ~900 KB y Google Drive explicados fácil</span>
+        </div>
+
         <div id="calendarMilestonesSummary" class="milestones-reminder-pill" style="margin-bottom:12px;"></div>
 
         <label for="capDestination">Destino del mensaje</label>
@@ -6552,9 +6595,10 @@
           </div>
         </div>
 
-        <label for="capMessage">Mensaje de Papá</label>
-        <textarea id="capMessage" rows="4" placeholder="Escribe el mensaje o pulsa el botón dorado para redactarlo con IA con su forma de hablar..."></textarea>
-        <div id="capMessageFishMeter" class="fish-text-meter is-ok" aria-live="polite">0 caracteres · ~0 s en voz pausada · ~0 KB / 900 KB</div>
+        <label for="capMessage">Mensaje de Papá (o pistas/nombres para redactar con IA)</label>
+        <textarea id="capMessage" rows="4" placeholder="Escribe pistas, anécdotas y nombres (ej: Juan Gabriel, Patri, Danielita, Fabi, África...) o el mensaje completo; luego pulsa «Redactar con IA (pausado)»..."></textarea>
+        <div id="capMessageFishMeter" class="fish-text-meter is-ok" aria-live="polite">0 letras habladas · ~0 s (voz pausada) · ~0 KB est. / 900 KB</div>
+        <div id="capSecondCapsuleHint" class="capsule-second-hint" aria-live="polite"></div>
 
         <div class="btn-group row" style="margin-bottom:10px; gap:8px;">
           <button type="button" class="btn btn-secondary" id="btnGenerateCapsuleAI" style="padding:9px 10px; font-size:0.82rem;">
@@ -6977,6 +7021,9 @@
         <div class="guide-card-actions">
           <button type="button" class="btn btn-primary manual-btn-hero" id="btnOpenFullGuide">
             &#128214; Instrucciones completas de la aplicación
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnOpenSiblingsGuideSettings" style="padding:10px 14px; font-size:0.86rem;">
+            &#128106; Guía rápida para hermanos (sin tecnicismos)
           </button>
           <p class="subtitle" style="margin:0 0 4px; font-size:0.82rem; text-align:center;">
             Guía paso a paso para toda la familia: todas las herramientas de Eternity explicadas de forma clara y sencilla.
@@ -7578,6 +7625,19 @@
       </p>
 
       <details class="guide-accordion" open>
+        <summary>&#128106; Guía breve para hermanos (pistas, voz pausada, ~900 KB y Drive)</summary>
+        <div class="guide-accordion-body">
+          <ul>
+            <li><strong>1. Escribe tus pistas sin preocuparte por redactar bonito:</strong> Pon en el cuadro la ocasión, lo que quieres transmitir y los nombres exactos de la familia (por ejemplo, <em>Juan Gabriel, Patri, Danielita, Fabi, África...</em>).</li>
+            <li><strong>2. Pulsa "&#10024; Redactar con IA (pausado)":</strong> Eternity tomará tus pistas y nombres, los redactará con el cariño y forma de hablar de Papá en frases cortas con pausas naturales (<code>...</code>, comas y punto y aparte) para que su voz suene tranquila y sin acelerar, y ajustará automáticamente la extensión para que quepa cómoda.</li>
+            <li><strong>3. Qué significa el aviso de ~900 KB:</strong> Es solo una referencia del límite del chat rápido (unos 35–40 segundos de voz). <strong>Verde</strong> = ideal; <strong>Ámbar</strong> = cerca del tope; <strong>Rojo</strong> = mensaje largo (nunca se pierde nada: el límite real siempre se mide con el archivo de audio final).</li>
+            <li><strong>4. Guardar y compartir por Google Drive:</strong> Si el audio final supera ~900 KB (o si subes tu propio audio o vídeo), elige <strong>&#9729;&#65039; Subir a Google Drive</strong> tras pulsar <em>Conectar Drive</em> con tu cuenta de Google. El archivo queda en Drive y todos los hermanos pueden reproducirlo y descargarlo con el botón <strong>&#8595; Descargar audio</strong>.</li>
+            <li><strong>5. Si tienes muchas anécdotas, crea una segunda cápsula:</strong> Si no cabe todo en una sola cápsula sin correr, Eternity te avisará qué parte quedó fuera para que crees un segundo sobre (por ejemplo, <em>"Navidad · Parte 2"</em>).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="guide-accordion">
         <summary>a) Primeros pasos, identidad fija y barra de salas</summary>
         <div class="guide-accordion-body">
           <ul>
@@ -7666,6 +7726,48 @@
 
       <button type="button" class="btn btn-primary" id="btnFullGuideCloseBottom" style="margin-top:8px;">
         &#10005; Cerrar y volver a Ajustes
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL GUÍA RÁPIDA PARA HERMANOS (SENCILLA Y SIN TECNICISMOS) -->
+  <div id="siblingsGuideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="siblingsGuideTitle">
+    <div class="full-guide-modal-box">
+      <div class="full-guide-header">
+        <h3 id="siblingsGuideTitle">&#128106; Guía rápida para hermanos</h3>
+        <button type="button" class="guide-close-pill" id="btnSiblingsGuideCloseTop">&#10005; Cerrar</button>
+      </div>
+      <p class="manual-intro" style="margin-top:4px;">
+        Todo explicado en fácil, paso a paso y sin palabras técnicas, para preparar cápsulas de Papá con cariño y sin fallos:
+      </p>
+
+      <div class="siblings-guide-step">
+        <strong>1. Escribe tus pistas y los nombres en el cuadro</strong>
+        No hace falta escribir una carta perfecta. Anota ideas sueltas: la ocasión, alguna anécdota y los nombres de quienes quieres que mencione Papá (por ejemplo: <em>Juan Gabriel, Patri, Danielita, Fabi, África...</em>).
+      </div>
+
+      <div class="siblings-guide-step">
+        <strong>2. Pulsa "&#10024; Redactar con IA (pausado)"</strong>
+        Úsalo después de escribir tus pistas. Eternity respetará tus ideas y todos los nombres que pusiste, quitará repeticiones y lo redactará con la forma real de hablar de Papá en frases cortas, comas, saltos de línea y pausas (<code>...</code>) para que su voz hable despacio y natural.
+      </div>
+
+      <div class="siblings-guide-step">
+        <strong>3. ¿Qué significa el aviso de ~900 KB?</strong>
+        Es una guía para que el audio quepa directo en el chat compartido (unos 35–40 segundos de voz). <strong>Verde</strong> = perfecto; <strong>Ámbar</strong> = estás cerca del tope; <strong>Rojo</strong> = probablemente sea más largo de 40 segundos. <em>Tranquilo: nunca bloquea ni borra tu trabajo; la comprobación definitiva siempre se hace con el tamaño real del audio.</em>
+      </div>
+
+      <div class="siblings-guide-step">
+        <strong>4. Audios largos, descargas y Google Drive</strong>
+        Si un audio real pesa más de ~900 KB (o si quieres subir un audio/vídeo desde tu móvil), pulsa <strong>&#9729;&#65039; Subir a Google Drive</strong>. Solo necesitas conectar tu cuenta de Google en <em>Ajustes &rarr; Conectar Drive</em>. Así el audio queda guardado sin límite de tamaño y cualquier hermano podrá escucharlo o guardarlo en su móvil con <strong>&#8595; Descargar audio</strong>.
+      </div>
+
+      <div class="siblings-guide-step">
+        <strong>5. ¿Mucho que contar? Crea una segunda cápsula</strong>
+        Si tienes muchas anécdotas o mensajes largos, es mejor hacer dos sobres (por ejemplo, <em>"Navidad · Parte 1"</em> y <em>"Navidad · Parte 2"</em>) para que Papá hable calmado y sin prisas. Si la IA tuvo que dejar alguna idea fuera para que quepa bien, verás un aviso dorado justo debajo del texto indicándote qué puedes poner en la segunda cápsula.
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btnSiblingsGuideCloseBottom" style="margin-top:6px;">
+        &#10005; Entendido, cerrar guía
       </button>
     </div>
   </div>
@@ -8864,7 +8966,7 @@
       if (!chatComposerCardEl || !chatComposerCardEl.classList.contains('is-expanded')) return;
       if (isRecordingVoice) return;
       if (chatComposerCardEl.contains(e.target)) return;
-      if (e.target.closest('nav.bottom-nav') || e.target.closest('.feature-info-btn') || e.target.closest('.group-rename-btn') || e.target.closest('.composer-quick-menu-btn') || e.target.closest('#chatQuickSheetBackdrop') || e.target.closest('#alarmRingModal') || e.target.closest('#welcomeIntroOverlay') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal') || e.target.closest('#fullAppGuideModal') || e.target.closest('#featureInfoModal') || e.target.closest('#renameGroupModal') || e.target.closest('#speakerProfileModal') || e.target.closest('#capsuleOpenModal') || e.target.closest('#photoAlbumModal')) return;
+      if (e.target.closest('nav.bottom-nav') || e.target.closest('.feature-info-btn') || e.target.closest('.group-rename-btn') || e.target.closest('.composer-quick-menu-btn') || e.target.closest('#chatQuickSheetBackdrop') || e.target.closest('#alarmRingModal') || e.target.closest('#welcomeIntroOverlay') || e.target.closest('#cropModal') || e.target.closest('#pinLockOverlay') || e.target.closest('#memorizeModal') || e.target.closest('#manualModal') || e.target.closest('#fullAppGuideModal') || e.target.closest('#siblingsGuideModal') || e.target.closest('#featureInfoModal') || e.target.closest('#renameGroupModal') || e.target.closest('#speakerProfileModal') || e.target.closest('#capsuleOpenModal') || e.target.closest('#photoAlbumModal')) return;
       collapseMobileComposer();
     });
 
@@ -11780,6 +11882,24 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       });
     }
 
+    // --- GUÍA RÁPIDA PARA HERMANOS (SIN TECNICISMOS) ---
+    const siblingsGuideModalEl = document.getElementById('siblingsGuideModal');
+    function openSiblingsGuide() {
+      if (siblingsGuideModalEl) siblingsGuideModalEl.classList.add('open');
+    }
+    function closeSiblingsGuide() {
+      if (siblingsGuideModalEl) siblingsGuideModalEl.classList.remove('open');
+    }
+    document.getElementById('btnOpenSiblingsGuideFromCapsule')?.addEventListener('click', openSiblingsGuide);
+    document.getElementById('btnOpenSiblingsGuideSettings')?.addEventListener('click', openSiblingsGuide);
+    document.getElementById('btnSiblingsGuideCloseTop')?.addEventListener('click', closeSiblingsGuide);
+    document.getElementById('btnSiblingsGuideCloseBottom')?.addEventListener('click', closeSiblingsGuide);
+    if (siblingsGuideModalEl) {
+      siblingsGuideModalEl.addEventListener('click', (e) => {
+        if (e.target === siblingsGuideModalEl) closeSiblingsGuide();
+      });
+    }
+
     // --- VENTANA EMERGENTE COMPACTA DE AYUDA CONTEXTUAL (ICONOS ⓘ) ---
     const FEATURE_INFO_MAP = {
       'real-voice': {
@@ -11871,6 +11991,8 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
         closeChatQuickSheet();
       } else if (renameGroupModalEl && renameGroupModalEl.classList.contains('open')) {
         closeRenameGroupModal();
+      } else if (siblingsGuideModalEl && siblingsGuideModalEl.classList.contains('open')) {
+        closeSiblingsGuide();
       } else if (fullAppGuideModalEl && fullAppGuideModalEl.classList.contains('open')) {
         closeFullAppGuide();
       }
@@ -15841,25 +15963,74 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       if (text && label) text.textContent = label;
     }
 
+    // Calibración única y compartida para voz pausada en Fish Audio (MP3 128 kbps = 16 KB/s -> ~21.34 KB/s Base64)
+    const FISH_PAUSED_SAFE_TARGET_B64_KB = 760;
+    const FISH_PAUSED_WARN_B64_KB = 740;
+    const FISH_PAUSED_DANGER_B64_KB = 890;
+    const FISH_PAUSED_SAFE_SPOKEN_CHARS = 410;
+
     function estimateFishAudioTextMetrics(rawText) {
       const text = String(rawText || '').trim();
-      const chars = text.length;
-      if (!chars) {
-        return { chars: 0, seconds: 0, estMp3Kb: 0, estBase64Kb: 0, pctOfLimit: 0, level: 'ok' };
+      const totalChars = text.length;
+      if (!totalChars) {
+        return {
+          chars: 0,
+          totalChars: 0,
+          spokenChars: 0,
+          pauseCount: 0,
+          lineBreaks: 0,
+          ellipses: 0,
+          commas: 0,
+          stops: 0,
+          seconds: 0,
+          estMp3Kb: 0,
+          estBase64Kb: 0,
+          pctOfLimit: 0,
+          level: 'ok'
+        };
       }
+      // 1. Contar pausas por separado SIN duplicar los puntos de "..." ni contar saltos de línea como letras habladas
       const lineBreaks = (text.match(/\n+/g) || []).length;
       const ellipses = (text.match(/\.{3}|\u2026/g) || []).length;
-      const shortPauses = (text.match(/[,.;:!?]/g) || []).length;
-      // Voz pausada en español con Fish Audio (~11.5 chars/s + pausas reales)
-      const seconds = Math.max(1, Math.round((chars / 11.5) + (lineBreaks * 0.48) + (ellipses * 0.55) + (shortPauses * 0.16)));
-      // MP3 ~128 kbps = ~16 KB/s binario -> ~21.4 KB/s en Base64
+      const textWithoutEllipses = text.replace(/\.{3}|\u2026/g, ' ');
+      const commas = (textWithoutEllipses.match(/,/g) || []).length;
+      const stops = (textWithoutEllipses.match(/[.!?;:]/g) || []).length;
+      const pauseCount = lineBreaks + ellipses + commas + stops;
+
+      // 2. Contar únicamente caracteres hablados reales (sin signos de pausa, saltos ni espacios extra)
+      const spokenNormalized = textWithoutEllipses
+        .replace(/[.,;:!?¿¡()[\]«»"'*_`~#]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const spokenChars = spokenNormalized.length;
+
+      // 3. Duración calibrada de voz pausada en español (~14.5 chars hablados/s + pausas reales sin sobre-inflar)
+      const spokenSeconds = spokenChars / 14.5;
+      const pauseSeconds = (lineBreaks * 0.32) + (ellipses * 0.36) + (commas * 0.10) + (stops * 0.18);
+      const seconds = Math.max(1, Math.round(spokenSeconds + pauseSeconds));
+
+      // MP3 128 kbps (~16 KB/s binario -> ~21.34 KB/s Base64)
       const estMp3Kb = Math.round(seconds * 16);
-      const estBase64Kb = Math.round(estMp3Kb * 1.34);
+      const estBase64Kb = Math.round(estMp3Kb * 1.334);
       const pctOfLimit = Math.min(100, Math.round((estBase64Kb / 900) * 100));
       let level = 'ok';
-      if (estBase64Kb > 880) level = 'danger';
-      else if (estBase64Kb >= 650) level = 'warn';
-      return { chars, seconds, estMp3Kb, estBase64Kb, pctOfLimit, level };
+      if (estBase64Kb > FISH_PAUSED_DANGER_B64_KB) level = 'danger';
+      else if (estBase64Kb >= FISH_PAUSED_WARN_B64_KB) level = 'warn';
+      return {
+        chars: spokenChars,
+        totalChars,
+        spokenChars,
+        pauseCount,
+        lineBreaks,
+        ellipses,
+        commas,
+        stops,
+        seconds,
+        estMp3Kb,
+        estBase64Kb,
+        pctOfLimit,
+        level
+      };
     }
 
     function updateFishTextMeterEl(rawText, meterEl) {
@@ -15867,20 +16038,174 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const m = estimateFishAudioTextMetrics(rawText);
       meterEl.classList.remove('is-ok', 'is-warn', 'is-danger');
       meterEl.classList.add(`is-${m.level}`);
-      let hint = 'Ritmo ideal para sincronizar en Firestore.';
-      if (m.chars === 0) {
-        hint = 'Escribe o redacta para calcular duración estimada en Fish Audio.';
+      let hint = 'Margen seguro para voz pausada en Firestore (la comprobación real siempre usa el archivo de audio final).';
+      if (m.totalChars === 0) {
+        hint = 'Escribe pistas, nombres o tu borrador para estimar duración y tamaño en voz pausada.';
       } else if (m.level === 'warn') {
-        hint = 'Cerca del límite de ~900 KB en Firestore. Si lo supera podrás subir el audio a Google Drive.';
+        hint = 'Cerca del tope orientativo de ~900 KB. No bloquea nada: si el audio real lo supera podrás guardarlo en Google Drive.';
       } else if (m.level === 'danger') {
-        hint = 'Probablemente superará ~900 KB en Firestore: acorta un poco el texto o usa Google Drive para el audio.';
+        hint = 'Mensaje largo (~>40 s). Puedes pulsar "Redactar con IA (pausado)" para ajustarlo, dividir en 2 cápsulas o subir el audio real a Google Drive.';
       }
       const prefix = m.level === 'danger' ? '&#128308; ' : (m.level === 'warn' ? '&#9888;&#65039; ' : '&#10003; ');
+      const pauseLabel = m.pauseCount > 0 ? ` (+${m.pauseCount} pausas)` : '';
       meterEl.innerHTML = `
-        <div><strong>${prefix}${m.chars} caracteres</strong> · ~${m.seconds} s (voz pausada Fish) · ~${m.estBase64Kb} KB / 900 KB</div>
+        <div><strong>${prefix}${m.spokenChars} letras habladas</strong>${pauseLabel} · ~${m.seconds} s voz pausada · ~${m.estBase64Kb} KB est. / 900 KB</div>
         <div style="opacity:0.9; margin-top:2px;">${hint}</div>
         <div class="fish-meter-bar-track"><div class="fish-meter-bar-fill" style="width:${m.pctOfLimit}%;"></div></div>
       `;
+    }
+
+    function showCapSecondCapsuleHint(messageHtml) {
+      const el = document.getElementById('capSecondCapsuleHint');
+      if (!el) return;
+      if (!messageHtml) {
+        el.classList.remove('open');
+        el.innerHTML = '';
+        return;
+      }
+      el.innerHTML = messageHtml;
+      el.classList.add('open');
+    }
+
+    function hideCapSecondCapsuleHint() {
+      showCapSecondCapsuleHint('');
+    }
+
+    function extractMentionedNamesFromDraft(draftText, recipientText = '') {
+      const combined = `${String(draftText || '')}\n${String(recipientText || '')}`;
+      const found = [];
+      const seenLower = new Set();
+      const addName = (nameStr) => {
+        const clean = String(nameStr || '').replace(/^[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+$/g, '').trim();
+        if (!clean || clean.length < 2) return;
+        const low = clean.toLowerCase();
+        if (seenLower.has(low)) return;
+        seenLower.add(low);
+        found.push(clean);
+      };
+
+      const makeSpanishWordRe = (word) => new RegExp(`(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])${escapeRegExpStr(word)}(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])`, 'i');
+
+      // 1. Nombres conocidos de "Quién es quién" y perfiles familiares mencionados en el borrador o destinatario
+      const knownCandidates = [];
+      (state.essence?.familyMembers || []).forEach(m => { if (m && m.name) knownCandidates.push(String(m.name).trim()); });
+      (state.essence?.speakerProfiles || []).forEach(p => { if (p && p.name) knownCandidates.push(String(p.name).trim()); });
+      knownCandidates.sort((a, b) => b.length - a.length);
+      for (const fullName of knownCandidates) {
+        if (fullName.length >= 2 && makeSpanishWordRe(fullName).test(combined)) {
+          addName(fullName);
+        }
+      }
+
+      // 2. Nombres propios (simples o compuestos, ej. "Juan Gabriel", "Patri", "Danielita", "Fabi", "África") escritos en el borrador
+      const commonSpanishStarts = new Set([
+        'hola', 'feliz', 'felices', 'navidad', 'nochebuena', 'nochevieja', 'año', 'nuevo', 'cumpleaños', 'cumpleanos',
+        'aniversario', 'buenos', 'buenas', 'dias', 'días', 'tardes', 'noches', 'hoy', 'ayer', 'mañana', 'manana',
+        'quiero', 'quería', 'queria', 'espero', 'deseo', 'recuerda', 'recuerdo', 'recordar', 'siempre', 'nunca',
+        'pero', 'porque', 'aunque', 'cuando', 'donde', 'mientras', 'tambien', 'también', 'ademas', 'además',
+        'para', 'por', 'con', 'sin', 'sobre', 'entre', 'desde', 'hasta', 'hacia', 'como', 'cómo', 'que', 'qué',
+        'todo', 'toda', 'todos', 'todas', 'mucho', 'mucha', 'muchos', 'muchas', 'muy', 'mas', 'más', 'menos',
+        'este', 'esta', 'estos', 'estas', 'ese', 'esa', 'esos', 'esas', 'aqui', 'aquí', 'alli', 'allí',
+        'gracias', 'beso', 'besos', 'abrazo', 'abrazos', 'familia', 'papa', 'papá', 'papi', 'mama', 'mamá', 'mami',
+        'hijo', 'hija', 'hijos', 'hijas', 'hermano', 'hermana', 'hermanos', 'hermanas', 'nieto', 'nieta', 'nietos',
+        'cariño', 'amor', 'corazon', 'corazón', 'vida', 'dia', 'día', 'mes', 'semana', 'tiempo', 'cápsula', 'capsula',
+        'un', 'una', 'unos', 'unas', 'el', 'la', 'los', 'las', 'al', 'del', 'de', 'en', 'y', 'o', 'e', 'u',
+        'mi', 'mis', 'tu', 'tus', 'su', 'sus', 'nuestro', 'nuestra', 'nuestros', 'nuestras', 'vuestro', 'vuestra',
+        'os', 'nos', 'se', 'me', 'te', 'le', 'les', 'lo', 'no', 'si', 'sí', 'ya', 'oye', 'mira', 'escucha', 'venga',
+        'querido', 'querida', 'queridos', 'queridas', 'canarias', 'reyes', 'fiestas', 'mensaje', 'texto', 'audio'
+      ]);
+
+      // Detectar pares compuestos de nombre propio (ej. "Juan Gabriel") y nombres sueltos con inicial mayúscula (incluyendo acentos como "África")
+      const properRe = /(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])([A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]{1,20}(?:\s+[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]{2,20})?)(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g;
+      let pm;
+      while ((pm = properRe.exec(String(draftText || ''))) !== null) {
+        const candidate = pm[1].trim();
+        const parts = candidate.split(/\s+/);
+        if (parts.length === 2) {
+          const p0Low = parts[0].toLowerCase();
+          const p1Low = parts[1].toLowerCase();
+          if (!commonSpanishStarts.has(p0Low) && !commonSpanishStarts.has(p1Low)) {
+            addName(candidate);
+          } else if (!commonSpanishStarts.has(p0Low)) {
+            addName(parts[0]);
+          } else if (!commonSpanishStarts.has(p1Low)) {
+            addName(parts[1]);
+          }
+        } else if (!commonSpanishStarts.has(candidate.toLowerCase())) {
+          addName(candidate);
+        }
+      }
+
+      // Evitar duplicar un nombre simple si ya está incluido dentro de un nombre compuesto (ej. "Juan" dentro de "Juan Gabriel")
+      return found.filter((n) => {
+        const low = n.toLowerCase();
+        return !found.some((other) => other.toLowerCase() !== low && other.toLowerCase().includes(low) && other.includes(' '));
+      });
+    }
+
+    function parseSecondCapsuleFromAiOutput(rawOutput) {
+      const raw = String(rawOutput || '').trim();
+      if (!raw) return { letter: '', secondCapsuleNote: '' };
+      const match = raw.match(/(?:^|\n)\s*\[SEGUNDA_C[AÁ]PSULA\]\s*:\s*([\s\S]+)$/i);
+      if (!match) {
+        return { letter: raw, secondCapsuleNote: '' };
+      }
+      const letter = raw.slice(0, match.index).trim();
+      const secondCapsuleNote = match[1].trim().replace(/\s+/g, ' ');
+      return { letter, secondCapsuleNote };
+    }
+
+    function trimCapsuleTextPreservingNames(formattedText, mustKeepNames = [], maxB64Kb = 840) {
+      const normalized = formatCapsuleTextForFishAudio(formattedText);
+      const initialMetrics = estimateFishAudioTextMetrics(normalized);
+      const hasWordSpanish = (txt, word) => new RegExp(`(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])${escapeRegExpStr(word)}(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])`, 'i').test(txt);
+      const checkMissingNames = (txt) => (mustKeepNames || []).filter((n) => !hasWordSpanish(txt, n));
+
+      if (initialMetrics.estBase64Kb <= maxB64Kb) {
+        return { text: normalized, omittedParts: [], missingNames: checkMissingNames(normalized) };
+      }
+
+      const blocks = normalized.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+      if (blocks.length <= 1) {
+        return { text: normalized, omittedParts: [], missingNames: checkMissingNames(normalized) };
+      }
+
+      const blockHasRequiredName = (blk) => (mustKeepNames || []).some((n) => hasWordSpanish(blk, n));
+
+      const kept = blocks.slice();
+      const omitted = [];
+
+      // Primero retiramos bloques largos/secundarios sin nombres obligatorios (desde el penúltimo para conservar saludo y cierre)
+      while (kept.length > 2 && estimateFishAudioTextMetrics(kept.join('\n\n')).estBase64Kb > maxB64Kb) {
+        let removeIdx = -1;
+        for (let i = kept.length - 2; i >= 1; i--) {
+          if (!blockHasRequiredName(kept[i])) {
+            removeIdx = i;
+            break;
+          }
+        }
+        if (removeIdx === -1) {
+          // Si todos los intermedios tienen nombres, retiramos el último bloque sin nombre o el penúltimo menos denso
+          for (let i = kept.length - 1; i >= 1; i--) {
+            if (!blockHasRequiredName(kept[i])) {
+              removeIdx = i;
+              break;
+            }
+          }
+        }
+        if (removeIdx === -1) {
+          removeIdx = kept.length - 2;
+        }
+        const [removed] = kept.splice(removeIdx, 1);
+        if (removed) omitted.unshift(removed);
+      }
+
+      const finalTxt = formatCapsuleTextForFishAudio(kept.join('\n\n'));
+      return {
+        text: finalTxt,
+        omittedParts: omitted,
+        missingNames: checkMissingNames(finalTxt)
+      };
     }
 
     function formatActiveCapsuleAudioLabel(data) {
@@ -17689,27 +18014,106 @@ Sé fiel a lo que realmente escuchas en los audios, sin inventar rasgos que no a
       const recipient = document.getElementById('capRecipient').value.trim() || 'toda la familia';
       const title = document.getElementById('capTitle').value.trim() || 'un día muy especial';
       const openDate = document.getElementById('capOpenDate').value.trim();
+      const draftTa = document.getElementById('capMessage');
+      const existingDraft = (draftTa ? draftTa.value : '').trim();
+
+      // Limpiar avisos rojos previos antes de empezar un nuevo intento
+      const capStatusEl = document.getElementById('capsuleStatus');
+      if (capStatusEl) { capStatusEl.textContent = ''; capStatusEl.className = 'status-msg'; }
+      hideCapSecondCapsuleHint();
+
       if (!state.settings.geminiKey) {
         showStatus('capsuleStatus', 'Configura primero tu API Key de Gemini en Ajustes para redactar con IA.', 'error');
         return;
       }
+
+      const mustKeepNames = extractMentionedNamesFromDraft(existingDraft, recipient);
       const btn = document.getElementById('btnGenerateCapsuleAI');
       const origHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.textContent = 'Redactando con su estilo...';
+      btn.textContent = 'Redactando en voz pausada...';
+
       try {
-        const prompt = `Escribe una Cápsula del Tiempo emotiva, cercana y natural en primera persona dirigida a ${recipient} para la ocasión "${title}"${openDate ? ` (que abrirá el ${formatIsoToSpanishDate(openDate)})` : ''}.
-FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
-- Escribe frases cortas y cálidas (4 a 6 ideas) separadas por saltos de línea (punto y aparte) para que la voz respire despacio y no acelere.
+        const namesBlock = mustKeepNames.length
+          ? `\nNOMBRES PROPIOS OBLIGATORIOS (CONSERVA TODOS SIN OMITIR NI CAMBIAR NINGUNO): ${mustKeepNames.join(', ')}.`
+          : '';
+        const draftBlock = existingDraft
+          ? `\nBORRADOR / PISTAS DEL FAMILIAR (GUÍA OBLIGATORIA de ocasión, emoción, anécdotas y detalles):\n"""\n${existingDraft}\n"""\nCondensa repeticiones y frases largas manteniendo intacta la emoción, las pistas clave y todos los nombres mencionados.`
+          : '';
+
+        const prompt = `Escribe una Cápsula del Tiempo emotiva, cercana y natural en primera persona dirigida a ${recipient} para la ocasión "${title}"${openDate ? ` (que abrirá el ${formatIsoToSpanishDate(openDate)})` : ''}.${draftBlock}${namesBlock}
+
+REGLAS OBLIGATORIAS DE EXTENSIÓN Y VOZ PAUSADA (Fish Audio < 900 KB):
+- Extensión segura obligatoria: entre 240 y ${FISH_PAUSED_SAFE_SPOKEN_CHARS} caracteres hablados (~25 a 35 segundos en voz pausada, margen seguro por debajo de ~${FISH_PAUSED_SAFE_TARGET_B64_KB} KB estimados para que quepa cómodo en Firestore).
+- Usa frases cortas y cálidas (4 a 6 párrafos breves con punto y aparte) para que Fish Audio respire despacio y no acelere.
 - Separa nombres, vocativos y enumeraciones con comas (,).
 - Usa siempre exactamente tres puntos (...) para pausas emocionales; NUNCA uses dobles puntos (..).
-- Sin asteriscos, sin listas ni símbolos raros; solo texto natural con tu forma real de hablar.`;
-        const generated = await generateDadReply(prompt, null, null);
-        document.getElementById('capMessage').value = formatCapsuleTextForFishAudio(generated);
-        updateFishTextMeterEl(document.getElementById('capMessage').value, document.getElementById('capMessageFishMeter'));
-        showStatus('capsuleStatus', 'Mensaje redactado con ritmo pausado para Fish Audio. Puedes revisarlo, copiarlo o pulsar "Sellar Cápsula del Tiempo".', 'success');
+- Sin asteriscos, sin listas, sin comillas envolventes ni etiquetas; solo la carta natural hablada con tu forma real de expresarte.
+- Si el borrador trae demasiadas anécdotas o ideas para caber en ~35 segundos sin perder sentido, conserva TODOS los nombres clave y lo más emotivo en esta cápsula, y añade al final una última línea separada empezando exactamente por:
+[SEGUNDA_CAPSULA]: <resumen breve en 1 frase de qué anécdota o idea quedó fuera para crear una segunda cápsula>`;
+
+        const rawGenerated = await generateDadReply(prompt, null, null);
+        let { letter, secondCapsuleNote } = parseSecondCapsuleFromAiOutput(rawGenerated);
+        let formatted = formatCapsuleTextForFishAudio(letter);
+        let metrics = estimateFishAudioTextMetrics(formatted);
+
+        // Validación post-respuesta: si tras el formato pausado excede el margen seguro (~840 KB), reajustar automáticamente
+        if (metrics.estBase64Kb > 840) {
+          btn.textContent = 'Ajustando extensión pausada...';
+          try {
+            const tightenPrompt = `Acorta y condensa suavemente el siguiente mensaje de Papá para que tenga como máximo 370 caracteres hablados (~30 segundos en voz pausada, < 750 KB) manteniendo frases cortas con punto y aparte, comas, pausas (...) y CONSERVANDO TODOS estos nombres propios si aparecen: ${mustKeepNames.join(', ') || recipient}.
+Si queda alguna anécdota fuera, añade al final una línea "[SEGUNDA_CAPSULA]: <qué quedó fuera>".
+Texto a condensar:
+"""
+${formatted}
+"""`;
+            const condensedRaw = await generateDadReply(tightenPrompt, null, null);
+            const parsedCond = parseSecondCapsuleFromAiOutput(condensedRaw);
+            if (parsedCond.letter) {
+              formatted = formatCapsuleTextForFishAudio(parsedCond.letter);
+              if (parsedCond.secondCapsuleNote) {
+                secondCapsuleNote = secondCapsuleNote
+                  ? `${secondCapsuleNote} · ${parsedCond.secondCapsuleNote}`
+                  : parsedCond.secondCapsuleNote;
+              }
+            }
+          } catch (_) {
+            // Caemos al ajuste determinista local conservando nombres
+          }
+        }
+
+        // Salvaguarda final determinista para garantizar que nunca quede en rojo y verificar nombres propios
+        const trimmedRes = trimCapsuleTextPreservingNames(formatted, mustKeepNames, 840);
+        formatted = trimmedRes.text;
+        metrics = estimateFishAudioTextMetrics(formatted);
+
+        if (draftTa) draftTa.value = formatted;
+        updateFishTextMeterEl(formatted, document.getElementById('capMessageFishMeter'));
+
+        const noteParts = [];
+        if (secondCapsuleNote) {
+          noteParts.push(`<strong>&#128161; Sugerencia para una 2.ª cápsula:</strong> ${escapeHtml(secondCapsuleNote)}`);
+        }
+        if (trimmedRes.omittedParts.length > 0) {
+          const excerpt = trimmedRes.omittedParts.map(p => `"${p.slice(0, 75)}${p.length > 75 ? '...' : ''}"`).join(' · ');
+          noteParts.push(`<strong>&#9986;&#65039; Ajustado para caber cómodo (~${metrics.estBase64Kb} KB est.):</strong> se reservó fuera para una posible 2.ª cápsula: ${escapeHtml(excerpt)}`);
+        }
+        if (trimmedRes.missingNames.length > 0) {
+          noteParts.push(`<strong>&#128101; Revisa estos nombres del borrador:</strong> ${escapeHtml(trimmedRes.missingNames.join(', '))} (puedes añadirlos si deseas mencionarlos aquí o en la 2.ª cápsula).`);
+        }
+        if (noteParts.length > 0) {
+          showCapSecondCapsuleHint(noteParts.join('<br/>'));
+        } else {
+          hideCapSecondCapsuleHint();
+        }
+
+        showStatus(
+          'capsuleStatus',
+          `Mensaje redactado en voz pausada (~${metrics.seconds} s · ~${metrics.estBase64Kb} KB est. / 900 KB). Revísalo y pulsa "Sellar Cápsula del Tiempo".`,
+          'success'
+        );
       } catch (err) {
-        showStatus('capsuleStatus', err.message || 'No se pudo generar el mensaje con IA.', 'error');
+        showStatus('capsuleStatus', formatStageDiagnostic('Redacción con IA', err?.code || 'AI_ERROR', err.message || 'No se pudo generar el mensaje con IA.'), 'error');
       } finally {
         btn.disabled = false;
         btn.innerHTML = origHtml;
@@ -17724,6 +18128,9 @@ FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
       const title = document.getElementById('capTitle').value.trim();
       const message = document.getElementById('capMessage').value.trim();
       const pregenAudio = Boolean(document.getElementById('capPregenAudioChk')?.checked);
+
+      const capStatusEl = document.getElementById('capsuleStatus');
+      if (capStatusEl) { capStatusEl.textContent = ''; capStatusEl.className = 'status-msg'; }
 
       if (!openDate) {
         showStatus('capsuleStatus', 'Elige la fecha de apertura de la cápsula.', 'error');
@@ -17742,14 +18149,47 @@ FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
       try {
         let audioBase64 = '';
         let driveAudioId = null;
+        let driveAudioUrl = '';
+        let audioName = '';
+        let audioDriveRoutedNote = '';
         const capId = 'cap_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
 
         if (pregenAudio && state.settings.fishKey && state.settings.fishVoiceId) {
           btn.textContent = 'Pregenerando su voz...';
-          showStatus('capsuleStatus', 'Generando el audio de la cápsula con Fish Audio (voz pausada)...', 'info', false);
-          audioBase64 = await generateFishVoiceBase64(formatCapsuleTextForFishAudio(message));
-          if (driveToken && driveFolderId && audioBase64) {
-            driveAudioId = await uploadFileToDrive(`capsula_${capId}.mp3`, 'audio/mpeg', audioBase64, true).catch(() => null);
+          showStatus('capsuleStatus', 'Generando el audio real de la cápsula con Fish Audio (voz pausada)...', 'info', false);
+          const rawGeneratedB64 = await generateFishVoiceBase64(formatCapsuleTextForFishAudio(message));
+          const cleanGenB64 = stripDataUrlPrefix(rawGeneratedB64);
+          const realB64Bytes = cleanGenB64.length;
+          audioName = buildCapsuleAudioFileName({ title, audioMime: 'audio/mpeg' }, 'audio/mpeg');
+          const exceedsFirestoreReal = realB64Bytes > (MAX_FIRESTORE_DOC_BYTES - 40 * 1024);
+
+          if (exceedsFirestoreReal) {
+            const realKb = Math.round(realB64Bytes / 1024);
+            if (driveToken && driveFolderId) {
+              btn.textContent = 'Subiendo audio largo a Drive...';
+              const targetFolder = (destination === 'group' && state.familyGroup?.folderId) ? state.familyGroup.folderId : driveFolderId;
+              const mp3Blob = new Blob([base64ToUint8Array(cleanGenB64)], { type: 'audio/mpeg' });
+              const uploaded = await uploadFileToDriveWithProgress(`capsula_${capId}.mp3`, 'audio/mpeg', mp3Blob, null, targetFolder).catch(() => null);
+              if (uploaded && uploaded.id) {
+                driveAudioId = uploaded.id;
+                driveAudioUrl = uploaded.webViewLink || buildGoogleDriveViewUrl(uploaded.id);
+                driveBlobCache.set(driveAudioId, URL.createObjectURL(mp3Blob));
+                audioBase64 = ''; // No saturar Firestore: enlazado por Google Drive
+                audioDriveRoutedNote = ` Audio real (${realKb} KB) subido automáticamente a Google Drive para no superar el límite de Firestore.`;
+              } else {
+                audioBase64 = cleanGenB64;
+                audioDriveRoutedNote = ` Audio real (${realKb} KB) guardado en local; al abrir la cápsula podrás subirlo a Google Drive para compartirlo en el grupo.`;
+              }
+            } else {
+              audioBase64 = cleanGenB64;
+              audioDriveRoutedNote = ` Audio real (${realKb} KB) supera ~900 KB: guardado en local. Conecta Google Drive en Ajustes para subirlo y compartirlo sin límite.`;
+            }
+          } else {
+            audioBase64 = cleanGenB64;
+            if (driveToken && driveFolderId) {
+              driveAudioId = await uploadFileToDrive(`capsula_${capId}.mp3`, 'audio/mpeg', audioBase64, true).catch(() => null);
+              if (driveAudioId) driveAudioUrl = buildGoogleDriveViewUrl(driveAudioId);
+            }
           }
         }
 
@@ -17798,8 +18238,10 @@ FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
           message,
           audioBase64,
           audioMime: 'audio/mpeg',
+          audioName,
           audioVersion: 1,
           driveAudioId,
+          driveAudioUrl,
           videoDriveId: capVideoDriveId,
           videoDriveUrl: capVideoDriveUrl,
           videoMime: capVideoMime,
@@ -17824,6 +18266,7 @@ FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
         document.getElementById('capTitle').value = '';
         document.getElementById('capMessage').value = '';
         updateFishTextMeterEl('', document.getElementById('capMessageFishMeter'));
+        hideCapSecondCapsuleHint();
         if (document.getElementById('capTheme')) document.getElementById('capTheme').value = 'general';
         if (document.getElementById('capOpenTime')) document.getElementById('capOpenTime').value = '09:00';
         if (document.getElementById('capPregenAudioChk')) document.getElementById('capPregenAudioChk').checked = false;
@@ -17837,7 +18280,7 @@ FORMATO OBLIGATORIO PARA VOZ PAUSADA (Fish Audio):
         renderTimeCapsulesUI();
         checkReadyTimeCapsulesBanner();
         if (driveToken && driveFolderId) backupJournalJsonToDrive().catch(() => {});
-        showStatus('capsuleStatus', `Cápsula "${cap.title}" sellada para el ${formatIsoToSpanishDate(cap.openDate)} a las ${cap.openTime} (Canarias).`, 'success');
+        showStatus('capsuleStatus', `Cápsula "${cap.title}" sellada para el ${formatIsoToSpanishDate(cap.openDate)} a las ${cap.openTime} (Canarias).${audioDriveRoutedNote || ''}`, 'success');
       } catch (err) {
         showStatus('capsuleStatus', err.message || 'No se pudo sellar la cápsula.', 'error');
       } finally {
